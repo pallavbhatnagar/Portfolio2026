@@ -4325,3 +4325,9 @@ html { -webkit-tap-highlight-color: transparent; }
   body.ask-open .site-header { position: fixed; left: var(--ask-gap); right: var(--ask-panel-w); }
   body.ask-open .to-top { right: calc(var(--ask-panel-w) + 1.125rem); bottom: 0.8125rem; }
 }
+
+/* Home's closing line breaks in a fixed place on wider screens (iPad
+   landscape, laptops, desktops): two lines, always. Left to wrap freely, it
+   showed on three lines for a moment on iPad's first load (Safari's own bold
+   font is wider than Manrope until Manrope is ready), then snapped to two. */
+@media (min-width: 1025px) { #next-title { max-width: none; } #next-title .nx-l { display: block; white-space: nowrap; } }
