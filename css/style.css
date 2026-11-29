@@ -1011,7 +1011,7 @@ body.ask-open .to-top { right: calc(var(--ask-panel-w) + 1.125rem); bottom: calc
 .edge-blur.is-off { opacity: 0; }
 /* With the chat open beside the page (wide screens), the blur stays on the
    page side and never covers the chat's own box. */
-@media (min-width: 1300px) {
+@media (min-width: 1300px) and (hover: hover) {
   body.ask-open .edge-blur { left: var(--ask-gap); right: var(--ask-panel-w); bottom: var(--ask-gap); overflow: hidden; border-radius: 0 0 var(--ask-radius) var(--ask-radius); }
 }
 .edge-blur i { position: absolute; inset: 0; }
@@ -3693,7 +3693,7 @@ html.dsp-moving, html.dsp-moving * { cursor: move !important; user-select: none;
 .sb-spill.is-idle { opacity: 0; transition-duration: 0.4s, 0.4s, 0.6s; }
 html.is-preloading .sb-spill { display: none; }
 @media print, (forced-colors: active) { .sb-spill { display: none; } }
-@media (min-width: 1300px) { body.ask-open .scroll-line, body.ask-open .sb-spill { left: var(--ask-gap); right: var(--ask-panel-w); } }
+@media (min-width: 1300px) and (hover: hover) { body.ask-open .scroll-line, body.ask-open .sb-spill { left: var(--ask-gap); right: var(--ask-panel-w); } }
 @media (max-width: 1299px) { body.ask-open .scroll-line { opacity: 0; } body.ask-open .sb-spill { display: none; } }
 @media (prefers-reduced-motion: reduce) { .scroll-line { transition: none; } }
 /* The plain line (default): the page's ink, 2.5px, from the very left edge,
@@ -4311,3 +4311,17 @@ html { -webkit-tap-highlight-color: transparent; }
    kept the browser drawing new frames of the whole page while you read the
    top of it. */
 .is-away .pgl, .is-away .next-dot::after, .is-away .fp-leaf, .is-away .fp-sway { animation-play-state: paused !important; }
+
+/* Big iPad in landscape (touch, 1300px and up): the chat opens beside the
+   page as on desktop, but the page keeps scrolling in the window rather than
+   moving into its own scroll box (.shell-scroll). Moved, its scroll position
+   had to be set again, and iPad Safari drew one frame at the top of the page
+   first: a blink when the chat was opened from lower down. The chat stays
+   put beside it (sticky); the bar sits on the page side. */
+@media (min-width: 1300px) and (hover: none) {
+  body.ask-open .site-shell { height: auto; overflow: visible; }
+  body.ask-open .shell-scroll { position: static; overflow: visible; }
+  body.ask-open .shell-scrollbar { display: none; }
+  body.ask-open .site-header { position: fixed; left: var(--ask-gap); right: var(--ask-panel-w); }
+  body.ask-open .to-top { right: calc(var(--ask-panel-w) + 1.125rem); bottom: 0.8125rem; }
+}
