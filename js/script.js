@@ -70,7 +70,7 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
         pl.remove();
         html.classList.remove("pl-ready");
         document.dispatchEvent(new CustomEvent("preloader:done"));
-      }, 1200);
+      }, 900); // the curtain lift (CSS .preloader, 0.9s)
     };
     const show = () => {
       // Each word eases in (a short fade and focus); "Hello" holds a moment,
@@ -79,7 +79,7 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       word.textContent = words[i];
       void word.offsetWidth;
       word.classList.add("is-on");
-      const hold = i === 0 ? 800 : i === words.length - 1 ? 550 : 210;
+      const hold = i === 0 ? 550 : i === words.length - 1 ? 400 : 170; // quicker, so the page arrives sooner
       i += 1;
       timer = setTimeout(i < words.length ? show : finish, hold);
     };

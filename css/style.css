@@ -1,12 +1,9 @@
-/* Manrope, one family, weights only for hierarchy. Six static weights ship
-   in assets/fonts/ (300 light to 800 extra-bold). Regular and Medium
-   are preloaded in each page's <head>. */
-@font-face { font-family: "Manrope"; src: url("../assets/fonts/Manrope-Light.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
-@font-face { font-family: "Manrope"; src: url("../assets/fonts/Manrope-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Manrope"; src: url("../assets/fonts/Manrope-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
-@font-face { font-family: "Manrope"; src: url("../assets/fonts/Manrope-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
-@font-face { font-family: "Manrope"; src: url("../assets/fonts/Manrope-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
-@font-face { font-family: "Manrope"; src: url("../assets/fonts/Manrope-ExtraBold.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
+/* Manrope, one family, weights only for hierarchy. One variable font file
+   holds every weight (200 to 800) for Latin text, 24 KB instead of six
+   static files (184 KB); the extended-Latin file loads only if a page uses
+   one of its characters. The main file is preloaded in each page's <head>. */
+@font-face { font-family: "Manrope"; src: url("../assets/fonts/Manrope-Variable.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Manrope"; src: url("../assets/fonts/Manrope-Variable-ext.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 /* =========================================================
    Tokens
    Scale: the root font-size is 90% of the browser default (1rem = 14.4px
@@ -2738,10 +2735,10 @@ html.is-preloading.pl-ready::before { display: none; }
    ink type, so it always stands apart from the page beneath. */
 :root { --pl-bg: #0d0d0d; --pl-ink: #ffffff; }
 :root[data-theme="dark"] { --pl-bg: #ffffff; --pl-ink: #0d0d0d; }
-.preloader { position: fixed; inset: 0; z-index: 201; display: grid; place-items: center; background: var(--pl-bg); color: var(--pl-ink); cursor: pointer; transition: transform 1.2s cubic-bezier(0.76, 0, 0.24, 1); }
+.preloader { position: fixed; inset: 0; z-index: 201; display: grid; place-items: center; background: var(--pl-bg); color: var(--pl-ink); cursor: pointer; transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1); }
 .preloader.is-leaving { transform: translateY(-100%); pointer-events: none; } /* once it's going, clicks reach the page */
 /* The curved edge: an ellipse hanging below the panel, flattening as it lifts. */
-.pl-curve { position: absolute; left: -10%; top: calc(100% - 1px); width: 120%; height: 22vh; border-radius: 0 0 50% 50% / 0 0 100% 100%; background: var(--pl-bg); transform-origin: top; transition: transform 1.2s cubic-bezier(0.76, 0, 0.24, 1); }
+.pl-curve { position: absolute; left: -10%; top: calc(100% - 1px); width: 120%; height: 22vh; border-radius: 0 0 50% 50% / 0 0 100% 100%; background: var(--pl-bg); transform-origin: top; transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1); }
 .preloader.is-leaving .pl-curve { transform: scaleY(0); }
 /* Reduced motion (and Calm): the panel simply fades to the page. */
 @media (prefers-reduced-motion: reduce) {
@@ -2759,7 +2756,7 @@ html.is-preloading.pl-ready::before { display: none; }
   letter-spacing: -0.03em;
   line-height: 1.1;
   opacity: 0;
-  transition: opacity 0.3s var(--ease-out);
+  transition: opacity 0.2s var(--ease-out);
 }
 /* On the black panel (light theme) the hello glows softly: a faint white
    halo and a violet bloom from the AI colours. The white panel (dark theme)
@@ -2879,7 +2876,7 @@ html:not(.js) .rd-pick { display: none; }
   border: 0;
   background: none;
   font: inherit;
-  font-weight: 650;
+  font-weight: 700;
   color: var(--ink);
   cursor: pointer;
   background-image: var(--scribble-sm); /* the hand-drawn stroke (see .proj-title-link), drawn a touch heavier for its smaller box */
@@ -4331,3 +4328,9 @@ html { -webkit-tap-highlight-color: transparent; }
    showed on three lines for a moment on iPad's first load (Safari's own bold
    font is wider than Manrope until Manrope is ready), then snapped to two. */
 @media (min-width: 1025px) { #next-title { max-width: none; } #next-title .nx-l { display: block; white-space: nowrap; } }
+
+/* Theme change: the bottom edge fade sits out the growing circle (it had its
+   own snapshot, already in the new theme's colour, so a dark or light band
+   showed at the foot of the screen for the whole change). It comes back,
+   fading in, once the change is done. */
+html.theme-fading .edge-blur { opacity: 0 !important; }

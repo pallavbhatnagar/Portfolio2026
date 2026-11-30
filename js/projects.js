@@ -44,7 +44,7 @@ window.CASE_STUDIES = [
     thumbAlt: "Wave 2.0 trading screen on a phone",
     home: {
       order: 1,
-      image: "/assets/projects/wave/images/screens-poster.jpg",
+      image: "/assets/projects/wave/images/screens-poster.webp",
       video: "/assets/videos/projects/work1.mp4",
       imageAlt: "Wave 2.0 trading screens: a box order, a price alert and stock pages",
       short: "A white-label trading app for many broker brands.",
@@ -120,7 +120,7 @@ window.CASE_STUDIES = [
     thumbAlt: "Atlas design system: colour tokens, buttons, toggles and form fields",
     home: {
       order: 3,
-      image: "/assets/projects/atlasdesignsystem/images/cover.jpg",
+      image: "/assets/projects/atlasdesignsystem/images/cover.webp",
       imageAlt: "Atlas Design System: colour scale, buttons, toggles and form fields",
       short: "One design language for separate enterprise products.",
       hook: "Every team drew its own button. Could they all speak one language?",
@@ -149,7 +149,7 @@ window.CASE_STUDIES = [
     thumbAlt: "Supply chain map: a network of suppliers with risk colours and a detail panel",
     home: {
       order: 4,
-      image: "/assets/projects/supplychainmap/images/cover.jpg",
+      image: "/assets/projects/supplychainmap/images/cover.webp",
       imageAlt: "Supply chain map: a network of suppliers across tiers with a details panel",
       short: "Trace a disruption across tiers and act on the risk.",
       hook: "When one supplier stumbles, who else falls with it?",
