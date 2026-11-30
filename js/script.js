@@ -3650,5 +3650,5 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
 (() => {
   if (!("IntersectionObserver" in window)) return;
   const io = new IntersectionObserver((list) => list.forEach((e) => e.target.classList.toggle("is-away", !e.isIntersecting)), { rootMargin: "100px 0px" });
-  document.querySelectorAll(".px-grass, .next-ch, .px-land").forEach((el) => { el.classList.add("is-away"); io.observe(el); });
+  document.querySelectorAll(".px-grass, .next-ch, .px-land, .px-clouds").forEach((el) => { el.classList.add("is-away"); io.observe(el); });
 })();

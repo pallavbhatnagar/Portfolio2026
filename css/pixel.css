@@ -324,3 +324,12 @@ html[data-plain] .fp-fx { display: none; }
 .ab-table .ab-snap:hover, .ab-table .ab-snap:focus-within { z-index: 9; }
 /* The robot's lights only at night (dark theme). */
 :root:not([data-theme="dark"]) .fp-led { display: none; }
+
+/* Clouds, kept cheap to move: each drifting cloud is its own ready layer on
+   the graphics chip (no setting up as it starts), and its inside never
+   changes, so its movement never makes anything around it redraw. Off screen
+   (.is-away, script.js) they hold still until you scroll back. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="calm"]) .px-cloud { will-change: transform; contain: layout paint style; backface-visibility: hidden; }
+}
+.is-away .px-cloud { animation-play-state: paused !important; }

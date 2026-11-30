@@ -4323,14 +4323,33 @@ html { -webkit-tap-highlight-color: transparent; }
   body.ask-open .to-top { right: calc(var(--ask-panel-w) + 1.125rem); bottom: 0.8125rem; }
 }
 
-/* Home's closing line breaks in a fixed place on wider screens (iPad
-   landscape, laptops, desktops): two lines, always. Left to wrap freely, it
+/* Home's closing line breaks in a fixed place on everything above phone
+   size (tablets, laptops, desktops): two lines, always. Left to wrap freely, it
    showed on three lines for a moment on iPad's first load (Safari's own bold
    font is wider than Manrope until Manrope is ready), then snapped to two. */
-@media (min-width: 1025px) { #next-title { max-width: none; } #next-title .nx-l { display: block; white-space: nowrap; } }
+@media (min-width: 641px) { #next-title { max-width: none; } #next-title .nx-l { display: block; white-space: nowrap; } }
 
 /* Theme change: the bottom edge fade sits out the growing circle (it had its
    own snapshot, already in the new theme's colour, so a dark or light band
    showed at the foot of the screen for the whole change). It comes back,
    fading in, once the change is done. */
 html.theme-fading .edge-blur { opacity: 0 !important; }
+
+/* Big iPad in landscape, chat open (the page keeps the window's scroll): the
+   page can't be clipped to the rounded frame the way desktop clips its own
+   scroll box, so a fixed frame draws the margin and the rounded corners in
+   the chat's grey over it. Same look as desktop; the page scrolls under it. */
+@media (min-width: 1300px) and (hover: none) {
+  .app-row::before { content: ""; position: fixed; z-index: 30; left: var(--ask-gap); top: var(--ask-gap); right: var(--ask-panel-w); bottom: var(--ask-gap); border-radius: var(--ask-radius); box-shadow: 0 0 0 100vmax var(--chat-bg); pointer-events: none; opacity: 0; transition: opacity 0.3s var(--ease-out); }
+  body.ask-open .app-row::before { opacity: 1; }
+  body.ask-open .ask-panel { z-index: 40; }
+  body.ask-open .site-header { top: var(--ask-gap); z-index: 35; }
+  body.ask-open .to-top { bottom: calc(var(--ask-gap) + 0.8125rem); }
+}
+
+/* ...and its scrollbar: the page's own thin bar, inside the rounded frame
+   against the page's right edge, as the desktop one is (it shows while the
+   page scrolls). */
+@media (min-width: 1300px) and (hover: none) {
+  body.ask-open .page-scrollbar { display: block; z-index: 31; top: var(--ask-gap); bottom: var(--ask-gap); right: var(--ask-panel-w); }
+}
