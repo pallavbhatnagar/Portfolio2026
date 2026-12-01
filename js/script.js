@@ -3181,22 +3181,19 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
 
   // 24b) Theme switch. Reduced motion or Calm, checked at the moment of the
   //      click: the theme simply switches at once, on every screen.
-  //      Desktops (with View Transitions): the new theme grows out of the
-  //      theme button in a circle (the page is snapshotted; CSS:
-  //      ::view-transition-new(root)).
-  //      Touch screens (phones, iPads) and browsers without View
-  //      Transitions: phones size that snapshot as if the address bar were
-  //      hidden, so the page jumped; a cover in the new theme's colour read
-  //      as a white or black blink; and dipping the content out showed the
-  //      bare page colour for a moment; and fading text and backgrounds
-  //      together passes a moment where both are the same grey. There the
-  //      background colours (the theme's surface tokens) glide to the new
-  //      theme over 0.4s, and the theme itself (text and everything else)
-  //      switches at the halfway point, when the background is mid-grey, so
-  //      text stays readable the whole way (html.theme-xfade, CSS).
+  //      Every screen with View Transitions (desktops, and phones and iPads
+  //      on iOS 18 or current Chrome): the new theme grows out of the theme
+  //      button in a circle, the new page inside it (the page is
+  //      snapshotted; CSS: ::view-transition-new(root)). A flat circle in the
+  //      new theme's colour read as a blank screen on phones, so they use
+  //      this too.
+  //      Browsers without View Transitions: the background colours (the
+  //      theme's surface tokens) glide to the new theme over 0.4s, and the
+  //      theme itself (text and everything else) switches at the halfway
+  //      point, when the background is mid-grey, so text stays readable the
+  //      whole way (html.theme-xfade, CSS).
   if (themeToggle) {
     const root = document.documentElement;
-    const touch = window.matchMedia("(hover: none), (pointer: coarse)");
     const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const hasVT = typeof document.startViewTransition === "function";
     // The surface tokens that glide (registered as colours in style.css).
@@ -3229,7 +3226,7 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     };
     const fade = (change, toDark, from) => {
       if (still()) { change(); return; }
-      if (hasVT && !touch.matches) {
+      if (hasVT) {
         const { x, y, r } = geometry(from);
         root.style.setProperty("--tx", x + "px"); root.style.setProperty("--ty", y + "px"); root.style.setProperty("--tr", r + "px");
         root.classList.add("theme-fading");
