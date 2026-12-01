@@ -374,6 +374,16 @@ html[data-contrast] .px-clouds {
   top: 62%;
 }
 @media (max-width: 640px) {
+  /* Phones: the front clouds go behind the photos too. */
+  .ab-table .px-clouds.is-front {
+    z-index: -1;
+  }
+  .ab-table .px-clouds.is-front .px-cloud {
+    opacity: 0.85;
+  }
+  :root[data-theme="dark"] .ab-table .px-clouds.is-front .px-cloud {
+    opacity: 0.55;
+  }
   .ab-table .px-clouds.is-front .px-cloud:nth-child(1) {
     width: 7rem;
   }
@@ -1692,4 +1702,18 @@ main.ab {
 }
 .is-away .px-cloud {
   animation-play-state: paused !important;
+}
+
+/* About on desktop: the landscape tucks up under the end of the FAQ (its
+   sky is transparent), so there is less empty space above the hills; the
+   clouds and leaves drift behind the questions. The overlap scales with the
+   width, as the painting does. */
+@media (min-width: 1025px) {
+  main.ab {
+    position: relative;
+    z-index: 1;
+  }
+  main.ab + .px-land.is-photo {
+    margin-top: -7vw;
+  }
 }
