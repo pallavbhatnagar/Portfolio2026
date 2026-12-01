@@ -4198,6 +4198,14 @@ window.addEventListener("pageshow", (e) => {
   //     script in <head> (stored preference, else the OS setting) before
   //     first paint, so this only has to handle the click from here on.
   const themeToggle = document.querySelector(".theme-toggle");
+  // The browser's own bars (address bar, status bar area: theme-color)
+  // take the page colour of the theme; the head script sets it before the
+  // first paint, and every switch sets it again (24b on touch screens, as
+  // the circle starts).
+  const barsMeta = document.querySelector('meta[name="theme-color"]');
+  const paintBars = (colour) => {
+    if (barsMeta) barsMeta.setAttribute("content", colour);
+  };
   if (themeToggle) {
     const root = document.documentElement;
     const syncToggle = () => {
@@ -4209,6 +4217,7 @@ window.addEventListener("pageshow", (e) => {
     const setDark = (d) => {
       if (d) root.setAttribute("data-theme", "dark");
       else root.removeAttribute("data-theme");
+      paintBars(d ? "#141414" : "#ffffff");
     };
     const announce = () => document.dispatchEvent(new Event("theme:change"));
     themeToggle.addEventListener("click", () => {
@@ -4346,19 +4355,28 @@ window.addEventListener("pageshow", (e) => {
   //      circle, the new page inside it and the old page outside, on every
   //      screen. Reduced motion or Calm, checked at the moment of the click:
   //      the theme simply switches at once.
+  //
   //      Desktops (with View Transitions): the browser snapshots the page
   //      and the new snapshot grows in the circle (CSS:
   //      ::view-transition-new(root)).
-  //      Touch screens: that snapshot is placed against an area that
-  //      includes the address bar (Android Chrome and iOS Safari alike), so
-  //      the page moved up and back. Instead the page makes a still copy of
-  //      itself in the new theme, exactly where it is on screen, in a frame
-  //      laid over the screen (.theme-clone, in page coordinates, so the
-  //      address bar cannot move it), and the copy grows from the button as
-  //      a circle. Nothing on the page stops: the page drives the copy
-  //      frame by frame. When it covers the screen the real page switches
-  //      under it and the copy goes a frame later; the two match, so nothing
-  //      pops.
+  //
+  //      Touch screens: a browser snapshot is placed against an area that
+  //      includes the address bar, so on phones the page moved up and back.
+  //      Instead, when the tap lands, the page makes a copy of itself in the
+  //      new theme, in a frame laid over the screen, and the copy grows from
+  //      the button as a circle. To match the page exactly:
+  //      - every block on screen keeps the height and padding it has on the
+  //        page (the frame has no address bar, so screen-height units would
+  //        otherwise size it differently);
+  //      - the page drives the copy every frame (rows that move, the dog,
+  //        words typed by script, canvases), so nothing stops;
+  //      - running animations start in the copy at the same moment;
+  //      - the circle's layer reaches under the status bar and the bottom
+  //        bar, in the new page colour, so no edge shows the old theme;
+  //      - the browser's own bar colour (theme-color) switches with it.
+  //      When the circle covers the screen, the page switches under it and
+  //      the copy goes a frame later.
+  //
   //      Whatever happens, the theme changes exactly once: if the copy is
   //      not ready in time, it simply switches.
   if (themeToggle) {
@@ -4366,9 +4384,14 @@ window.addEventListener("pageshow", (e) => {
     const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const hasVT = typeof document.startViewTransition === "function";
     const touch = window.matchMedia("(hover: none), (pointer: coarse)");
-    const EASE = "cubic-bezier(0.65, 0, 0.35, 1)",
-      GROW = 450;
+    const EASE = "cubic-bezier(0.65, 0, 0.35, 1)";
+    const GROW = 450;
+    // How far the circle's layer reaches past the top and bottom of the
+    // page's area, under the status bar and the browser's bars.
+    const REACH = 160;
     let busy = false;
+
+    // Runs the change once, whichever path gets there first.
     const once = (change) => {
       let ran = false;
       return () => {
@@ -4381,19 +4404,21 @@ window.addEventListener("pageshow", (e) => {
         }
       };
     };
+
     // The circle starts at the button's centre and grows to reach the
     // farthest corner of the window.
     const geometry = (from) => {
       const el = from || document.querySelector(".theme-toggle");
-      const r = el && el.getBoundingClientRect();
-      const x = r && r.width ? r.left + r.width / 2 : innerWidth / 2,
-        y = r && r.height ? r.top + r.height / 2 : innerHeight / 2;
-      return { x, y, r: Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 2 };
+      const b = el && el.getBoundingClientRect();
+      const x = b && b.width ? b.left + b.width / 2 : innerWidth / 2;
+      const y = b && b.height ? b.top + b.height / 2 : innerHeight / 2;
+      return { x, y, r: Math.hypot(Math.max(x, innerWidth - x), Math.max(y + REACH, innerHeight + REACH - y)) + 2 };
     };
 
     // Desktops: the snapshot circle.
     const vtCircle = (run, from) => {
-      const { x, y, r } = geometry(from);
+      const { x, y } = geometry(from);
+      const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 2;
       root.style.setProperty("--tx", x + "px");
       root.style.setProperty("--ty", y + "px");
       root.style.setProperty("--tr", r + "px");
@@ -4408,74 +4433,116 @@ window.addEventListener("pageshow", (e) => {
       }
     };
 
-    // Touch screens: a still copy of the page in the new theme grows from
-    // the button as a circle, made when the tap lands (making it while the
-    // finger was still down could make iPhones drop the tap). Nothing on
-    // the page stops: while the circle grows, the page
-    // drives the copy frame by frame (rows that move, the dog, drawings on
-    // canvases), so the two stay the same.
-    const onScreen = (el, W, H) => {
-      const b = el.getBoundingClientRect();
-      return b.width > 0 && b.height > 0 && b.bottom > -40 && b.top < H + 40 && b.right > -40 && b.left < W + 40;
-    };
+    // Touch screens: the copy.
     const prepare = (toDark) => {
-      const W = innerWidth,
-        H = innerHeight,
-        sy = scrollY;
+      const W = innerWidth;
+      const H = innerHeight;
+      const sy = scrollY;
       const job = {
-        toDark,
         W,
         H,
-        sy,
-        at: performance.now(),
+        layer: null,
         frame: null,
         ready: false,
         done: false,
         pairs: [],
+        videos: [],
         onReady: null,
+        bg: "",
       };
       try {
-        // What has to match in the copy is marked (data-tc) so it can be
-        // found there: running animations (at the same moment), anything
-        // with its own inline style (rows and figures moved by script),
-        // rows scrolled sideways, video frames and canvases.
-        // All the measuring first, then all the marking (a mark between two
-        // measurements would make the browser lay the page out again).
-        const runningAnims = [];
-        (document.getAnimations ? document.getAnimations() : []).forEach((a) => {
-          const t = a.effect && a.effect.target;
-          if (t && a.animationName && a.playState === "running")
-            runningAnims.push({ t, name: a.animationName, pseudo: a.effect.pseudoElement || "", time: a.currentTime });
-        });
-        const liveEls = [];
-        document.querySelectorAll("body *").forEach((el) => {
-          if (el.className === "theme-clone") return;
-          const scrolls = el.scrollWidth > el.clientWidth + 1 || el.scrollLeft || el.scrollTop;
-          const words =
-            !el.firstElementChild && el.textContent.trim() !== "" && !/^(SCRIPT|STYLE|TITLE|OPTION)$/.test(el.tagName);
-          if ((el.hasAttribute("style") || scrolls || words || el.tagName === "CANVAS") && onScreen(el, W, H))
-            liveEls.push(el);
-        });
-        const animEls = runningAnims.filter((r) => onScreen(r.t, W, H));
-        const vids = Array.from(document.querySelectorAll("video")).filter(
-          (v) => v.readyState >= 2 && onScreen(v, W, H),
-        );
-        // Sections entirely off screen go into the copy as empty boxes of the
-        // same size: never seen during the circle, and much less to draw.
+        // 1) Measure everything first (marking between two measurements
+        //    would make the browser lay the page out again).
+        const near = (b, m) => b.bottom > -m && b.top < H + m;
+        const inView = (b) => b.width > 0 && b.height > 0 && near(b, 40) && b.right > -40 && b.left < W + 40;
+        // Sections entirely off screen go in as empty boxes of the same
+        // size; cards well off to the side in sliding rows, likewise.
         const away = [];
-        // Cards in rows that slide sideways, well off to the side: the same,
-        // as hollow boxes of the same size, so the rows keep their places.
-        const hollow = [];
-        document.querySelectorAll(".lf-card, .bcv, .tq-card, .ab-snap, .pt-tile, .wk-item").forEach((el) => {
-          const b = el.getBoundingClientRect();
-          if (b.width > 0 && (b.right < -W * 0.6 || b.left > W * 1.6 || b.bottom < -100 || b.top > H + 100))
-            hollow.push({ el, w: b.width, h: b.height });
-        });
         document.querySelectorAll("main > *, section, footer").forEach((el) => {
           if (away.some((o) => o.el.contains(el))) return;
           const b = el.getBoundingClientRect();
-          if (b.height > 0 && (b.bottom < -100 || b.top > H + 100)) away.push({ el, h: b.height });
+          if (b.height > 0 && !near(b, 100)) away.push({ el, h: b.height });
         });
+        const isAway = (el) => away.some((o) => o.el.contains(el));
+        const hollow = [];
+        document.querySelectorAll(".lf-card, .bcv, .tq-card, .ab-snap, .pt-tile, .wk-item").forEach((el) => {
+          if (isAway(el)) return;
+          const b = el.getBoundingClientRect();
+          if (b.width > 0 && (b.right < -W * 0.6 || b.left > W * 1.6 || !near(b, 100)))
+            hollow.push({ el, w: b.width, h: b.height });
+        });
+        const isHollow = (el) => hollow.some((o) => o.el.contains(el));
+        // What the page will drive, and the blocks whose size is kept.
+        const driven = [];
+        const pins = [];
+        document.querySelectorAll("body *").forEach((el) => {
+          if (el.classList.contains("theme-clone") || isAway(el) || isHollow(el)) return;
+          const b = el.getBoundingClientRect();
+          if (inView(b)) {
+            const scrolls = el.scrollWidth > el.clientWidth + 1 || el.scrollLeft || el.scrollTop;
+            const words =
+              !el.firstElementChild &&
+              el.textContent.trim() !== "" &&
+              !/^(SCRIPT|STYLE|TITLE|OPTION)$/.test(el.tagName);
+            if (el.hasAttribute("style") || scrolls || words || el.tagName === "CANVAS") driven.push(el);
+          }
+          // Kept exactly as on the page (browsers can size text differently
+          // inside the copy's frame, for example Android's text zoom, and a
+          // word would wrap differently): the font size of everything (lengths
+          // in em follow it), the rest of the text measurements where there are
+          // words, the size of icons and pictures, and each block's height,
+          // padding, gaps and margins. (Not block widths: they follow from
+          // the rest, and a width read back rounded can come out a hair
+          // narrower and wrap a line.)
+          if (b.height > 0 && near(b, H)) {
+            const cs = getComputedStyle(el);
+            const hasText = Array.prototype.some.call(
+              el.childNodes,
+              (n) => n.nodeType === 3 && n.nodeValue.trim() !== "",
+            );
+            let css = `;font-size:${cs.fontSize}!important;`;
+            if (hasText)
+              css += `line-height:${cs.lineHeight}!important;letter-spacing:${cs.letterSpacing}!important;word-spacing:${cs.wordSpacing}!important;`;
+            if (/^(svg|img|video|canvas|picture)$/i.test(el.tagName))
+              css += `width:${cs.width}!important;height:${cs.height}!important;`;
+            else if (cs.display !== "inline" && cs.display !== "contents" && cs.display !== "none") {
+              css += `height:${cs.height}!important;min-height:0!important;max-height:none!important;padding:${cs.paddingTop} ${cs.paddingRight} ${cs.paddingBottom} ${cs.paddingLeft}!important;`;
+              if (cs.rowGap !== "normal" || cs.columnGap !== "normal")
+                css += `row-gap:${cs.rowGap}!important;column-gap:${cs.columnGap}!important;`;
+              // (The page's own top-level wrappers keep their margins: the first
+              // one places the copy at your scroll position.)
+              if (el.parentElement !== document.body)
+                css += `margin:${cs.marginTop} ${cs.marginRight} ${cs.marginBottom} ${cs.marginLeft}!important;`;
+            }
+            pins.push({ el, css });
+          }
+        });
+        const anims = [];
+        (document.getAnimations ? document.getAnimations() : []).forEach((a) => {
+          const t = a.effect && a.effect.target;
+          // Running ones carry on from the same moment; finished ones (an
+          // entrance that has played, like a case study's title and cover)
+          // stay finished; paused ones stay paused where they are.
+          if (t && a.animationName && a.playState !== "idle" && inView(t.getBoundingClientRect()))
+            anims.push({
+              t,
+              name: a.animationName,
+              pseudo: a.effect.pseudoElement || "",
+              time: a.currentTime,
+              state: a.playState,
+            });
+        });
+        const vids = Array.from(document.querySelectorAll("video")).filter(
+          (v) => v.readyState >= 2 && inView(v.getBoundingClientRect()),
+        );
+        const kids = Array.from(document.body.children);
+        const flowAt = kids.findIndex((el) => {
+          const p = getComputedStyle(el).position;
+          return (p === "static" || p === "relative") && el.getBoundingClientRect().height > 0;
+        });
+        const flowTop = flowAt >= 0 ? parseFloat(getComputedStyle(kids[flowAt]).marginTop) || 0 : 0;
+
+        // 2) Mark what the copy has to find (data-tc).
         const ids = new Map();
         const mark = (el) => {
           let id = ids.get(el);
@@ -4486,17 +4553,25 @@ window.addEventListener("pageshow", (e) => {
           }
           return id;
         };
-        const anims = animEls.map((r) => ({ id: mark(r.t), name: r.name, pseudo: r.pseudo, time: r.time }));
-        const live = liveEls.map((el) => ({ id: mark(el), el }));
+        const animIds = anims.map((a) => ({
+          id: mark(a.t),
+          name: a.name,
+          pseudo: a.pseudo,
+          time: a.time,
+          state: a.state,
+        }));
+        const pinCss = new Map(pins.map((p) => [mark(p.el), p.css]));
+        const drivenIds = driven.map((el) => ({ id: mark(el), el }));
         const awayIds = away.map((o) => ({ id: mark(o.el), h: o.h }));
-        const hollowIds = hollow
-          .filter((o) => !away.some((a) => a.el.contains(o.el)))
-          .map((o) => ({ id: mark(o.el), w: o.w, h: o.h }));
+        const hollowIds = hollow.map((o) => ({ id: mark(o.el), w: o.w, h: o.h }));
+        const fits = vids.map((v) => getComputedStyle(v).objectFit || "fill");
         const stills = [];
-        vids.forEach((v) => {
+        const videoIds = [];
+        vids.forEach((v, i) => {
+          videoIds.push({ id: mark(v), v, fit: fits[i] });
           try {
-            const k = Math.min(1, 280 / (v.videoWidth || 280)),
-              cv = document.createElement("canvas");
+            const k = Math.min(1, 280 / (v.videoWidth || 280));
+            const cv = document.createElement("canvas");
             cv.width = Math.round((v.videoWidth || 280) * k);
             cv.height = Math.round((v.videoHeight || 160) * k);
             cv.getContext("2d").drawImage(v, 0, 0, cv.width, cv.height);
@@ -4505,9 +4580,12 @@ window.addEventListener("pageshow", (e) => {
             /* this one keeps the video's own still */
           }
         });
-        // The page as it is now, without its scripts, in the new theme.
+
+        // 3) The copy: the page as it is now, without its scripts, in the
+        //    new theme.
         const copy = root.cloneNode(true);
         ids.forEach((id, el) => el.removeAttribute("data-tc"));
+        const inCopy = (id) => copy.querySelector(`[data-tc="${id}"]`);
         if (toDark) copy.setAttribute("data-theme", "dark");
         else copy.removeAttribute("data-theme");
         copy.classList.remove("theme-fading", "theme-swap");
@@ -4524,61 +4602,66 @@ window.addEventListener("pageshow", (e) => {
           v.querySelectorAll("source").forEach((s) => s.parentNode.removeChild(s));
         });
         stills.forEach((s) => {
-          const v = copy.querySelector(`[data-tc="${s.id}"]`);
+          const v = inCopy(s.id);
           if (v) v.setAttribute("poster", s.url);
         });
         hollowIds.forEach((o) => {
-          const el = copy.querySelector(`[data-tc="${o.id}"]`);
+          const el = inCopy(o.id);
           if (!el) return;
           while (el.firstChild) el.removeChild(el.firstChild);
           el.style.cssText += `;box-sizing:border-box;width:${o.w}px;height:${o.h}px;min-width:0;min-height:0;flex:none;`;
         });
         awayIds.forEach((o) => {
-          const el = copy.querySelector(`[data-tc="${o.id}"]`);
+          const el = inCopy(o.id);
           if (!el) return;
           while (el.firstChild) el.removeChild(el.firstChild);
           el.style.cssText += `;box-sizing:border-box;height:${o.h}px;min-height:0;max-height:none;padding-top:0;padding-bottom:0;border-top-width:0;border-bottom-width:0;overflow:hidden;`;
         });
-        // Where you are on the page: the copy's first block in the page flow
-        // starts that far up (fixed things like the header stay put), so the
-        // copy never has to scroll.
-        const liveKids = Array.from(document.body.children),
-          copyBody = copy.querySelector("body");
-        const flowAt = liveKids.findIndex((el) => {
-          const p = getComputedStyle(el).position;
-          return (p === "static" || p === "relative") && el.getBoundingClientRect().height > 0;
+        pinCss.forEach((css, id) => {
+          const el = inCopy(id);
+          if (el) el.style.cssText += css;
         });
+        // Where you are on the page: the first block in the page flow starts
+        // that far up (fixed things like the header stay put), so the copy
+        // never has to scroll.
+        const copyBody = copy.querySelector("body");
         const flowEl = copyBody && flowAt >= 0 ? copyBody.children[flowAt] : null;
-        if (flowEl)
-          flowEl.style.setProperty(
-            "margin-top",
-            (parseFloat(getComputedStyle(liveKids[flowAt]).marginTop) || 0) - sy + "px",
-            "important",
-          );
+        if (flowEl) flowEl.style.setProperty("margin-top", flowTop - sy + "px", "important");
         const head = copy.querySelector("head") || copy;
         const base = document.createElement("base");
         base.href = location.href;
         head.insertBefore(base, head.firstChild);
         const calm = document.createElement("style");
         calm.textContent =
-          "html,body{overflow:hidden!important}*,*::before,*::after{transition:none!important;scroll-behavior:auto!important;scroll-snap-type:none!important}";
+          "html{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}html,body{overflow:hidden!important}*,*::before,*::after{transition:none!important;scroll-behavior:auto!important;scroll-snap-type:none!important}";
         head.appendChild(calm);
-        const liveFields = document.querySelectorAll("input, textarea"),
-          copyFields = copy.querySelectorAll("input, textarea");
+        const liveFields = document.querySelectorAll("input, textarea");
+        const copyFields = copy.querySelectorAll("input, textarea");
         liveFields.forEach((f, i) => {
           if (copyFields[i] && f.value) copyFields[i].setAttribute("value", f.value);
         });
+
+        // 4) The layer: reaches past the top and bottom (under the bars) in
+        //    the new page colour; the copy sits in it where the page is.
+        const layer = document.createElement("div");
+        layer.className = "theme-clone";
+        layer.setAttribute("aria-hidden", "true");
+        layer.setAttribute(
+          "style",
+          `position:fixed;left:0;top:${-REACH}px;width:${W}px;height:${H + REACH * 2}px;z-index:2147483000;pointer-events:none;clip-path:circle(0px at 0px 0px)`,
+        );
         const frame = document.createElement("iframe");
-        job.frame = frame;
-        frame.className = "theme-clone";
-        frame.setAttribute("aria-hidden", "true");
         frame.setAttribute("tabindex", "-1");
         frame.setAttribute(
           "style",
-          `position:fixed;left:0;top:0;width:${W}px;height:${H}px;border:0;margin:0;padding:0;z-index:2147483000;pointer-events:none;background:transparent;clip-path:circle(0px at 0px 0px)`,
+          `position:absolute;left:0;top:${REACH}px;width:${W}px;height:${H}px;border:0;margin:0;padding:0;background:transparent`,
         );
-        // Ready once the real copy is parsed and its stylesheets are in (its
-        // load event would wait for every picture on the page).
+        layer.appendChild(frame);
+        job.layer = layer;
+        job.frame = frame;
+
+        // 5) Ready once the real copy is parsed and its stylesheets are in
+        //    (its load event would wait for every picture on the page).
         const t0 = performance.now();
         const check = () => {
           if (job.done) return;
@@ -4593,24 +4676,54 @@ window.addEventListener("pageshow", (e) => {
             requestAnimationFrame(check);
             return;
           }
-          // Animations to the same moment; the pairs the page will drive.
           try {
-            const since = performance.now() - job.at;
+            // The new page colour, for the layer's reach under the bars.
+            job.bg = getComputedStyle(d.body).backgroundColor;
+            layer.style.background = job.bg;
+            // Running animations at the same moment.
+            const since = performance.now() - t0;
             (d.getAnimations ? d.getAnimations() : []).forEach((a) => {
-              const t = a.effect && a.effect.target,
-                id = t && t.getAttribute && t.getAttribute("data-tc");
+              const t = a.effect && a.effect.target;
+              const id = t && t.getAttribute && t.getAttribute("data-tc");
               if (id == null || !a.animationName) return;
-              const rec = anims.find(
+              const rec = animIds.find(
                 (r) => r.id === id && r.name === a.animationName && r.pseudo === (a.effect.pseudoElement || ""),
               );
-              if (rec && rec.time != null) a.currentTime = rec.time + since;
+              if (!rec) return;
+              if (rec.state === "finished") a.finish();
+              else if (rec.state === "paused") {
+                a.pause();
+                if (rec.time != null) a.currentTime = rec.time;
+              } else if (rec.time != null) a.currentTime = rec.time + since;
             });
-            live.forEach((p) => {
+            // Videos keep playing: a canvas over each one in the copy, drawn
+            // from the live video every frame (mirror).
+            const dpr = Math.min(2, window.devicePixelRatio || 1);
+            videoIds.forEach((o) => {
+              const c = d.querySelector(`[data-tc="${o.id}"]`);
+              if (!c || !c.parentNode) return;
+              const cs = d.defaultView.getComputedStyle(c);
+              const cv = d.createElement("canvas");
+              const w = c.offsetWidth,
+                h = c.offsetHeight;
+              cv.width = Math.max(1, Math.round(w * dpr));
+              cv.height = Math.max(1, Math.round(h * dpr));
+              cv.setAttribute(
+                "style",
+                `position:absolute;left:${c.offsetLeft}px;top:${c.offsetTop}px;width:${w}px;height:${h}px;border-radius:${cs.borderRadius};z-index:${cs.zIndex === "auto" ? "auto" : cs.zIndex};pointer-events:none;margin:0`,
+              );
+              c.parentNode.insertBefore(cv, c.nextSibling);
+              cv.style.transformOrigin = cs.transformOrigin;
+              job.videos.push({ v: o.v, cv, c, fit: o.fit, tf: null });
+            });
+            // What the page will drive.
+            drivenIds.forEach((p) => {
               const c = d.querySelector(`[data-tc="${p.id}"]`);
               if (c)
                 job.pairs.push({
                   el: p.el,
                   c,
+                  pin: pinCss.get(p.id) || "",
                   style: null,
                   cls: null,
                   text: p.el.firstElementChild ? null : p.el.textContent,
@@ -4619,7 +4732,7 @@ window.addEventListener("pageshow", (e) => {
           } catch (err) {
             /* the copy stays as it is */
           }
-          // The pictures on screen, briefly.
+          // The pictures on screen and the fonts, briefly.
           const imgs = Array.from(d.images).filter((im) => {
             const b = im.getBoundingClientRect();
             return b.bottom > 0 && b.top < H && !im.complete;
@@ -4627,14 +4740,17 @@ window.addEventListener("pageshow", (e) => {
           imgs.forEach((im) => {
             im.loading = "eager";
           });
-          const pics = Promise.all(imgs.map((im) => (im.decode ? im.decode().catch(() => {}) : null)));
-          Promise.race([pics, new Promise((res) => setTimeout(res, 120))]).then(() => {
+          // The copy's fonts (a separate document loads them again): text in
+          // the stand-in font would re-wrap inside the circle when they arrive.
+          const fonts = d.fonts && d.fonts.status !== "loaded" ? d.fonts.ready : null;
+          const pics = Promise.all([fonts].concat(imgs.map((im) => (im.decode ? im.decode().catch(() => {}) : null))));
+          Promise.race([pics, new Promise((res) => setTimeout(res, 350))]).then(() => {
             job.ready = true;
             if (job.onReady) job.onReady();
           });
         };
         frame.srcdoc = "<!doctype html>" + copy.outerHTML;
-        document.body.appendChild(frame);
+        document.body.appendChild(layer);
         requestAnimationFrame(check);
       } catch (err) {
         job.failed = true;
@@ -4644,18 +4760,48 @@ window.addEventListener("pageshow", (e) => {
     const drop = (job) => {
       if (!job) return;
       job.done = true;
-      if (job.frame && job.frame.parentNode) job.frame.parentNode.removeChild(job.frame);
+      if (job.layer && job.layer.parentNode) job.layer.parentNode.removeChild(job.layer);
     };
-    // The page drives the copy: styles, classes, words typed by script,
-    // sideways scroll and canvas drawings of everything marked, every frame
-    // while the circle grows.
+    // The page drives the copy every frame: video frames, styles (the kept
+    // size on top), classes, words typed by script, sideways scroll and
+    // canvases.
+    // A video frame into a canvas, cropped as the video is shown.
+    const paintVideo = (o) => {
+      // The video's own movement (a slow zoom or drift) carries over too.
+      const tf = o.c.ownerDocument.defaultView.getComputedStyle(o.c).transform;
+      if (tf !== o.tf) {
+        o.tf = tf;
+        o.cv.style.transform = tf === "none" ? "" : tf;
+      }
+      const v = o.v,
+        cv = o.cv;
+      const vw = v.videoWidth,
+        vh = v.videoHeight;
+      if (!vw || !vh || v.readyState < 2) return;
+      const g = cv.getContext("2d");
+      const W = cv.width,
+        H = cv.height;
+      if (o.fit === "cover" || o.fit === "contain") {
+        const s = o.fit === "cover" ? Math.max(W / vw, H / vh) : Math.min(W / vw, H / vh);
+        const dw = vw * s,
+          dh = vh * s;
+        g.clearRect(0, 0, W, H);
+        g.drawImage(v, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      } else g.drawImage(v, 0, 0, W, H);
+    };
     const mirror = (job) => {
+      job.videos.forEach((o) => {
+        try {
+          paintVideo(o);
+        } catch (err) {
+          /* this one keeps its still */
+        }
+      });
       job.pairs.forEach((p) => {
         const s = p.el.getAttribute("style") || "";
         if (s !== p.style) {
           p.style = s;
-          if (s) p.c.setAttribute("style", s);
-          else p.c.removeAttribute("style");
+          p.c.setAttribute("style", s + p.pin);
         }
         const k = p.el.getAttribute("class") || "";
         if (k !== p.cls) {
@@ -4686,7 +4832,7 @@ window.addEventListener("pageshow", (e) => {
         }
       });
     };
-    const cloneCircle = (run, from, toDark) => {
+    const copyCircle = (run, from, toDark) => {
       if (busy) {
         run();
         return;
@@ -4700,19 +4846,18 @@ window.addEventListener("pageshow", (e) => {
         return;
       }
       const { x, y, r } = geometry(from);
-      let started = false,
-        landed = false,
-        raf = 0;
+      let started = false;
+      let landed = false;
+      let raf = 0;
       const finish = () => {
         cancelAnimationFrame(raf);
         drop(job);
         busy = false;
         requestAnimationFrame(() => root.classList.remove("theme-swap"));
       };
-      // The copy covers the screen: the real page switches under it, then
-      // the copy goes once the page has drawn in its new colours.
-      // (theme-swap only holds the page's own colour transitions; unlike
-      // the desktop's theme-fading it leaves the bottom fade in place.)
+      // The circle covers the screen: the page switches under it (its own
+      // colour transitions held: theme-swap), then the copy goes once the
+      // page has drawn in its new colours.
       const land = () => {
         if (landed) return;
         landed = true;
@@ -4732,6 +4877,7 @@ window.addEventListener("pageshow", (e) => {
         if (started || job.done) return;
         started = true;
         clearTimeout(late);
+        if (job.bg) paintBars(job.bg);
         mirror(job);
         const loop = () => {
           mirror(job);
@@ -4739,10 +4885,12 @@ window.addEventListener("pageshow", (e) => {
         };
         raf = requestAnimationFrame(loop);
         setTimeout(land, GROW + 450);
+        // The circle, in the layer's coordinates (it starts REACH above).
+        const cy = y + REACH;
         let anim = null;
         try {
-          anim = job.frame.animate(
-            [{ clipPath: `circle(0px at ${x}px ${y}px)` }, { clipPath: `circle(${r}px at ${x}px ${y}px)` }],
+          anim = job.layer.animate(
+            [{ clipPath: `circle(0px at ${x}px ${cy}px)` }, { clipPath: `circle(${r}px at ${x}px ${cy}px)` }],
             { duration: GROW, easing: EASE, fill: "forwards" },
           );
         } catch (err) {
@@ -4761,15 +4909,11 @@ window.addEventListener("pageshow", (e) => {
         run();
         return;
       }
-      if (touch.matches) {
-        cloneCircle(run, from, toDark);
+      if (touch.matches || !hasVT) {
+        copyCircle(run, from, toDark);
         return;
       }
-      if (hasVT) {
-        vtCircle(run, from);
-        return;
-      }
-      cloneCircle(run, from, toDark);
+      vtCircle(run, from);
     };
     // Catch the toggle's click first, then let its own handler run inside the switch.
     let passing = false;
