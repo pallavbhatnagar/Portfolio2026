@@ -1559,9 +1559,20 @@ window.addEventListener("pageshow", (e) => {
       const max = row.scrollWidth - row.clientWidth;
       return els.map((el) => Math.min(max, Math.max(0, el.offsetLeft - els[0].offsetLeft)));
     };
+    // A picked chip: both rows glide from where they are now straight to it
+    // (the chips in step with the cards), and the chip stays chosen all the
+    // way, with no stop at the ones in between (follow, below).
+    let aim = null;
     const cardInView = (i) => {
-      const at = stops(card, panels)[i];
-      if (Math.abs(card.scrollLeft - at) > 1) card.scrollTo({ left: at, behavior: behave() });
+      const at = stops(card, panels)[i],
+        chipAt = stops(list, items)[i];
+      if (aim && aim.c1 === at) return; // already on its way (focus, then click)
+      if (Math.abs(card.scrollLeft - at) <= 1) {
+        if (Math.abs(list.scrollLeft - chipAt) > 1) list.scrollTo({ left: chipAt, behavior: behave() });
+        return;
+      }
+      aim = { c0: card.scrollLeft, c1: at, l0: list.scrollLeft, l1: chipAt, until: performance.now() + 2000 };
+      card.scrollTo({ left: at, behavior: behave() });
     };
 
     const open = (i, moveFocus, fromSwipe) => {
@@ -1597,7 +1608,11 @@ window.addEventListener("pageshow", (e) => {
       liveTimer = setTimeout(() => card.removeAttribute("aria-live"), 1500);
     };
     tabs.forEach((tab, k) => {
-      tab.addEventListener("click", () => choose(k));
+      tab.addEventListener("click", () => {
+        // Phones: the chosen chip, tapped again, comes back to the left.
+        if (k === current && phoneV.matches) cardInView(k);
+        else choose(k);
+      });
       tab.addEventListener("focus", () => choose(k));
       tab.addEventListener("keydown", (e) => {
         const last = tabs.length - 1;
@@ -1657,26 +1672,68 @@ window.addEventListener("pageshow", (e) => {
 
     // Phones: as the cards move, the chips move with them (the same share of
     // the way between two chips as between two cards), and the nearest card
-    // chooses its chip.
-    let followRaf = 0;
+    // chooses its chip. If the chip row was swiped on its own, a new card
+    // swipe starts from where the chips are and eases onto the card's place
+    // over one card's width, so the row never snaps.
+    let followRaf = 0,
+      lastS = 0,
+      lastT = 0,
+      s0 = 0,
+      bias = 0;
+    const chipFor = (c, x, s) => {
+      let i = 0;
+      while (i < c.length - 2 && s > c[i + 1]) i++;
+      const span = c[i + 1] - c[i];
+      const t = span > 0 ? Math.min(1, Math.max(0, (s - c[i]) / span)) : 0;
+      return { at: x[i] + (x[i + 1] - x[i]) * t, near: t < 0.5 ? i : i + 1 };
+    };
     const follow = () => {
       followRaf = 0;
       if (!phoneV.matches) return;
       const c = stops(card, panels),
         x = stops(list, items),
-        s = card.scrollLeft;
-      let i = 0;
-      while (i < c.length - 2 && s > c[i + 1]) i++;
-      const span = c[i + 1] - c[i];
-      const t = span > 0 ? Math.min(1, Math.max(0, (s - c[i]) / span)) : 0;
-      list.scrollLeft = x[i] + (x[i + 1] - x[i]) * t;
-      const k = t < 0.5 ? i : i + 1;
-      if (k !== current) choose(k, true);
+        s = card.scrollLeft,
+        now = performance.now();
+      if (aim && now > aim.until) aim = null;
+      if (aim) {
+        const d = aim.c1 - aim.c0,
+          t = d ? Math.min(1, Math.max(0, (s - aim.c0) / d)) : 1;
+        list.scrollLeft = aim.l0 + (aim.l1 - aim.l0) * t;
+        if (Math.abs(s - aim.c1) <= 1) aim = null;
+        lastS = s0 = s;
+        lastT = now;
+        bias = 0;
+        return;
+      }
+      // A new movement (the cards were still): note how far the chips are
+      // from where the cards would put them.
+      if (now - lastT > 150) {
+        s0 = lastS;
+        bias = list.scrollLeft - chipFor(c, x, s0).at;
+      }
+      lastS = s;
+      lastT = now;
+      const f = chipFor(c, x, s),
+        fade = Math.max(0, 1 - Math.abs(s - s0) / (c[1] - c[0] || 1));
+      list.scrollLeft = f.at + bias * fade;
+      if (!fade) bias = 0;
+      if (f.near !== current) choose(f.near, true);
     };
     card.addEventListener(
       "scroll",
       () => {
         if (!followRaf) followRaf = requestAnimationFrame(follow);
+      },
+      { passive: true },
+    );
+    // A finger on the cards takes over from a picked chip's glide.
+    card.addEventListener(
+      "pointerdown",
+      () => {
+        if (aim) {
+          aim = null;
+          lastT = 0;
+        }
       },
       { passive: true },
     );
@@ -4517,6 +4574,61 @@ window.addEventListener("pageshow", (e) => {
             pins.push({ el, css });
           }
         });
+        // Where every line of text on screen breaks. The copy breaks in the
+        // same places (and nowhere else), so no word ever moves to another
+        // line while the circle grows, however the browser sizes text in the
+        // copy's frame (Samsung Internet's and Android's own text sizes).
+        const styleOf = new Map();
+        const cs1 = (el) => {
+          let c = styleOf.get(el);
+          if (!c) {
+            c = getComputedStyle(el);
+            styleOf.set(el, c);
+          }
+          return c;
+        };
+        const blocks = new Map();
+        const rg = document.createRange();
+        const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+          const par = n.parentElement;
+          if (
+            !par ||
+            !/\S/.test(n.nodeValue) ||
+            par.closest("script, style, noscript, textarea, option, title, svg, .theme-clone") ||
+            isAway(par) ||
+            isHollow(par)
+          )
+            continue;
+          // The block the words flow in (inline parts belong to it).
+          let blk = par;
+          while (blk !== document.body && /^(inline|contents)$/.test(cs1(blk).display)) blk = blk.parentElement;
+          if (blk === document.body) continue;
+          let rec = blocks.get(blk);
+          if (rec === undefined) {
+            const bb = blk.getBoundingClientRect();
+            rec =
+              bb.width > 0 && near(bb, 40) && bb.height < H * 3 && cs1(blk).whiteSpace === "normal"
+                ? { cuts: [], top: null, h: 0 }
+                : null;
+            blocks.set(blk, rec);
+          }
+          if (!rec) continue;
+          let i = 0;
+          for (let s = n.previousSibling; s; s = s.previousSibling) if (s.nodeType === 3) i++;
+          const re = /\S+/g;
+          let m;
+          while ((m = re.exec(n.nodeValue))) {
+            rg.setStart(n, m.index);
+            rg.setEnd(n, m.index + 1);
+            const r = rg.getBoundingClientRect();
+            if (!r.height) continue;
+            // A word lower by more than half a line starts a new line.
+            if (rec.top !== null && r.top > rec.top + rec.h * 0.6) rec.cuts.push({ par, i, at: m.index });
+            rec.top = r.top;
+            rec.h = r.height;
+          }
+        }
         const anims = [];
         (document.getAnimations ? document.getAnimations() : []).forEach((a) => {
           const t = a.effect && a.effect.target;
@@ -4561,6 +4673,15 @@ window.addEventListener("pageshow", (e) => {
           state: a.state,
         }));
         const pinCss = new Map(pins.map((p) => [mark(p.el), p.css]));
+        // Text blocks: their lines break only where the page's do (with the
+        // kept size, so the page's own updates never undo it).
+        const lineIds = [];
+        blocks.forEach((rec, blk) => {
+          if (!rec) return;
+          const id = mark(blk);
+          pinCss.set(id, (pinCss.get(id) || "") + ";white-space:nowrap!important;");
+          lineIds.push(rec.cuts.map((c) => ({ pid: mark(c.par), i: c.i, at: c.at })));
+        });
         const drivenIds = driven.map((el) => ({ id: mark(el), el }));
         const awayIds = away.map((o) => ({ id: mark(o.el), h: o.h }));
         const hollowIds = hollow.map((o) => ({ id: mark(o.el), w: o.w, h: o.h }));
@@ -4620,6 +4741,23 @@ window.addEventListener("pageshow", (e) => {
         pinCss.forEach((css, id) => {
           const el = inCopy(id);
           if (el) el.style.cssText += css;
+        });
+        // A line break in the copy wherever the page starts a new line (the
+        // last one in a text first, so the earlier places stay where they are).
+        lineIds.forEach((cuts) => {
+          for (let j = cuts.length - 1; j >= 0; j--) {
+            const c = cuts[j],
+              par = inCopy(c.pid);
+            if (!par) continue;
+            let k = -1,
+              t = null;
+            for (const ch of par.childNodes)
+              if (ch.nodeType === 3 && ++k === c.i) {
+                t = ch;
+                break;
+              }
+            if (t && c.at <= t.nodeValue.length) par.insertBefore(document.createElement("br"), t.splitText(c.at));
+          }
         });
         // Where you are on the page: the first block in the page flow starts
         // that far up (fixed things like the header stay put), so the copy

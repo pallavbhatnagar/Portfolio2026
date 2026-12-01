@@ -65,13 +65,10 @@
 }
 
 /* The face pile before "Built alongside engineers, PMs and researchers":
-   in colour (with the blush) on touch screens, iPads included, and on
-   anything 1024px wide or less; elsewhere it colours on hover. */
-@media (hover: none), (max-width: 1024px) {
-  .im-avatars .av-bg {
-    fill: var(--c);
-  }
-  .im-avatars .av-blush {
-    opacity: 0.6;
-  }
+   always in colour, with the blush, at every size. */
+.im-avatars .av-bg {
+  fill: var(--c);
+}
+.im-avatars .av-blush {
+  opacity: 0.6;
 }

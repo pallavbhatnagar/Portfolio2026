@@ -85,12 +85,47 @@
         <button class="bi-close" type="button" aria-label="Close" data-close>${icon.close}</button>
       </div>
       <div class="bi-body"><div class="bi-view" aria-live="polite"></div></div>
+      <div class="bi-rail" aria-hidden="true"><i></i></div>
     </div>`;
   document.body.appendChild(wrap);
   const island = wrap.querySelector(".bi-island"),
+    body = wrap.querySelector(".bi-body"),
     view = wrap.querySelector(".bi-view"),
+    rail = wrap.querySelector(".bi-rail"),
+    thumb = rail.firstChild,
     backBtn = wrap.querySelector(".bi-back");
   let from = null;
+
+  // A scroll bar that is always there when the sheet scrolls (phones and
+  // touch screens hide their own until you scroll), and a soft fade at the
+  // bottom while there is more below, so the times under the calendar are
+  // found without a guess.
+  const railMq = matchMedia("(max-width: 640px), (hover: none)");
+  let railFrame = 0;
+  const paintRail = () => {
+    railFrame = 0;
+    const sh = body.scrollHeight,
+      ch = body.clientHeight,
+      st = body.scrollTop,
+      on = railMq.matches && sh > ch + 2;
+    island.classList.toggle("is-scrolly", on);
+    island.classList.toggle("has-more", on && st + ch < sh - 2);
+    if (!on) return;
+    const track = rail.clientHeight,
+      h = Math.max(28, Math.round((track * ch) / sh)),
+      y = Math.round(((track - h) * st) / (sh - ch));
+    thumb.style.height = `${h}px`;
+    thumb.style.transform = `translateY(${y}px)`;
+  };
+  const railSoon = () => {
+    if (!railFrame) railFrame = requestAnimationFrame(paintRail);
+  };
+  body.addEventListener("scroll", railSoon, { passive: true });
+  if ("ResizeObserver" in window) {
+    const ro = new ResizeObserver(railSoon);
+    ro.observe(body);
+    ro.observe(view);
+  }
 
   // ---------- data ----------
   const state = { types: null, type: null, month: null, slots: {}, day: null, time: null };
@@ -129,6 +164,8 @@
   const show = (html, step) => {
     view.innerHTML = html;
     view.dataset.step = step;
+    body.scrollTop = 0;
+    railSoon();
     backBtn.hidden = step === "type" || step === "done";
     if (!still()) {
       view.classList.remove("is-in");
@@ -385,8 +422,15 @@
   // ---------- the island ----------
   const target = () => {
     const big = view.dataset.step === "form",
-      w = Math.min(big ? 760 : 700, innerWidth - 32),
-      h = Math.min(big ? 556 : 456, innerHeight - 48);
+      w = Math.min(big ? 760 : 700, innerWidth - 32);
+    // Phones: as tall as what is inside (bar, sheet, the frame's foot), up to
+    // the screen less a margin, so the calendar and its times fit when they can.
+    let h = Math.min(big ? 556 : 456, innerHeight - 48);
+    if (innerWidth <= 640) {
+      view.style.minHeight = "0px"; // its own height, not the sheet's
+      h = Math.min(innerHeight - 32, Math.max(240, 52 + view.offsetHeight + 8));
+      view.style.minHeight = "";
+    }
     return { x: (innerWidth - w) / 2, y: (innerHeight - h) / 2, w, h };
   };
   const place = (r, radius) => {
@@ -464,5 +508,6 @@
   });
   addEventListener("resize", () => {
     if (!wrap.hidden && wrap.classList.contains("is-open")) place(target(), "1.75rem");
+    railSoon();
   });
 })();

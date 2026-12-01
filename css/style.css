@@ -2626,44 +2626,9 @@ body.ask-open .to-top {
   border-radius: 50%;
   background: #fff;
 }
-/* Grey at rest; with a mouse over the row each face takes its own colour (and a
-   little blush), one after another. */
-.im-avatars .av-bg {
-  fill: var(--g);
-}
+/* Each face in its own colour, with a little blush (working.css). */
 .im-avatars .av-blush {
   fill: #ff8a96;
-  opacity: 0;
-}
-@media (hover: hover) and (pointer: fine) {
-  .im-rating:hover .av-bg {
-    fill: var(--c);
-  }
-  .im-rating:hover .av-blush {
-    opacity: 0.6;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  html:not([data-motion="calm"]) .im-avatars :is(.av-bg, .av-blush) {
-    transition:
-      fill 0.3s ease,
-      opacity 0.3s ease;
-  }
-  html:not([data-motion="calm"]) .im-avatars svg:nth-child(2) :is(.av-bg, .av-blush) {
-    transition-delay: 0.04s;
-  }
-  html:not([data-motion="calm"]) .im-avatars svg:nth-child(3) :is(.av-bg, .av-blush) {
-    transition-delay: 0.08s;
-  }
-  html:not([data-motion="calm"]) .im-avatars svg:nth-child(4) :is(.av-bg, .av-blush) {
-    transition-delay: 0.12s;
-  }
-  html:not([data-motion="calm"]) .im-avatars svg:nth-child(5) :is(.av-bg, .av-blush) {
-    transition-delay: 0.16s;
-  }
-  html:not([data-motion="calm"]) .im-avatars svg:nth-child(6) :is(.av-bg, .av-blush) {
-    transition-delay: 0.2s;
-  }
 }
 @media (forced-colors: active) {
   .im-avatars svg {

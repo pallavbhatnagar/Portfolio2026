@@ -773,3 +773,55 @@ html[data-motion="calm"] .bi-view.is-in {
 :root[data-theme="dark"] .bi-body {
   color-scheme: dark;
 }
+
+/* Phones and touch screens: a scroll bar that stays in view while the sheet
+   scrolls (theirs only shows once you scroll), and a soft fade at the foot
+   while there is more below (js/book-island.js sets is-scrolly and has-more). */
+.bi-rail {
+  position: absolute;
+  top: calc(3.25rem + 1rem);
+  right: calc(0.5rem + 0.25rem);
+  bottom: calc(0.5rem + 1rem);
+  width: 0.1875rem;
+  border-radius: 1rem;
+  background: var(--hairline);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.bi-rail i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  border-radius: inherit;
+  background: var(--ink-soft);
+}
+.bi-island::after {
+  content: "";
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  left: 0.5rem;
+  height: 3.5rem;
+  border-radius: 0 0 1.25rem 1.25rem;
+  background: linear-gradient(to bottom, transparent, var(--bg) 85%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.bi.is-open .bi-island.is-scrolly .bi-rail,
+.bi.is-open .bi-island.has-more::after {
+  opacity: 1;
+}
+.bi-island.is-scrolly .bi-body {
+  scrollbar-width: none;
+}
+.bi-island.is-scrolly .bi-body::-webkit-scrollbar {
+  display: none;
+}
+@media (forced-colors: active) {
+  .bi-rail i {
+    background: CanvasText;
+  }
+}
