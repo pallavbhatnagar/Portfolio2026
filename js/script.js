@@ -1136,13 +1136,15 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       setTimeout(() => { if (run === countRun) show(to); }, 1000);
     };
 
-    // Phones: the chosen chip slides to the left of its row (the row has
-    // room after the last chip for that: --vx-tail, css/home-phone.css), and
-    // the cards are a row you can swipe. Swiping to a card chooses its chip;
-    // choosing a chip brings its card. Reduced motion or Calm: they jump.
+    // Phones: the cards are a row you can swipe, and the chip row follows
+    // the cards as they move, frame by frame, so the chip of the card in
+    // view slides to the left of its row (the row has room after the last
+    // chip for that: --vx-tail, css/home-phone.css). The chip whose card is
+    // nearest becomes the chosen one as soon as it is nearest. Picking a chip
+    // scrolls the cards to its card, and the chips follow. Reduced motion or
+    // Calm: the cards jump, and the chips with them.
     const phoneV = window.matchMedia("(max-width: 640px)");
     const list = vx.querySelector(".vx-list");
-    let syncing = 0;
     const behave = () => (reduceV.matches ? "auto" : "smooth");
     const padOf = (el) => parseFloat(getComputedStyle(el).paddingLeft) || 0;
     const sizeTail = () => {
@@ -1150,21 +1152,17 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       const last = items[items.length - 1];
       list.style.setProperty("--vx-tail", Math.max(0, list.clientWidth - last.offsetWidth - 2 * padOf(list)) + "px");
     };
-    const chipToLeft = (i) => {
-      const d = items[i].getBoundingClientRect().left - list.getBoundingClientRect().left - padOf(list);
-      if (Math.abs(d) > 1) list.scrollBy({ left: d, behavior: behave() });
-    };
+    // Where each card and each chip sits when it is "in view" (scroll
+    // positions; the last ones as far as each row can go).
+    const stops = (row, els) => { const max = row.scrollWidth - row.clientWidth; return els.map((el) => Math.min(max, Math.max(0, el.offsetLeft - els[0].offsetLeft))); };
     const cardInView = (i) => {
-      const d = panels[i].getBoundingClientRect().left - card.getBoundingClientRect().left - padOf(card);
-      if (Math.abs(d) < 2) return;
-      syncing++;
-      card.scrollBy({ left: d, behavior: behave() });
-      setTimeout(() => { syncing--; }, 700);
+      const at = stops(card, panels)[i];
+      if (Math.abs(card.scrollLeft - at) > 1) card.scrollTo({ left: at, behavior: behave() });
     };
 
-    const open = (i, moveFocus) => {
+    const open = (i, moveFocus, fromSwipe) => {
       current = i;
-      if (phoneV.matches) { chipToLeft(i); cardInView(i); }
+      if (phoneV.matches && !fromSwipe) cardInView(i);
       items.forEach((it, k) => {
         const on = k === i;
         it.classList.toggle("is-active", on);
@@ -1185,11 +1183,11 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     // card: Tab and Shift+Tab (or the arrow keys) move between them, a click
     // works too, and focus stays on the option. The card isn't a Tab stop;
     // screen readers hear which option is chosen and the card's new content.
-    const choose = (k) => {
+    const choose = (k, fromSwipe) => {
       if (k === current) return;
       // Announce the new card only when someone chose it (not on the timer).
       card.setAttribute("aria-live", "polite");
-      open(k);
+      open(k, false, fromSwipe);
       clearTimeout(liveTimer);
       liveTimer = setTimeout(() => card.removeAttribute("aria-live"), 1500);
     };
@@ -1235,19 +1233,23 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       if (!vx.contains(e.relatedTarget)) { focused = false; syncPause(); }
     });
 
-    // Phones: a swipe that settles on another card chooses its chip.
-    let settle = 0;
-    card.addEventListener("scroll", () => {
+    // Phones: as the cards move, the chips move with them (the same share of
+    // the way between two chips as between two cards), and the nearest card
+    // chooses its chip.
+    let followRaf = 0;
+    const follow = () => {
+      followRaf = 0;
       if (!phoneV.matches) return;
-      clearTimeout(settle);
-      settle = setTimeout(() => {
-        if (syncing) return;
-        const left = card.getBoundingClientRect().left + padOf(card);
-        let k = 0, best = Infinity;
-        panels.forEach((p, j) => { const d = Math.abs(p.getBoundingClientRect().left - left); if (d < best) { best = d; k = j; } });
-        if (k !== current) choose(k);
-      }, 120);
-    }, { passive: true });
+      const c = stops(card, panels), x = stops(list, items), s = card.scrollLeft;
+      let i = 0;
+      while (i < c.length - 2 && s > c[i + 1]) i++;
+      const span = c[i + 1] - c[i];
+      const t = span > 0 ? Math.min(1, Math.max(0, (s - c[i]) / span)) : 0;
+      list.scrollLeft = x[i] + (x[i + 1] - x[i]) * t;
+      const k = t < 0.5 ? i : i + 1;
+      if (k !== current) choose(k, true);
+    };
+    card.addEventListener("scroll", () => { if (!followRaf) followRaf = requestAnimationFrame(follow); }, { passive: true });
     sizeTail();
     addEventListener("resize", sizeTail);
     phoneV.addEventListener("change", sizeTail);
@@ -3177,24 +3179,29 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     }
   }
 
-  // 24b) Theme switch: the new theme grows out of the theme button in a
-  //      circle, on every screen. Reduced motion or Calm, checked at the
-  //      moment of the click: the theme simply switches at once, on every
-  //      screen.
-  //      Desktops (with View Transitions): the page is snapshotted and the
-  //      new page grows in the circle (CSS: ::view-transition-new(root)).
+  // 24b) Theme switch. Reduced motion or Calm, checked at the moment of the
+  //      click: the theme simply switches at once, on every screen.
+  //      Desktops (with View Transitions): the new theme grows out of the
+  //      theme button in a circle (the page is snapshotted; CSS:
+  //      ::view-transition-new(root)).
   //      Touch screens (phones, iPads) and browsers without View
   //      Transitions: phones size that snapshot as if the address bar were
-  //      hidden, so the page jumped. There a circle of the new theme's colour
-  //      grows over the page instead (.theme-wipe, a fixed layer the size of
-  //      the screen), the theme switches under it once it covers the screen,
-  //      and the layer fades away.
+  //      hidden, so the page jumped; a cover in the new theme's colour read
+  //      as a white or black blink; and dipping the content out showed the
+  //      bare page colour for a moment; and fading text and backgrounds
+  //      together passes a moment where both are the same grey. There the
+  //      background colours (the theme's surface tokens) glide to the new
+  //      theme over 0.4s, and the theme itself (text and everything else)
+  //      switches at the halfway point, when the background is mid-grey, so
+  //      text stays readable the whole way (html.theme-xfade, CSS).
   if (themeToggle) {
     const root = document.documentElement;
     const touch = window.matchMedia("(hover: none), (pointer: coarse)");
     const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const hasVT = typeof document.startViewTransition === "function";
-    let busy = false;
+    // The surface tokens that glide (registered as colours in style.css).
+    const SURF = ["--bg", "--surface", "--surface-2", "--fill", "--line", "--hairline", "--fade", "--control-edge", "--mint-bg", "--mint-panel", "--lilac-bg", "--lilac-panel", "--rose-bg", "--rose-panel", "--sky-bg", "--sky-panel", "--sand-bg", "--sand-panel", "--lime-bg", "--blue-bg", "--cta-bg", "--chat-bg"];
+    let xfading = false;
     // The circle starts at the button's centre and grows to reach the
     // farthest corner of the window.
     const geometry = (from) => {
@@ -3203,26 +3210,24 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       const x = r && r.width ? r.left + r.width / 2 : innerWidth / 2, y = r && r.height ? r.top + r.height / 2 : innerHeight / 2;
       return { x, y, r: Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 2 };
     };
-    const wipe = (change, toDark, from) => {
-      const { x, y, r } = geometry(from);
-      const o = document.createElement("div");
-      o.className = "theme-wipe";
-      o.dataset.to = toDark ? "dark" : "light";
-      o.setAttribute("aria-hidden", "true");
-      document.body.appendChild(o);
-      busy = true;
-      const done = () => { o.remove(); root.classList.remove("theme-fading"); busy = false; };
-      o.animate([{ clipPath: `circle(0px at ${x}px ${y}px)` }, { clipPath: `circle(${r}px at ${x}px ${y}px)` }], { duration: 450, easing: "cubic-bezier(0.65, 0, 0.35, 1)", fill: "forwards" })
-        .finished.then(() => {
-          // Covered: switch with the page's own colour transitions held, so
-          // the new theme is settled when the layer lifts.
-          root.classList.add("theme-fading");
-          change();
-          o.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: "ease", fill: "forwards" }).finished.then(done, done);
-        }, () => { change(); done(); });
+    const xfade = (change, toDark) => {
+      if (xfading) return;
+      xfading = true;
+      // The new theme's surface colours, read without painting.
+      const was = root.getAttribute("data-theme");
+      const put = (dark) => { if (dark) root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme"); };
+      put(toDark);
+      const cs = getComputedStyle(root);
+      const to = SURF.map((v) => cs.getPropertyValue(v).trim());
+      put(was === "dark");
+      void root.offsetWidth; // settled back on the old theme before the glide is switched on
+      root.classList.add("theme-xfade");
+      void root.offsetWidth; // the glide is in place before the colours change
+      SURF.forEach((v, i) => { if (to[i]) root.style.setProperty(v, to[i]); });
+      setTimeout(change, 200);
+      setTimeout(() => { root.classList.remove("theme-xfade"); SURF.forEach((v) => root.style.removeProperty(v)); xfading = false; }, 460);
     };
     const fade = (change, toDark, from) => {
-      if (busy) return;
       if (still()) { change(); return; }
       if (hasVT && !touch.matches) {
         const { x, y, r } = geometry(from);
@@ -3231,7 +3236,7 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
         document.startViewTransition(change).finished.finally(() => root.classList.remove("theme-fading"));
         return;
       }
-      wipe(change, toDark, from);
+      xfade(change, toDark);
     };
     // Catch the toggle's click first, then let its own handler run inside the switch.
     let passing = false;

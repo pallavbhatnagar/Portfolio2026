@@ -221,6 +221,12 @@
   .vx-list::after { content: ""; flex: none; width: var(--vx-tail, 0px); }
   .vx-card { display: flex !important; gap: 0.75rem; width: auto !important; margin-inline: calc(var(--pad) * -1); padding: 0 var(--pad) !important; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); scrollbar-width: none; align-items: stretch; border: 0 !important; border-radius: 0 !important; background: none !important; }
   .vx-card::-webkit-scrollbar { display: none; }
+  /* The row itself has no colour (the tint rules in home-tiles.css paint
+     the card by its open panel, which filled the gaps between cards). */
+  .vx > .vx-card:has(#vx-p0) { background: none !important; }
+  /* The chips follow the cards as they move (script.js 11b): no snapping
+     of their own. */
+  .vx-list { scroll-snap-type: none; }
   .vx-panel, .vx-panel.is-on { flex: 0 0 calc(100% - 1.75rem); visibility: visible; opacity: 1; animation: none !important; padding: 1.25rem 1.25rem 1.375rem; border: 1px solid color-mix(in srgb, var(--ink) 6%, transparent); border-radius: 1rem; scroll-snap-align: start; }
   #vx-p0 { background: color-mix(in srgb, var(--sky-panel) 50%, var(--surface)); }
   #vx-p1 { background: color-mix(in srgb, var(--mint-panel) 50%, var(--surface)); }
