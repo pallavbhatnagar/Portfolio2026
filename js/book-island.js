@@ -19,26 +19,56 @@
   const USER = base.split("/").filter(Boolean).pop();
   const API = "https://api.cal.com/v2";
   const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
-  const tzId = { "Asia/Calcutta": "Asia/Kolkata", "Asia/Saigon": "Asia/Ho_Chi_Minh", "Asia/Katmandu": "Asia/Kathmandu", "Europe/Kiev": "Europe/Kyiv" }[tz] || tz;
+  const tzId =
+    {
+      "Asia/Calcutta": "Asia/Kolkata",
+      "Asia/Saigon": "Asia/Ho_Chi_Minh",
+      "Asia/Katmandu": "Asia/Kathmandu",
+      "Europe/Kiev": "Europe/Kyiv",
+    }[tz] || tz;
   const tzName = tzId.replace(/_/g, " ");
   const HOST = { name: "Pallav Bhatnagar", photo: "/assets/images/dp/dp-nav.webp" };
   const hm = (d) => d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
-  const longDay = (d) => d.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-  const PLACES = { "cal-video": "Cal Video", "google-meet": "Google Meet", "zoom": "Zoom", "office365-video": "Microsoft Teams", "daily-video": "Cal Video" };
-  const placesOf = (t) => (t.locations || []).filter((l) => l.type === "integration" && l.integration).map((l) => ({ id: l.integration, label: PLACES[l.integration] || l.integration.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()) }));
+  const longDay = (d) =>
+    d.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const PLACES = {
+    "cal-video": "Cal Video",
+    "google-meet": "Google Meet",
+    zoom: "Zoom",
+    "office365-video": "Microsoft Teams",
+    "daily-video": "Cal Video",
+  };
+  const placesOf = (t) =>
+    (t.locations || [])
+      .filter((l) => l.type === "integration" && l.integration)
+      .map((l) => ({
+        id: l.integration,
+        label: PLACES[l.integration] || l.integration.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()),
+      }));
   const isEmail = (s) => /^[^\s@,]+@[^\s@,]+\.[^\s@,]+$/.test(s);
-  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const esc = (s) =>
+    String(s == null ? "" : s).replace(
+      /[&<>"]/g,
+      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+    );
+  const ymd = (d) =>
+    `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   const icon = {
-    close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+    close:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
     back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>',
-    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
-    video: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>',
+    clock:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    video:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>',
     cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
-    globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/></svg>',
+    globe:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/></svg>',
     pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
-    guests: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5M19 8v6M16 11h6"/></svg>',
-    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+    guests:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5M19 8v6M16 11h6"/></svg>',
+    check:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   };
 
   const wrap = document.createElement("div");
@@ -57,19 +87,42 @@
       <div class="bi-body"><div class="bi-view" aria-live="polite"></div></div>
     </div>`;
   document.body.appendChild(wrap);
-  const island = wrap.querySelector(".bi-island"), view = wrap.querySelector(".bi-view"), backBtn = wrap.querySelector(".bi-back");
+  const island = wrap.querySelector(".bi-island"),
+    view = wrap.querySelector(".bi-view"),
+    backBtn = wrap.querySelector(".bi-back");
   let from = null;
 
   // ---------- data ----------
   const state = { types: null, type: null, month: null, slots: {}, day: null, time: null };
-  const get = (url, ver) => fetch(url, { headers: { "cal-api-version": ver } }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
-  const loadTypes = () => state.types ? Promise.resolve(state.types)
-    : get(`${API}/event-types?username=${encodeURIComponent(USER)}`, "2024-06-14").then((j) => (state.types = (j.data || []).filter((t) => !t.hidden).sort((a, b) => a.lengthInMinutes - b.lengthInMinutes)));
+  const get = (url, ver) =>
+    fetch(url, { headers: { "cal-api-version": ver } }).then((r) => {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    });
+  const loadTypes = () =>
+    state.types
+      ? Promise.resolve(state.types)
+      : get(`${API}/event-types?username=${encodeURIComponent(USER)}`, "2024-06-14").then(
+          (j) =>
+            (state.types = (j.data || [])
+              .filter((t) => !t.hidden)
+              .sort((a, b) => a.lengthInMinutes - b.lengthInMinutes)),
+        );
   const loadSlots = (first) => {
-    const start = new Date(first.getFullYear(), first.getMonth(), 1), end = new Date(first.getFullYear(), first.getMonth() + 1, 0);
-    const today = new Date(); const from = start < today ? today : start;
-    return get(`${API}/slots?username=${encodeURIComponent(USER)}&eventTypeSlug=${encodeURIComponent(state.type.slug)}&start=${ymd(from)}&end=${ymd(end)}&timeZone=${encodeURIComponent(tz)}`, "2024-09-04")
-      .then((j) => { const out = {}; Object.entries(j.data || {}).forEach(([d, list]) => { out[d] = list.map((s) => s.start); }); return out; });
+    const start = new Date(first.getFullYear(), first.getMonth(), 1),
+      end = new Date(first.getFullYear(), first.getMonth() + 1, 0);
+    const today = new Date();
+    const from = start < today ? today : start;
+    return get(
+      `${API}/slots?username=${encodeURIComponent(USER)}&eventTypeSlug=${encodeURIComponent(state.type.slug)}&start=${ymd(from)}&end=${ymd(end)}&timeZone=${encodeURIComponent(tz)}`,
+      "2024-09-04",
+    ).then((j) => {
+      const out = {};
+      Object.entries(j.data || {}).forEach(([d, list]) => {
+        out[d] = list.map((s) => s.start);
+      });
+      return out;
+    });
   };
 
   // ---------- views ----------
@@ -77,59 +130,109 @@
     view.innerHTML = html;
     view.dataset.step = step;
     backBtn.hidden = step === "type" || step === "done";
-    if (!still()) { view.classList.remove("is-in"); void view.offsetWidth; view.classList.add("is-in"); }
+    if (!still()) {
+      view.classList.remove("is-in");
+      void view.offsetWidth;
+      view.classList.add("is-in");
+    }
     if (wrap.classList.contains("is-open")) place(target(), "1.75rem");
   };
-  const fail = (msg) => show(`<div class="bi-msg"><p><b>${esc(msg)}</b></p><p>You can still book on Cal.com.</p><a class="bi-cta" href="${base}" target="_blank" rel="noopener">Open in Cal.com</a></div>`, "error");
-  const loading = () => show('<div class="bi-loading" aria-label="Loading"><i></i><i></i><i></i></div>', state.type ? "slots" : "type");
+  const fail = (msg) =>
+    show(
+      `<div class="bi-msg"><p><b>${esc(msg)}</b></p><p>You can still book on Cal.com.</p><a class="bi-cta" href="${base}" target="_blank" rel="noopener">Open in Cal.com</a></div>`,
+      "error",
+    );
+  const loading = () =>
+    show('<div class="bi-loading" aria-label="Loading"><i></i><i></i><i></i></div>', state.type ? "slots" : "type");
 
   const viewTypes = () => {
     loading();
-    loadTypes().then((types) => {
-      show(`<div class="bi-intro"><h2 class="bi-h">Pick a conversation</h2><p class="bi-sub">Times are shown in your time zone (${esc(tzName)}).</p></div>
-        <ul class="bi-types">${types.map((t, i) => `<li><button class="bi-type" type="button" data-i="${i}">
+    loadTypes()
+      .then((types) => {
+        show(
+          `<div class="bi-intro"><h2 class="bi-h">Pick a conversation</h2><p class="bi-sub">Times are shown in your time zone (${esc(tzName)}).</p></div>
+        <ul class="bi-types">${types
+          .map(
+            (t, i) => `<li><button class="bi-type" type="button" data-i="${i}">
           <span class="bi-type-len">${t.lengthInMinutes}<small>min</small></span>
           <span class="bi-type-text"><b>${esc(t.title)}</b><span>${esc(t.description || "")}</span></span>
-          <span class="bi-type-go" aria-hidden="true">${icon.back}</span></button></li>`).join("")}</ul>`, "type");
-    }).catch(() => fail("Couldn't load the meeting types."));
+          <span class="bi-type-go" aria-hidden="true">${icon.back}</span></button></li>`,
+          )
+          .join("")}</ul>`,
+          "type",
+        );
+      })
+      .catch(() => fail("Couldn't load the meeting types."));
   };
 
   const viewSlots = () => {
-    const t = state.type, m = state.month;
+    const t = state.type,
+      m = state.month;
     loading();
-    loadSlots(m).then((slots) => {
-      state.slots = slots;
-      const first = new Date(m.getFullYear(), m.getMonth(), 1), days = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
-      const lead = (first.getDay() + 6) % 7; // weeks start on Monday
-      const today = new Date(); today.setHours(0, 0, 0, 0);
-      const avail = Object.keys(slots).filter((d) => slots[d].length);
-      if (!state.day || !slots[state.day]) state.day = avail[0] || null;
-      const monthName = m.toLocaleDateString(undefined, { month: "long", year: "numeric" });
-      const thisMonth = new Date(); const canPrev = m.getFullYear() > thisMonth.getFullYear() || m.getMonth() > thisMonth.getMonth();
-      let cells = "";
-      for (let i = 0; i < lead; i++) cells += '<span class="bi-cell is-blank"></span>';
-      for (let d = 1; d <= days; d++) {
-        const date = new Date(m.getFullYear(), m.getMonth(), d), key = ymd(date), has = slots[key] && slots[key].length;
-        cells += `<button class="bi-cell${has ? " has" : ""}${key === state.day ? " is-on" : ""}${date.getTime() === today.getTime() ? " is-today" : ""}" type="button" data-day="${key}" ${has ? "" : "disabled"} aria-pressed="${key === state.day}" aria-label="${date.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })}${has ? "" : ", no times"}">${d}</button>`;
-      }
-      const times = state.day ? slots[state.day].map((s) => `<button class="bi-time" type="button" data-t="${s}">${new Date(s).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}</button>`).join("") : "";
-      const dayLabel = state.day ? new Date(state.day + "T12:00:00").toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" }) : "";
-      show(`<div class="bi-pick">
-        <div class="bi-side"><img class="bi-host" src="${HOST.photo}" alt="" width="24" height="24"><p class="bi-kicker">${esc(t.title)}</p><p class="bi-meta">${icon.clock}${t.lengthInMinutes} min</p><p class="bi-meta">${icon.video}${esc(placesOf(t).map((p) => p.label).join(" or ") || "Video call")}</p><p class="bi-desc">${esc(t.description || "")}</p></div>
+    loadSlots(m)
+      .then((slots) => {
+        state.slots = slots;
+        const first = new Date(m.getFullYear(), m.getMonth(), 1),
+          days = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
+        const lead = (first.getDay() + 6) % 7; // weeks start on Monday
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const avail = Object.keys(slots).filter((d) => slots[d].length);
+        if (!state.day || !slots[state.day]) state.day = avail[0] || null;
+        const monthName = m.toLocaleDateString(undefined, { month: "long", year: "numeric" });
+        const thisMonth = new Date();
+        const canPrev = m.getFullYear() > thisMonth.getFullYear() || m.getMonth() > thisMonth.getMonth();
+        let cells = "";
+        for (let i = 0; i < lead; i++) cells += '<span class="bi-cell is-blank"></span>';
+        for (let d = 1; d <= days; d++) {
+          const date = new Date(m.getFullYear(), m.getMonth(), d),
+            key = ymd(date),
+            has = slots[key] && slots[key].length;
+          cells += `<button class="bi-cell${has ? " has" : ""}${key === state.day ? " is-on" : ""}${date.getTime() === today.getTime() ? " is-today" : ""}" type="button" data-day="${key}" ${has ? "" : "disabled"} aria-pressed="${key === state.day}" aria-label="${date.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })}${has ? "" : ", no times"}">${d}</button>`;
+        }
+        const times = state.day
+          ? slots[state.day]
+              .map(
+                (s) =>
+                  `<button class="bi-time" type="button" data-t="${s}">${new Date(s).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}</button>`,
+              )
+              .join("")
+          : "";
+        const dayLabel = state.day
+          ? new Date(state.day + "T12:00:00").toLocaleDateString(undefined, {
+              weekday: "long",
+              day: "numeric",
+              month: "long",
+            })
+          : "";
+        show(
+          `<div class="bi-pick">
+        <div class="bi-side"><img class="bi-host" src="${HOST.photo}" alt="" width="24" height="24"><p class="bi-kicker">${esc(t.title)}</p><p class="bi-meta">${icon.clock}${t.lengthInMinutes} min</p><p class="bi-meta">${icon.video}${esc(
+          placesOf(t)
+            .map((p) => p.label)
+            .join(" or ") || "Video call",
+        )}</p><p class="bi-desc">${esc(t.description || "")}</p></div>
         <div class="bi-cal"><div class="bi-cal-head"><b>${esc(monthName)}</b><span><button class="bi-nav" type="button" data-m="-1" aria-label="Previous month" ${canPrev ? "" : "disabled"}>${icon.back}</button><button class="bi-nav is-next" type="button" data-m="1" aria-label="Next month">${icon.back}</button></span></div>
           <div class="bi-week" aria-hidden="true">${["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((w) => `<span>${w}</span>`).join("")}</div>
           <div class="bi-grid">${cells}</div>${avail.length ? "" : '<p class="bi-none">No open times this month. Try the next one.</p>'}</div>
         <div class="bi-times">${state.day ? `<p class="bi-day">${esc(dayLabel)}</p><div class="bi-time-list">${times}</div>` : ""}</div>
-      </div>`, "slots");
-    }).catch(() => fail("Couldn't load the open times."));
+      </div>`,
+          "slots",
+        );
+      })
+      .catch(() => fail("Couldn't load the open times."));
   };
 
   // Details, like Cal.com's own booking form: the meeting on the left,
   // the fields on the right (name, email, where to meet, notes, guests).
   const viewForm = () => {
-    const t = state.type, s = new Date(state.time), e = new Date(s.getTime() + t.lengthInMinutes * 60000), places = placesOf(t);
+    const t = state.type,
+      s = new Date(state.time),
+      e = new Date(s.getTime() + t.lengthInMinutes * 60000),
+      places = placesOf(t);
     if (!state.place || !places.some((p) => p.id === state.place)) state.place = places[0] ? places[0].id : null;
-    show(`<form class="bi-form" novalidate>
+    show(
+      `<form class="bi-form" novalidate>
       <div class="bi-summary">
         <p class="bi-hostline"><img class="bi-host" src="${HOST.photo}" alt="" width="28" height="28">${esc(HOST.name)}</p>
         <h2 class="bi-h">${esc(t.title)}</h2>
@@ -152,90 +255,214 @@
         <p class="bi-error" role="alert"></p>
         <div class="bi-actions"><button class="bi-ghost" type="button" data-back>Back</button><button class="bi-cta" type="submit">Confirm</button></div>
       </div>
-    </form>`, "form");
+    </form>`,
+      "form",
+    );
     view.querySelector("input[name=name]").focus({ preventScroll: true });
   };
 
   const viewDone = (b) => {
-    const s = new Date(state.time), e = new Date(s.getTime() + state.type.lengthInMinutes * 60000);
+    const s = new Date(state.time),
+      e = new Date(s.getTime() + state.type.lengthInMinutes * 60000);
     const where = (placesOf(state.type).find((p) => p.id === b.place) || {}).label;
-    show(`<div class="bi-msg is-done"><span class="bi-tick" aria-hidden="true">${icon.check}</span><h2 class="bi-h">You're booked.</h2>
+    show(
+      `<div class="bi-msg is-done"><span class="bi-tick" aria-hidden="true">${icon.check}</span><h2 class="bi-h">You're booked.</h2>
       <p>${esc(state.type.title)}, ${esc(longDay(s))}, ${esc(hm(s))} to ${esc(hm(e))} (${esc(tzName)}).</p>
       <p class="bi-sub">${where ? `On ${esc(where)}. ` : ""}The invite with the link is on its way to ${esc(b.email)}${b.guests.length ? ` and your ${b.guests.length === 1 ? "guest" : b.guests.length + " guests"}` : ""}.</p>
-      <button class="bi-cta" type="button" data-close>Done</button></div>`, "done");
+      <button class="bi-cta" type="button" data-close>Done</button></div>`,
+      "done",
+    );
   };
 
   // ---------- actions ----------
   view.addEventListener("click", (e) => {
     const typeBtn = e.target.closest(".bi-type");
-    if (typeBtn) { state.type = state.types[+typeBtn.dataset.i]; state.month = new Date(); state.month.setDate(1); state.day = null; viewSlots(); return; }
+    if (typeBtn) {
+      state.type = state.types[+typeBtn.dataset.i];
+      state.month = new Date();
+      state.month.setDate(1);
+      state.day = null;
+      viewSlots();
+      return;
+    }
     const nav = e.target.closest(".bi-nav");
-    if (nav) { state.month = new Date(state.month.getFullYear(), state.month.getMonth() + +nav.dataset.m, 1); state.day = null; viewSlots(); return; }
+    if (nav) {
+      state.month = new Date(state.month.getFullYear(), state.month.getMonth() + +nav.dataset.m, 1);
+      state.day = null;
+      viewSlots();
+      return;
+    }
     const cell = e.target.closest(".bi-cell.has");
-    if (cell) { state.day = cell.dataset.day; viewSlots(); return; }
+    if (cell) {
+      state.day = cell.dataset.day;
+      viewSlots();
+      return;
+    }
     const add = e.target.closest(".bi-add");
-    if (add) { const g = view.querySelector(".bi-guests"); g.hidden = false; add.hidden = true; g.querySelector("input").focus(); return; }
-    if (e.target.closest("[data-back]")) { viewSlots(); return; }
+    if (add) {
+      const g = view.querySelector(".bi-guests");
+      g.hidden = false;
+      add.hidden = true;
+      g.querySelector("input").focus();
+      return;
+    }
+    if (e.target.closest("[data-back]")) {
+      viewSlots();
+      return;
+    }
     const time = e.target.closest(".bi-time");
-    if (time) { state.time = time.dataset.t; viewForm(); }
+    if (time) {
+      state.time = time.dataset.t;
+      viewForm();
+    }
   });
-  view.addEventListener("change", (e) => { if (e.target.name === "place") state.place = e.target.value; });
+  view.addEventListener("change", (e) => {
+    if (e.target.name === "place") state.place = e.target.value;
+  });
   view.addEventListener("submit", (e) => {
     e.preventDefault();
-    const f = e.target, err = f.querySelector(".bi-error"), btn = f.querySelector(".bi-cta");
-    const name = f.name.value.trim(), email = f.email.value.trim(), notes = f.notes.value.trim();
-    const guests = f.guests.value.split(/[\s,;]+/).map((x) => x.trim()).filter(Boolean);
-    if (!name) { err.textContent = "Add your name."; f.name.focus(); return; }
-    if (!isEmail(email)) { err.textContent = "Add a valid email address."; f.email.focus(); return; }
-    if (guests.some((g) => !isEmail(g))) { err.textContent = "Check the guest emails: separate them with commas."; f.guests.focus(); return; }
-    err.textContent = ""; btn.disabled = true; btn.textContent = "Booking…";
+    const f = e.target,
+      err = f.querySelector(".bi-error"),
+      btn = f.querySelector(".bi-cta");
+    const name = f.name.value.trim(),
+      email = f.email.value.trim(),
+      notes = f.notes.value.trim();
+    const guests = f.guests.value
+      .split(/[\s,;]+/)
+      .map((x) => x.trim())
+      .filter(Boolean);
+    if (!name) {
+      err.textContent = "Add your name.";
+      f.name.focus();
+      return;
+    }
+    if (!isEmail(email)) {
+      err.textContent = "Add a valid email address.";
+      f.email.focus();
+      return;
+    }
+    if (guests.some((g) => !isEmail(g))) {
+      err.textContent = "Check the guest emails: separate them with commas.";
+      f.guests.focus();
+      return;
+    }
+    err.textContent = "";
+    btn.disabled = true;
+    btn.textContent = "Booking…";
     const place = state.place;
     fetch(`${API}/bookings`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "cal-api-version": "2024-08-13" },
-      body: JSON.stringify({ start: new Date(state.time).toISOString(), eventTypeId: state.type.id, attendee: { name, email, timeZone: tzId, language: "en" }, ...(place ? { location: { type: "integration", integration: place } } : {}), ...(guests.length ? { guests } : {}), ...(notes ? { bookingFieldsResponses: { notes } } : {}) })
-    }).then((r) => r.json().then((j) => ({ ok: r.ok, j }))).then(({ ok, j }) => {
-      if (!ok || j.status === "error") throw new Error((j.error && j.error.message) || "failed");
-      viewDone({ email, place, guests });
-    }).catch(() => { btn.disabled = false; btn.textContent = "Confirm"; err.innerHTML = `That time couldn't be booked. Pick another, or <a href="${base}" target="_blank" rel="noopener">book on Cal.com</a>.`; });
+      body: JSON.stringify({
+        start: new Date(state.time).toISOString(),
+        eventTypeId: state.type.id,
+        attendee: { name, email, timeZone: tzId, language: "en" },
+        ...(place ? { location: { type: "integration", integration: place } } : {}),
+        ...(guests.length ? { guests } : {}),
+        ...(notes ? { bookingFieldsResponses: { notes } } : {}),
+      }),
+    })
+      .then((r) => r.json().then((j) => ({ ok: r.ok, j })))
+      .then(({ ok, j }) => {
+        if (!ok || j.status === "error") throw new Error((j.error && j.error.message) || "failed");
+        viewDone({ email, place, guests });
+      })
+      .catch(() => {
+        btn.disabled = false;
+        btn.textContent = "Confirm";
+        err.innerHTML = `That time couldn't be booked. Pick another, or <a href="${base}" target="_blank" rel="noopener">book on Cal.com</a>.`;
+      });
   });
   backBtn.addEventListener("click", () => {
     const step = view.dataset.step;
-    if (step === "form") viewSlots(); else if (step === "slots" || step === "error") { state.type = null; viewTypes(); }
+    if (step === "form") viewSlots();
+    else if (step === "slots" || step === "error") {
+      state.type = null;
+      viewTypes();
+    }
   });
 
   // ---------- the island ----------
-  const target = () => { const big = view.dataset.step === "form", w = Math.min(big ? 760 : 700, innerWidth - 32), h = Math.min(big ? 556 : 456, innerHeight - 48); return { x: (innerWidth - w) / 2, y: (innerHeight - h) / 2, w, h }; };
-  const place = (r, radius) => { Object.assign(island.style, { left: `${r.x}px`, top: `${r.y}px`, width: `${r.w}px`, height: `${r.h}px`, borderRadius: radius }); };
+  const target = () => {
+    const big = view.dataset.step === "form",
+      w = Math.min(big ? 760 : 700, innerWidth - 32),
+      h = Math.min(big ? 556 : 456, innerHeight - 48);
+    return { x: (innerWidth - w) / 2, y: (innerHeight - h) / 2, w, h };
+  };
+  const place = (r, radius) => {
+    Object.assign(island.style, {
+      left: `${r.x}px`,
+      top: `${r.y}px`,
+      width: `${r.w}px`,
+      height: `${r.h}px`,
+      borderRadius: radius,
+    });
+  };
   const open = (btn) => {
-    from = btn; const b = btn.getBoundingClientRect();
-    wrap.hidden = false; wrap.classList.remove("is-open", "is-closing");
-    island.classList.add("no-anim"); place({ x: b.left, y: b.top, w: b.width, h: b.height }, `${b.height / 2}px`);
-    void island.offsetWidth; island.classList.remove("no-anim");
-    requestAnimationFrame(() => { wrap.classList.add("is-open"); place(target(), "1.75rem"); });
-    state.type = null; viewTypes();
+    from = btn;
+    const b = btn.getBoundingClientRect();
+    wrap.hidden = false;
+    wrap.classList.remove("is-open", "is-closing");
+    island.classList.add("no-anim");
+    place({ x: b.left, y: b.top, w: b.width, h: b.height }, `${b.height / 2}px`);
+    void island.offsetWidth;
+    island.classList.remove("no-anim");
+    requestAnimationFrame(() => {
+      wrap.classList.add("is-open");
+      place(target(), "1.75rem");
+    });
+    state.type = null;
+    viewTypes();
     root.classList.add("bi-locked");
     setTimeout(() => wrap.querySelector(".bi-close").focus({ preventScroll: true }), still() ? 0 : 450);
   };
   const close = () => {
     if (wrap.hidden) return;
-    wrap.classList.remove("is-open"); wrap.classList.add("is-closing");
+    wrap.classList.remove("is-open");
+    wrap.classList.add("is-closing");
     const b = from && from.getBoundingClientRect();
     if (b && b.width && !still()) place({ x: b.left, y: b.top, w: b.width, h: b.height }, `${b.height / 2}px`);
-    const done = () => { wrap.hidden = true; wrap.classList.remove("is-closing"); root.classList.remove("bi-locked"); if (from) from.focus({ preventScroll: true }); };
-    if (still()) done(); else setTimeout(done, 440);
+    const done = () => {
+      wrap.hidden = true;
+      wrap.classList.remove("is-closing");
+      root.classList.remove("bi-locked");
+      if (from) from.focus({ preventScroll: true });
+    };
+    if (still()) done();
+    else setTimeout(done, 440);
   };
-  links.forEach((a) => a.addEventListener("click", (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; e.preventDefault(); open(a); }));
-  wrap.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) close(); });
+  links.forEach((a) =>
+    a.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      open(a);
+    }),
+  );
+  wrap.addEventListener("click", (e) => {
+    if (e.target.closest("[data-close]")) close();
+  });
   addEventListener("keydown", (e) => {
     if (wrap.hidden) return;
-    if (e.key === "Escape") { e.preventDefault(); close(); }
+    if (e.key === "Escape") {
+      e.preventDefault();
+      close();
+    }
     if (e.key === "Tab") {
-      const f = Array.from(island.querySelectorAll("a[href], button:not([disabled]):not([hidden]), input, textarea")).filter((x) => x.offsetParent !== null);
-      const first = f[0], last = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      const f = Array.from(
+        island.querySelectorAll("a[href], button:not([disabled]):not([hidden]), input, textarea"),
+      ).filter((x) => x.offsetParent !== null);
+      const first = f[0],
+        last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     }
   });
-  addEventListener("resize", () => { if (!wrap.hidden && wrap.classList.contains("is-open")) place(target(), "1.75rem"); });
+  addEventListener("resize", () => {
+    if (!wrap.hidden && wrap.classList.contains("is-open")) place(target(), "1.75rem");
+  });
 })();

@@ -1,7 +1,9 @@
 // A page restored from the browser's back cache (Back, the breadcrumb, a
 // swipe) keeps whatever was measured as it left. Tell everything that
 // measures on resize to measure again once it is showing.
-window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFrame(() => window.dispatchEvent(new Event("resize"))); });
+window.addEventListener("pageshow", (e) => {
+  if (e.persisted) requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
+});
 
 (() => {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -12,8 +14,20 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
   // inherits the ring from the text box that had focus), so then focus is
   // simply let go instead.
   let keyed = false;
-  addEventListener("keydown", (e) => { if (!e.metaKey && !e.ctrlKey && !e.altKey) keyed = true; }, true);
-  addEventListener("pointerdown", () => { keyed = false; }, true);
+  addEventListener(
+    "keydown",
+    (e) => {
+      if (!e.metaKey && !e.ctrlKey && !e.altKey) keyed = true;
+    },
+    true,
+  );
+  addEventListener(
+    "pointerdown",
+    () => {
+      keyed = false;
+    },
+    true,
+  );
   const giveBack = (el) => {
     if (keyed) el.focus({ preventScroll: true });
     else if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
@@ -21,7 +35,9 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
 
   // 00) No right-click menu on the site, except in text boxes (so pasting
   //     into the chat still works).
-  addEventListener("contextmenu", (e) => { if (!e.target.closest("input, textarea, [contenteditable]")) e.preventDefault(); });
+  addEventListener("contextmenu", (e) => {
+    if (!e.target.closest("input, textarea, [contenteditable]")) e.preventDefault();
+  });
 
   // 0) The AI colours (Bloom: blue into hot pink) on every AI sparkle icon.
   //    Each icon gets its own copy of the gradient inside its own <svg>:
@@ -31,7 +47,10 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     const path = icon.querySelector("path");
     if (!path || icon.querySelector("linearGradient")) return;
     const id = `ai-spark-${i}`;
-    icon.insertAdjacentHTML("afterbegin", `<defs><linearGradient class="ai-spark" id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3965fa"/><stop offset="0.4" stop-color="#8a62e0"/><stop offset="0.7" stop-color="#c454c4"/><stop offset="1" stop-color="#f2369a"/></linearGradient></defs>`);
+    icon.insertAdjacentHTML(
+      "afterbegin",
+      `<defs><linearGradient class="ai-spark" id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3965fa"/><stop offset="0.4" stop-color="#8a62e0"/><stop offset="0.7" stop-color="#c454c4"/><stop offset="1" stop-color="#f2369a"/></linearGradient></defs>`,
+    );
     path.setAttribute("fill", `url(#${id})`);
     path.classList.add("ai-spark-fill");
   });
@@ -45,7 +64,11 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
   //     it's gone, "preloader:done".
   if (document.documentElement.classList.contains("is-preloading")) {
     const html = document.documentElement;
-    try { sessionStorage.setItem("preloaded", "1"); } catch (e) { /* private mode */ }
+    try {
+      sessionStorage.setItem("preloaded", "1");
+    } catch (e) {
+      /* private mode */
+    }
     // Home first (Hindi and Punjabi), then the biggest markets for UX work:
     // the US, UK, Canada and Australia (English), Germany and the
     // Netherlands, France and Canada, the UAE, Singapore and China, and Japan.
@@ -53,12 +76,15 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     const pl = document.createElement("div");
     pl.className = "preloader";
     pl.setAttribute("aria-hidden", "true");
-    pl.innerHTML = '<p class="pl-word"></p><p class="pl-note">Made for bigger screens. Open it on a desktop to see the work at its best.</p><div class="pl-curve"></div>';
+    pl.innerHTML =
+      '<p class="pl-word"></p><p class="pl-note">Made for bigger screens. Open it on a desktop to see the work at its best.</p><div class="pl-curve"></div>';
     document.body.appendChild(pl);
     html.classList.add("pl-ready");
     const word = pl.querySelector(".pl-word");
     // "Hello" sits in the middle of the screen on every page (CSS centres it).
-    let i = 0, timer = 0, done = false;
+    let i = 0,
+      timer = 0,
+      done = false;
     const finish = () => {
       if (done) return;
       done = true;
@@ -96,7 +122,12 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       } else requestAnimationFrame(show);
     };
     let started = false;
-    const go = () => { if (!started) { started = true; start(); } };
+    const go = () => {
+      if (!started) {
+        started = true;
+        start();
+      }
+    };
     if (document.fonts && document.fonts.load) {
       document.fonts.load('700 1em "Manrope"', "Hello").then(go, go);
       setTimeout(go, 1500);
@@ -110,7 +141,14 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       const under = document.elementsFromPoint(e.clientX, e.clientY).find((el) => !pl.contains(el));
       const target = under && under.closest("a, button, input, textarea, select, [role='button']");
       if (!target) return;
-      addEventListener("pointerup", () => { if (target.matches("input, textarea, select")) target.focus(); else target.click(); }, { once: true });
+      addEventListener(
+        "pointerup",
+        () => {
+          if (target.matches("input, textarea, select")) target.focus();
+          else target.click();
+        },
+        { once: true },
+      );
     });
     addEventListener("keydown", finish, { once: true });
   }
@@ -129,11 +167,22 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     const shell = document.getElementById("shellScroll");
     const atTop = () => window.scrollY < 4 && (!shell || shell.scrollTop < 4);
     let queued = false;
-    const recheck = () => { queued = false; header.dataset.scrolled = String(!atTop()); };
-    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(recheck); } };
+    const recheck = () => {
+      queued = false;
+      header.dataset.scrolled = String(!atTop());
+    };
+    const queue = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(recheck);
+      }
+    };
     addEventListener("scroll", queue, { passive: true });
     shell?.addEventListener("scroll", queue, { passive: true });
-    addEventListener("load", () => { queue(); setTimeout(queue, 300); });
+    addEventListener("load", () => {
+      queue();
+      setTimeout(queue, 300);
+    });
     addEventListener("pageshow", queue);
     queue();
   }
@@ -149,15 +198,28 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     const AC = window.AudioContext || window.webkitAudioContext;
     let ctx = null;
     const loads = {};
-    const pageLoaded = new Promise((ok) => { if (document.readyState === "complete") ok(); else addEventListener("load", ok, { once: true }); });
-    const getCtx = () => { if (!ctx && AC) ctx = new AC(); return ctx; };
+    const pageLoaded = new Promise((ok) => {
+      if (document.readyState === "complete") ok();
+      else addEventListener("load", ok, { once: true });
+    });
+    const getCtx = () => {
+      if (!ctx && AC) ctx = new AC();
+      return ctx;
+    };
     // A browser keeps sound asleep until the visitor first presses something,
     // and waking it takes a moment (longest in Safari). Wake it on any press,
     // so by the time a click asks for a sound it starts at once. That matters
     // most in Calm and reduced motion, where the chat opens instantly and a
     // late sound would trail behind it.
-    const wake = () => { if (ctx && ctx.state !== "running") { const r = ctx.resume(); if (r && r.catch) r.catch(() => {}); } };
-    ["pointerdown", "touchstart", "touchend", "keydown"].forEach((t) => addEventListener(t, wake, { capture: true, passive: true }));
+    const wake = () => {
+      if (ctx && ctx.state !== "running") {
+        const r = ctx.resume();
+        if (r && r.catch) r.catch(() => {});
+      }
+    };
+    ["pointerdown", "touchstart", "touchend", "keydown"].forEach((t) =>
+      addEventListener(t, wake, { capture: true, passive: true }),
+    );
     const load = (name) => {
       if (!AC) return Promise.resolve(null);
       if (!loads[name]) {
@@ -165,17 +227,22 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
         loads[name] = pageLoaded
           .then(() => fetch(base + name))
           .then((r) => r.arrayBuffer())
-          .then((data) => new Promise((ok, fail) => {
-            // Callback form for older Safari; newer browsers also return a
-            // promise, which would report a failed decode a second time.
-            const p = getCtx().decodeAudioData(data, ok, fail);
-            if (p && p.catch) p.catch(() => {});
-          }))
+          .then(
+            (data) =>
+              new Promise((ok, fail) => {
+                // Callback form for older Safari; newer browsers also return a
+                // promise, which would report a failed decode a second time.
+                const p = getCtx().decodeAudioData(data, ok, fail);
+                if (p && p.catch) p.catch(() => {});
+              }),
+          )
           .then((buf) => {
             // Where the sound actually starts and ends. Quiet files get a
             // lower bar, so their fade-out isn't clipped.
             const d = buf.getChannelData(0);
-            let s = 0, e = d.length - 1, peak = 0;
+            let s = 0,
+              e = d.length - 1,
+              peak = 0;
             for (let i = 0; i < d.length; i++) if (Math.abs(d[i]) > peak) peak = Math.abs(d[i]);
             const quiet = Math.min(0.01, peak * 0.02);
             while (s < e && Math.abs(d[s]) < quiet) s++;
@@ -184,7 +251,9 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
             return { buf, start: Math.max(0, s / sr - 0.005), dur: (e - s) / sr + 0.01 };
           })
           .catch(() => null);
-        loads[name].then((v) => { loads[name].ready = v; });
+        loads[name].then((v) => {
+          loads[name].ready = v;
+        });
       }
       return loads[name];
     };
@@ -218,8 +287,10 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
   //      After 3s they show regardless.
   {
     const fontsIn = () => document.documentElement.classList.add("fonts-in");
-    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(fontsIn); setTimeout(fontsIn, 3000); }
-    else fontsIn();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(fontsIn);
+      setTimeout(fontsIn, 3000);
+    } else fontsIn();
   }
 
   // 1c) Home: once the closing line comes into view, the AI colours sweep
@@ -227,11 +298,14 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
   //     or Calm).
   const closeLine = document.getElementById("next-title");
   if (closeLine && "IntersectionObserver" in window) {
-    const sweepIo = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      sweepIo.disconnect();
-      closeLine.classList.add("is-swept");
-    }, { threshold: 0.9 }); // starts once the line is fully in view (the CSS waits 1s more)
+    const sweepIo = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        sweepIo.disconnect();
+        closeLine.classList.add("is-swept");
+      },
+      { threshold: 0.9 },
+    ); // starts once the line is fully in view (the CSS waits 1s more)
     sweepIo.observe(closeLine);
   }
 
@@ -243,11 +317,15 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     if (!target) return;
     const el = classTarget || target;
     let hideTimer;
-    target.addEventListener("scroll", () => {
-      el.classList.add("is-scrolling");
-      clearTimeout(hideTimer);
-      hideTimer = setTimeout(() => el.classList.remove("is-scrolling"), 900);
-    }, { passive: true });
+    target.addEventListener(
+      "scroll",
+      () => {
+        el.classList.add("is-scrolling");
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => el.classList.remove("is-scrolling"), 900);
+      },
+      { passive: true },
+    );
   };
   bindAutoHideScrollbar(window, document.documentElement);
   bindAutoHideScrollbar(document.getElementById("askPanelScroll"));
@@ -263,27 +341,36 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
   const shellScrollbarThumb = document.getElementById("shellScrollbarThumb");
   // True only while the page scrolls inside .shell-scroll (chat open side by
   // side). On tablets the chat is a drawer and the window keeps scrolling.
-  const inShellScroll = () => !!shellScroll && document.body.classList.contains("ask-open")
-    && getComputedStyle(shellScroll).position === "absolute";
+  const inShellScroll = () =>
+    !!shellScroll &&
+    document.body.classList.contains("ask-open") &&
+    getComputedStyle(shellScroll).position === "absolute";
   if (shellScroll && shellScrollbar && shellScrollbarThumb) {
     let hideTimer;
     const updateThumb = () => {
       const trackH = shellScrollbar.clientHeight;
       const contentH = shellScroll.scrollHeight;
       const viewH = shellScroll.clientHeight;
-      if (contentH <= viewH) { shellScrollbarThumb.style.height = "0px"; return; }
+      if (contentH <= viewH) {
+        shellScrollbarThumb.style.height = "0px";
+        return;
+      }
       const thumbH = Math.max((viewH / contentH) * trackH, 24);
       const maxThumbTop = trackH - thumbH;
       const scrollRatio = shellScroll.scrollTop / (contentH - viewH);
       shellScrollbarThumb.style.height = `${thumbH}px`;
       shellScrollbarThumb.style.top = `${scrollRatio * maxThumbTop}px`;
     };
-    shellScroll.addEventListener("scroll", () => {
-      updateThumb();
-      shellScrollbar.classList.add("is-scrolling");
-      clearTimeout(hideTimer);
-      hideTimer = setTimeout(() => shellScrollbar.classList.remove("is-scrolling"), 900);
-    }, { passive: true });
+    shellScroll.addEventListener(
+      "scroll",
+      () => {
+        updateThumb();
+        shellScrollbar.classList.add("is-scrolling");
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => shellScrollbar.classList.remove("is-scrolling"), 900);
+      },
+      { passive: true },
+    );
     if ("ResizeObserver" in window) new ResizeObserver(updateThumb).observe(shellScroll);
     updateThumb();
 
@@ -291,7 +378,8 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     // jump there. Pointer capture keeps the drag going outside the bar.
     let drag = null;
     const range = () => {
-      const trackH = shellScrollbar.clientHeight, thumbH = shellScrollbarThumb.offsetHeight;
+      const trackH = shellScrollbar.clientHeight,
+        thumbH = shellScrollbarThumb.offsetHeight;
       return { trackH, thumbH, scrollMax: shellScroll.scrollHeight - shellScroll.clientHeight };
     };
     shellScrollbar.addEventListener("pointerdown", (e) => {
@@ -313,7 +401,10 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       const r = range();
       shellScroll.scrollTop = drag.top + (e.clientY - drag.y) * (r.scrollMax / Math.max(1, r.trackH - r.thumbH));
     });
-    const endDrag = () => { drag = null; shellScrollbar.classList.remove("is-dragging"); };
+    const endDrag = () => {
+      drag = null;
+      shellScrollbar.classList.remove("is-dragging");
+    };
     shellScrollbar.addEventListener("pointerup", endDrag);
     shellScrollbar.addEventListener("pointercancel", endDrag);
   }
@@ -329,17 +420,30 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     document.body.appendChild(bar);
     const thumb = bar.firstChild;
     const root = document.scrollingElement || document.documentElement;
-    const metrics = () => { const trackH = bar.clientHeight, viewH = window.innerHeight, contentH = root.scrollHeight; return { trackH, viewH, contentH, max: contentH - viewH }; };
+    const metrics = () => {
+      const trackH = bar.clientHeight,
+        viewH = window.innerHeight,
+        contentH = root.scrollHeight;
+      return { trackH, viewH, contentH, max: contentH - viewH };
+    };
     let queued = false;
     const update = () => {
       queued = false;
       const m = metrics();
-      if (m.max <= 0) { thumb.style.height = "0px"; return; }
+      if (m.max <= 0) {
+        thumb.style.height = "0px";
+        return;
+      }
       const h = Math.max((m.viewH / m.contentH) * m.trackH, 24);
       thumb.style.height = `${h}px`;
       thumb.style.top = `${(root.scrollTop / m.max) * (m.trackH - h)}px`;
     };
-    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    const queue = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(update);
+      }
+    };
     window.addEventListener("scroll", queue, { passive: true });
     window.addEventListener("resize", queue);
     if ("ResizeObserver" in window) new ResizeObserver(queue).observe(document.body);
@@ -348,7 +452,8 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     bar.addEventListener("pointerdown", (e) => {
       if (e.button !== 0) return;
       e.preventDefault();
-      const m = metrics(), h = thumb.offsetHeight;
+      const m = metrics(),
+        h = thumb.offsetHeight;
       if (m.max <= 0) return;
       if (e.target !== thumb) {
         const y = e.clientY - bar.getBoundingClientRect().top - h / 2;
@@ -360,10 +465,14 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     });
     bar.addEventListener("pointermove", (e) => {
       if (!drag) return;
-      const m = metrics(), h = thumb.offsetHeight;
+      const m = metrics(),
+        h = thumb.offsetHeight;
       root.scrollTop = drag.top + (e.clientY - drag.y) * (m.max / Math.max(1, m.trackH - h));
     });
-    const end = () => { drag = null; bar.classList.remove("is-dragging"); };
+    const end = () => {
+      drag = null;
+      bar.classList.remove("is-dragging");
+    };
     bar.addEventListener("pointerup", end);
     bar.addEventListener("pointercancel", end);
   }
@@ -373,21 +482,25 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
   if (canHover) {
     const EDGE = 20;
     let hoverEl = null;
-    window.addEventListener("mousemove", (e) => {
-      const shellOpen = inShellScroll();
-      const target = shellOpen ? shellScrollbar : document.documentElement;
-      if (!target) return;
-      const rightEdge = shellOpen && shellScroll ? shellScroll.getBoundingClientRect().right : window.innerWidth;
-      const hovering = e.clientX >= rightEdge - EDGE;
-      if (hovering) {
-        if (hoverEl && hoverEl !== target) hoverEl.classList.remove("edge-hover");
-        target.classList.add("edge-hover");
-        hoverEl = target;
-      } else if (hoverEl) {
-        hoverEl.classList.remove("edge-hover");
-        hoverEl = null;
-      }
-    }, { passive: true });
+    window.addEventListener(
+      "mousemove",
+      (e) => {
+        const shellOpen = inShellScroll();
+        const target = shellOpen ? shellScrollbar : document.documentElement;
+        if (!target) return;
+        const rightEdge = shellOpen && shellScroll ? shellScroll.getBoundingClientRect().right : window.innerWidth;
+        const hovering = e.clientX >= rightEdge - EDGE;
+        if (hovering) {
+          if (hoverEl && hoverEl !== target) hoverEl.classList.remove("edge-hover");
+          target.classList.add("edge-hover");
+          hoverEl = target;
+        } else if (hoverEl) {
+          hoverEl.classList.remove("edge-hover");
+          hoverEl = null;
+        }
+      },
+      { passive: true },
+    );
   }
 
   // 6) Back-to-top button appears only while the footer is on screen
@@ -404,11 +517,17 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     const check = () => {
       queued = false;
       const sc = shell && shell.scrollTop > 0 ? shell : document.scrollingElement;
-      const y = sc.scrollTop, max = sc.scrollHeight - sc.clientHeight;
+      const y = sc.scrollTop,
+        max = sc.scrollHeight - sc.clientHeight;
       toTop.dataset.show = String(max > 0 && y >= max / 2);
       if (railBack) railBack.classList.toggle("is-shown", y > 120);
     };
-    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
+    const queue = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(check);
+      }
+    };
     addEventListener("scroll", queue, { passive: true });
     shell?.addEventListener("scroll", queue, { passive: true });
     addEventListener("resize", queue);
@@ -416,9 +535,12 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
   } else if (toTop && pageEnd && "IntersectionObserver" in window) {
     // It fades in a little before the end comes into view: the watch line
     // sits half a screen below the bottom edge.
-    new IntersectionObserver(([entry]) => {
-      toTop.dataset.show = String(entry.isIntersecting);
-    }, { rootMargin: "0px 0px 50% 0px" }).observe(pageEnd);
+    new IntersectionObserver(
+      ([entry]) => {
+        toTop.dataset.show = String(entry.isIntersecting);
+      },
+      { rootMargin: "0px 0px 50% 0px" },
+    ).observe(pageEnd);
   }
 
   // 6b) The button knows when it sits over the dark footer, so it can turn
@@ -429,8 +551,20 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     // The footer waits behind the page, so the cue is where the page itself
     // ends (.page-end): above the button's middle means the footer shows there.
     const end = document.querySelector(".page-end");
-    const over = () => { q = false; const ref = end || footer; if (!ref) return; const e = ref.getBoundingClientRect(), b = toTop.getBoundingClientRect(); toTop.classList.toggle("is-over-footer", e.top <= b.top + b.height / 2); };
-    const queue = () => { if (!q) { q = true; requestAnimationFrame(over); } };
+    const over = () => {
+      q = false;
+      const ref = end || footer;
+      if (!ref) return;
+      const e = ref.getBoundingClientRect(),
+        b = toTop.getBoundingClientRect();
+      toTop.classList.toggle("is-over-footer", e.top <= b.top + b.height / 2);
+    };
+    const queue = () => {
+      if (!q) {
+        q = true;
+        requestAnimationFrame(over);
+      }
+    };
     addEventListener("scroll", queue, { passive: true });
     document.getElementById("shellScroll")?.addEventListener("scroll", queue, { passive: true });
     addEventListener("resize", queue);
@@ -457,8 +591,8 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     const cards = Array.from(tqTrack.children);
     cards.forEach((card, i) => card.style.setProperty("--i", i));
     const arrows = Array.from(document.querySelectorAll(".tq-arrow"));
-    let x = 0;           // how far the row has moved, in px
-    let target = 0;      // where the current glide ends
+    let x = 0; // how far the row has moved, in px
+    let target = 0; // where the current glide ends
     let stepPx = 0;
     let maxX = 0;
     const measure = () => {
@@ -472,7 +606,9 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     const render = () => {
       tqTrack.style.transform = "translate3d(" + -x + "px, 0, 0)";
       const at = drag && drag.on ? x : target;
-      arrows.forEach((b) => { b.disabled = b.dataset.dir === "-1" ? at <= 1 : at >= maxX - 1; });
+      arrows.forEach((b) => {
+        b.disabled = b.dataset.dir === "-1" ? at <= 1 : at >= maxX - 1;
+      });
     };
     // Re-measure whenever the cards change size (resizes, and the first real
     // layout: the section skips layout until it is near the screen).
@@ -480,8 +616,12 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       const old = stepPx;
       measure();
       if (!stepPx) return;
-      if (old && old !== stepPx) { x = (x / old) * stepPx; target = (target / old) * stepPx; }
-      x = clamp(x); target = clamp(target);
+      if (old && old !== stepPx) {
+        x = (x / old) * stepPx;
+        target = (target / old) * stepPx;
+      }
+      x = clamp(x);
+      target = clamp(target);
       render();
     };
     let drag = null;
@@ -494,7 +634,11 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       cancelAnimationFrame(raf);
       target = clamp(to);
       to = target;
-      if (reduce.matches) { x = to; render(); return; }
+      if (reduce.matches) {
+        x = to;
+        render();
+        return;
+      }
       const from = x;
       const t0 = performance.now();
       const dur = 520;
@@ -502,7 +646,8 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
         const t = Math.min(1, (now - t0) / dur);
         x = from + (to - from) * (1 - Math.pow(1 - t, 4));
         render();
-        if (t < 1) raf = requestAnimationFrame(tick); else raf = 0;
+        if (t < 1) raf = requestAnimationFrame(tick);
+        else raf = 0;
       };
       raf = requestAnimationFrame(tick);
     };
@@ -515,8 +660,13 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     };
     document.querySelectorAll(".tq-arrow").forEach((b) => b.addEventListener("click", () => go(Number(b.dataset.dir))));
     tqView.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
-      else if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        go(1);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        go(-1);
+      }
     });
 
     // Drag and swipe. Horizontal movement takes over after a few pixels;
@@ -533,10 +683,14 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       const dy = e.clientY - drag.y0;
       if (!drag.on) {
         if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
-        if (Math.abs(dy) > Math.abs(dx)) { drag = null; return; }
+        if (Math.abs(dy) > Math.abs(dx)) {
+          drag = null;
+          return;
+        }
         drag.on = true;
         drag.from = x + dx; // start from where the row is, without a jump
-        cancelAnimationFrame(raf); raf = 0;
+        cancelAnimationFrame(raf);
+        raf = 0;
         tqView.setPointerCapture(e.pointerId);
         tqView.classList.add("is-dragging");
       }
@@ -555,7 +709,9 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       if (!d.on) return;
       tqView.classList.remove("is-dragging");
       justDragged = true;
-      setTimeout(() => { justDragged = false; }, 0);
+      setTimeout(() => {
+        justDragged = false;
+      }, 0);
       // Speed over the last few moves (px per ms), carried into the glide.
       const a = d.hist[0];
       const b = d.hist[d.hist.length - 1];
@@ -565,7 +721,16 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     };
     tqView.addEventListener("pointerup", endDrag);
     tqView.addEventListener("pointercancel", endDrag);
-    tqView.addEventListener("click", (e) => { if (justDragged) { e.preventDefault(); e.stopPropagation(); } }, true);
+    tqView.addEventListener(
+      "click",
+      (e) => {
+        if (justDragged) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      },
+      true,
+    );
 
     // The video card plays silently while on screen. The sound button turns
     // the sound on (from the start, the first time).
@@ -581,19 +746,36 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       let heard = false;
       const play = () => {
         if (!seen || userPaused || reduce.matches) return;
-        if (vid.preload === "none") { vid.preload = "auto"; vid.load(); }
+        if (vid.preload === "none") {
+          vid.preload = "auto";
+          vid.load();
+        }
         vid.play().catch(() => {});
       };
       // "Seen" means in view in the carousel and the carousel on screen, so
       // the film neither loads nor plays until you scroll down to it.
       if ("IntersectionObserver" in window) {
-        let inRow = false, onPage = false;
+        let inRow = false,
+          onPage = false;
         const update = () => {
           seen = inRow && onPage;
-          if (seen) play(); else vid.pause();
+          if (seen) play();
+          else vid.pause();
         };
-        new IntersectionObserver(([en]) => { inRow = en.isIntersecting; update(); }, { root: tqView, threshold: 0.5 }).observe(vCard);
-        new IntersectionObserver(([en]) => { onPage = en.isIntersecting; update(); }, { threshold: 0.25 }).observe(vCard);
+        new IntersectionObserver(
+          ([en]) => {
+            inRow = en.isIntersecting;
+            update();
+          },
+          { root: tqView, threshold: 0.5 },
+        ).observe(vCard);
+        new IntersectionObserver(
+          ([en]) => {
+            onPage = en.isIntersecting;
+            update();
+          },
+          { threshold: 0.25 },
+        ).observe(vCard);
       }
       const syncMute = () => {
         muteBtn.setAttribute("aria-pressed", String(vid.muted));
@@ -605,15 +787,30 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
         playBtn.setAttribute("aria-label", playing ? "Pause video" : "Play video");
       };
       muteBtn.addEventListener("click", () => {
-        if (!vid.muted) { vid.muted = true; return; }
-        vids.forEach((o) => { if (o !== vid) o.muted = true; });
+        if (!vid.muted) {
+          vid.muted = true;
+          return;
+        }
+        vids.forEach((o) => {
+          if (o !== vid) o.muted = true;
+        });
         vid.muted = false;
-        if (!heard) { heard = true; vid.currentTime = 0; }
-        if (vid.paused) { userPaused = false; seen = true; play(); }
+        if (!heard) {
+          heard = true;
+          vid.currentTime = 0;
+        }
+        if (vid.paused) {
+          userPaused = false;
+          seen = true;
+          play();
+        }
       });
       playBtn.addEventListener("click", () => {
         userPaused = !vid.paused;
-        if (vid.paused) { seen = true; play(); } else vid.pause();
+        if (vid.paused) {
+          seen = true;
+          play();
+        } else vid.pause();
       });
       vid.addEventListener("volumechange", syncMute);
       ["play", "pause", "ended"].forEach((ev) => vid.addEventListener(ev, syncPlay));
@@ -633,14 +830,17 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     // In as soon as its top edge is a little way into the window. (It used
     // to wait for a fifth of the block to show, which a tall block, like
     // Outside the brief on a phone, reached far too late.)
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-in");
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0, rootMargin: "0px 0px -8% 0px" });
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0, rootMargin: "0px 0px -8% 0px" },
+    );
     const observeUnrevealed = () => {
       document.querySelectorAll(revealSelector).forEach((el) => {
         if (!el.classList.contains("is-in")) io.observe(el);
@@ -679,9 +879,13 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
 
     const measure = () => {
       if (section) section.classList.remove("proj-flat");
-      cards.forEach((c) => { c.style.minHeight = ""; });
+      cards.forEach((c) => {
+        c.style.minHeight = "";
+      });
       const tallest = Math.max(...cards.map((c) => c.offsetHeight));
-      cards.forEach((c) => { c.style.minHeight = `${tallest}px`; });
+      cards.forEach((c) => {
+        c.style.minHeight = `${tallest}px`;
+      });
       const rootFs = parseFloat(getComputedStyle(document.documentElement).fontSize);
 
       // Try pinning the heading; keep it only if the heading, every card's
@@ -726,9 +930,13 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
         const viewH = inShell ? shellScroll.clientHeight : window.innerHeight;
         const last = cards[cards.length - 1];
         const ls = getComputedStyle(last);
-        const lastNatural = projStack.getBoundingClientRect().bottom - viewTop + scroller.scrollTop
-          - (parseFloat(getComputedStyle(projStack).paddingBottom) || 0)
-          - (parseFloat(ls.marginBottom) || 0) - last.offsetHeight;
+        const lastNatural =
+          projStack.getBoundingClientRect().bottom -
+          viewTop +
+          scroller.scrollTop -
+          (parseFloat(getComputedStyle(projStack).paddingBottom) || 0) -
+          (parseFloat(ls.marginBottom) || 0) -
+          last.offsetHeight;
         const need = lastNatural - (parseFloat(ls.top) || 0);
         const room = Math.ceil(need - (scroller.scrollHeight - viewH));
         if (room > 0) footer.style.paddingBottom = `${room}px`;
@@ -757,11 +965,24 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     // Scroll work only while the projects section is on screen (or near it).
     let near = true;
     const requestRender = () => {
-      if (near && !ticking) { ticking = true; requestAnimationFrame(render); }
+      if (near && !ticking) {
+        ticking = true;
+        requestAnimationFrame(render);
+      }
     };
-    const refresh = () => { measure(); firstStick = parseFloat(getComputedStyle(cards[0]).top) || 0; render(); };
+    const refresh = () => {
+      measure();
+      firstStick = parseFloat(getComputedStyle(cards[0]).top) || 0;
+      render();
+    };
     if (section && "IntersectionObserver" in window) {
-      new IntersectionObserver(([en]) => { near = en.isIntersecting; if (near) requestRender(); }, { rootMargin: "200px 0px" }).observe(section);
+      new IntersectionObserver(
+        ([en]) => {
+          near = en.isIntersecting;
+          if (near) requestRender();
+        },
+        { rootMargin: "200px 0px" },
+      ).observe(section);
     }
 
     refresh();
@@ -776,7 +997,10 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     if (head && "ResizeObserver" in window) {
       let lastH = 0;
       new ResizeObserver(() => {
-        if (head.offsetHeight !== lastH) { lastH = head.offsetHeight; refresh(); }
+        if (head.offsetHeight !== lastH) {
+          lastH = head.offsetHeight;
+          refresh();
+        }
       }).observe(head);
     }
   }
@@ -807,7 +1031,12 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
         rootEl.style.setProperty("--edge-out", v.toFixed(3));
         edge.classList.toggle("is-off", v === 0);
       };
-      const queue = () => { if (!queued) { queued = true; requestAnimationFrame(fadeOut); } };
+      const queue = () => {
+        if (!queued) {
+          queued = true;
+          requestAnimationFrame(fadeOut);
+        }
+      };
       addEventListener("scroll", queue, { passive: true });
       document.querySelector(".shell-scroll")?.addEventListener("scroll", queue, { passive: true });
       addEventListener("resize", queue);
@@ -826,16 +1055,47 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
   if (soundBtn) {
     // The icon: a five-bar equaliser (CSS .snd-eq), each bar with its own
     // rhythm, length and starting point so the dance never looks looped.
-    const bars = [["eq-a", 1.1, -0.3], ["eq-b", 0.8, -0.9], ["eq-c", 1.3, -0.1], ["eq-a", 0.9, -0.6], ["eq-b", 1.2, -0.4]];
-    soundBtn.innerHTML = '<span class="snd-eq" aria-hidden="true">' + bars.map(([k, d, dl]) => `<span class="eq-bar" style="--eq:${k};--d:${d}s;--dl:${dl}s"><i></i></span>`).join("") + "</span>";
+    const bars = [
+      ["eq-a", 1.1, -0.3],
+      ["eq-b", 0.8, -0.9],
+      ["eq-c", 1.3, -0.1],
+      ["eq-a", 0.9, -0.6],
+      ["eq-b", 1.2, -0.4],
+    ];
+    soundBtn.innerHTML =
+      '<span class="snd-eq" aria-hidden="true">' +
+      bars.map(([k, d, dl]) => `<span class="eq-bar" style="--eq:${k};--d:${d}s;--dl:${dl}s"><i></i></span>`).join("") +
+      "</span>";
     const src = (window.SITE && window.SITE.ambient) || "/assets/audio/ambient/ambient.mp3";
     const KEY = "ambient";
     // The level the music plays at: 0.35 unless the visitor has set their
     // own with the slider in the display settings panel (remembered).
     let VOL = 0.35;
-    try { const v = parseFloat(localStorage.getItem("ambient-vol")); if (v >= 0 && v <= 1) VOL = v; } catch (e) { /* private mode */ }
-    const store = { get: (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
-    let audio = null, fadeTimer = 0, on = false;
+    try {
+      const v = parseFloat(localStorage.getItem("ambient-vol"));
+      if (v >= 0 && v <= 1) VOL = v;
+    } catch (e) {
+      /* private mode */
+    }
+    const store = {
+      get: (k) => {
+        try {
+          return sessionStorage.getItem(k);
+        } catch (e) {
+          return null;
+        }
+      },
+      set: (k, v) => {
+        try {
+          sessionStorage.setItem(k, v);
+        } catch (e) {
+          /* private mode */
+        }
+      },
+    };
+    let audio = null,
+      fadeTimer = 0,
+      on = false;
     const setUi = (playing) => {
       on = playing;
       soundBtn.setAttribute("aria-pressed", String(playing));
@@ -846,16 +1106,23 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     // iPhone and iPad Safari ignore a page's volume setting (only the
     // hardware buttons change it), so there the level goes through Web Audio
     // instead; everywhere else it's the player's own volume.
-    let gain = null, actx = null;
+    let gain = null,
+      actx = null;
     const getVol = () => (gain ? gain.gain.value : audio.volume);
-    const setVol = (v) => { v = Math.min(1, Math.max(0, v)); if (gain) gain.gain.value = v; else audio.volume = v; };
+    const setVol = (v) => {
+      v = Math.min(1, Math.max(0, v));
+      if (gain) gain.gain.value = v;
+      else audio.volume = v;
+    };
     // Fades move evenly in loudness, not in raw volume (a straight volume
     // ramp sounds like it jumps at one end), with a soft start and end. It
     // runs on a timer and the clock, not on animation frames, which browsers
     // pause in a hidden tab or window: every fade finishes on time anywhere.
     const fade = (to, ms, done) => {
       clearInterval(fadeTimer);
-      const a = Math.sqrt(getVol()), b = Math.sqrt(to), t0 = performance.now();
+      const a = Math.sqrt(getVol()),
+        b = Math.sqrt(to),
+        t0 = performance.now();
       const step = () => {
         const k = Math.min(1, (performance.now() - t0) / ms);
         const e = k * k * (3 - 2 * k);
@@ -874,7 +1141,12 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       if (window.__ambient) {
         audio = window.__ambient;
         window.__ambTaken = true;
-        addEventListener("pagehide", () => { if (on) { store.set(KEY + "-at", String(audio.currentTime)); store.set(KEY + "-left", String(Date.now())); } });
+        addEventListener("pagehide", () => {
+          if (on) {
+            store.set(KEY + "-at", String(audio.currentTime));
+            store.set(KEY + "-left", String(Date.now()));
+          }
+        });
         return audio;
       }
       audio = new Audio(src);
@@ -888,17 +1160,29 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
           gain = actx.createGain();
           gain.gain.value = 0;
           actx.createMediaElementSource(audio).connect(gain).connect(actx.destination);
-        } catch (e) { gain = null; }
+        } catch (e) {
+          gain = null;
+        }
       }
       // Pick up where the music would be by now: the saved spot plus the
       // time the page change took, so it carries on rather than restarting.
       const at = parseFloat(store.get(KEY + "-at"));
       const left = parseFloat(store.get(KEY + "-left"));
-      if (at > 0) audio.addEventListener("loadedmetadata", () => {
-        const gap = left > 0 ? (Date.now() - left) / 1000 : 0;
-        audio.currentTime = (at + gap) % (audio.duration || at + gap + 1);
-      }, { once: true });
-      addEventListener("pagehide", () => { if (on) { store.set(KEY + "-at", String(audio.currentTime)); store.set(KEY + "-left", String(Date.now())); } });
+      if (at > 0)
+        audio.addEventListener(
+          "loadedmetadata",
+          () => {
+            const gap = left > 0 ? (Date.now() - left) / 1000 : 0;
+            audio.currentTime = (at + gap) % (audio.duration || at + gap + 1);
+          },
+          { once: true },
+        );
+      addEventListener("pagehide", () => {
+        if (on) {
+          store.set(KEY + "-at", String(audio.currentTime));
+          store.set(KEY + "-left", String(Date.now()));
+        }
+      });
       return audio;
     };
     // A first play fades in slowly; carrying on from the last page fades in
@@ -909,26 +1193,53 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       want = true;
       ensure();
       if (actx && actx.state === "suspended") actx.resume().catch(() => {});
-      return audio.play().then(() => {
-        if (!want) { audio.pause(); return false; }
-        setUi(true); soundBtn.classList.remove("is-held"); store.set(KEY, "on");
-        fade(VOL, resuming ? 200 : 1800);
-        return true;
-      }, () => false);
+      return audio.play().then(
+        () => {
+          if (!want) {
+            audio.pause();
+            return false;
+          }
+          setUi(true);
+          soundBtn.classList.remove("is-held");
+          store.set(KEY, "on");
+          fade(VOL, resuming ? 200 : 1800);
+          return true;
+        },
+        () => false,
+      );
     };
-    const stop = () => { want = false; setUi(false); store.set(KEY, "off"); store.set(KEY + "-at", "0"); if (audio) fade(0, 1000, () => { if (!want) audio.pause(); }); };
+    const stop = () => {
+      want = false;
+      setUi(false);
+      store.set(KEY, "off");
+      store.set(KEY + "-at", "0");
+      if (audio)
+        fade(0, 1000, () => {
+          if (!want) audio.pause();
+        });
+    };
     // The button answers the moment it's clicked; the music follows as soon
     // as the track can play. "On" is remembered at once, so leaving the page
     // while it's still starting doesn't lose it.
     soundBtn.addEventListener("click", () => {
-      if (on) { stop(); return; }
+      if (on) {
+        stop();
+        return;
+      }
       store.set(KEY, "on");
       setUi(true);
-      play(false).then((ok) => { if (!ok && want) { want = false; setUi(false); } });
+      play(false).then((ok) => {
+        if (!ok && want) {
+          want = false;
+          setUi(false);
+        }
+      });
     });
     // Start loading the track when the pointer comes near the button (or it
     // gets keyboard focus), so it's usually ready by the time it's clicked.
-    const warm = () => { if (!audio) ensure(); };
+    const warm = () => {
+      if (!audio) ensure();
+    };
     soundBtn.addEventListener("pointerenter", warm, { once: true });
     soundBtn.addEventListener("focus", warm, { once: true });
     // A browser may refuse to start sound on a freshly loaded page until the
@@ -943,7 +1254,9 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       const resume = (e) => {
         if (store.get(KEY) !== "on" || on) return;
         if (e.target.closest && e.target.closest(".sound-toggle")) return;
-        play(true).then((ok) => { if (ok) off(); });
+        play(true).then((ok) => {
+          if (ok) off();
+        });
       };
       const types = ["pointerdown", "click", "keydown", "touchend"];
       const off = () => types.forEach((t) => removeEventListener(t, resume, true));
@@ -957,16 +1270,28 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       // (it sometimes allows it a moment later), then wait for a click.
       play(true).then((ok) => {
         if (ok) return;
-        setTimeout(() => { if (!on) play(true).then((ok2) => { if (!ok2) hold(); }); }, 250);
+        setTimeout(() => {
+          if (!on)
+            play(true).then((ok2) => {
+              if (!ok2) hold();
+            });
+        }, 250);
       });
     } else {
       // Show the button only if there's a track to play.
-      fetch(src, { method: "HEAD" }).then((r) => { if (r.ok) soundBtn.hidden = false; }).catch(() => {});
+      fetch(src, { method: "HEAD" })
+        .then((r) => {
+          if (r.ok) soundBtn.hidden = false;
+        })
+        .catch(() => {});
     }
     // Coming back with the Back button (page restored from memory).
     addEventListener("pageshow", (e) => {
       if (!e.persisted || store.get(KEY) !== "on") return;
-      if (!audio || audio.paused) play(true).then((ok) => { if (!ok) hold(); });
+      if (!audio || audio.paused)
+        play(true).then((ok) => {
+          if (!ok) hold();
+        });
       else if (on) fade(VOL, 200); // back from memory
     });
 
@@ -982,7 +1307,9 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       setUi(false);
       soundBtn.setAttribute("aria-label", "Ambient music paused while media plays");
       soundBtn.title = "Ambient music paused while media plays";
-      fade(0, 700, () => { if (!on) audio.pause(); });
+      fade(0, 700, () => {
+        if (!on) audio.pause();
+      });
     };
     // Wait a moment before coming back, so a quick pause-and-play (or a
     // player hiccup) doesn't make the music flicker in and out.
@@ -995,17 +1322,33 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
         if (store.get(KEY) === "on" && !on) play(false);
       }, 700);
     };
-    soundBtn.addEventListener("click", () => { stepped = false; }, true);
+    soundBtn.addEventListener(
+      "click",
+      () => {
+        stepped = false;
+      },
+      true,
+    );
     // The display settings panel's volume slider sets the level here.
     window.__ambientVolume = (v) => {
       VOL = Math.min(1, Math.max(0, v));
-      try { localStorage.setItem("ambient-vol", String(VOL)); } catch (e) { /* private mode */ }
-      if (on && audio) { clearInterval(fadeTimer); setVol(VOL); }
+      try {
+        localStorage.setItem("ambient-vol", String(VOL));
+      } catch (e) {
+        /* private mode */
+      }
+      if (on && audio) {
+        clearInterval(fadeTimer);
+        setVol(VOL);
+      }
       return VOL;
     };
     window.__ambientVolumeNow = () => VOL;
     const mark = (id, playing) => {
-      if (playing) { loud.add(id); quiet(); } else if (loud.delete(id)) back();
+      if (playing) {
+        loud.add(id);
+        quiet();
+      } else if (loud.delete(id)) back();
     };
     // Other parts of the site report their players with this event.
     document.addEventListener("ambient:media", (e) => mark(e.detail.id, e.detail.playing));
@@ -1016,10 +1359,17 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       if (!(m instanceof HTMLMediaElement)) return;
       mark(m, !m.paused && !m.ended && !m.muted && m.volume > 0);
     };
-    ["play", "playing", "pause", "ended", "volumechange", "emptied"].forEach((t) => document.addEventListener(t, check, true));
+    ["play", "playing", "pause", "ended", "volumechange", "emptied"].forEach((t) =>
+      document.addEventListener(t, check, true),
+    );
     // Embedded players (Vimeo films, SoundCloud) say what they're doing by
     // message. Ask each one for its play and pause events once it's ready.
-    const embed = (src) => (src || "").startsWith("https://player.vimeo.com/") ? "vimeo" : (src || "").startsWith("https://w.soundcloud.com/") ? "sc" : "";
+    const embed = (src) =>
+      (src || "").startsWith("https://player.vimeo.com/")
+        ? "vimeo"
+        : (src || "").startsWith("https://w.soundcloud.com/")
+          ? "sc"
+          : "";
     const frameOf = (win) => [...document.querySelectorAll("iframe")].find((f) => f.contentWindow === win);
     const listen = (f) => {
       const kind = embed(f.src);
@@ -1037,7 +1387,13 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       const f = frameOf(e.source);
       if (!f) return;
       let d = e.data;
-      if (typeof d === "string") { try { d = JSON.parse(d); } catch (err) { return; } }
+      if (typeof d === "string") {
+        try {
+          d = JSON.parse(d);
+        } catch (err) {
+          return;
+        }
+      }
       if (!d || typeof d !== "object") return;
       const ev = d.event || d.method;
       if (ev === "ready") listen(f);
@@ -1046,8 +1402,14 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       else if (ev === "volumechange" && d.data && typeof d.data.volume === "number") mark(f, d.data.volume > 0);
     });
     // A film that's removed (or a chat answer that's cleared) stops counting.
-    new MutationObserver(() => loud.forEach((x) => { if (x.isConnected === false) { loud.delete(x); back(); } }))
-      .observe(document.body, { childList: true, subtree: true });
+    new MutationObserver(() =>
+      loud.forEach((x) => {
+        if (x.isConnected === false) {
+          loud.delete(x);
+          back();
+        }
+      }),
+    ).observe(document.body, { childList: true, subtree: true });
   }
 
   // 11d) Home project cards: with a mouse, a tooltip follows the pointer
@@ -1057,44 +1419,70 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
   //      they flip with the theme. Pops in with a short scale and fade.
   const tipStack = document.getElementById("projStack");
   if (tipStack && canHover) {
-    const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>';
-    const lock = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+    const arrow =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>';
+    const lock =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
     const tip = document.createElement("div");
     tip.className = "proj-tip";
     tip.setAttribute("aria-hidden", "true");
     tip.innerHTML = '<span class="proj-tip-in"></span>';
     document.body.appendChild(tip);
     const inner = tip.firstChild;
-    let raf = 0, px = 0, py = 0, current = null;
-    const move = () => { raf = 0; tip.style.transform = `translate(${px + 14}px, ${py + 18}px)`; };
+    let raf = 0,
+      px = 0,
+      py = 0,
+      current = null;
+    const move = () => {
+      raf = 0;
+      tip.style.transform = `translate(${px + 14}px, ${py + 18}px)`;
+    };
     const show = (card) => {
       if (current === card) return;
-      if (!current) { cancelAnimationFrame(raf); move(); }
+      if (!current) {
+        cancelAnimationFrame(raf);
+        move();
+      }
       current = card;
       const cs = getComputedStyle(card);
       // A sticker in the card's own colours: its deeper tint, its ink.
-      tip.style.setProperty("--tip-bg", `color-mix(in srgb, ${cs.getPropertyValue("--ink-tag").trim()} 18%, ${cs.getPropertyValue("--card").trim()})`);
+      tip.style.setProperty(
+        "--tip-bg",
+        `color-mix(in srgb, ${cs.getPropertyValue("--ink-tag").trim()} 18%, ${cs.getPropertyValue("--card").trim()})`,
+      );
       tip.style.setProperty("--tip-ink", cs.getPropertyValue("--ink-tag").trim());
       inner.innerHTML = card.hasAttribute("data-locked") ? `${lock}Unlock case study` : `Read case study${arrow}`;
       tip.classList.add("is-on");
     };
-    const hide = () => { current = null; tip.classList.remove("is-on"); };
+    const hide = () => {
+      current = null;
+      tip.classList.remove("is-on");
+    };
     tipStack.addEventListener("pointermove", (e) => {
       if (e.pointerType !== "mouse") return;
       const card = e.target.closest(".project");
-      if (!card) { hide(); return; }
-      px = e.clientX; py = e.clientY;
+      if (!card) {
+        hide();
+        return;
+      }
+      px = e.clientX;
+      py = e.clientY;
       if (!raf) raf = requestAnimationFrame(move);
       show(card);
     });
     tipStack.addEventListener("pointerleave", hide);
-    window.addEventListener("scroll", () => {
-      // The pile moves under a still pointer: re-check which card is there.
-      if (!current) return;
-      const el = document.elementFromPoint(px, py);
-      const card = el && el.closest("#projStack .project");
-      if (card) show(card); else hide();
-    }, { passive: true });
+    window.addEventListener(
+      "scroll",
+      () => {
+        // The pile moves under a still pointer: re-check which card is there.
+        if (!current) return;
+        const el = document.elementFromPoint(px, py);
+        const card = el && el.closest("#projStack .project");
+        if (card) show(card);
+        else hide();
+      },
+      { passive: true },
+    );
   }
 
   // 11b) What I bring: a list of skills and one detail card. The list is a
@@ -1122,18 +1510,28 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       const to = Number(el.dataset.to);
       const suffix = el.dataset.suffix || "";
       const sign = el.dataset.to.startsWith("+") ? "+" : "";
-      const show = (v) => { el.textContent = `${v > 0 ? sign : ""}${v === 0 ? 0 : v}${suffix}`; };
-      if (reduceV.matches) { show(to); return; }
+      const show = (v) => {
+        el.textContent = `${v > 0 ? sign : ""}${v === 0 ? 0 : v}${suffix}`;
+      };
+      if (reduceV.matches) {
+        show(to);
+        return;
+      }
       const t0 = performance.now();
       const step = (now) => {
-        if (run !== countRun) { show(to); return; }
+        if (run !== countRun) {
+          show(to);
+          return;
+        }
         const p = Math.min(1, (now - t0) / 900);
         show(Math.round(to * (1 - Math.pow(1 - p, 3))));
         if (p < 1) requestAnimationFrame(step);
       };
       requestAnimationFrame(step);
       // If frames stall (background tab), never leave the number mid-count.
-      setTimeout(() => { if (run === countRun) show(to); }, 1000);
+      setTimeout(() => {
+        if (run === countRun) show(to);
+      }, 1000);
     };
 
     // Phones: the cards are a row you can swipe, and the chip row follows
@@ -1148,13 +1546,19 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     const behave = () => (reduceV.matches ? "auto" : "smooth");
     const padOf = (el) => parseFloat(getComputedStyle(el).paddingLeft) || 0;
     const sizeTail = () => {
-      if (!phoneV.matches) { list.style.removeProperty("--vx-tail"); return; }
+      if (!phoneV.matches) {
+        list.style.removeProperty("--vx-tail");
+        return;
+      }
       const last = items[items.length - 1];
       list.style.setProperty("--vx-tail", Math.max(0, list.clientWidth - last.offsetWidth - 2 * padOf(list)) + "px");
     };
     // Where each card and each chip sits when it is "in view" (scroll
     // positions; the last ones as far as each row can go).
-    const stops = (row, els) => { const max = row.scrollWidth - row.clientWidth; return els.map((el) => Math.min(max, Math.max(0, el.offsetLeft - els[0].offsetLeft))); };
+    const stops = (row, els) => {
+      const max = row.scrollWidth - row.clientWidth;
+      return els.map((el) => Math.min(max, Math.max(0, el.offsetLeft - els[0].offsetLeft)));
+    };
     const cardInView = (i) => {
       const at = stops(card, panels)[i];
       if (Math.abs(card.scrollLeft - at) > 1) card.scrollTo({ left: at, behavior: behave() });
@@ -1168,7 +1572,8 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
         it.classList.toggle("is-active", on);
         tabs[k].setAttribute("aria-pressed", String(on));
         panels[k].classList.toggle("is-on", on);
-        if (on) panels[k].removeAttribute("aria-hidden"); else panels[k].setAttribute("aria-hidden", "true");
+        if (on) panels[k].removeAttribute("aria-hidden");
+        else panels[k].setAttribute("aria-hidden", "true");
       });
       const num = panels[i].querySelector(".value-num[data-to]");
       if (num) countUp(num);
@@ -1201,7 +1606,10 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
         else if (e.key === "ArrowUp" || e.key === "ArrowLeft") next = k === 0 ? last : k - 1;
         else if (e.key === "Home") next = 0;
         else if (e.key === "End") next = last;
-        if (next !== null) { e.preventDefault(); tabs[next].focus(); }
+        if (next !== null) {
+          e.preventDefault();
+          tabs[next].focus();
+        }
       });
     });
     items.forEach((it, k) => {
@@ -1218,19 +1626,33 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     let lastPointerDown = -Infinity;
     const isKeyboardFocus = (el) => {
       if (performance.now() - lastPointerDown < 500) return false;
-      try { return el.matches(":focus-visible"); } catch (err) { return false; }
+      try {
+        return el.matches(":focus-visible");
+      } catch (err) {
+        return false;
+      }
     };
     // A pointer press inside the section also ends any keyboard pause. Capture phase: runs before focus moves.
-    vx.addEventListener("pointerdown", () => {
-      lastPointerDown = performance.now();
-      if (focused) { focused = false; syncPause(); }
-    }, true);
+    vx.addEventListener(
+      "pointerdown",
+      () => {
+        lastPointerDown = performance.now();
+        if (focused) {
+          focused = false;
+          syncPause();
+        }
+      },
+      true,
+    );
     vx.addEventListener("focusin", (e) => {
       focused = isKeyboardFocus(e.target);
       syncPause();
     });
     vx.addEventListener("focusout", (e) => {
-      if (!vx.contains(e.relatedTarget)) { focused = false; syncPause(); }
+      if (!vx.contains(e.relatedTarget)) {
+        focused = false;
+        syncPause();
+      }
     });
 
     // Phones: as the cards move, the chips move with them (the same share of
@@ -1240,7 +1662,9 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     const follow = () => {
       followRaf = 0;
       if (!phoneV.matches) return;
-      const c = stops(card, panels), x = stops(list, items), s = card.scrollLeft;
+      const c = stops(card, panels),
+        x = stops(list, items),
+        s = card.scrollLeft;
       let i = 0;
       while (i < c.length - 2 && s > c[i + 1]) i++;
       const span = c[i + 1] - c[i];
@@ -1249,7 +1673,13 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       const k = t < 0.5 ? i : i + 1;
       if (k !== current) choose(k, true);
     };
-    card.addEventListener("scroll", () => { if (!followRaf) followRaf = requestAnimationFrame(follow); }, { passive: true });
+    card.addEventListener(
+      "scroll",
+      () => {
+        if (!followRaf) followRaf = requestAnimationFrame(follow);
+      },
+      { passive: true },
+    );
     sizeTail();
     addEventListener("resize", sizeTail);
     phoneV.addEventListener("change", sizeTail);
@@ -1257,16 +1687,19 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
 
     if (!reduceV.matches && "IntersectionObserver" in window) {
       syncPause();
-      new IntersectionObserver((entries) => {
-        inView = entries.some((e) => e.isIntersecting);
-        if (inView && !started) {
-          started = true;
-          vx.classList.add("is-playing");
-          const num = panels[current].querySelector(".value-num[data-to]");
-          if (num) countUp(num);
-        }
-        syncPause();
-      }, { threshold: 0.35 }).observe(vx);
+      new IntersectionObserver(
+        (entries) => {
+          inView = entries.some((e) => e.isIntersecting);
+          if (inView && !started) {
+            started = true;
+            vx.classList.add("is-playing");
+            const num = panels[current].querySelector(".value-num[data-to]");
+            if (num) countUp(num);
+          }
+          syncPause();
+        },
+        { threshold: 0.35 },
+      ).observe(vx);
     }
   }
   // 11c) Locked case studies (Home cards, Works cards and "Next project").
@@ -1292,7 +1725,11 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     let pendingHref = "";
 
     const isUnlocked = () => {
-      try { return sessionStorage.getItem(unlockedKey) === "1"; } catch (e) { return false; }
+      try {
+        return sessionStorage.getItem(unlockedKey) === "1";
+      } catch (e) {
+        return false;
+      }
     };
     const setError = (msg) => {
       lockError.textContent = msg;
@@ -1313,13 +1750,15 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       lockInput.focus();
     };
     // Locked links: home cards, Works cards, and the case study's "Next project".
-    document.querySelectorAll(".project[data-locked] .project-link, .wk-item[data-locked] .wk-card, .cs-next[data-locked]").forEach((link) => {
-      link.addEventListener("click", (e) => {
-        if (isUnlocked()) return;
-        e.preventDefault();
-        askForPassword(link.getAttribute("href"));
+    document
+      .querySelectorAll(".project[data-locked] .project-link, .wk-item[data-locked] .wk-card, .cs-next[data-locked]")
+      .forEach((link) => {
+        link.addEventListener("click", (e) => {
+          if (isUnlocked()) return;
+          e.preventDefault();
+          askForPassword(link.getAttribute("href"));
+        });
       });
-    });
     // The lock card on a locked case study: unlock, then reload this page.
     document.querySelectorAll("[data-lock-open]").forEach((btn) => {
       btn.addEventListener("click", () => askForPassword(""));
@@ -1327,19 +1766,26 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
 
     document.getElementById("lockCancel").addEventListener("click", () => lockDialog.close());
     // Click on the dimmed backdrop (outside the form) closes it too.
-    lockDialog.addEventListener("click", (e) => { if (e.target === lockDialog) lockDialog.close(); });
+    lockDialog.addEventListener("click", (e) => {
+      if (e.target === lockDialog) lockDialog.close();
+    });
 
     lockForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const value = lockInput.value;
-      if (!value) { setError("Enter the password to continue."); shake(); lockInput.focus(); return; }
+      if (!value) {
+        setError("Enter the password to continue.");
+        shake();
+        lockInput.focus();
+        return;
+      }
       if (submitBtn) submitBtn.disabled = true;
       try {
         const res = await fetch("/api/unlock", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           credentials: "same-origin",
-          body: JSON.stringify({ password: value })
+          body: JSON.stringify({ password: value }),
         });
         if (res.status === 401) {
           // Clear first, so a repeat of the same message is read out again.
@@ -1349,7 +1795,11 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
           return;
         }
         if (!res.ok) throw new Error("status " + res.status);
-        try { sessionStorage.setItem(unlockedKey, "1"); } catch (err) { /* private mode */ }
+        try {
+          sessionStorage.setItem(unlockedKey, "1");
+        } catch (err) {
+          /* private mode */
+        }
         lockDialog.close();
         // Go to the locked case study, or reload this one so the Worker sends
         // the full page.
@@ -1362,7 +1812,9 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
         if (submitBtn) submitBtn.disabled = false;
       }
     });
-    lockInput.addEventListener("input", () => { if (lockError.textContent) setError(""); });
+    lockInput.addEventListener("input", () => {
+      if (lockError.textContent) setError("");
+    });
   }
 
   // 11b) The password field on a locked case study's page (.gate-card): the
@@ -1372,19 +1824,32 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     const input = form.querySelector(".gate-input");
     const error = form.querySelector(".gate-error");
     const go = form.querySelector(".gate-go");
-    const setError = (msg) => { error.textContent = msg; input.setAttribute("aria-invalid", msg ? "true" : "false"); };
-    const shake = () => { input.classList.remove("is-wrong"); void input.offsetWidth; input.classList.add("is-wrong"); input.select(); };
+    const setError = (msg) => {
+      error.textContent = msg;
+      input.setAttribute("aria-invalid", msg ? "true" : "false");
+    };
+    const shake = () => {
+      input.classList.remove("is-wrong");
+      void input.offsetWidth;
+      input.classList.add("is-wrong");
+      input.select();
+    };
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const value = input.value;
-      if (!value) { setError("Enter the password to continue."); shake(); input.focus(); return; }
+      if (!value) {
+        setError("Enter the password to continue.");
+        shake();
+        input.focus();
+        return;
+      }
       go.disabled = true;
       try {
         const res = await fetch("/api/unlock", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           credentials: "same-origin",
-          body: JSON.stringify({ password: value })
+          body: JSON.stringify({ password: value }),
         });
         if (res.status === 401) {
           setError("");
@@ -1393,7 +1858,11 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
           return;
         }
         if (!res.ok) throw new Error("status " + res.status);
-        try { sessionStorage.setItem("caseStudiesUnlocked", "1"); } catch (err) { /* private mode */ }
+        try {
+          sessionStorage.setItem("caseStudiesUnlocked", "1");
+        } catch (err) {
+          /* private mode */
+        }
         window.location.reload();
       } catch (err) {
         setError("Couldn't check the password just now. Try again in a moment.");
@@ -1402,7 +1871,9 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
         go.disabled = false;
       }
     });
-    input.addEventListener("input", () => { if (error.textContent) setError(""); });
+    input.addEventListener("input", () => {
+      if (error.textContent) setError("");
+    });
   });
 
   // 12) Copy email: copies the address, swaps the icon to a check and shows a
@@ -1413,7 +1884,10 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     let timer;
     const done = (ok) => {
       copyBtn.classList.toggle("is-copied", ok);
-      if (copyNote) { copyNote.textContent = ok ? "Copied" : "Press Ctrl+C to copy"; copyNote.classList.add("is-on"); }
+      if (copyNote) {
+        copyNote.textContent = ok ? "Copied" : "Press Ctrl+C to copy";
+        copyNote.classList.add("is-on");
+      }
       clearTimeout(timer);
       timer = setTimeout(() => {
         copyBtn.classList.remove("is-copied");
@@ -1433,7 +1907,11 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
         document.body.appendChild(ta);
         ta.select();
         let ok = false;
-        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        try {
+          ok = document.execCommand("copy");
+        } catch (e) {
+          ok = false;
+        }
         ta.remove();
         done(ok);
       }
@@ -1444,19 +1922,26 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
   const abStats = document.querySelector(".ab-stats");
   if (abStats && !reduce.matches && "IntersectionObserver" in window) {
     const nums = abStats.querySelectorAll(".ab-num");
-    nums.forEach((el) => { el.textContent = `0${el.dataset.suf || ""}`; });
-    const io2 = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      io2.disconnect();
-      const t0 = performance.now();
-      const tick = (t) => {
-        const k = Math.min(1, (t - t0) / 1100);
-        const e = 1 - Math.pow(1 - k, 3);
-        nums.forEach((el) => { el.textContent = `${Math.round(parseFloat(el.dataset.to) * e)}${el.dataset.suf || ""}`; });
-        if (k < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    }, { threshold: 0.4 });
+    nums.forEach((el) => {
+      el.textContent = `0${el.dataset.suf || ""}`;
+    });
+    const io2 = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        io2.disconnect();
+        const t0 = performance.now();
+        const tick = (t) => {
+          const k = Math.min(1, (t - t0) / 1100);
+          const e = 1 - Math.pow(1 - k, 3);
+          nums.forEach((el) => {
+            el.textContent = `${Math.round(parseFloat(el.dataset.to) * e)}${el.dataset.suf || ""}`;
+          });
+          if (k < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      },
+      { threshold: 0.4 },
+    );
     io2.observe(abStats);
   }
 
@@ -1481,24 +1966,64 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     // engineer, "will his handoff hurt?"; founder, "can he take this from
     // zero on his own?". Every claim is stated elsewhere on the site.
     const READERS = [
-      ["anyone", "For anyone", "I make complicated products feel obvious, and I stay with them until they ship.", ["wave", "wealthbasket"]],
-      ["recruiters", "Recruiters", "UX designer, five years in. Open to senior roles, remote or in New Delhi, and ready to start in about 30 days.", ["wave", "wealthbasket"]],
-      ["leads", "Design leads", "Evidence before anyone opens Figma, rough work shared early, and a bar on detail that holds all the way to launch.", ["atlasdesignsystem", "wave"]],
-      ["pms", "Product managers", "A one-page brief we both sign, clickable prototypes in the first couple of weeks, and a clear way to know it worked.", ["supplychainmap", "wealthbasket"]],
-      ["engineers", "Engineers", "Every state drawn, edge cases caught in a code prototype first, and someone who can read your pull request and suggest the CSS fix.", ["atlasdesignsystem", "supplychainmap"]],
-      ["founders", "Founders", "Bring the idea and the deadline. I'll talk to your users, design what matters first and put something real in front of people fast.", ["barefootnomads", "zacksinsight"]]
+      [
+        "anyone",
+        "For anyone",
+        "I make complicated products feel obvious, and I stay with them until they ship.",
+        ["wave", "wealthbasket"],
+      ],
+      [
+        "recruiters",
+        "Recruiters",
+        "UX designer, five years in. Open to senior roles, remote or in New Delhi, and ready to start in about 30 days.",
+        ["wave", "wealthbasket"],
+      ],
+      [
+        "leads",
+        "Design leads",
+        "Evidence before anyone opens Figma, rough work shared early, and a bar on detail that holds all the way to launch.",
+        ["atlasdesignsystem", "wave"],
+      ],
+      [
+        "pms",
+        "Product managers",
+        "A one-page brief we both sign, clickable prototypes in the first couple of weeks, and a clear way to know it worked.",
+        ["supplychainmap", "wealthbasket"],
+      ],
+      [
+        "engineers",
+        "Engineers",
+        "Every state drawn, edge cases caught in a code prototype first, and someone who can read your pull request and suggest the CSS fix.",
+        ["atlasdesignsystem", "supplychainmap"],
+      ],
+      [
+        "founders",
+        "Founders",
+        "Bring the idea and the deadline. I'll talk to your users, design what matters first and put something real in front of people fast.",
+        ["barefootnomads", "zacksinsight"],
+      ],
     ];
     const projects = window.CASE_STUDIES || [];
-    const lockIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+    const lockIc =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
     const chip = (slug, i) => {
       const p = projects.find((x) => x.slug === slug);
       if (!p) return "";
       const label = p.locked ? `${p.name} (password protected)` : p.name;
       return `<a class="rd-chip" href="/works/${p.slug}" style="--c-bg: var(--${p.tint}-bg); --c-ink: var(--${p.tint}-ink); --i: ${i}" aria-label="${label}">${p.locked ? lockIc : ""}${p.name}</a>`;
     };
-    const words = (text) => text.split(" ").map((w, i) => `<span class="rd-w" style="--i: ${i}">${w}</span>`).join(" ");
-    rdRoles.innerHTML = READERS.map(([key, label]) => `<button class="rd-role" type="button" data-role="${key}" data-label="${label}" aria-pressed="false">${label}</button>`).join("");
-    rdLines.innerHTML = READERS.map(([key, , text]) => `<p class="rd-line" data-role="${key}">${words(text)}</p>`).join("");
+    const words = (text) =>
+      text
+        .split(" ")
+        .map((w, i) => `<span class="rd-w" style="--i: ${i}">${w}</span>`)
+        .join(" ");
+    rdRoles.innerHTML = READERS.map(
+      ([key, label]) =>
+        `<button class="rd-role" type="button" data-role="${key}" data-label="${label}" aria-pressed="false">${label}</button>`,
+    ).join("");
+    rdLines.innerHTML = READERS.map(([key, , text]) => `<p class="rd-line" data-role="${key}">${words(text)}</p>`).join(
+      "",
+    );
     // The sentences share one spot, as tall as the longest of them, so the
     // page below never moves when the reader changes; each sits centred in it.
     const rdTrig = document.getElementById("rdTrig");
@@ -1512,11 +2037,13 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       const lines = () => Math.round(l.offsetHeight / lh);
       l.style.maxWidth = `${full}px`;
       if (lines() > 3) return;
-      let lo = 120, hi = full;
+      let lo = 120,
+        hi = full;
       while (hi - lo > 2) {
         const mid = (lo + hi) / 2;
         l.style.maxWidth = `${mid}px`;
-        if (lines() <= 3) hi = mid; else lo = mid;
+        if (lines() <= 3) hi = mid;
+        else lo = mid;
       }
       l.style.maxWidth = `${Math.ceil(hi) + 1}px`;
     }
@@ -1538,37 +2065,63 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       const reader = rdLines.closest(".wk-reader");
       if (longest > 0) {
         if (matchMedia("(max-width: 640px)").matches && on) {
-          rdLines.style.minHeight = ""; rdLines.style.height = `${on.offsetHeight}px`;
+          rdLines.style.minHeight = "";
+          rdLines.style.height = `${on.offsetHeight}px`;
           reader?.style.setProperty("--rd-spare", `${longest - on.offsetHeight}px`);
         } else {
-          rdLines.style.height = ""; rdLines.style.minHeight = `${longest}px`;
+          rdLines.style.height = "";
+          rdLines.style.minHeight = `${longest}px`;
           reader?.style.removeProperty("--rd-spare");
         }
       }
     }
     window.addEventListener("resize", () => fitLines());
     let lastW = 0;
-    if ("ResizeObserver" in window) new ResizeObserver(() => { const w = rdLines.clientWidth; if (w !== lastW) { lastW = w; fitLines(); } }).observe(rdLines);
+    if ("ResizeObserver" in window)
+      new ResizeObserver(() => {
+        const w = rdLines.clientWidth;
+        if (w !== lastW) {
+          lastW = w;
+          fitLines();
+        }
+      }).observe(rdLines);
     window.addEventListener("pageshow", () => requestAnimationFrame(() => requestAnimationFrame(fitLines)));
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) requestAnimationFrame(fitLines); });
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) requestAnimationFrame(fitLines);
+    });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitLines());
     // And again when the display settings change how text is set (easier
     // reading, text size, plain): the lines grow, so the box must too.
-    new MutationObserver(() => requestAnimationFrame(fitLines)).observe(document.documentElement, { attributes: true, attributeFilter: ["data-read", "data-text", "data-text-small", "data-plain", "data-focus", "style"] });
+    new MutationObserver(() => requestAnimationFrame(fitLines)).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-read", "data-text", "data-text-small", "data-plain", "data-focus", "style"],
+    });
     const show = (key, animate) => {
       const r = READERS.find((x) => x[0] === key) || READERS[0];
-      rdRoles.querySelectorAll(".rd-role").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.role === r[0])));
+      rdRoles
+        .querySelectorAll(".rd-role")
+        .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.role === r[0])));
       rdLines.querySelectorAll(".rd-line").forEach((l) => {
         const on = l.dataset.role === r[0];
         l.classList.toggle("is-on", on);
         l.setAttribute("aria-hidden", String(!on));
         l.classList.remove("is-in");
-        if (on && animate) { void l.offsetWidth; l.classList.add("is-in"); }
+        if (on && animate) {
+          void l.offsetWidth;
+          l.classList.add("is-in");
+        }
       });
       rdStart.innerHTML = '<span class="rd-start-label">Start with</span> ' + r[3].map(chip).join(" ");
       rdStart.classList.remove("is-in");
-      if (animate) { void rdStart.offsetWidth; rdStart.classList.add("is-in"); }
-      try { sessionStorage.setItem("reader", r[0]); } catch (e) { /* private mode */ }
+      if (animate) {
+        void rdStart.offsetWidth;
+        rdStart.classList.add("is-in");
+      }
+      try {
+        sessionStorage.setItem("reader", r[0]);
+      } catch (e) {
+        /* private mode */
+      }
       placeRole(animate);
       fitLines();
       if (rdTrigTxt) rdTrigTxt.textContent = r[1].replace(/^For /, "").toLowerCase();
@@ -1596,9 +2149,14 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       // Phones: an underline on the swipeable row. Wider screens: a pill
       // that sits behind the chosen role (CSS gives it its look).
       rdInd.style.height = phone.matches ? "" : `${b.offsetHeight}px`;
-      rdInd.style.transform = phone.matches ? `translateX(${b.offsetLeft}px)` : `translate(${b.offsetLeft}px, ${b.offsetTop}px)`;
+      rdInd.style.transform = phone.matches
+        ? `translateX(${b.offsetLeft}px)`
+        : `translate(${b.offsetLeft}px, ${b.offsetTop}px)`;
       if (!phone.matches) return;
-      rdRoles.scrollTo({ left: b.offsetLeft - (rdRoles.clientWidth - b.offsetWidth) / 2, behavior: animate && !reduce.matches ? "smooth" : "auto" });
+      rdRoles.scrollTo({
+        left: b.offsetLeft - (rdRoles.clientWidth - b.offsetWidth) / 2,
+        behavior: animate && !reduce.matches ? "smooth" : "auto",
+      });
       fadeEdges();
     }
     rdRoles.addEventListener("scroll", fadeEdges, { passive: true });
@@ -1606,31 +2164,51 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     // A cue that the row slides: once per visit, it peeks a little to the
     // left when it first comes into view.
     let hinted = false;
-    try { hinted = sessionStorage.getItem("rdHint") === "1"; } catch (e) { /* private mode */ }
+    try {
+      hinted = sessionStorage.getItem("rdHint") === "1";
+    } catch (e) {
+      /* private mode */
+    }
     if (!hinted && !reduce.matches && "IntersectionObserver" in window) {
-      const hintIo = new IntersectionObserver((entries) => {
-        if (!entries[0].isIntersecting || !phone.matches) return;
-        hintIo.disconnect();
-        if (!rdRoles.classList.contains("is-more-r")) return;
-        try { sessionStorage.setItem("rdHint", "1"); } catch (e) { /* private mode */ }
-        const from = rdRoles.scrollLeft;
-        setTimeout(() => {
-          rdRoles.scrollTo({ left: from + 56, behavior: "smooth" });
-          setTimeout(() => rdRoles.scrollTo({ left: from, behavior: "smooth" }), 650);
-        }, 900);
-      }, { threshold: 1 });
+      const hintIo = new IntersectionObserver(
+        (entries) => {
+          if (!entries[0].isIntersecting || !phone.matches) return;
+          hintIo.disconnect();
+          if (!rdRoles.classList.contains("is-more-r")) return;
+          try {
+            sessionStorage.setItem("rdHint", "1");
+          } catch (e) {
+            /* private mode */
+          }
+          const from = rdRoles.scrollLeft;
+          setTimeout(() => {
+            rdRoles.scrollTo({ left: from + 56, behavior: "smooth" });
+            setTimeout(() => rdRoles.scrollTo({ left: from, behavior: "smooth" }), 650);
+          }, 900);
+        },
+        { threshold: 1 },
+      );
       // Not while the loading screen is still up.
-      if (document.documentElement.classList.contains("is-preloading")) document.addEventListener("preloader:done", () => hintIo.observe(rdRoles), { once: true });
+      if (document.documentElement.classList.contains("is-preloading"))
+        document.addEventListener("preloader:done", () => hintIo.observe(rdRoles), { once: true });
       else hintIo.observe(rdRoles);
     }
     const replace = () => placeRole(false);
     if (phone.addEventListener) phone.addEventListener("change", replace);
     window.addEventListener("resize", replace);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { replace(); requestAnimationFrame(() => rdRoles.classList.add("is-ready")); });
+    if (document.fonts && document.fonts.ready)
+      document.fonts.ready.then(() => {
+        replace();
+        requestAnimationFrame(() => rdRoles.classList.add("is-ready"));
+      });
     else rdRoles.classList.add("is-ready");
 
     let saved = "anyone";
-    try { saved = sessionStorage.getItem("reader") || "anyone"; } catch (e) { /* private mode */ }
+    try {
+      saved = sessionStorage.getItem("reader") || "anyone";
+    } catch (e) {
+      /* private mode */
+    }
     show(saved, false);
     // The reader picker: the last word of "The work, explained for …" opens
     // the list; choosing, Escape or a click elsewhere closes it.
@@ -1650,16 +2228,26 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
         if (focus) giveBack(rdTrig);
       };
       rdTrig.addEventListener("click", () => (rdRoles.hidden ? openMenu() : closeMenu(false)));
-      rdRoles.addEventListener("click", (e) => { if (e.target.closest(".rd-role")) closeMenu(true); });
+      rdRoles.addEventListener("click", (e) => {
+        if (e.target.closest(".rd-role")) closeMenu(true);
+      });
       rdRoles.addEventListener("keydown", (e) => {
         const list = roleBtns();
         const i = list.indexOf(document.activeElement);
-        if (e.key === "Escape") { e.preventDefault(); closeMenu(true); }
-        else if (e.key === "ArrowDown") { e.preventDefault(); list[(i + 1) % list.length].focus(); }
-        else if (e.key === "ArrowUp") { e.preventDefault(); list[(i - 1 + list.length) % list.length].focus(); }
-        else if (e.key === "Tab") closeMenu(false);
+        if (e.key === "Escape") {
+          e.preventDefault();
+          closeMenu(true);
+        } else if (e.key === "ArrowDown") {
+          e.preventDefault();
+          list[(i + 1) % list.length].focus();
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          list[(i - 1 + list.length) % list.length].focus();
+        } else if (e.key === "Tab") closeMenu(false);
       });
-      document.addEventListener("pointerdown", (e) => { if (!e.target.closest(".rd-pick-at")) closeMenu(false); });
+      document.addEventListener("pointerdown", (e) => {
+        if (!e.target.closest(".rd-pick-at")) closeMenu(false);
+      });
     }
     rdRoles.addEventListener("click", (e) => {
       const b = e.target.closest(".rd-role");
@@ -1677,7 +2265,8 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     };
     let sw = null;
     const settle = () => {
-      rdLines.style.transition = "transform 0.3s cubic-bezier(0.23, 1, 0.32, 1), height 0.3s cubic-bezier(0.23, 1, 0.32, 1)";
+      rdLines.style.transition =
+        "transform 0.3s cubic-bezier(0.23, 1, 0.32, 1), height 0.3s cubic-bezier(0.23, 1, 0.32, 1)";
       rdLines.style.transform = "";
     };
     rdLines.addEventListener("pointerdown", (e) => {
@@ -1701,7 +2290,8 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       const dy = Math.abs(e.clientY - sw.y);
       sw = null;
       settle();
-      if (e.type === "pointerup" && Math.abs(dx) > dy * 1.5 && (Math.abs(dx) > 56 || (Math.abs(dx) > 20 && v > 0.3))) step(dx < 0 ? 1 : -1);
+      if (e.type === "pointerup" && Math.abs(dx) > dy * 1.5 && (Math.abs(dx) > 56 || (Math.abs(dx) > 20 && v > 0.3)))
+        step(dx < 0 ? 1 : -1);
     };
     rdLines.addEventListener("pointerup", endSwipe);
     rdLines.addEventListener("pointercancel", endSwipe);
@@ -1713,9 +2303,12 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
   //      .is-offscreen.
   const loops = document.querySelectorAll(".ab-path, .off-music, .off-books, .ab-life");
   if (loops.length && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => en.target.classList.toggle("is-offscreen", !en.isIntersecting));
-    }, { rootMargin: "100px 0px" });
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((en) => en.target.classList.toggle("is-offscreen", !en.isIntersecting));
+      },
+      { rootMargin: "100px 0px" },
+    );
     loops.forEach((el) => io.observe(el));
   }
 
@@ -1737,7 +2330,12 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       [order[i], order[k]] = [order[k], order[i]];
     }
     const frag = document.createDocumentFragment();
-    [0, 1].forEach((set) => order.forEach((i) => { if (set) all[set * half + i].classList.add("is-loop"); frag.appendChild(all[set * half + i]); }));
+    [0, 1].forEach((set) =>
+      order.forEach((i) => {
+        if (set) all[set * half + i].classList.add("is-loop");
+        frag.appendChild(all[set * half + i]);
+      }),
+    );
     shelf.appendChild(frag);
     // Books are not all one height: each gets its own size (the same in
     // both sets, so the loop stays seamless).
@@ -1765,11 +2363,25 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
 
   // Stickers (.hs) on headings: the heading gets .is-in the first time it
   //    is on screen, so its sticker pops on then (CSS).
-  const stickerHosts = Array.from(new Set(Array.from(document.querySelectorAll(".hs")).map((el) => el.closest("h1, h2")).filter(Boolean)));
+  const stickerHosts = Array.from(
+    new Set(
+      Array.from(document.querySelectorAll(".hs"))
+        .map((el) => el.closest("h1, h2"))
+        .filter(Boolean),
+    ),
+  );
   if (stickerHosts.length && "IntersectionObserver" in window) {
-    const stickIo = new IntersectionObserver((entries) => {
-      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-in"); stickIo.unobserve(en.target); } });
-    }, { threshold: 0.6 });
+    const stickIo = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            en.target.classList.add("is-in");
+            stickIo.unobserve(en.target);
+          }
+        });
+      },
+      { threshold: 0.6 },
+    );
     stickerHosts.forEach((el) => stickIo.observe(el));
   } else stickerHosts.forEach((el) => el.classList.add("is-in"));
 
@@ -1787,20 +2399,29 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       const mark = window.innerHeight * 0.45;
       abSide.classList.toggle("is-shown", !hero || hero.getBoundingClientRect().bottom < mark);
       let active = -1;
-      secs.forEach((sec, i) => { if (sec && sec.getBoundingClientRect().top < mark) active = i; });
+      secs.forEach((sec, i) => {
+        if (sec && sec.getBoundingClientRect().top < mark) active = i;
+      });
       // Short last sections never reach the mark, so the page bottom selects the last one.
       const doc = document.documentElement;
-      const atBottom = (shell && shell.scrollHeight > shell.clientHeight + 1)
-        ? shell.scrollTop + shell.clientHeight >= shell.scrollHeight - 2
-        : window.scrollY + window.innerHeight >= doc.scrollHeight - 2;
+      const atBottom =
+        shell && shell.scrollHeight > shell.clientHeight + 1
+          ? shell.scrollTop + shell.clientHeight >= shell.scrollHeight - 2
+          : window.scrollY + window.innerHeight >= doc.scrollHeight - 2;
       if (atBottom && active >= 0) active = secs.length - 1;
       links.forEach((l, i) => {
         const on = i === Math.max(0, active);
         l.classList.toggle("is-active", on);
-        if (on) l.setAttribute("aria-current", "true"); else l.removeAttribute("aria-current");
+        if (on) l.setAttribute("aria-current", "true");
+        else l.removeAttribute("aria-current");
       });
     };
-    const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(render); } };
+    const request = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(render);
+      }
+    };
     render();
     window.addEventListener("scroll", request, { passive: true });
     window.addEventListener("resize", request);
@@ -1816,14 +2437,25 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     const seen = new Set();
     const sync = (v) => {
       if (seen.has(v) && !document.hidden && !reduce.matches) {
-        if (v.preload === "none") { v.preload = "auto"; v.load(); }
+        if (v.preload === "none") {
+          v.preload = "auto";
+          v.load();
+        }
         v.muted = true;
-        const p = v.play(); if (p && p.catch) p.catch(() => {});
+        const p = v.play();
+        if (p && p.catch) p.catch(() => {});
       } else v.pause();
     };
-    const vidIo = new IntersectionObserver((entries) => {
-      entries.forEach((en) => { if (en.isIntersecting) seen.add(en.target); else seen.delete(en.target); sync(en.target); });
-    }, { rootMargin: "200px 0px" });
+    const vidIo = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) seen.add(en.target);
+          else seen.delete(en.target);
+          sync(en.target);
+        });
+      },
+      { rootMargin: "200px 0px" },
+    );
     cardVids.forEach((v) => vidIo.observe(v));
     document.addEventListener("visibilitychange", () => cardVids.forEach(sync));
     reduce.addEventListener("change", () => cardVids.forEach(sync));
@@ -1845,7 +2477,10 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       const cards = Array.from(lfTrack.children);
       const half = cards.length / 2;
       const order = Array.from({ length: half }, (_, i) => i);
-      for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+      for (let i = order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [order[i], order[j]] = [order[j], order[i]];
+      }
       const frag = document.createDocumentFragment();
       [0, 1].forEach((set) => order.forEach((i) => frag.appendChild(cards[set * half + i])));
       lfTrack.appendChild(frag);
@@ -1856,25 +2491,48 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     const lfVideos = Array.from(lfTrack.querySelectorAll("video[data-life-video]"));
     // Their stills (data-poster) load as the strip comes near, not with the
     // page: the strip is far down, and they'd hold up everything above it.
-    const stills = () => lfVideos.forEach((vid) => { if (vid.dataset.poster) { vid.poster = vid.dataset.poster; delete vid.dataset.poster; } });
+    const stills = () =>
+      lfVideos.forEach((vid) => {
+        if (vid.dataset.poster) {
+          vid.poster = vid.dataset.poster;
+          delete vid.dataset.poster;
+        }
+      });
     if (section && "IntersectionObserver" in window) {
-      const near = new IntersectionObserver((en) => { if (en[0].isIntersecting) { stills(); near.disconnect(); } }, { rootMargin: "1000px 0px" });
+      const near = new IntersectionObserver(
+        (en) => {
+          if (en[0].isIntersecting) {
+            stills();
+            near.disconnect();
+          }
+        },
+        { rootMargin: "1000px 0px" },
+      );
       near.observe(section);
     } else stills();
     if (lfVideos.length && "IntersectionObserver" in window) {
       const lfSeen = new Set();
       const lfSync = (vid) => {
-        if (lfSeen.has(vid) && !reduce.matches) { vid.muted = true; vid.play().catch(() => {}); }
-        else if (!vid.paused) vid.pause();
+        if (lfSeen.has(vid) && !reduce.matches) {
+          vid.muted = true;
+          vid.play().catch(() => {});
+        } else if (!vid.paused) vid.pause();
       };
-      const lfIo = new IntersectionObserver((entries) => {
-        entries.forEach((en) => { if (en.isIntersecting) lfSeen.add(en.target); else lfSeen.delete(en.target); lfSync(en.target); });
-      }, { rootMargin: "0px 160px" });
+      const lfIo = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) lfSeen.add(en.target);
+            else lfSeen.delete(en.target);
+            lfSync(en.target);
+          });
+        },
+        { rootMargin: "0px 160px" },
+      );
       lfVideos.forEach((vid) => lfIo.observe(vid));
       if (reduce.addEventListener) reduce.addEventListener("change", () => lfVideos.forEach(lfSync));
     }
-    const BASE = 0.045;         // px per ms, the slow run
-    let x = 0;                  // distance moved to the left, in px
+    const BASE = 0.045; // px per ms, the slow run
+    let x = 0; // distance moved to the left, in px
     let v = reduce.matches ? 0 : BASE; // current speed
     let setW = 0;
     let hover = false;
@@ -1885,12 +2543,17 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       const half = cards[cards.length / 2];
       setW = half ? half.offsetLeft - cards[0].offsetLeft : lfTrack.scrollWidth / 2;
     };
-    const wrap = () => { if (setW) x = ((x % setW) + setW) % setW; };
-    const draw = () => { lfTrack.style.transform = "translate3d(" + -x + "px, 0, 0)"; };
+    const wrap = () => {
+      if (setW) x = ((x % setW) + setW) % setW;
+    };
+    const draw = () => {
+      lfTrack.style.transform = "translate3d(" + -x + "px, 0, 0)";
+    };
     // The run only ticks while it can move: on screen, the tab in view, and
     // not Calm (reduced motion), where it stays put unless dragged (drag and
     // the arrow keys draw it themselves).
-    let raf = 0, inView = true;
+    let raf = 0,
+      inView = true;
     const live = () => inView && !document.hidden && !reduce.matches;
     const frame = (now) => {
       raf = 0;
@@ -1906,15 +2569,35 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       }
       raf = requestAnimationFrame(frame);
     };
-    const run = () => { if (!raf && live()) { last = 0; raf = requestAnimationFrame(frame); } };
+    const run = () => {
+      if (!raf && live()) {
+        last = 0;
+        raf = requestAnimationFrame(frame);
+      }
+    };
     measure();
     if ("ResizeObserver" in window) new ResizeObserver(measure).observe(lfTrack);
-    if (section && "IntersectionObserver" in window) new IntersectionObserver((en) => { inView = en[0].isIntersecting; run(); }, { rootMargin: "100px 0px" }).observe(section);
+    if (section && "IntersectionObserver" in window)
+      new IntersectionObserver(
+        (en) => {
+          inView = en[0].isIntersecting;
+          run();
+        },
+        { rootMargin: "100px 0px" },
+      ).observe(section);
     document.addEventListener("visibilitychange", run);
-    if (reduce.addEventListener) reduce.addEventListener("change", () => { if (reduce.matches) v = 0; run(); });
+    if (reduce.addEventListener)
+      reduce.addEventListener("change", () => {
+        if (reduce.matches) v = 0;
+        run();
+      });
     run();
-    lfRow.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hover = true; });
-    lfRow.addEventListener("pointerleave", () => { hover = false; });
+    lfRow.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "mouse") hover = true;
+    });
+    lfRow.addEventListener("pointerleave", () => {
+      hover = false;
+    });
 
     let justDragged = false;
     lfRow.addEventListener("pointerdown", (e) => {
@@ -1927,7 +2610,10 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       const dy = e.clientY - drag.y0;
       if (!drag.on) {
         if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
-        if (Math.abs(dy) > Math.abs(dx)) { drag = null; return; } // a vertical swipe scrolls the page
+        if (Math.abs(dy) > Math.abs(dx)) {
+          drag = null;
+          return;
+        } // a vertical swipe scrolls the page
         drag.on = true;
         drag.from = x + dx;
         lfRow.setPointerCapture(e.pointerId);
@@ -1946,7 +2632,9 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       if (!d.on) return;
       lfRow.classList.remove("is-dragging");
       justDragged = true;
-      setTimeout(() => { justDragged = false; }, 0);
+      setTimeout(() => {
+        justDragged = false;
+      }, 0);
       const a = d.hist[0];
       const b = d.hist[d.hist.length - 1];
       const fling = b[1] > a[1] ? -(b[0] - a[0]) / (b[1] - a[1]) : 0;
@@ -1955,7 +2643,16 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     };
     lfRow.addEventListener("pointerup", endDrag);
     lfRow.addEventListener("pointercancel", endDrag);
-    lfRow.addEventListener("click", (e) => { if (justDragged) { e.preventDefault(); e.stopPropagation(); } }, true);
+    lfRow.addEventListener(
+      "click",
+      (e) => {
+        if (justDragged) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      },
+      true,
+    );
     lfRow.addEventListener("keydown", (e) => {
       if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
       e.preventDefault();
@@ -1975,7 +2672,10 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
   document.querySelectorAll("button.say[data-say]").forEach((sayBtn) => {
     let say = null;
     const ready = () => {
-      if (!say) { say = new Audio(sayBtn.dataset.say); say.preload = "auto"; }
+      if (!say) {
+        say = new Audio(sayBtn.dataset.say);
+        say.preload = "auto";
+      }
       return say;
     };
     sayBtn.addEventListener("pointerenter", ready, { once: true });
@@ -1996,11 +2696,16 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     // At a glance, just under the numbers, comes in on the same beat when
     // any of it is on screen, rather than waiting to be scrolled further in.
     const glance = document.querySelector(".ab-glance");
-    const drop = () => requestAnimationFrame(() => requestAnimationFrame(() => {
-      table.classList.add("is-in");
-      if (glance && glance.getBoundingClientRect().top < window.innerHeight) glance.querySelectorAll(".ab-r, .ab-facts").forEach((el) => el.classList.add("is-in"));
-    }));
-    if (document.documentElement.classList.contains("is-preloading")) document.addEventListener("preloader:leaving", drop, { once: true });
+    const drop = () =>
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          table.classList.add("is-in");
+          if (glance && glance.getBoundingClientRect().top < window.innerHeight)
+            glance.querySelectorAll(".ab-r, .ab-facts").forEach((el) => el.classList.add("is-in"));
+        }),
+      );
+    if (document.documentElement.classList.contains("is-preloading"))
+      document.addEventListener("preloader:leaving", drop, { once: true });
     else drop();
 
     // Tablets and phones: the snapshots run as an endless strip that drifts
@@ -2015,14 +2720,20 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       // random (the spots stay clear of the words), each a little off its
       // spot and turned its own way; the strip on phones gets the new order.
       const snaps = Array.from(pile.querySelectorAll(".ab-snap"));
-      for (let i = snaps.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [snaps[i], snaps[j]] = [snaps[j], snaps[i]]; }
+      for (let i = snaps.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [snaps[i], snaps[j]] = [snaps[j], snaps[i]];
+      }
       // Real photos always make the table: a photo that lands among the
       // spares (see below) swaps with a drawn card that's on the table.
       const SHOWN = 8;
       const isPhoto = (el) => !!el.querySelector(".ab-snap-pic img");
       for (let i = SHOWN; i < snaps.length; i++) {
         if (!isPhoto(snaps[i])) continue;
-        const drawn = snaps.slice(0, SHOWN).map((el, k) => (isPhoto(el) ? -1 : k)).filter((k) => k >= 0);
+        const drawn = snaps
+          .slice(0, SHOWN)
+          .map((el, k) => (isPhoto(el) ? -1 : k))
+          .filter((k) => k >= 0);
         if (!drawn.length) break;
         const j = drawn[Math.floor(Math.random() * drawn.length)];
         [snaps[i], snaps[j]] = [snaps[j], snaps[i]];
@@ -2047,17 +2758,25 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
         // With the Ask panel open beside the page the column is narrow, so
         // the snapshots hug the words' real edges (the longest line, not the
         // box: a wrapped line leaves its box wider than the text in it).
-        const cr = !document.body.classList.contains("ask-open") ? copyEl.getBoundingClientRect() : (() => {
-          let l = Infinity, r = -Infinity;
-          const tw = document.createTreeWalker(copyEl, NodeFilter.SHOW_TEXT);
-          const rg = document.createRange();
-          for (let n = tw.nextNode(); n; n = tw.nextNode()) {
-            if (!n.textContent.trim() || n.parentElement.closest(".say-tip")) continue;
-            rg.selectNodeContents(n);
-            for (const q of rg.getClientRects()) { if (q.width > 1) { l = Math.min(l, q.left); r = Math.max(r, q.right); } }
-          }
-          return l < r ? { left: l, right: r } : copyEl.getBoundingClientRect();
-        })();
+        const cr = !document.body.classList.contains("ask-open")
+          ? copyEl.getBoundingClientRect()
+          : (() => {
+              let l = Infinity,
+                r = -Infinity;
+              const tw = document.createTreeWalker(copyEl, NodeFilter.SHOW_TEXT);
+              const rg = document.createRange();
+              for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+                if (!n.textContent.trim() || n.parentElement.closest(".say-tip")) continue;
+                rg.selectNodeContents(n);
+                for (const q of rg.getClientRects()) {
+                  if (q.width > 1) {
+                    l = Math.min(l, q.left);
+                    r = Math.max(r, q.right);
+                  }
+                }
+              }
+              return l < r ? { left: l, right: r } : copyEl.getBoundingClientRect();
+            })();
         const H = pr.height;
         const side = cr.left - pr.left;
         const gap = 28;
@@ -2075,8 +2794,14 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
         // [x, y as a share of the free height] for the 8 spots.
         const free = Math.max(0, H - h);
         const spotsXY = [
-          [innerL - step, 0.02], [innerL, 0.3], [innerL - step, 0.62], [innerL, 0.94],
-          [innerR + step, 0.04], [innerR, 0.32], [innerR + step, 0.64], [innerR, 0.94],
+          [innerL - step, 0.02],
+          [innerL, 0.3],
+          [innerL - step, 0.62],
+          [innerL, 0.94],
+          [innerR + step, 0.04],
+          [innerR, 0.32],
+          [innerR + step, 0.64],
+          [innerR, 0.94],
         ];
         Array.from(pile.querySelectorAll(".ab-snap:not(.is-copy):not(.is-spare)")).forEach((el, i) => {
           const [x, f] = spotsXY[i % spotsXY.length];
@@ -2117,23 +2842,47 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       });
       pile.append(track);
       const DRIFT = 0.03; // px per ms
-      let pos = 0, vel = -DRIFT, last = 0, raf = 0, setW = 0, drag = null, inView = true, held = false;
+      let pos = 0,
+        vel = -DRIFT,
+        last = 0,
+        raf = 0,
+        setW = 0,
+        drag = null,
+        inView = true,
+        held = false;
       // A tap on a snapshot straightens it and opens its line, and the strip
       // stops; a second tap closes it and the strip runs on.
-      const closeOpen = () => { track.querySelectorAll(".ab-snap.is-open").forEach((x) => x.classList.remove("is-open")); held = false; };
+      const closeOpen = () => {
+        track.querySelectorAll(".ab-snap.is-open").forEach((x) => x.classList.remove("is-open"));
+        held = false;
+      };
       const tapSnap = (el) => {
-        if (!el || el.classList.contains("is-open")) { closeOpen(); return; }
+        if (!el || el.classList.contains("is-open")) {
+          closeOpen();
+          return;
+        }
         closeOpen();
         el.classList.add("is-open");
         held = true;
       };
-      const measure = () => { setW = track.scrollWidth / 2; };
-      const wrap = () => { if (setW) { pos %= setW; if (pos > 0) pos -= setW; } };
+      const measure = () => {
+        setW = track.scrollWidth / 2;
+      };
+      const wrap = () => {
+        if (setW) {
+          pos %= setW;
+          if (pos > 0) pos -= setW;
+        }
+      };
       const frame = (now) => {
         const dt = Math.min(48, now - (last || now));
         last = now;
         // Calm: no movement at all, so no loop either (a drag still moves it).
-        if (reduce.matches) { vel = 0; raf = 0; return; }
+        if (reduce.matches) {
+          vel = 0;
+          raf = 0;
+          return;
+        }
         if (!drag) {
           const target = held ? 0 : -DRIFT;
           vel += (target - vel) * Math.min(1, dt / 600);
@@ -2143,9 +2892,26 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
         }
         raf = requestAnimationFrame(frame);
       };
-      const run = () => { if (!raf && narrow.matches && inView && !document.hidden && !reduce.matches) { last = 0; raf = requestAnimationFrame(frame); } };
-      const halt = () => { cancelAnimationFrame(raf); raf = 0; };
-      const reset = () => { halt(); closeOpen(); track.style.transform = ""; pos = 0; if (narrow.matches) { measure(); run(); } };
+      const run = () => {
+        if (!raf && narrow.matches && inView && !document.hidden && !reduce.matches) {
+          last = 0;
+          raf = requestAnimationFrame(frame);
+        }
+      };
+      const halt = () => {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      };
+      const reset = () => {
+        halt();
+        closeOpen();
+        track.style.transform = "";
+        pos = 0;
+        if (narrow.matches) {
+          measure();
+          run();
+        }
+      };
       track.addEventListener("pointerdown", (e) => {
         if (!narrow.matches || drag) return;
         drag = { id: e.pointerId, x: e.clientX, y: e.clientY, p: pos, t: performance.now(), lx: e.clientX, on: false };
@@ -2154,7 +2920,10 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
         if (!drag || e.pointerId !== drag.id) return;
         const dx = e.clientX - drag.x;
         if (!drag.on) {
-          if (Math.abs(e.clientY - drag.y) > Math.abs(dx)) { drag = null; return; }
+          if (Math.abs(e.clientY - drag.y) > Math.abs(dx)) {
+            drag = null;
+            return;
+          }
           if (Math.abs(dx) < 6) return;
           drag.on = true;
           closeOpen();
@@ -2162,7 +2931,8 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
         }
         const now = performance.now();
         vel = (e.clientX - drag.lx) / Math.max(1, now - drag.t);
-        drag.t = now; drag.lx = e.clientX;
+        drag.t = now;
+        drag.lx = e.clientX;
         pos = drag.p + dx;
         wrap();
         if (pos !== drag.p + dx) drag.p = pos - dx;
@@ -2172,21 +2942,39 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
         if (!drag || e.pointerId !== drag.id) return;
         const tapped = !drag.on && e.type === "pointerup";
         drag = null;
-        if (tapped) { vel = 0; tapSnap(e.target.closest(".ab-snap")); }
-        else if (!held) vel = vel || -DRIFT;
+        if (tapped) {
+          vel = 0;
+          tapSnap(e.target.closest(".ab-snap"));
+        } else if (!held) vel = vel || -DRIFT;
       };
       track.addEventListener("pointerup", end);
       track.addEventListener("pointercancel", end);
       document.addEventListener("visibilitychange", () => (document.hidden ? halt() : run()));
       if (reduce.addEventListener) reduce.addEventListener("change", run);
-      if ("IntersectionObserver" in window) new IntersectionObserver(([en]) => { inView = en.isIntersecting; inView ? run() : halt(); }).observe(pile);
-      narrow.addEventListener("change", () => { reset(); if (!narrow.matches) hug(); else pile.querySelectorAll(".ab-snap").forEach((el) => { el.style.left = ""; el.style.top = ""; }); });
-      window.addEventListener("resize", () => { if (narrow.matches) measure(); else hug(); });
+      if ("IntersectionObserver" in window)
+        new IntersectionObserver(([en]) => {
+          inView = en.isIntersecting;
+          inView ? run() : halt();
+        }).observe(pile);
+      narrow.addEventListener("change", () => {
+        reset();
+        if (!narrow.matches) hug();
+        else
+          pile.querySelectorAll(".ab-snap").forEach((el) => {
+            el.style.left = "";
+            el.style.top = "";
+          });
+      });
+      window.addEventListener("resize", () => {
+        if (narrow.matches) measure();
+        else hug();
+      });
       // The table's width also changes when the Ask panel opens or closes
       // beside the page (no window resize then): lay the snapshots out
       // again, and let them slide there (css: .ab-pile.is-refit).
       if ("ResizeObserver" in window) {
-        let pw = 0, refitT = 0;
+        let pw = 0,
+          refitT = 0;
         new ResizeObserver(([en]) => {
           const nw = Math.round(en.contentRect.width);
           if (nw === pw) return;
@@ -2199,7 +2987,11 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
           hug();
         }).observe(pile);
       }
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measure(); hug(); });
+      if (document.fonts && document.fonts.ready)
+        document.fonts.ready.then(() => {
+          measure();
+          hug();
+        });
       reset();
       hug();
     }
@@ -2217,11 +3009,25 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     dots.innerHTML = jobs.map(() => "<i></i>").join("");
     pathGrid.after(dots);
     const marks = Array.from(dots.children);
-    marks.forEach((m, i) => m.addEventListener("click", () => pathGrid.scrollTo({ left: jobs[i].offsetLeft - pathGrid.offsetLeft - parseFloat(getComputedStyle(pathGrid).paddingLeft), behavior: reduce.matches ? "auto" : "smooth" })));
+    marks.forEach((m, i) =>
+      m.addEventListener("click", () =>
+        pathGrid.scrollTo({
+          left: jobs[i].offsetLeft - pathGrid.offsetLeft - parseFloat(getComputedStyle(pathGrid).paddingLeft),
+          behavior: reduce.matches ? "auto" : "smooth",
+        }),
+      ),
+    );
     const mark = () => {
       const mid = pathGrid.scrollLeft + pathGrid.clientWidth / 2;
-      let best = 0, bestD = Infinity;
-      jobs.forEach((j, i) => { const d = Math.abs(j.offsetLeft - pathGrid.offsetLeft + j.offsetWidth / 2 - mid); if (d < bestD) { bestD = d; best = i; } });
+      let best = 0,
+        bestD = Infinity;
+      jobs.forEach((j, i) => {
+        const d = Math.abs(j.offsetLeft - pathGrid.offsetLeft + j.offsetWidth / 2 - mid);
+        if (d < bestD) {
+          bestD = d;
+          best = i;
+        }
+      });
       marks.forEach((m, i) => m.classList.toggle("is-on", i === best));
     };
     pathGrid.addEventListener("scroll", mark, { passive: true });
@@ -2236,7 +3042,10 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
         pathGrid.removeAttribute("aria-label");
       }
     };
-    window.addEventListener("resize", () => { mark(); reach(); });
+    window.addEventListener("resize", () => {
+      mark();
+      reach();
+    });
     mark();
     reach();
   }
@@ -2246,7 +3055,7 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
   //     screen and each line darkens as it passes it (a little left to right
   //     within the line), so the whole text lights up one line at a time.
   //     Runs only while the story is on screen; skipped for reduced motion.
-  const storyPs = Array.from(document.querySelectorAll(".ab-story-body p, .ab-think h3, .ab-think p")); // the intro and every belief
+  const storyPs = Array.from(document.querySelectorAll(".ab-story-body p")); // the intro
   if (storyPs.length && !reduce.matches) {
     const paras = storyPs.map((p) => {
       const words = p.textContent.trim().split(/\s+/);
@@ -2294,14 +3103,33 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
         });
       });
     };
-    const request2 = () => { if (!ticking2) { ticking2 = true; requestAnimationFrame(paint); } };
-    const relayout = () => { layout(); paras.forEach((g) => g.lines.forEach((l) => { l.last = -1; })); request2(); };
+    const request2 = () => {
+      if (!ticking2) {
+        ticking2 = true;
+        requestAnimationFrame(paint);
+      }
+    };
+    const relayout = () => {
+      layout();
+      paras.forEach((g) =>
+        g.lines.forEach((l) => {
+          l.last = -1;
+        }),
+      );
+      request2();
+    };
     window.addEventListener("scroll", request2, { passive: true });
     window.addEventListener("resize", relayout);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
     const storySec = document.querySelector(".ab-story"); // holds the intro and the beliefs
     if (storySec && "IntersectionObserver" in window) {
-      new IntersectionObserver(([entry]) => { live = entry.isIntersecting; if (live) request2(); }, { rootMargin: "20% 0px" }).observe(storySec);
+      new IntersectionObserver(
+        ([entry]) => {
+          live = entry.isIntersecting;
+          if (live) request2();
+        },
+        { rootMargin: "20% 0px" },
+      ).observe(storySec);
     }
     layout();
     paint();
@@ -2320,14 +3148,25 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     const muteBtn = box.querySelector(".tmute");
     const src = omVid.querySelector("source");
     (src || omVid).addEventListener("error", () => box.classList.add("is-empty"));
-    let seen = false, userPaused = false, heard = false;
+    let seen = false,
+      userPaused = false,
+      heard = false;
     const start = () => {
       if (!seen || userPaused || reduce.matches) return;
-      if (omVid.preload === "none") { omVid.preload = "auto"; omVid.load(); }
+      if (omVid.preload === "none") {
+        omVid.preload = "auto";
+        omVid.load();
+      }
       omVid.play().catch(() => {});
     };
     if ("IntersectionObserver" in window) {
-      new IntersectionObserver(([en]) => { seen = en.isIntersecting; seen ? start() : omVid.pause(); }, { threshold: 0.5 }).observe(omVid);
+      new IntersectionObserver(
+        ([en]) => {
+          seen = en.isIntersecting;
+          seen ? start() : omVid.pause();
+        },
+        { threshold: 0.5 },
+      ).observe(omVid);
     }
     const syncMute = () => {
       muteBtn.setAttribute("aria-pressed", String(omVid.muted));
@@ -2335,11 +3174,26 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     };
     const soundOn = () => {
       omVid.muted = false;
-      if (!heard) { heard = true; omVid.currentTime = 0; }
-      if (omVid.paused) { userPaused = false; if (omVid.preload === "none") { omVid.preload = "auto"; omVid.load(); } omVid.play().catch(() => {}); }
+      if (!heard) {
+        heard = true;
+        omVid.currentTime = 0;
+      }
+      if (omVid.paused) {
+        userPaused = false;
+        if (omVid.preload === "none") {
+          omVid.preload = "auto";
+          omVid.load();
+        }
+        omVid.play().catch(() => {});
+      }
     };
-    muteBtn.addEventListener("click", () => { if (omVid.muted) soundOn(); else omVid.muted = true; });
-    omVid.addEventListener("click", () => { if (omVid.muted) soundOn(); });
+    muteBtn.addEventListener("click", () => {
+      if (omVid.muted) soundOn();
+      else omVid.muted = true;
+    });
+    omVid.addEventListener("click", () => {
+      if (omVid.muted) soundOn();
+    });
     omVid.addEventListener("volumechange", syncMute);
     syncMute();
     const syncPlay = () => {
@@ -2349,9 +3203,18 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     };
     playBtn.addEventListener("click", () => {
       // While it plays silently, the first press means "let me hear it".
-      if (omVid.muted && !heard) { soundOn(); return; }
+      if (omVid.muted && !heard) {
+        soundOn();
+        return;
+      }
       userPaused = !omVid.paused;
-      if (omVid.paused) { if (omVid.preload === "none") { omVid.preload = "auto"; omVid.load(); } omVid.play().catch(() => {}); } else omVid.pause();
+      if (omVid.paused) {
+        if (omVid.preload === "none") {
+          omVid.preload = "auto";
+          omVid.load();
+        }
+        omVid.play().catch(() => {});
+      } else omVid.pause();
     });
     omVid.addEventListener("play", syncPlay);
     omVid.addEventListener("pause", syncPlay);
@@ -2369,10 +3232,13 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       const prev = box.querySelector(".om-prev");
       const next = box.querySelector(".om-next");
       box.classList.add("has-list");
-      prev.hidden = false; next.hidden = false;
+      prev.hidden = false;
+      next.hidden = false;
       let at = 0;
       // The caption: "2 / 3" above the title and credit.
-      const showTag = () => { tag.innerHTML = `<span class="om-count">${at + 1} / ${items.length}</span>` + items[at].innerHTML; };
+      const showTag = () => {
+        tag.innerHTML = `<span class="om-count">${at + 1} / ${items.length}</span>` + items[at].innerHTML;
+      };
       showTag();
       const go = (step) => {
         at = (at + step + items.length) % items.length;
@@ -2381,7 +3247,8 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
         box.classList.remove("is-empty");
         omVid.poster = it.dataset.poster || "";
         omVid.setAttribute("aria-label", it.dataset.label || "");
-        if (src) src.src = it.dataset.src; else omVid.src = it.dataset.src;
+        if (src) src.src = it.dataset.src;
+        else omVid.src = it.dataset.src;
         omVid.preload = "auto";
         omVid.load();
         showTag();
@@ -2391,24 +3258,50 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       prev.addEventListener("click", () => go(-1));
       next.addEventListener("click", () => go(1));
       screen.addEventListener("keydown", (e) => {
-        if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
-        else if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          go(-1);
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          go(1);
+        }
       });
       // Swipe: a mostly sideways drag of 40px or more on a touch screen.
-      let sx = 0, sy = 0, tracking = false, swiped = false;
+      let sx = 0,
+        sy = 0,
+        tracking = false,
+        swiped = false;
       screen.addEventListener("pointerdown", (e) => {
         if (e.pointerType === "mouse" || e.target.closest("button")) return;
-        tracking = true; swiped = false; sx = e.clientX; sy = e.clientY;
+        tracking = true;
+        swiped = false;
+        sx = e.clientX;
+        sy = e.clientY;
       });
       screen.addEventListener("pointerup", (e) => {
         if (!tracking) return;
         tracking = false;
-        const dx = e.clientX - sx, dy = e.clientY - sy;
-        if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.5) { swiped = true; go(dx < 0 ? 1 : -1); }
+        const dx = e.clientX - sx,
+          dy = e.clientY - sy;
+        if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+          swiped = true;
+          go(dx < 0 ? 1 : -1);
+        }
       });
       // The tap that ends a swipe is not a "turn the sound on" tap.
-      omVid.addEventListener("click", (e) => { if (swiped) { swiped = false; e.stopImmediatePropagation(); } }, true);
-      screen.addEventListener("pointercancel", () => { tracking = false; });
+      omVid.addEventListener(
+        "click",
+        (e) => {
+          if (swiped) {
+            swiped = false;
+            e.stopImmediatePropagation();
+          }
+        },
+        true,
+      );
+      screen.addEventListener("pointercancel", () => {
+        tracking = false;
+      });
     }
   }
 
@@ -2444,7 +3337,9 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     const startSeg = segs.find((b) => b.dataset.filter === startKey);
     if (startSeg && startKey !== "all") {
       segs.forEach((b) => b.setAttribute("aria-pressed", String(b === startSeg)));
-      wkItems.forEach((it) => { it.hidden = it.dataset.cat !== startKey; });
+      wkItems.forEach((it) => {
+        it.hidden = it.dataset.cat !== startKey;
+      });
     }
 
     const placeThumb = () => {
@@ -2470,21 +3365,37 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       const entering = wkItems.filter((it) => it.hidden && matches(it));
 
       if (reduce.matches || typeof Element.prototype.animate !== "function") {
-        wkItems.forEach((it) => { it.hidden = !matches(it); });
+        wkItems.forEach((it) => {
+          it.hidden = !matches(it);
+        });
         return;
       }
       if (leaving.length) {
-        const fades = Promise.all(leaving.map((it) => it.animate(
-          [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(0.97)" }],
-          { duration: 200, easing: EASE_OUT, fill: "forwards" }
-        ).finished.catch(() => {})));
+        const fades = Promise.all(
+          leaving.map((it) =>
+            it
+              .animate(
+                [
+                  { opacity: 1, transform: "none" },
+                  { opacity: 0, transform: "scale(0.97)" },
+                ],
+                { duration: 200, easing: EASE_OUT, fill: "forwards" },
+              )
+              .finished.catch(() => {}),
+          ),
+        );
         // Never wait longer than the fade itself, even if an animation stalls.
         await Promise.race([fades, new Promise((r) => setTimeout(r, 260))]);
         if (run !== filterRun) return;
       }
       const before = new Map(staying.map((it) => [it, it.getBoundingClientRect().top]));
-      leaving.forEach((it) => { it.hidden = true; it.getAnimations().forEach((an) => an.cancel()); });
-      entering.forEach((it) => { it.hidden = false; });
+      leaving.forEach((it) => {
+        it.hidden = true;
+        it.getAnimations().forEach((an) => an.cancel());
+      });
+      entering.forEach((it) => {
+        it.hidden = false;
+      });
       staying.forEach((it) => {
         const dy = before.get(it) - it.getBoundingClientRect().top;
         if (Math.abs(dy) > 1) {
@@ -2493,8 +3404,11 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       });
       entering.forEach((it, k) => {
         it.animate(
-          [{ opacity: 0, transform: "translateY(0.875rem)" }, { opacity: 1, transform: "none" }],
-          { duration: 450, delay: 120 + k * 60, easing: EASE_OUT, fill: "backwards" }
+          [
+            { opacity: 0, transform: "translateY(0.875rem)" },
+            { opacity: 1, transform: "none" },
+          ],
+          { duration: 450, delay: 120 + k * 60, easing: EASE_OUT, fill: "backwards" },
         );
       });
     };
@@ -2506,25 +3420,42 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
         placeThumb();
         applyFilter(seg.dataset.filter);
         const key = seg.dataset.filter;
-        try { history.replaceState(history.state, "", key === "all" ? location.pathname + location.hash : `?filter=${encodeURIComponent(key)}${location.hash}`); } catch (e) { /* file:// or sandboxed */ }
+        try {
+          history.replaceState(
+            history.state,
+            "",
+            key === "all" ? location.pathname + location.hash : `?filter=${encodeURIComponent(key)}${location.hash}`,
+          );
+        } catch (e) {
+          /* file:// or sandboxed */
+        }
       });
     });
 
     // b) Reveal once on entering the view.
     if ("IntersectionObserver" in window && !reduce.matches) {
-      const revealIo = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-shown");
-            revealIo.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.2 });
+      const revealIo = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-shown");
+              revealIo.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.2 },
+      );
       // Cards already on screen when the page opens come in together, at
       // once, instead of waiting for the observer (which showed empty
       // tinted frames for a moment).
       const vh = window.innerHeight;
-      wkItems.forEach((it, i) => { const r = it.getBoundingClientRect(); if (r.top < vh && r.bottom > 0) { it.style.setProperty("--rv", String(i)); it.classList.add("is-shown"); } else revealIo.observe(it); });
+      wkItems.forEach((it, i) => {
+        const r = it.getBoundingClientRect();
+        if (r.top < vh && r.bottom > 0) {
+          it.style.setProperty("--rv", String(i));
+          it.classList.add("is-shown");
+        } else revealIo.observe(it);
+      });
     } else {
       wkItems.forEach((it) => it.classList.add("is-shown"));
     }
@@ -2545,19 +3476,26 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       // The card's first metric.
       const [label, value] = (p.home.metrics && p.home.metrics[0]) || ["", ""];
       return {
-        id: p.slug, name: p.name, tint: p.tint,
-        desc: p.home.text, short: p.home.short, thumb: p.thumbnail, cat: p.category, year: p.year, locked: p.locked,
+        id: p.slug,
+        name: p.name,
+        tint: p.tint,
+        desc: p.home.text,
+        short: p.home.short,
+        thumb: p.thumbnail,
+        cat: p.category,
+        year: p.year,
+        locked: p.locked,
         metric: value,
-        metricLabel: label
+        metricLabel: label,
       };
     });
   const EXTRA_KEYWORDS = {
     wealthbasket: ["paytm", "paytm money", "investing", "portfolio", "sip", "stocks"],
     atlasdesignsystem: ["design system", "tokens", "components", "library"],
-    "supplychainmap": ["supply chain", "supplier", "risk", "map", "resilinc"],
+    supplychainmap: ["supply chain", "supplier", "risk", "map", "resilinc"],
     askresilinc: ["ask resilinc", "ai assistant", "chatbot", "conversation", "humanize", "llm", "ux research"],
-    "barefootnomads": ["travel", "trip", "booking", "community"],
-    "zacksinsight": ["ai", "investing", "portfolio insights", "zacks"]
+    barefootnomads: ["travel", "trip", "booking", "community"],
+    zacksinsight: ["ai", "investing", "portfolio insights", "zacks"],
   };
   // Work history, newest first. Keep it in step with "Where I've been" on
   // the About page.
@@ -2565,32 +3503,46 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     { co: "Resilinc", role: "UX designer", years: "2022 – now", tint: "mint" },
     { co: "THEM Consulting", role: "UX designer", years: "2020 – 2021", tint: "lilac" },
     { co: "Rajasthan Patrika", role: "Visual designer", years: "2018 – 2020", tint: "rose" },
-    { co: "JECRC University", role: "Design intern", years: "2016 – 2017", tint: "sky" }
+    { co: "JECRC University", role: "Design intern", years: "2016 – 2017", tint: "sky" },
   ];
 
   // Projects in the chat: one tidy row each (picture, name, what it is,
   // where and when), so a list of four reads at a glance. A single project
   // also gets its headline number.
-  const lockSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
-  const goSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
-  const projectCardHtml = (p, solo) => `<a class="ag-card${solo ? " ag-card-one" : ""}" href="/works/${p.id}" style="--tint: var(--${p.tint}-bg); --tint-ink: var(--${p.tint}-ink)">`
-    + `<span class="ag-card-pic"><img src="${p.thumb}" alt="" loading="lazy" decoding="async"></span>`
-    + `<span class="ag-card-text"><b>${p.name}${p.locked ? `<span class="ag-card-lock" title="Password protected">${lockSvg}<span class="sr-only"> (password protected)</span></span>` : ""}</b>`
-    + `<span class="ag-card-desc">${p.short}</span><span class="ag-card-meta">${p.cat}, ${p.year}</span>`
-    + (solo && p.metric ? `<span class="ag-card-metric"><b>${p.metric}</b> ${p.metricLabel}</span>` : "")
-    + `</span><span class="ag-card-go" aria-hidden="true">${goSvg}</span></a>`;
-  const renderProjectsGrid = () => `<div class="ag-cards">${PROJECTS.map((p) => projectCardHtml(p, false)).join("")}</div>`;
+  const lockSvg =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+  const goSvg =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+  const projectCardHtml = (p, solo) =>
+    `<a class="ag-card${solo ? " ag-card-one" : ""}" href="/works/${p.id}" style="--tint: var(--${p.tint}-bg); --tint-ink: var(--${p.tint}-ink)">` +
+    `<span class="ag-card-pic"><img src="${p.thumb}" alt="" loading="lazy" decoding="async"></span>` +
+    `<span class="ag-card-text"><b>${p.name}${p.locked ? `<span class="ag-card-lock" title="Password protected">${lockSvg}<span class="sr-only"> (password protected)</span></span>` : ""}</b>` +
+    `<span class="ag-card-desc">${p.short}</span><span class="ag-card-meta">${p.cat}, ${p.year}</span>` +
+    (solo && p.metric ? `<span class="ag-card-metric"><b>${p.metric}</b> ${p.metricLabel}</span>` : "") +
+    `</span><span class="ag-card-go" aria-hidden="true">${goSvg}</span></a>`;
+  const renderProjectsGrid = () =>
+    `<div class="ag-cards">${PROJECTS.map((p) => projectCardHtml(p, false)).join("")}</div>`;
   const renderProjectCard = (id) => {
     const p = PROJECTS.find((x) => x.id === id);
     return p ? `<div class="ag-cards">${projectCardHtml(p, true)}</div>` : "";
   };
-  const renderExperience = () => `<div class="ag-xp">${EXPERIENCE.map((e) => `<div class="ag-xp-row"><span class="ag-xp-dot" style="background:var(--${e.tint}-ink)"></span><b>${e.co}</b><span>${e.role}</span><em>${e.years}</em></div>`).join("")}</div>`;
-  const renderContactCard = () => `<div class="ag-info"><span><b><a href="mailto:${SITE_EMAIL}">${SITE_EMAIL}</a></b><span>Usually replies within two days</span></span></div>`;
-  const renderBooksCard = () => '<div class="ag-info"><span><b>The Design of Everyday Things</b><span>Currently reading — also into Saga, Watchmen and Sandman</span></span></div>';
+  const renderExperience = () =>
+    `<div class="ag-xp">${EXPERIENCE.map((e) => `<div class="ag-xp-row"><span class="ag-xp-dot" style="background:var(--${e.tint}-ink)"></span><b>${e.co}</b><span>${e.role}</span><em>${e.years}</em></div>`).join("")}</div>`;
+  const renderContactCard = () =>
+    `<div class="ag-info"><span><b><a href="mailto:${SITE_EMAIL}">${SITE_EMAIL}</a></b><span>Usually replies within two days</span></span></div>`;
+  const renderBooksCard = () =>
+    '<div class="ag-info"><span><b>The Design of Everyday Things</b><span>Currently reading — also into Saga, Watchmen and Sandman</span></span></div>';
   const renderMusicCard = () => {
     const params = new URLSearchParams({
-      url: "https://api.soundcloud.com/playlists/1589234278", auto_play: "false", hide_related: "true",
-      show_comments: "false", show_user: "false", show_reposts: "false", show_playcount: "false", visual: "true", color: "#b6e37b",
+      url: "https://api.soundcloud.com/playlists/1589234278",
+      auto_play: "false",
+      hide_related: "true",
+      show_comments: "false",
+      show_user: "false",
+      show_reposts: "false",
+      show_playcount: "false",
+      visual: "true",
+      color: "#b6e37b",
     });
     return `<iframe class="ag-embed" src="https://w.soundcloud.com/player/?${params.toString()}" title="Sketches and scores on SoundCloud" width="100%" height="166" style="border:0;border-radius:0.4375rem;display:block" allow="autoplay"></iframe>`;
   };
@@ -2601,9 +3553,16 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
   const touchy = window.matchMedia("(hover: none), (pointer: coarse), (max-width: 640px)").matches;
   const noSpell = () => touchy || reduce.matches;
   const topics = [
-    { k: ["shipped", "projects", "portfolio", "what have you built", "case stud", "worked on"],
-      text: "Here are four recent projects. Tap one to open its case study.", render: renderProjectsGrid,
-      next: [`Tell me about ${PROJECTS[0] ? PROJECTS[0].name : "Wave 2.0"}`, "How do you work?", "Where have you worked?"] },
+    {
+      k: ["shipped", "projects", "portfolio", "what have you built", "case stud", "worked on"],
+      text: "Here are four recent projects. Tap one to open its case study.",
+      render: renderProjectsGrid,
+      next: [
+        `Tell me about ${PROJECTS[0] ? PROJECTS[0].name : "Wave 2.0"}`,
+        "How do you work?",
+        "Where have you worked?",
+      ],
+    },
     // One answer per featured project, from js/projects.js. Extra words
     // people might use for a project go in EXTRA_KEYWORDS.
     ...PROJECTS.map((p) => ({
@@ -2611,37 +3570,102 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       text: `${p.name}: ${p.desc}`,
       render: () => renderProjectCard(p.id),
       // The other projects, with how he works after the first two.
-      next: (() => { const o = PROJECTS.filter((x) => x.id !== p.id).map((x) => `Tell me about ${x.name}`); return [...o.slice(0, 2), "How do you work?", ...o.slice(2)]; })()
+      next: (() => {
+        const o = PROJECTS.filter((x) => x.id !== p.id).map((x) => `Tell me about ${x.name}`);
+        return [...o.slice(0, 2), "How do you work?", ...o.slice(2)];
+      })(),
     })),
-    { k: ["how do you work", "process", "approach", "sketch", "method"],
-      text: 'He sketches on paper before opening Figma, says "I don’t know yet" out loud rather than guessing, and keeps a running list of small interface details worth stealing from. Short version: research first, prototype fast, measure what shipped.', next: ["What have you shipped?", "Where have you worked?", "Are you available to hire?"] },
-    { k: ["worked", "experience", "companies", "career", "history", "resume", "cv"],
-      text: "Four teams since 2016, from a design internship at JECRC University to UX designer at Resilinc:", render: renderExperience, next: ["What have you shipped?", "How do you work?", "Are you available to hire?"] },
-    { k: ["freelance", "hire", "available", "open to work", "full-time", "contract"],
-      text: "Open to full-time roles and selected freelance projects — he usually replies within two days.", render: renderContactCard, next: ["How can I reach you?", "Where have you worked?", "What have you shipped?"] },
-    { k: ["contact", "email", "reach", "get in touch", "talk to"],
-      text: "Here's the best way in:", render: renderContactCard, next: ["Are you available to hire?", "What have you shipped?", "What do you do outside work?"] },
-    { k: ["music", "soundcloud", "compose", "song", "track", "film score"],
-      text: "Away from the desk he composes for films as a hobby, and experiments with sound: synths, strings and found noises.", render: renderMusicCard, next: ["What are you reading?", "Any fun facts?", "What have you shipped?"] },
-    { k: ["book", "reading", "comic"],
-      text: "Currently reading The Design of Everyday Things, and a regular comics reader.", render: renderBooksCard, next: ["Do you make music?", "Any fun facts?", "How do you work?"] },
-    { k: ["outside work", "hobby", "hobbies", "free time", "off the clock"],
-      get text() { return noSpell() ? "Film scores, comics and books, mostly (and Harry Potter):" : "Film scores, comics and books, mostly (and Harry Potter: try typing lumos anywhere on the site):"; }, render: () => renderMusicCard() + renderBooksCard(), next: ["Any fun facts?", "How do you work?", "What have you shipped?"] },
+    {
+      k: ["how do you work", "process", "approach", "sketch", "method"],
+      text: 'He sketches on paper before opening Figma, says "I don’t know yet" out loud rather than guessing, and keeps a running list of small interface details worth stealing from. Short version: research first, prototype fast, measure what shipped.',
+      next: ["What have you shipped?", "Where have you worked?", "Are you available to hire?"],
+    },
+    {
+      k: ["worked", "experience", "companies", "career", "history", "resume", "cv"],
+      text: "Four teams since 2016, from a design internship at JECRC University to UX designer at Resilinc:",
+      render: renderExperience,
+      next: ["What have you shipped?", "How do you work?", "Are you available to hire?"],
+    },
+    {
+      k: ["freelance", "hire", "available", "open to work", "full-time", "contract"],
+      text: "Open to full-time roles and selected freelance projects — he usually replies within two days.",
+      render: renderContactCard,
+      next: ["How can I reach you?", "Where have you worked?", "What have you shipped?"],
+    },
+    {
+      k: ["contact", "email", "reach", "get in touch", "talk to"],
+      text: "Here's the best way in:",
+      render: renderContactCard,
+      next: ["Are you available to hire?", "What have you shipped?", "What do you do outside work?"],
+    },
+    {
+      k: ["music", "soundcloud", "compose", "song", "track", "film score"],
+      text: "Away from the desk he composes for films as a hobby, and experiments with sound: synths, strings and found noises.",
+      render: renderMusicCard,
+      next: ["What are you reading?", "Any fun facts?", "What have you shipped?"],
+    },
+    {
+      k: ["book", "reading", "comic"],
+      text: "Currently reading The Design of Everyday Things, and a regular comics reader.",
+      render: renderBooksCard,
+      next: ["Do you make music?", "Any fun facts?", "How do you work?"],
+    },
+    {
+      k: ["outside work", "hobby", "hobbies", "free time", "off the clock"],
+      get text() {
+        return noSpell()
+          ? "Film scores, comics and books, mostly (and Harry Potter):"
+          : "Film scores, comics and books, mostly (and Harry Potter: try typing lumos anywhere on the site):";
+      },
+      render: () => renderMusicCard() + renderBooksCard(),
+      next: ["Any fun facts?", "How do you work?", "What have you shipped?"],
+    },
     // The Lumos easter egg (lumos.js). Sending just "lumos" here casts it.
-    { k: ["harry potter", "hogwarts", "wizard", "lumos", "spell", "easter egg", "fun fact", "something fun", "secret"],
-      get text() { return noSpell() ? "He's a big Harry Potter fan. There's a photo of the grand staircase in the life strip on his About page." : "He's a big Harry Potter fan. Try typing lumos anywhere on this site (or send just that here) and see what happens. Nox puts it out."; }, next: ["What do you do outside work?", "Do you make music?", "What have you shipped?"] },
+    {
+      k: ["harry potter", "hogwarts", "wizard", "lumos", "spell", "easter egg", "fun fact", "something fun", "secret"],
+      get text() {
+        return noSpell()
+          ? "He's a big Harry Potter fan. There's a photo of the grand staircase in the life strip on his About page."
+          : "He's a big Harry Potter fan. Try typing lumos anywhere on this site (or send just that here) and see what happens. Nox puts it out.";
+      },
+      next: ["What do you do outside work?", "Do you make music?", "What have you shipped?"],
+    },
     // Greetings and "who are you" last, so a specific topic wins ("tell me
     // about your music" is about music, not about you).
-    { k: ["hello", "hi there", " hi ", "hey", "who are you", "about you", "who is pallav", "yourself"],
-      text: "I'm a scripted guide to Pallav's portfolio, not Pallav himself. He's a UX builder who studied computer science and now designs supply chain software at Resilinc. Ask about a project, how he works, or how to reach him.", next: ["What have you shipped?", "How do you work?", "How can I reach you?"] },
+    {
+      k: ["hello", "hi there", " hi ", "hey", "who are you", "about you", "who is pallav", "yourself"],
+      text: "I'm a scripted guide to Pallav's portfolio, not Pallav himself. He's a UX builder who studied computer science and now designs supply chain software at Resilinc. Ask about a project, how he works, or how to reach him.",
+      next: ["What have you shipped?", "How do you work?", "How can I reach you?"],
+    },
   ];
-  const fallback = { text: "I don't have a scripted answer for that one yet. Try a question about a project, how Pallav works, or reach him directly:", render: renderContactCard, next: ["What have you shipped?", "How do you work?", "Where have you worked?"] };
+  const fallback = {
+    text: "I don't have a scripted answer for that one yet. Try a question about a project, how Pallav works, or reach him directly:",
+    render: renderContactCard,
+    next: ["What have you shipped?", "How do you work?", "Where have you worked?"],
+  };
   // On a case study the page answers questions about its own project
   // (case.js); its follow-ups walk through the rest of that story.
   // When an answer's own follow-ups run out (already asked), these top it
   // back up to three, so every answer offers somewhere to go next.
-  const MORE_NEXT = ["What have you shipped?", "How do you work?", "Where have you worked?", "Are you available to hire?", "How can I reach you?", "What do you do outside work?", ...PROJECTS.map((p) => `Tell me about ${p.name}`), "Do you make music?", "What are you reading?", "Any fun facts?"];
-  const CASE_NEXT = ["What was the problem?", "What did the research find?", "What were the key decisions?", "What was the result?", "What tools did you use?"];
+  const MORE_NEXT = [
+    "What have you shipped?",
+    "How do you work?",
+    "Where have you worked?",
+    "Are you available to hire?",
+    "How can I reach you?",
+    "What do you do outside work?",
+    ...PROJECTS.map((p) => `Tell me about ${p.name}`),
+    "Do you make music?",
+    "What are you reading?",
+    "Any fun facts?",
+  ];
+  const CASE_NEXT = [
+    "What was the problem?",
+    "What did the research find?",
+    "What were the key decisions?",
+    "What was the result?",
+    "What tools did you use?",
+  ];
 
   const match = (text) => {
     const q = ` ${text.toLowerCase()} `;
@@ -2669,7 +3693,9 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     const askInput = document.getElementById("askPanelInput");
     const askSend = askForm.querySelector(".ask-panel-send");
     const askScroll = document.getElementById("askPanelScroll");
-    const scrollAsk = () => { if (askScroll) askScroll.scrollTop = askScroll.scrollHeight; };
+    const scrollAsk = () => {
+      if (askScroll) askScroll.scrollTop = askScroll.scrollHeight;
+    };
 
     const addAskMessage = (role, content) => {
       const turn = document.createElement("div");
@@ -2683,8 +3709,10 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
         body.className = "ag-content";
         const text = typeof content === "string" ? content : content.text;
         const extra = typeof content === "object" && content.render ? content.render() : "";
-        const next = typeof content === "object" && content.next && content.next.length
-          ? `<div class="ag-next" role="group" aria-label="Ask next">${content.next.map((q) => `<button class="wk-chip" type="button">${q}</button>`).join("")}</div>` : "";
+        const next =
+          typeof content === "object" && content.next && content.next.length
+            ? `<div class="ag-next" role="group" aria-label="Ask next">${content.next.map((q) => `<button class="wk-chip" type="button">${q}</button>`).join("")}</div>`
+            : "";
         body.innerHTML = `<p>${text}</p>${extra}${next}`;
         turn.appendChild(body);
         streamReply(body);
@@ -2700,12 +3728,16 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     };
     // Thinking: the AI spark (its own copy of the Bloom gradient, as in 0)
     // beside a short line that fits the question (CSS .ag-think-*).
-    const THINK_LINES = [ // first match wins, so the specific questions come first
+    const THINK_LINES = [
+      // first match wins, so the specific questions come first
       [/worked|experience|career|years?|job|role|compan|resume|cv|where have you/i, "Checking the timeline"],
       [/how do you|process|approach|research|workflow|method/i, "Walking through the process"],
       [/contact|email|hire|available|reach|call|rate|salary/i, "Finding the best way to reach me"],
       [/music|film|book|comic|hobby|travel|life|outside/i, "Looking outside the brief"],
-      [/case stud|project|work|portfolio|ship|built|wave|wealth|atlas|supply chain|ask resilinc|chatbot|barefoot|zacks/i, "Opening the case studies"],
+      [
+        /case stud|project|work|portfolio|ship|built|wave|wealth|atlas|supply chain|ask resilinc|chatbot|barefoot|zacks/i,
+        "Opening the case studies",
+      ],
     ];
     let thinkN = 0;
     const thinkSpark = () => {
@@ -2729,7 +3761,10 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
         const frag = document.createDocumentFragment();
         t.textContent.split(/(\s+)/).forEach((part) => {
           if (!part) return;
-          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+          if (/^\s+$/.test(part)) {
+            frag.appendChild(document.createTextNode(part));
+            return;
+          }
           const w = document.createElement("span");
           w.className = "ag-w";
           w.style.animationDelay = `${Math.round(i++ * step)}ms`;
@@ -2738,10 +3773,12 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
         });
         t.replaceWith(frag);
       });
-      Array.from(body.children).filter((el) => el !== p).forEach((el, k) => {
-        el.classList.add("ag-after");
-        el.style.animationDelay = `${Math.round(i * step + 60 + k * 60)}ms`;
-      });
+      Array.from(body.children)
+        .filter((el) => el !== p)
+        .forEach((el, k) => {
+          el.classList.add("ag-after");
+          el.style.animationDelay = `${Math.round(i * step + 60 + k * 60)}ms`;
+        });
     }
     const addAskTyping = (question) => {
       const turn = document.createElement("div");
@@ -2762,7 +3799,8 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     askGlow.setAttribute("aria-hidden", "true");
     askGlow.innerHTML = "<i></i>";
     askForm.prepend(askGlow);
-    let glowTimer = 0, glowSince = 0;
+    let glowTimer = 0,
+      glowSince = 0;
     const glowOn = () => {
       clearTimeout(glowTimer);
       if (!askGlow.classList.contains("is-on")) glowSince = performance.now();
@@ -2783,7 +3821,10 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     // and after an answer it stays where it is.
     const touchOnly = window.matchMedia("(hover: none)");
     const focusAskInput = (opening) => {
-      if (!touchOnly.matches) { askInput.focus({ preventScroll: true }); return; }
+      if (!touchOnly.matches) {
+        askInput.focus({ preventScroll: true });
+        return;
+      }
       if (opening && askClose) askClose.focus({ preventScroll: true });
     };
 
@@ -2811,10 +3852,12 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
         // given in this chat (this one included), the answer's own first.
         given.add(reply.text);
         const answerTo = (q) => (typeof window.pageAnswer === "function" && window.pageAnswer(q)) || match(q);
-        const pool = fromPage ? CASE_NEXT : (reply.next || fallback.next);
+        const pool = fromPage ? CASE_NEXT : reply.next || fallback.next;
         const fits = (q, list) => !list.includes(q) && !given.has(answerTo(q).text);
         const next = [];
-        [...pool, ...MORE_NEXT].forEach((q) => { if (next.length < 3 && fits(q, next)) next.push(q); });
+        [...pool, ...MORE_NEXT].forEach((q) => {
+          if (next.length < 3 && fits(q, next)) next.push(q);
+        });
         askThread.querySelectorAll(".ag-next").forEach((el) => el.remove()); // only the latest answer offers them
         addAskMessage("agent", { ...reply, next });
         glowOff(1100);
@@ -2838,7 +3881,11 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
         else askForm.dispatchEvent(new Event("submit", { cancelable: true }));
       }
     });
-    askForm.addEventListener("submit", (e) => { e.preventDefault(); askAsk(askInput.value); autosizeAsk(); });
+    askForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      askAsk(askInput.value);
+      autosizeAsk();
+    });
     if (askSuggest) {
       askSuggest.addEventListener("click", (e) => {
         const chip = e.target.closest(".wk-chip");
@@ -2893,13 +3940,17 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       return false;
     };
     let touchY = 0;
-    const onTouchStart = (e) => { touchY = e.touches[0] ? e.touches[0].clientY : 0; };
+    const onTouchStart = (e) => {
+      touchY = e.touches[0] ? e.touches[0].clientY : 0;
+    };
     const onTouchMove = (e) => {
       if (e.touches.length > 1) return; // leave pinch-zoom alone
       const y = e.touches[0] ? e.touches[0].clientY : touchY;
       if (!scrollsInPanel(e.target, touchY - y)) e.preventDefault();
     };
-    const onWheel = (e) => { if (!scrollsInPanel(e.target, e.deltaY)) e.preventDefault(); };
+    const onWheel = (e) => {
+      if (!scrollsInPanel(e.target, e.deltaY)) e.preventDefault();
+    };
     const pinPage = (y) => {
       if (!coverMq.matches || pinnedY !== null) return;
       if (y != null && window.scrollY !== y) {
@@ -2924,7 +3975,10 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       if (Math.abs(window.scrollY - y) > 1) {
         const root = document.documentElement;
         root.style.scrollBehavior = "auto";
-        requestAnimationFrame(() => { window.scrollTo(0, y); root.style.scrollBehavior = ""; });
+        requestAnimationFrame(() => {
+          window.scrollTo(0, y);
+          root.style.scrollBehavior = "";
+        });
       }
       document.removeEventListener("touchstart", onTouchStart);
       document.removeEventListener("touchmove", onTouchMove);
@@ -2945,7 +3999,14 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       document.body.classList.add("ask-open");
       // A frame after the panel appears, so the glow fades in rather than
       // starting at full strength (a hidden panel has nothing to fade from).
-      requestAnimationFrame(() => requestAnimationFrame(() => { if (askOpen) { glowOn(); glowOff(1400); } }));
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          if (askOpen) {
+            glowOn();
+            glowOff(1400);
+          }
+        }),
+      );
       hold();
       if (toTop && !coverMq.matches) {
         requestAnimationFrame(() => {
@@ -2973,7 +4034,9 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       unpinPage();
       hold();
       askTriggers.forEach((t) => t.setAttribute("aria-expanded", "false"));
-      const finish = () => { askPanel.hidden = true; };
+      const finish = () => {
+        askPanel.hidden = true;
+      };
       if (reduce.matches) finish();
       else askPanel.addEventListener("transitionend", finish, { once: true });
       giveBack(askTrigger);
@@ -2982,7 +4045,10 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     askTriggers.forEach((t) => {
       t.addEventListener("click", () => {
         askTrigger = t; // focus returns here when the panel closes
-        if (askOpen) { closeAsk(); return; }
+        if (askOpen) {
+          closeAsk();
+          return;
+        }
         sfx.play("apple_intelligence.mp3");
         openAsk(t.classList.contains("cs-ask"));
         if (t.dataset.ask && !askThread.children.length) askAsk(t.dataset.ask);
@@ -2992,8 +4058,13 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     // Tablets: the chat is a drawer over a dimmed page (the dim layer is
     // #appRow's ::after, so a tap on it lands on #appRow itself). Tap to close.
     const appRow = document.getElementById("appRow");
-    if (appRow) appRow.addEventListener("click", (e) => { if (e.target === appRow && askOpen) closeAsk(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && askOpen) closeAsk(); });
+    if (appRow)
+      appRow.addEventListener("click", (e) => {
+        if (e.target === appRow && askOpen) closeAsk();
+      });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && askOpen) closeAsk();
+    });
   }
 
   // 23a) About: "Where I've been". When it scrolls into view, the line draws
@@ -3009,7 +4080,9 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     const ring = abPath.querySelector(".pl-ring");
     const next = abPath.querySelector(".pl-next");
     const jobs = Array.from(abPath.querySelectorAll(".path-grid li"));
-    const lit = (el) => { if (el) el.classList.add("is-lit"); };
+    const lit = (el) => {
+      if (el) el.classList.add("is-lit");
+    };
     const finish = () => {
       abPath.classList.add("is-done");
       abPath.classList.remove("is-armed");
@@ -3018,7 +4091,11 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     abPath.classList.add("is-armed");
     const run = () => {
       // Calm (or reduced motion) chosen since the page loaded: show it all.
-      if (reduce.matches) { [...nodes, ring, next, ...jobs].forEach(lit); finish(); return; }
+      if (reduce.matches) {
+        [...nodes, ring, next, ...jobs].forEach(lit);
+        finish();
+        return;
+      }
       if (!svg || !line || getComputedStyle(svg).display === "none") {
         jobs.forEach((li, i) => setTimeout(() => lit(li), 90 * i));
         setTimeout(finish, 90 * jobs.length + 500);
@@ -3035,22 +4112,37 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
         const i = samples.findIndex((sx) => sx >= cx - 0.5);
         return i < 0 ? 1 : i / 400;
       });
-      const dur = 1100, t0 = performance.now();
+      const dur = 1100,
+        t0 = performance.now();
       const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
       const frame = (now) => {
-        const t = Math.min(1, (now - t0) / dur), p = ease(t);
+        const t = Math.min(1, (now - t0) / dur),
+          p = ease(t);
         line.style.strokeDashoffset = String(1 - p);
         at.forEach((f, i) => {
-          if (p >= f - 0.003) { lit(nodes[i]); lit(jobs[i]); if (i === nodes.length - 1) lit(ring); }
+          if (p >= f - 0.003) {
+            lit(nodes[i]);
+            lit(jobs[i]);
+            if (i === nodes.length - 1) lit(ring);
+          }
         });
         if (t < 1) requestAnimationFrame(frame);
-        else { lit(next); setTimeout(finish, 500); }
+        else {
+          lit(next);
+          setTimeout(finish, 500);
+        }
       };
       requestAnimationFrame(frame);
     };
-    const pathIo = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) { pathIo.disconnect(); run(); }
-    }, { threshold: 0.25 });
+    const pathIo = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          pathIo.disconnect();
+          run();
+        }
+      },
+      { threshold: 0.25 },
+    );
     pathIo.observe(abPath);
   }
 
@@ -3063,7 +4155,9 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
   const faqSlide = (d, open) => {
     const body = d.querySelector(".faq-a");
     if (!body || reduce.matches || !body.animate) {
-      d.open = open; d.classList.remove("is-closing"); return;
+      d.open = open;
+      d.classList.remove("is-closing");
+      return;
     }
     const fromH = d.open ? body.getBoundingClientRect().height : 0;
     const fromO = d.open ? getComputedStyle(body).opacity : "0";
@@ -3072,20 +4166,29 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     d.classList.toggle("is-closing", !open);
     const toH = open ? body.scrollHeight : 0;
     const anim = body.animate(
-      [{ height: fromH + "px", opacity: fromO }, { height: toH + "px", opacity: open ? 1 : 0 }],
-      { duration: open ? 280 : 200, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
+      [
+        { height: fromH + "px", opacity: fromO },
+        { height: toH + "px", opacity: open ? 1 : 0 },
+      ],
+      { duration: open ? 280 : 200, easing: "cubic-bezier(0.23, 1, 0.32, 1)" },
     );
     d._slide = anim;
     anim.onfinish = () => {
       d._slide = null;
-      if (!open) { d.open = false; d.classList.remove("is-closing"); }
+      if (!open) {
+        d.open = false;
+        d.classList.remove("is-closing");
+      }
     };
   };
   faqItems.forEach((d) => {
     d.querySelector("summary").addEventListener("click", (e) => {
       e.preventDefault();
       const opening = !d.open || d.classList.contains("is-closing");
-      if (opening) faqItems.forEach((o) => { if (o !== d && o.open && !o.classList.contains("is-closing")) faqSlide(o, false); });
+      if (opening)
+        faqItems.forEach((o) => {
+          if (o !== d && o.open && !o.classList.contains("is-closing")) faqSlide(o, false);
+        });
       faqSlide(d, opening);
     });
   });
@@ -3103,12 +4206,19 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       themeToggle.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
     };
     syncToggle();
-    const setDark = (d) => { if (d) root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme"); };
+    const setDark = (d) => {
+      if (d) root.setAttribute("data-theme", "dark");
+      else root.removeAttribute("data-theme");
+    };
     const announce = () => document.dispatchEvent(new Event("theme:change"));
     themeToggle.addEventListener("click", () => {
       const dark = root.getAttribute("data-theme") === "dark";
       setDark(!dark);
-      try { localStorage.setItem("theme", dark ? "light" : "dark"); } catch (e) { /* private mode */ }
+      try {
+        localStorage.setItem("theme", dark ? "light" : "dark");
+      } catch (e) {
+        /* private mode */
+      }
       syncToggle();
       announce();
     });
@@ -3116,14 +4226,27 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     // device" (auto: nothing saved, and it follows the device as it changes).
     const darkMq = window.matchMedia("(prefers-color-scheme: dark)");
     window.__setTheme = (mode) => {
-      try { if (mode === "auto") localStorage.removeItem("theme"); else localStorage.setItem("theme", mode); } catch (e) { /* private mode */ }
+      try {
+        if (mode === "auto") localStorage.removeItem("theme");
+        else localStorage.setItem("theme", mode);
+      } catch (e) {
+        /* private mode */
+      }
       setDark(mode === "auto" ? darkMq.matches : mode === "dark");
       syncToggle();
     };
     darkMq.addEventListener("change", () => {
       let saved = null;
-      try { saved = localStorage.getItem("theme"); } catch (e) { /* private mode */ }
-      if (!saved) { setDark(darkMq.matches); syncToggle(); announce(); }
+      try {
+        saved = localStorage.getItem("theme");
+      } catch (e) {
+        /* private mode */
+      }
+      if (!saved) {
+        setDark(darkMq.matches);
+        syncToggle();
+        announce();
+      }
     });
   }
 
@@ -3143,111 +4266,542 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       const glow = document.createElement("span");
       glow.className = "ag-caret";
       glow.setAttribute("aria-hidden", "true");
-      glow.innerHTML = '<span class="ag-beam"></span><span class="ag-bar"></span>' + [0, 1, 2, 3, 4].map((i) => `<i style="--k:${i}"></i>`).join("");
+      glow.innerHTML =
+        '<span class="ag-beam"></span><span class="ag-bar"></span>' +
+        [0, 1, 2, 3, 4].map((i) => `<i style="--k:${i}"></i>`).join("");
       form.appendChild(glow);
       form.classList.add("has-glow-caret");
       const mirror = document.createElement("div");
       mirror.setAttribute("aria-hidden", "true");
-      mirror.style.cssText = "position:absolute;visibility:hidden;left:-9999px;top:0;white-space:pre-wrap;overflow-wrap:break-word;";
+      mirror.style.cssText =
+        "position:absolute;visibility:hidden;left:-9999px;top:0;white-space:pre-wrap;overflow-wrap:break-word;";
       document.body.appendChild(mirror);
-      const COPY = ["boxSizing", "width", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "borderTopWidth", "borderRightWidth", "borderBottomWidth", "borderLeftWidth", "fontFamily", "fontSize", "fontWeight", "fontStyle", "lineHeight", "letterSpacing", "wordSpacing", "textTransform", "textIndent", "tabSize"];
-      let raf = 0, typing = 0;
+      const COPY = [
+        "boxSizing",
+        "width",
+        "paddingTop",
+        "paddingRight",
+        "paddingBottom",
+        "paddingLeft",
+        "borderTopWidth",
+        "borderRightWidth",
+        "borderBottomWidth",
+        "borderLeftWidth",
+        "fontFamily",
+        "fontSize",
+        "fontWeight",
+        "fontStyle",
+        "lineHeight",
+        "letterSpacing",
+        "wordSpacing",
+        "textTransform",
+        "textIndent",
+        "tabSize",
+      ];
+      let raf = 0,
+        typing = 0;
       const place = () => {
         raf = 0;
-        const on = root.getAttribute("data-theme") === "dark" && document.activeElement === ta && ta.selectionStart === ta.selectionEnd;
+        const on =
+          root.getAttribute("data-theme") === "dark" &&
+          document.activeElement === ta &&
+          ta.selectionStart === ta.selectionEnd;
         glow.classList.toggle("is-on", on);
         if (!on) return;
         const cs = getComputedStyle(ta);
-        COPY.forEach((k) => { mirror.style[k] = cs[k]; });
+        COPY.forEach((k) => {
+          mirror.style[k] = cs[k];
+        });
         mirror.style.width = ta.clientWidth + "px";
         mirror.textContent = ta.value.slice(0, ta.selectionStart);
         const mark = document.createElement("span");
         mark.textContent = "\u200b";
         mirror.appendChild(mark);
         const line = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.45;
-        const x = ta.offsetLeft + mark.offsetLeft + 1.5, y = ta.offsetTop + mark.offsetTop - ta.scrollTop + line / 2;
+        const x = ta.offsetLeft + mark.offsetLeft + 1.5,
+          y = ta.offsetTop + mark.offsetTop - ta.scrollTop + line / 2;
         glow.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
       };
-      const ask = () => { if (!raf) raf = requestAnimationFrame(place); };
+      const ask = () => {
+        if (!raf) raf = requestAnimationFrame(place);
+      };
       // Solid while typing; back to blinking a moment after the last key.
-      const busy = () => { glow.classList.add("is-typing"); clearTimeout(typing); typing = setTimeout(() => glow.classList.remove("is-typing"), 500); ask(); };
+      const busy = () => {
+        glow.classList.add("is-typing");
+        clearTimeout(typing);
+        typing = setTimeout(() => glow.classList.remove("is-typing"), 500);
+        ask();
+      };
       ["input", "keydown", "keyup"].forEach((t) => ta.addEventListener(t, busy));
       ["click", "focus", "blur", "scroll", "select", "mouseup"].forEach((t) => ta.addEventListener(t, ask));
-      document.addEventListener("selectionchange", () => { if (document.activeElement === ta) ask(); });
+      document.addEventListener("selectionchange", () => {
+        if (document.activeElement === ta) ask();
+      });
       addEventListener("resize", ask);
       new MutationObserver(ask).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
     }
   }
 
-  // 24b) Theme switch. Reduced motion or Calm, checked at the moment of the
-  //      click: the theme simply switches at once, on every screen.
-  //      Every screen with View Transitions (desktops, and phones and iPads
-  //      on iOS 18 or current Chrome): the new theme grows out of the theme
-  //      button in a circle, the new page inside it (the page is
-  //      snapshotted; CSS: ::view-transition-new(root)). A flat circle in the
-  //      new theme's colour read as a blank screen on phones, so they use
-  //      this too.
-  //      Browsers without View Transitions: the background colours (the
-  //      theme's surface tokens) glide to the new theme over 0.4s, and the
-  //      theme itself (text and everything else) switches at the halfway
-  //      point, when the background is mid-grey, so text stays readable the
-  //      whole way (html.theme-xfade, CSS).
+  // 24b) Theme switch: the new theme grows out of the theme button in a
+  //      circle, the new page inside it and the old page outside, on every
+  //      screen. Reduced motion or Calm, checked at the moment of the click:
+  //      the theme simply switches at once.
+  //      Desktops (with View Transitions): the browser snapshots the page
+  //      and the new snapshot grows in the circle (CSS:
+  //      ::view-transition-new(root)).
+  //      Touch screens: that snapshot is placed against an area that
+  //      includes the address bar (Android Chrome and iOS Safari alike), so
+  //      the page moved up and back. Instead the page makes a still copy of
+  //      itself in the new theme, exactly where it is on screen, in a frame
+  //      laid over the screen (.theme-clone, in page coordinates, so the
+  //      address bar cannot move it), and the copy grows from the button as
+  //      a circle. Nothing on the page stops: the page drives the copy
+  //      frame by frame. When it covers the screen the real page switches
+  //      under it and the copy goes a frame later; the two match, so nothing
+  //      pops.
+  //      Whatever happens, the theme changes exactly once: if the copy is
+  //      not ready in time, it simply switches.
   if (themeToggle) {
     const root = document.documentElement;
     const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const hasVT = typeof document.startViewTransition === "function";
-    // The surface tokens that glide (registered as colours in style.css).
-    const SURF = ["--bg", "--surface", "--surface-2", "--fill", "--line", "--hairline", "--fade", "--control-edge", "--mint-bg", "--mint-panel", "--lilac-bg", "--lilac-panel", "--rose-bg", "--rose-panel", "--sky-bg", "--sky-panel", "--sand-bg", "--sand-panel", "--lime-bg", "--blue-bg", "--cta-bg", "--chat-bg"];
-    let xfading = false;
+    const touch = window.matchMedia("(hover: none), (pointer: coarse)");
+    const EASE = "cubic-bezier(0.65, 0, 0.35, 1)",
+      GROW = 450;
+    let busy = false;
+    const once = (change) => {
+      let ran = false;
+      return () => {
+        if (ran) return;
+        ran = true;
+        try {
+          change();
+        } catch (err) {
+          /* the theme handler failed; nothing to undo */
+        }
+      };
+    };
     // The circle starts at the button's centre and grows to reach the
     // farthest corner of the window.
     const geometry = (from) => {
       const el = from || document.querySelector(".theme-toggle");
       const r = el && el.getBoundingClientRect();
-      const x = r && r.width ? r.left + r.width / 2 : innerWidth / 2, y = r && r.height ? r.top + r.height / 2 : innerHeight / 2;
+      const x = r && r.width ? r.left + r.width / 2 : innerWidth / 2,
+        y = r && r.height ? r.top + r.height / 2 : innerHeight / 2;
       return { x, y, r: Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 2 };
     };
-    const xfade = (change, toDark) => {
-      if (xfading) return;
-      xfading = true;
-      // The new theme's surface colours, read without painting.
-      const was = root.getAttribute("data-theme");
-      const put = (dark) => { if (dark) root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme"); };
-      put(toDark);
-      const cs = getComputedStyle(root);
-      const to = SURF.map((v) => cs.getPropertyValue(v).trim());
-      put(was === "dark");
-      void root.offsetWidth; // settled back on the old theme before the glide is switched on
-      root.classList.add("theme-xfade");
-      void root.offsetWidth; // the glide is in place before the colours change
-      SURF.forEach((v, i) => { if (to[i]) root.style.setProperty(v, to[i]); });
-      setTimeout(change, 200);
-      setTimeout(() => { root.classList.remove("theme-xfade"); SURF.forEach((v) => root.style.removeProperty(v)); xfading = false; }, 460);
+
+    // Desktops: the snapshot circle.
+    const vtCircle = (run, from) => {
+      const { x, y, r } = geometry(from);
+      root.style.setProperty("--tx", x + "px");
+      root.style.setProperty("--ty", y + "px");
+      root.style.setProperty("--tr", r + "px");
+      root.classList.add("theme-fading");
+      const end = () => root.classList.remove("theme-fading");
+      setTimeout(run, 1200);
+      try {
+        document.startViewTransition(run).finished.finally(end);
+      } catch (err) {
+        run();
+        end();
+      }
     };
-    const fade = (change, toDark, from) => {
-      if (still()) { change(); return; }
-      if (hasVT) {
-        const { x, y, r } = geometry(from);
-        root.style.setProperty("--tx", x + "px"); root.style.setProperty("--ty", y + "px"); root.style.setProperty("--tr", r + "px");
-        root.classList.add("theme-fading");
-        document.startViewTransition(change).finished.finally(() => root.classList.remove("theme-fading"));
+
+    // Touch screens: a still copy of the page in the new theme grows from
+    // the button as a circle, made when the tap lands (making it while the
+    // finger was still down could make iPhones drop the tap). Nothing on
+    // the page stops: while the circle grows, the page
+    // drives the copy frame by frame (rows that move, the dog, drawings on
+    // canvases), so the two stay the same.
+    const onScreen = (el, W, H) => {
+      const b = el.getBoundingClientRect();
+      return b.width > 0 && b.height > 0 && b.bottom > -40 && b.top < H + 40 && b.right > -40 && b.left < W + 40;
+    };
+    const prepare = (toDark) => {
+      const W = innerWidth,
+        H = innerHeight,
+        sy = scrollY;
+      const job = {
+        toDark,
+        W,
+        H,
+        sy,
+        at: performance.now(),
+        frame: null,
+        ready: false,
+        done: false,
+        pairs: [],
+        onReady: null,
+      };
+      try {
+        // What has to match in the copy is marked (data-tc) so it can be
+        // found there: running animations (at the same moment), anything
+        // with its own inline style (rows and figures moved by script),
+        // rows scrolled sideways, video frames and canvases.
+        // All the measuring first, then all the marking (a mark between two
+        // measurements would make the browser lay the page out again).
+        const runningAnims = [];
+        (document.getAnimations ? document.getAnimations() : []).forEach((a) => {
+          const t = a.effect && a.effect.target;
+          if (t && a.animationName && a.playState === "running")
+            runningAnims.push({ t, name: a.animationName, pseudo: a.effect.pseudoElement || "", time: a.currentTime });
+        });
+        const liveEls = [];
+        document.querySelectorAll("body *").forEach((el) => {
+          if (el.className === "theme-clone") return;
+          const scrolls = el.scrollWidth > el.clientWidth + 1 || el.scrollLeft || el.scrollTop;
+          const words =
+            !el.firstElementChild && el.textContent.trim() !== "" && !/^(SCRIPT|STYLE|TITLE|OPTION)$/.test(el.tagName);
+          if ((el.hasAttribute("style") || scrolls || words || el.tagName === "CANVAS") && onScreen(el, W, H))
+            liveEls.push(el);
+        });
+        const animEls = runningAnims.filter((r) => onScreen(r.t, W, H));
+        const vids = Array.from(document.querySelectorAll("video")).filter(
+          (v) => v.readyState >= 2 && onScreen(v, W, H),
+        );
+        // Sections entirely off screen go into the copy as empty boxes of the
+        // same size: never seen during the circle, and much less to draw.
+        const away = [];
+        // Cards in rows that slide sideways, well off to the side: the same,
+        // as hollow boxes of the same size, so the rows keep their places.
+        const hollow = [];
+        document.querySelectorAll(".lf-card, .bcv, .tq-card, .ab-snap, .pt-tile, .wk-item").forEach((el) => {
+          const b = el.getBoundingClientRect();
+          if (b.width > 0 && (b.right < -W * 0.6 || b.left > W * 1.6 || b.bottom < -100 || b.top > H + 100))
+            hollow.push({ el, w: b.width, h: b.height });
+        });
+        document.querySelectorAll("main > *, section, footer").forEach((el) => {
+          if (away.some((o) => o.el.contains(el))) return;
+          const b = el.getBoundingClientRect();
+          if (b.height > 0 && (b.bottom < -100 || b.top > H + 100)) away.push({ el, h: b.height });
+        });
+        const ids = new Map();
+        const mark = (el) => {
+          let id = ids.get(el);
+          if (id === undefined) {
+            id = String(ids.size);
+            ids.set(el, id);
+            el.setAttribute("data-tc", id);
+          }
+          return id;
+        };
+        const anims = animEls.map((r) => ({ id: mark(r.t), name: r.name, pseudo: r.pseudo, time: r.time }));
+        const live = liveEls.map((el) => ({ id: mark(el), el }));
+        const awayIds = away.map((o) => ({ id: mark(o.el), h: o.h }));
+        const hollowIds = hollow
+          .filter((o) => !away.some((a) => a.el.contains(o.el)))
+          .map((o) => ({ id: mark(o.el), w: o.w, h: o.h }));
+        const stills = [];
+        vids.forEach((v) => {
+          try {
+            const k = Math.min(1, 280 / (v.videoWidth || 280)),
+              cv = document.createElement("canvas");
+            cv.width = Math.round((v.videoWidth || 280) * k);
+            cv.height = Math.round((v.videoHeight || 160) * k);
+            cv.getContext("2d").drawImage(v, 0, 0, cv.width, cv.height);
+            stills.push({ id: mark(v), url: cv.toDataURL("image/jpeg", 0.72) });
+          } catch (err) {
+            /* this one keeps the video's own still */
+          }
+        });
+        // The page as it is now, without its scripts, in the new theme.
+        const copy = root.cloneNode(true);
+        ids.forEach((id, el) => el.removeAttribute("data-tc"));
+        if (toDark) copy.setAttribute("data-theme", "dark");
+        else copy.removeAttribute("data-theme");
+        copy.classList.remove("theme-fading", "theme-swap");
+        // Marks the real copy: until it is parsed, the frame holds an empty
+        // placeholder page that must not be taken for it.
+        copy.setAttribute("data-tc-copy", "");
+        copy
+          .querySelectorAll("script, .theme-clone, noscript, audio, iframe")
+          .forEach((n) => n.parentNode.removeChild(n));
+        copy.querySelectorAll("video").forEach((v) => {
+          v.removeAttribute("autoplay");
+          v.removeAttribute("src");
+          v.setAttribute("preload", "none");
+          v.querySelectorAll("source").forEach((s) => s.parentNode.removeChild(s));
+        });
+        stills.forEach((s) => {
+          const v = copy.querySelector(`[data-tc="${s.id}"]`);
+          if (v) v.setAttribute("poster", s.url);
+        });
+        hollowIds.forEach((o) => {
+          const el = copy.querySelector(`[data-tc="${o.id}"]`);
+          if (!el) return;
+          while (el.firstChild) el.removeChild(el.firstChild);
+          el.style.cssText += `;box-sizing:border-box;width:${o.w}px;height:${o.h}px;min-width:0;min-height:0;flex:none;`;
+        });
+        awayIds.forEach((o) => {
+          const el = copy.querySelector(`[data-tc="${o.id}"]`);
+          if (!el) return;
+          while (el.firstChild) el.removeChild(el.firstChild);
+          el.style.cssText += `;box-sizing:border-box;height:${o.h}px;min-height:0;max-height:none;padding-top:0;padding-bottom:0;border-top-width:0;border-bottom-width:0;overflow:hidden;`;
+        });
+        // Where you are on the page: the copy's first block in the page flow
+        // starts that far up (fixed things like the header stay put), so the
+        // copy never has to scroll.
+        const liveKids = Array.from(document.body.children),
+          copyBody = copy.querySelector("body");
+        const flowAt = liveKids.findIndex((el) => {
+          const p = getComputedStyle(el).position;
+          return (p === "static" || p === "relative") && el.getBoundingClientRect().height > 0;
+        });
+        const flowEl = copyBody && flowAt >= 0 ? copyBody.children[flowAt] : null;
+        if (flowEl)
+          flowEl.style.setProperty(
+            "margin-top",
+            (parseFloat(getComputedStyle(liveKids[flowAt]).marginTop) || 0) - sy + "px",
+            "important",
+          );
+        const head = copy.querySelector("head") || copy;
+        const base = document.createElement("base");
+        base.href = location.href;
+        head.insertBefore(base, head.firstChild);
+        const calm = document.createElement("style");
+        calm.textContent =
+          "html,body{overflow:hidden!important}*,*::before,*::after{transition:none!important;scroll-behavior:auto!important;scroll-snap-type:none!important}";
+        head.appendChild(calm);
+        const liveFields = document.querySelectorAll("input, textarea"),
+          copyFields = copy.querySelectorAll("input, textarea");
+        liveFields.forEach((f, i) => {
+          if (copyFields[i] && f.value) copyFields[i].setAttribute("value", f.value);
+        });
+        const frame = document.createElement("iframe");
+        job.frame = frame;
+        frame.className = "theme-clone";
+        frame.setAttribute("aria-hidden", "true");
+        frame.setAttribute("tabindex", "-1");
+        frame.setAttribute(
+          "style",
+          `position:fixed;left:0;top:0;width:${W}px;height:${H}px;border:0;margin:0;padding:0;z-index:2147483000;pointer-events:none;background:transparent;clip-path:circle(0px at 0px 0px)`,
+        );
+        // Ready once the real copy is parsed and its stylesheets are in (its
+        // load event would wait for every picture on the page).
+        const t0 = performance.now();
+        const check = () => {
+          if (job.done) return;
+          const d = frame.contentDocument;
+          const parsed = d && d.documentElement && d.documentElement.hasAttribute("data-tc-copy");
+          const styled =
+            parsed &&
+            d.readyState !== "loading" &&
+            d.body &&
+            Array.from(d.querySelectorAll('link[rel="stylesheet"]')).every((l) => l.sheet);
+          if (!(styled || (parsed && performance.now() - t0 > 700))) {
+            requestAnimationFrame(check);
+            return;
+          }
+          // Animations to the same moment; the pairs the page will drive.
+          try {
+            const since = performance.now() - job.at;
+            (d.getAnimations ? d.getAnimations() : []).forEach((a) => {
+              const t = a.effect && a.effect.target,
+                id = t && t.getAttribute && t.getAttribute("data-tc");
+              if (id == null || !a.animationName) return;
+              const rec = anims.find(
+                (r) => r.id === id && r.name === a.animationName && r.pseudo === (a.effect.pseudoElement || ""),
+              );
+              if (rec && rec.time != null) a.currentTime = rec.time + since;
+            });
+            live.forEach((p) => {
+              const c = d.querySelector(`[data-tc="${p.id}"]`);
+              if (c)
+                job.pairs.push({
+                  el: p.el,
+                  c,
+                  style: null,
+                  cls: null,
+                  text: p.el.firstElementChild ? null : p.el.textContent,
+                });
+            });
+          } catch (err) {
+            /* the copy stays as it is */
+          }
+          // The pictures on screen, briefly.
+          const imgs = Array.from(d.images).filter((im) => {
+            const b = im.getBoundingClientRect();
+            return b.bottom > 0 && b.top < H && !im.complete;
+          });
+          imgs.forEach((im) => {
+            im.loading = "eager";
+          });
+          const pics = Promise.all(imgs.map((im) => (im.decode ? im.decode().catch(() => {}) : null)));
+          Promise.race([pics, new Promise((res) => setTimeout(res, 120))]).then(() => {
+            job.ready = true;
+            if (job.onReady) job.onReady();
+          });
+        };
+        frame.srcdoc = "<!doctype html>" + copy.outerHTML;
+        document.body.appendChild(frame);
+        requestAnimationFrame(check);
+      } catch (err) {
+        job.failed = true;
+      }
+      return job;
+    };
+    const drop = (job) => {
+      if (!job) return;
+      job.done = true;
+      if (job.frame && job.frame.parentNode) job.frame.parentNode.removeChild(job.frame);
+    };
+    // The page drives the copy: styles, classes, words typed by script,
+    // sideways scroll and canvas drawings of everything marked, every frame
+    // while the circle grows.
+    const mirror = (job) => {
+      job.pairs.forEach((p) => {
+        const s = p.el.getAttribute("style") || "";
+        if (s !== p.style) {
+          p.style = s;
+          if (s) p.c.setAttribute("style", s);
+          else p.c.removeAttribute("style");
+        }
+        const k = p.el.getAttribute("class") || "";
+        if (k !== p.cls) {
+          p.cls = k;
+          p.c.setAttribute("class", k);
+        }
+        if (p.text !== null && !p.el.firstElementChild) {
+          const t = p.el.textContent;
+          if (t !== p.text) {
+            p.text = t;
+            p.c.textContent = t;
+          }
+        }
+        if (p.c.scrollLeft !== p.el.scrollLeft) p.c.scrollLeft = p.el.scrollLeft;
+        if (p.c.scrollTop !== p.el.scrollTop) p.c.scrollTop = p.el.scrollTop;
+        if (p.el.tagName === "CANVAS" && p.c.getContext) {
+          try {
+            if (p.c.width !== p.el.width || p.c.height !== p.el.height) {
+              p.c.width = p.el.width;
+              p.c.height = p.el.height;
+            }
+            const g = p.c.getContext("2d");
+            g.clearRect(0, 0, p.c.width, p.c.height);
+            g.drawImage(p.el, 0, 0);
+          } catch (err) {
+            /* skip this drawing */
+          }
+        }
+      });
+    };
+    const cloneCircle = (run, from, toDark) => {
+      if (busy) {
+        run();
         return;
       }
-      xfade(change, toDark);
+      busy = true;
+      const job = prepare(toDark);
+      if (job.failed) {
+        drop(job);
+        busy = false;
+        run();
+        return;
+      }
+      const { x, y, r } = geometry(from);
+      let started = false,
+        landed = false,
+        raf = 0;
+      const finish = () => {
+        cancelAnimationFrame(raf);
+        drop(job);
+        busy = false;
+        requestAnimationFrame(() => root.classList.remove("theme-swap"));
+      };
+      // The copy covers the screen: the real page switches under it, then
+      // the copy goes once the page has drawn in its new colours.
+      // (theme-swap only holds the page's own colour transitions; unlike
+      // the desktop's theme-fading it leaves the bottom fade in place.)
+      const land = () => {
+        if (landed) return;
+        landed = true;
+        root.classList.add("theme-swap");
+        run();
+        requestAnimationFrame(() => requestAnimationFrame(finish));
+        setTimeout(finish, 150);
+      };
+      // Not ready in time: just switch.
+      const late = setTimeout(() => {
+        if (!started) {
+          finish();
+          run();
+        }
+      }, 1400);
+      const go = () => {
+        if (started || job.done) return;
+        started = true;
+        clearTimeout(late);
+        mirror(job);
+        const loop = () => {
+          mirror(job);
+          raf = requestAnimationFrame(loop);
+        };
+        raf = requestAnimationFrame(loop);
+        setTimeout(land, GROW + 450);
+        let anim = null;
+        try {
+          anim = job.frame.animate(
+            [{ clipPath: `circle(0px at ${x}px ${y}px)` }, { clipPath: `circle(${r}px at ${x}px ${y}px)` }],
+            { duration: GROW, easing: EASE, fill: "forwards" },
+          );
+        } catch (err) {
+          anim = null;
+        }
+        if (anim && anim.finished) anim.finished.then(land, land);
+        else land();
+      };
+      if (job.ready) go();
+      else job.onReady = go;
+    };
+
+    const fade = (change, toDark, from) => {
+      const run = once(change);
+      if (still()) {
+        run();
+        return;
+      }
+      if (touch.matches) {
+        cloneCircle(run, from, toDark);
+        return;
+      }
+      if (hasVT) {
+        vtCircle(run, from);
+        return;
+      }
+      cloneCircle(run, from, toDark);
     };
     // Catch the toggle's click first, then let its own handler run inside the switch.
     let passing = false;
-    document.addEventListener("click", (e) => {
-      const btn = e.target.closest && e.target.closest(".theme-toggle");
-      if (!btn || passing || still()) return;
-      e.stopImmediatePropagation();
-      e.preventDefault();
-      fade(() => { passing = true; btn.click(); passing = false; }, root.getAttribute("data-theme") !== "dark", btn);
-    }, true);
+    document.addEventListener(
+      "click",
+      (e) => {
+        const btn = e.target.closest && e.target.closest(".theme-toggle");
+        if (!btn || passing || still()) return;
+        e.stopImmediatePropagation();
+        e.preventDefault();
+        fade(
+          () => {
+            passing = true;
+            btn.click();
+            passing = false;
+          },
+          root.getAttribute("data-theme") !== "dark",
+          btn,
+        );
+      },
+      true,
+    );
     const setTheme = window.__setTheme;
     window.__setTheme = (mode) => {
-      const after = mode === "dark" || (mode === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : null;
-      if (root.getAttribute("data-theme") === after) { setTheme(mode); return; }
+      const after =
+        mode === "dark" || (mode === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches)
+          ? "dark"
+          : null;
+      if (root.getAttribute("data-theme") === after) {
+        setTheme(mode);
+        return;
+      }
       fade(() => setTheme(mode), after === "dark");
     };
   }
@@ -3264,31 +4818,98 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
   if (ctrls) {
     const html = document.documentElement;
     const KEY = "display";
-    const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; } };
-    const save = (o) => { try { if (Object.keys(o).length) localStorage.setItem(KEY, JSON.stringify(o)); else localStorage.removeItem(KEY); } catch (e) { /* private mode */ } };
+    const load = () => {
+      try {
+        return JSON.parse(localStorage.getItem(KEY) || "{}") || {};
+      } catch (e) {
+        return {};
+      }
+    };
+    const save = (o) => {
+      try {
+        if (Object.keys(o).length) localStorage.setItem(KEY, JSON.stringify(o));
+        else localStorage.removeItem(KEY);
+      } catch (e) {
+        /* private mode */
+      }
+    };
     let prefs = load();
     delete prefs.quiet; // the old "Quiet sounds" option, since replaced
-    try { if (localStorage.getItem("saber") === "1") prefs.saber = 1; localStorage.removeItem("saber"); } catch (e) { /* private mode */ }
+    try {
+      if (localStorage.getItem("saber") === "1") prefs.saber = 1;
+      localStorage.removeItem("saber");
+    } catch (e) {
+      /* private mode */
+    }
     // Text size has three steps: smaller (-1), default (0, the middle) and
     // larger (1), on every device. Only a different choice is saved. An old
     // saved "2" (the former largest step) becomes the new largest, 1.
     const textDefault = 0;
     if (prefs.text != null) prefs.text = Math.max(-1, Math.min(1, Number(prefs.text) || 0));
     const textNow = () => (prefs.text != null ? prefs.text : textDefault);
-    const deviceCalm = () => { const m = html.getAttribute("data-motion"); html.removeAttribute("data-motion"); const r = window.matchMedia("(prefers-reduced-motion: reduce)").matches; if (m) html.setAttribute("data-motion", m); return r; };
-    const ic = (d, extra = "") => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${extra}>${d}</svg>`;
+    const deviceCalm = () => {
+      const m = html.getAttribute("data-motion");
+      html.removeAttribute("data-motion");
+      const r = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (m) html.setAttribute("data-motion", m);
+      return r;
+    };
+    const ic = (d, extra = "") =>
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${extra}>${d}</svg>`;
     const TOGGLES = [
-      ["read", "Easier reading", "More room between lines, letters and words.", ic('<path d="M4 6h16M4 12h11M4 18h14"/>')],
-      ["contrast", "More contrast", "Darker text and firmer edges on cards.", ic('<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/>')],
-      ["links", "Underline links", "Every link underlined, so links never hide in the text.", ic('<path d="M10 14a3.5 3.5 0 0 0 5 0l3-3a3.5 3.5 0 0 0-5-5l-.8.8M14 10a3.5 3.5 0 0 0-5 0l-3 3a3.5 3.5 0 0 0 5 5l.8-.8"/><path d="M4 21.5h16"/>')],
-      ["focus", "Bold focus", "Press Tab to move around; a thick, bright outline shows where you are.", ic('<rect x="7" y="7" width="10" height="10" rx="2"/><rect x="3" y="3" width="18" height="18" rx="4.5" stroke-width="2.6"/>')],
-      ["plain", "Hide extras", "Hides the stickers, doodles, the dog and the reading line along the top. Just the words and the work.", ic('<path d="M14.5 3.5H6A2.5 2.5 0 0 0 3.5 6v12A2.5 2.5 0 0 0 6 20.5h12a2.5 2.5 0 0 0 2.5-2.5V9.5z"/><path d="M14.5 3.5v4a2 2 0 0 0 2 2h4M4 4l16 16"/>')],
-      ["saber", "Lightsaber", "Turns the reading line along the top into a red lightsaber. Lively motion only.", ic('<g stroke-width="1.6"><path d="M4.3 9.7V8.3C4.3 4.4 7.6 1.3 12 1.3s7.7 3.1 7.7 7v1.4l3.1 10.4c.2.6-.2 1.1-.8 1.2-3.2.8-6.6 1.2-10 1.2s-6.8-.4-10-1.2c-.6-.1-1-.6-.8-1.2z"/><path d="M12 1.3v8.4"/><path d="M2.5 21.3L5.8 12c.6-1.6 2-2.6 3.7-2.6.9 0 1.7.2 2.5.7.8-.5 1.6-.7 2.5-.7 1.7 0 3.1 1 3.7 2.6l3.3 9.3"/><path d="M7.3 13.6c.3-1.1 1.2-1.8 2.3-1.8h.6c.6 0 1 .4 1 1v.2c0 .6-.4 1-1 1H8c-.5 0-.8-.2-.7-.4zM16.7 13.6c-.3-1.1-1.2-1.8-2.3-1.8h-.6c-.6 0-1 .4-1 1v.2c0 .6.4 1 1 1H16c.5 0 .8-.2.7-.4z" fill="currentColor" stroke-width="1"/><path d="M12 15.2l-3.6 4.4h7.2z"/><path d="M8.4 19.6l3.6 2.6 3.6-2.6M5.8 16.4l2.4 3.4M18.2 16.4l-2.4 3.4"/></g>')],
-
+      [
+        "read",
+        "Easier reading",
+        "More room between lines, letters and words.",
+        ic('<path d="M4 6h16M4 12h11M4 18h14"/>'),
+      ],
+      [
+        "contrast",
+        "More contrast",
+        "Darker text and firmer edges on cards.",
+        ic(
+          '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/>',
+        ),
+      ],
+      [
+        "links",
+        "Underline links",
+        "Every link underlined, so links never hide in the text.",
+        ic(
+          '<path d="M10 14a3.5 3.5 0 0 0 5 0l3-3a3.5 3.5 0 0 0-5-5l-.8.8M14 10a3.5 3.5 0 0 0-5 0l-3 3a3.5 3.5 0 0 0 5 5l.8-.8"/><path d="M4 21.5h16"/>',
+        ),
+      ],
+      [
+        "focus",
+        "Bold focus",
+        "Press Tab to move around; a thick, bright outline shows where you are.",
+        ic(
+          '<rect x="7" y="7" width="10" height="10" rx="2"/><rect x="3" y="3" width="18" height="18" rx="4.5" stroke-width="2.6"/>',
+        ),
+      ],
+      [
+        "plain",
+        "Hide extras",
+        "Hides the stickers, doodles, the dog and the reading line along the top. Just the words and the work.",
+        ic(
+          '<path d="M14.5 3.5H6A2.5 2.5 0 0 0 3.5 6v12A2.5 2.5 0 0 0 6 20.5h12a2.5 2.5 0 0 0 2.5-2.5V9.5z"/><path d="M14.5 3.5v4a2 2 0 0 0 2 2h4M4 4l16 16"/>',
+        ),
+      ],
+      [
+        "saber",
+        "Lightsaber",
+        "Turns the reading line along the top into a red lightsaber. Lively motion only.",
+        ic(
+          '<g stroke-width="1.6"><path d="M4.3 9.7V8.3C4.3 4.4 7.6 1.3 12 1.3s7.7 3.1 7.7 7v1.4l3.1 10.4c.2.6-.2 1.1-.8 1.2-3.2.8-6.6 1.2-10 1.2s-6.8-.4-10-1.2c-.6-.1-1-.6-.8-1.2z"/><path d="M12 1.3v8.4"/><path d="M2.5 21.3L5.8 12c.6-1.6 2-2.6 3.7-2.6.9 0 1.7.2 2.5.7.8-.5 1.6-.7 2.5-.7 1.7 0 3.1 1 3.7 2.6l3.3 9.3"/><path d="M7.3 13.6c.3-1.1 1.2-1.8 2.3-1.8h.6c.6 0 1 .4 1 1v.2c0 .6-.4 1-1 1H8c-.5 0-.8-.2-.7-.4zM16.7 13.6c-.3-1.1-1.2-1.8-2.3-1.8h-.6c-.6 0-1 .4-1 1v.2c0 .6.4 1 1 1H16c.5 0 .8-.2.7-.4z" fill="currentColor" stroke-width="1"/><path d="M12 15.2l-3.6 4.4h7.2z"/><path d="M8.4 19.6l3.6 2.6 3.6-2.6M5.8 16.4l2.4 3.4M18.2 16.4l-2.4 3.4"/></g>',
+        ),
+      ],
     ];
     // On touch screens there's nothing to point with, so the prompt says tap.
-    const HINT = window.matchMedia("(hover: none)").matches ? "Tap an option to see what it does." : "Point at an option to see what it does.";
-    const figure = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><g class="dsp-fig"><circle cx="12" cy="7.1" r="1.55" fill="currentColor" stroke="none"/><path d="M7.4 8.6 12 11l4.6-2.4M12 11v3.2M12 14.2l-2.4 4M12 14.2l2.4 4"/></g></svg>';
+    const HINT = window.matchMedia("(hover: none)").matches
+      ? "Tap an option to see what it does."
+      : "Point at an option to see what it does.";
+    const figure =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><g class="dsp-fig"><circle cx="12" cy="7.1" r="1.55" fill="currentColor" stroke="none"/><path d="M7.4 8.6 12 11l4.6-2.4M12 11v3.2M12 14.2l-2.4 4M12 14.2l2.4 4"/></g></svg>';
     const btn = document.createElement("button");
     btn.className = "dsp-toggle";
     btn.type = "button";
@@ -3323,9 +4944,31 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
         <button class="dsp-close" type="button" aria-label="Close">${ic('<path d="M6 6l12 12M18 6L6 18"/>', ' stroke-width="2"')}</button>
       </div>
       <div class="dsp-lines">
-        ${seg("dsp-text", "Text size", "Makes every word on the site smaller or bigger, the panel too.", [["-1", '<span class="dsp-a dsp-a0">A</span>', "Smaller text"], ["0", '<span class="dsp-a dsp-a1">A</span>', "Default text size"], ["1", '<span class="dsp-a dsp-a2">A</span>', "Larger text"]])}
-        ${seg("dsp-motion", "Motion", "", [["lively", ic('<path class="dsp-spark dsp-spark-a" d="M10 6.5l1.5 4.6 4.6 1.5-4.6 1.5L10 18.7l-1.5-4.6-4.6-1.5 4.6-1.5z"/><path class="dsp-spark dsp-spark-b" d="M18 3l.7 2.1 2.1.7-2.1.7L18 8.6l-.7-2.1-2.1-.7 2.1-.7z"/>') + "<span>Lively</span>", "Lively motion"], ["calm", ic('<ellipse cx="12" cy="18.2" rx="7.2" ry="2.6"/><ellipse cx="12" cy="12.7" rx="5" ry="2.3"/><ellipse cx="12" cy="7.9" rx="3" ry="1.8"/>') + "<span>Calm</span>", "Calm motion"]])}
-        ${seg("dsp-clicks", "Click sounds", "A soft click whenever you press something on the site.", [["off", "<span>Off</span>", "Click sounds off"], ["on", "<span>On</span>", "Click sounds on"]])}
+        ${seg("dsp-text", "Text size", "Makes every word on the site smaller or bigger, the panel too.", [
+          ["-1", '<span class="dsp-a dsp-a0">A</span>', "Smaller text"],
+          ["0", '<span class="dsp-a dsp-a1">A</span>', "Default text size"],
+          ["1", '<span class="dsp-a dsp-a2">A</span>', "Larger text"],
+        ])}
+        ${seg("dsp-motion", "Motion", "", [
+          [
+            "lively",
+            ic(
+              '<path class="dsp-spark dsp-spark-a" d="M10 6.5l1.5 4.6 4.6 1.5-4.6 1.5L10 18.7l-1.5-4.6-4.6-1.5 4.6-1.5z"/><path class="dsp-spark dsp-spark-b" d="M18 3l.7 2.1 2.1.7-2.1.7L18 8.6l-.7-2.1-2.1-.7 2.1-.7z"/>',
+            ) + "<span>Lively</span>",
+            "Lively motion",
+          ],
+          [
+            "calm",
+            ic(
+              '<ellipse cx="12" cy="18.2" rx="7.2" ry="2.6"/><ellipse cx="12" cy="12.7" rx="5" ry="2.3"/><ellipse cx="12" cy="7.9" rx="3" ry="1.8"/>',
+            ) + "<span>Calm</span>",
+            "Calm motion",
+          ],
+        ])}
+        ${seg("dsp-clicks", "Click sounds", "A soft click whenever you press something on the site.", [
+          ["off", "<span>Off</span>", "Click sounds off"],
+          ["on", "<span>On</span>", "Click sounds on"],
+        ])}
       </div>
       <div class="dsp-chips">
         ${TOGGLES.map(([k, name, hint, icon]) => `<button class="dsp-chip" type="button" aria-pressed="false" data-key="${k}" data-hint="${hint}" aria-describedby="dsp-d-${k}">${icon}<span>${name}</span><span class="sr-only" id="dsp-d-${k}">${hint}</span></button>`).join("")}
@@ -3341,19 +4984,27 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     // The shared hint line: what the option under the pointer (or with
     // focus) does; back to the prompt when nothing is.
     const hintEl = panel.querySelector(".dsp-hint");
-    const motionHint = () => (window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      ? (prefs.motion ? "Calm: carousels, pop-ins and videos stay still until you press them." : "Your device asks for less motion, so the site keeps still.")
-      : "Lively: carousels drift, stickers pop in and videos play on their own.");
+    const motionHint = () =>
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? prefs.motion
+          ? "Calm: carousels, pop-ins and videos stay still until you press them."
+          : "Your device asks for less motion, so the site keeps still."
+        : "Lively: carousels drift, stickers pop in and videos play on their own.";
     // Pointing at Lively or Calm itself describes that choice.
-    const MOTION_HINTS = { lively: "Lively: carousels drift, stickers pop in and videos play on their own.", calm: "Calm is reduced motion: carousels, pop-ins and videos keep still." };
+    const MOTION_HINTS = {
+      lively: "Lively: carousels drift, stickers pop in and videos play on their own.",
+      calm: "Calm is reduced motion: carousels, pop-ins and videos keep still.",
+    };
     const hintFor = (el) => {
       const opt = el && el.closest(".dsp-opt");
       const motionInput = opt && opt.querySelector('input[name="dsp-motion"]');
       if (motionInput) return MOTION_HINTS[motionInput.value];
       const host = el && el.closest("[data-hint]");
       if (!host) return HINT;
-      if (host.dataset.key === "saber" && html.hasAttribute("data-plain")) return "Needs the reading line: Hide extras hides it.";
-      if (host.dataset.key === "saber" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return "Needs Lively motion: Calm hides the reading line.";
+      if (host.dataset.key === "saber" && html.hasAttribute("data-plain"))
+        return "Needs the reading line: Hide extras hides it.";
+      if (host.dataset.key === "saber" && window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+        return "Needs Lively motion: Calm hides the reading line.";
       return host.querySelector('input[name="dsp-motion"]') ? motionHint() : host.dataset.hint;
     };
     // The line shows the prompt whenever nothing is being pointed at,
@@ -3362,17 +5013,46 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     // keyboard focus shows it while the option has focus.
     let hintTimer = 0;
     let lastTouch = false;
-    const showHint = (el) => { clearTimeout(hintTimer); hintEl.textContent = hintFor(el); };
-    const kbFocus = () => { const a = document.activeElement; if (!a || !panel.contains(a)) return null; try { return a.matches(":focus-visible") ? a : null; } catch (x) { return null; } };
-    const restHint = (ms) => { clearTimeout(hintTimer); hintTimer = setTimeout(() => { hintEl.textContent = hintFor(kbFocus()); }, ms); };
-    panel.addEventListener("pointerover", (e) => { if (e.pointerType === "mouse" || e.pointerType === "pen") showHint(e.target); });
+    const showHint = (el) => {
+      clearTimeout(hintTimer);
+      hintEl.textContent = hintFor(el);
+    };
+    const kbFocus = () => {
+      const a = document.activeElement;
+      if (!a || !panel.contains(a)) return null;
+      try {
+        return a.matches(":focus-visible") ? a : null;
+      } catch (x) {
+        return null;
+      }
+    };
+    const restHint = (ms) => {
+      clearTimeout(hintTimer);
+      hintTimer = setTimeout(() => {
+        hintEl.textContent = hintFor(kbFocus());
+      }, ms);
+    };
+    panel.addEventListener("pointerover", (e) => {
+      if (e.pointerType === "mouse" || e.pointerType === "pen") showHint(e.target);
+    });
     panel.addEventListener("pointerdown", (e) => {
       lastTouch = e.pointerType === "touch";
-      if (lastTouch) { showHint(e.target); if (!e.target.closest("[data-hint]")) restHint(0); else restHint(3000); }
+      if (lastTouch) {
+        showHint(e.target);
+        if (!e.target.closest("[data-hint]")) restHint(0);
+        else restHint(3000);
+      }
     });
-    panel.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse" || e.pointerType === "pen") restHint(120); });
-    panel.addEventListener("focusin", () => { const a = kbFocus(); if (a) showHint(a); });
-    panel.addEventListener("focusout", () => { if (!lastTouch) restHint(0); });
+    panel.addEventListener("pointerleave", (e) => {
+      if (e.pointerType === "mouse" || e.pointerType === "pen") restHint(120);
+    });
+    panel.addEventListener("focusin", () => {
+      const a = kbFocus();
+      if (a) showHint(a);
+    });
+    panel.addEventListener("focusout", () => {
+      if (!lastTouch) restHint(0);
+    });
 
     // Background music: the music button moves into the panel as a round
     // play button, with a line saying what it's doing and a volume slider.
@@ -3386,10 +5066,13 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
         music.hidden = sndBtn.hidden;
         const playing = sndBtn.getAttribute("aria-pressed") === "true";
         const label = sndBtn.getAttribute("aria-label") || "";
-        state.textContent = playing ? "Playing, across pages"
-          : /media plays/.test(label) ? "Paused while a video plays"
-          : sndBtn.classList.contains("is-held") ? "Tap anywhere to carry on"
-          : "Click to play";
+        state.textContent = playing
+          ? "Playing, across pages"
+          : /media plays/.test(label)
+            ? "Paused while a video plays"
+            : sndBtn.classList.contains("is-held")
+              ? "Tap anywhere to carry on"
+              : "Click to play";
         btn.classList.toggle("is-music", playing);
       };
       // The whole row plays (or pauses) the music, not just the round button;
@@ -3398,15 +5081,22 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
         if (e.target.closest(".sound-toggle, .dsp-vol-range")) return;
         sndBtn.click();
       });
-      new MutationObserver(syncMusic).observe(sndBtn, { attributes: true, attributeFilter: ["aria-pressed", "aria-label", "class", "hidden"] });
+      new MutationObserver(syncMusic).observe(sndBtn, {
+        attributes: true,
+        attributeFilter: ["aria-pressed", "aria-label", "class", "hidden"],
+      });
       syncMusic();
       const fill = () => range.style.setProperty("--v", range.value + "%");
       if (window.__ambientVolumeNow) range.value = String(Math.round(window.__ambientVolumeNow() * 100));
       fill();
-      range.addEventListener("input", () => { fill(); if (window.__ambientVolume) window.__ambientVolume(Number(range.value) / 100); });
+      range.addEventListener("input", () => {
+        fill();
+        if (window.__ambientVolume) window.__ambientVolume(Number(range.value) / 100);
+      });
     }
 
-    const PRESSABLE = "a[href], button, [role='button'], summary, label, input[type='checkbox'], input[type='radio'], .project, .wk-card, .tq-card, .bcv, .ab-snap";
+    const PRESSABLE =
+      "a[href], button, [role='button'], summary, label, input[type='checkbox'], input[type='radio'], .project, .wk-card, .tq-card, .bcv, .ab-snap";
     // (Not on the names you can hear: their recording plays instead. On
     // desktop widths, not on the About book covers, the hero polaroids or
     // the Home testimonial cards either: there they only react to the
@@ -3418,37 +5108,58 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       const hit = el.closest(PRESSABLE);
       return wideMq.matches && !!hit && hit.matches(".bcv, .ab-snap, .tq-card");
     };
-    const clickSound = (e) => { if (prefs.clicks && window.siteSfx && !(e && e.target.closest && silent(e.target))) window.siteSfx.play("click.mp3", 0.5); };
+    const clickSound = (e) => {
+      if (prefs.clicks && window.siteSfx && !(e && e.target.closest && silent(e.target)))
+        window.siteSfx.play("click.mp3", 0.5);
+    };
     // Mouse and pen: on press, so it lands with the click. Touch: on the tap
     // itself, because iPhone and iPad Safari only allow sound to start from a
     // completed tap. Keyboard presses (Enter, Space) arrive as clicks too.
     let lastPointer = "mouse";
-    document.addEventListener("pointerdown", (e) => {
-      lastPointer = e.pointerType;
-      if (e.pointerType !== "touch" && e.button === 0 && e.target.closest && e.target.closest(PRESSABLE)) clickSound(e);
-    }, true);
-    document.addEventListener("click", (e) => {
-      const keyboard = e.detail === 0;
-      if ((keyboard || lastPointer === "touch") && e.target.closest && e.target.closest(PRESSABLE)) clickSound(e);
-    }, true);
+    document.addEventListener(
+      "pointerdown",
+      (e) => {
+        lastPointer = e.pointerType;
+        if (e.pointerType !== "touch" && e.button === 0 && e.target.closest && e.target.closest(PRESSABLE))
+          clickSound(e);
+      },
+      true,
+    );
+    document.addEventListener(
+      "click",
+      (e) => {
+        const keyboard = e.detail === 0;
+        if ((keyboard || lastPointer === "touch") && e.target.closest && e.target.closest(PRESSABLE)) clickSound(e);
+      },
+      true,
+    );
     if (prefs.clicks && window.siteSfx) window.siteSfx.load("click.mp3");
     document.addEventListener("click", (e) => {
-      if (!prefs.clicks || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (!prefs.clicks || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
+        return;
       const a = e.target.closest && e.target.closest("a[href]");
       if (!a || (a.target && a.target !== "_self") || a.hasAttribute("download")) return;
       const url = new URL(a.href, location.href);
       if (url.origin !== location.origin) return;
       if (url.pathname === location.pathname && url.search === location.search && url.hash) return; // same page
       e.preventDefault();
-      setTimeout(() => { location.href = url.href; }, 130);
+      setTimeout(() => {
+        location.href = url.href;
+      }, 130);
     });
     const resetBtn = panel.querySelector(".dsp-reset");
     const apply = () => {
-      if (textNow() > 0) html.setAttribute("data-text", "1"); else html.removeAttribute("data-text");
-      if (textNow() < 0) html.setAttribute("data-text-small", ""); else html.removeAttribute("data-text-small");
-      TOGGLES.forEach(([k]) => { if (prefs[k]) html.setAttribute("data-" + k, ""); else html.removeAttribute("data-" + k); });
+      if (textNow() > 0) html.setAttribute("data-text", "1");
+      else html.removeAttribute("data-text");
+      if (textNow() < 0) html.setAttribute("data-text-small", "");
+      else html.removeAttribute("data-text-small");
+      TOGGLES.forEach(([k]) => {
+        if (prefs[k]) html.setAttribute("data-" + k, "");
+        else html.removeAttribute("data-" + k);
+      });
       const before = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (prefs.motion) html.setAttribute("data-motion", prefs.motion); else html.removeAttribute("data-motion");
+      if (prefs.motion) html.setAttribute("data-motion", prefs.motion);
+      else html.removeAttribute("data-motion");
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches !== before) {
         (window.__motionHooks || []).forEach((f) => f());
         // Switching motion turns the page's entrance animations back on, and
@@ -3457,20 +5168,36 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
         // skills' countdown line) carry on as they are.
         document.getAnimations().forEach((a) => {
           const t = a.effect && a.effect.getTiming();
-          if (!t || t.iterations === Infinity || a.timeline !== document.timeline || a.animationName === "vx-fill") return;
-          try { a.finish(); } catch (e) { /* not finishable */ }
+          if (!t || t.iterations === Infinity || a.timeline !== document.timeline || a.animationName === "vx-fill")
+            return;
+          try {
+            a.finish();
+          } catch (e) {
+            /* not finishable */
+          }
         });
       }
       // Reflect the state in the panel.
       const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      panel.querySelectorAll('input[name="dsp-text"]').forEach((r) => { r.checked = r.value === String(textNow()); });
-      panel.querySelectorAll('input[name="dsp-motion"]').forEach((r) => { r.checked = r.value === (calm ? "calm" : "lively"); });
-      panel.querySelectorAll('input[name="dsp-clicks"]').forEach((r) => { r.checked = r.value === (prefs.clicks ? "on" : "off"); });
-      panel.querySelectorAll(".dsp-chip").forEach((c) => c.setAttribute("aria-pressed", String(!!prefs[c.dataset.key])));
+      panel.querySelectorAll('input[name="dsp-text"]').forEach((r) => {
+        r.checked = r.value === String(textNow());
+      });
+      panel.querySelectorAll('input[name="dsp-motion"]').forEach((r) => {
+        r.checked = r.value === (calm ? "calm" : "lively");
+      });
+      panel.querySelectorAll('input[name="dsp-clicks"]').forEach((r) => {
+        r.checked = r.value === (prefs.clicks ? "on" : "off");
+      });
+      panel
+        .querySelectorAll(".dsp-chip")
+        .forEach((c) => c.setAttribute("aria-pressed", String(!!prefs[c.dataset.key])));
       // The lightsaber is a style of the reading line, which Calm and Hide
       // extras both hide: off limits then (its choice is kept for later).
       const saberChip = panel.querySelector('.dsp-chip[data-key="saber"]');
-      if (saberChip) { if (calm || prefs.plain) saberChip.setAttribute("aria-disabled", "true"); else saberChip.removeAttribute("aria-disabled"); }
+      if (saberChip) {
+        if (calm || prefs.plain) saberChip.setAttribute("aria-disabled", "true");
+        else saberChip.removeAttribute("aria-disabled");
+      }
       const custom = Object.keys(prefs).length > 0;
       btn.classList.toggle("is-custom", custom);
       resetBtn.hidden = !custom;
@@ -3478,23 +5205,38 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     };
     panel.addEventListener("change", (e) => {
       const t = e.target;
-      if (t.name === "dsp-text") { if (Number(t.value) === textDefault) delete prefs.text; else prefs.text = Number(t.value); }
-      else if (t.name === "dsp-motion") {
+      if (t.name === "dsp-text") {
+        if (Number(t.value) === textDefault) delete prefs.text;
+        else prefs.text = Number(t.value);
+      } else if (t.name === "dsp-motion") {
         // Only remember a choice that differs from what the device asks for.
-        if ((t.value === "calm") === deviceCalm()) delete prefs.motion; else prefs.motion = t.value;
+        if ((t.value === "calm") === deviceCalm()) delete prefs.motion;
+        else prefs.motion = t.value;
       } else if (t.name === "dsp-clicks") {
-        if (t.value === "on") { prefs.clicks = 1; if (window.siteSfx) window.siteSfx.load("click.mp3"); } else delete prefs.clicks;
+        if (t.value === "on") {
+          prefs.clicks = 1;
+          if (window.siteSfx) window.siteSfx.load("click.mp3");
+        } else delete prefs.clicks;
       }
       apply();
       // The motion line changes with the choice; a tap's line still fades back.
-      if (t.name === "dsp-motion") { showHint(t); if (lastTouch) restHint(3000); }
+      if (t.name === "dsp-motion") {
+        showHint(t);
+        if (lastTouch) restHint(3000);
+      }
     });
-    panel.querySelectorAll(".dsp-chip").forEach((c) => c.addEventListener("click", () => {
-      const k = c.dataset.key;
-      if (c.getAttribute("aria-disabled") === "true") { showHint(c); return; }
-      if (prefs[k]) delete prefs[k]; else prefs[k] = 1;
-      apply();
-    }));
+    panel.querySelectorAll(".dsp-chip").forEach((c) =>
+      c.addEventListener("click", () => {
+        const k = c.dataset.key;
+        if (c.getAttribute("aria-disabled") === "true") {
+          showHint(c);
+          return;
+        }
+        if (prefs[k]) delete prefs[k];
+        else prefs[k] = 1;
+        apply();
+      }),
+    );
     resetBtn.addEventListener("click", () => {
       prefs = {};
       apply();
@@ -3504,10 +5246,21 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     // Open under the button (a sheet from the bottom on phones); close with
     // Escape, the close button, or a click outside. Focus goes in and back.
     let spot = null; // where the panel was moved to (iPad and desktop), kept while on the page
-    const keepIn = ([x, y]) => [Math.round(Math.min(Math.max(8, x), innerWidth - panel.offsetWidth - 8)), Math.round(Math.min(Math.max(8, y), innerHeight - panel.offsetHeight - 8))];
-    const putAt = ([x, y]) => { panel.style.left = x + "px"; panel.style.top = y + "px"; panel.style.right = "auto"; };
+    const keepIn = ([x, y]) => [
+      Math.round(Math.min(Math.max(8, x), innerWidth - panel.offsetWidth - 8)),
+      Math.round(Math.min(Math.max(8, y), innerHeight - panel.offsetHeight - 8)),
+    ];
+    const putAt = ([x, y]) => {
+      panel.style.left = x + "px";
+      panel.style.top = y + "px";
+      panel.style.right = "auto";
+    };
     const place = () => {
-      if (spot && !window.matchMedia("(max-width: 640px)").matches) { spot = keepIn(spot); putAt(spot); return; }
+      if (spot && !window.matchMedia("(max-width: 640px)").matches) {
+        spot = keepIn(spot);
+        putAt(spot);
+        return;
+      }
       const r = btn.getBoundingClientRect();
       panel.style.top = Math.round(r.bottom + 12) + "px";
       panel.style.right = Math.max(8, Math.round(window.innerWidth - r.right - 10)) + "px";
@@ -3518,7 +5271,9 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       showHint(null);
       panel.hidden = false;
       place();
-      panel.classList.remove("is-opening"); void panel.offsetWidth; panel.classList.add("is-opening");
+      panel.classList.remove("is-opening");
+      void panel.offsetWidth;
+      panel.classList.add("is-opening");
       btn.setAttribute("aria-expanded", "true");
       panel.querySelector('input[name="dsp-text"]:checked').focus({ preventScroll: true });
     };
@@ -3532,12 +5287,20 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     };
     btn.addEventListener("click", () => (panel.hidden ? open() : close(true)));
     panel.querySelector(".dsp-close").addEventListener("click", () => close(true));
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) { e.preventDefault(); close(true); } });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !panel.hidden) {
+        e.preventDefault();
+        close(true);
+      }
+    });
     // A click or tap outside closes it. On touch, only a tap does: a swipe
     // above the sheet just scrolls the page, and the sheet stays open.
     let outsideAt = null;
     document.addEventListener("pointerdown", (e) => {
-      if (panel.hidden || panel.contains(e.target) || btn.contains(e.target)) { outsideAt = null; return; }
+      if (panel.hidden || panel.contains(e.target) || btn.contains(e.target)) {
+        outsideAt = null;
+        return;
+      }
       if (e.pointerType === "touch") outsideAt = [e.clientX, e.clientY];
       else close(false);
     });
@@ -3547,7 +5310,9 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       outsideAt = null;
       if (moved < 10) close(false);
     });
-    document.addEventListener("pointercancel", () => { outsideAt = null; });
+    document.addEventListener("pointercancel", () => {
+      outsideAt = null;
+    });
     // Phones: drag the sheet by its grab line (or heading). Down past a
     // third of its height, or a quick flick, and it closes; otherwise it
     // springs back. Upward it only gives a little.
@@ -3555,26 +5320,45 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     const sheet = () => window.matchMedia("(max-width: 640px)").matches;
     panel.addEventListener("pointerdown", (e) => {
       if (!sheet() || !e.target.closest(".dsp-grab, .dsp-head") || e.target.closest("button")) return;
-      drag = { y: e.clientY, t: performance.now(), dy: 0, id: e.pointerId, lastY: e.clientY, lastT: performance.now(), v: 0 };
-      panel.classList.remove("is-settling"); panel.classList.add("is-dragging");
-      try { panel.setPointerCapture(e.pointerId); } catch (err) { /* not capturable */ }
+      drag = {
+        y: e.clientY,
+        t: performance.now(),
+        dy: 0,
+        id: e.pointerId,
+        lastY: e.clientY,
+        lastT: performance.now(),
+        v: 0,
+      };
+      panel.classList.remove("is-settling");
+      panel.classList.add("is-dragging");
+      try {
+        panel.setPointerCapture(e.pointerId);
+      } catch (err) {
+        /* not capturable */
+      }
     });
     panel.addEventListener("pointermove", (e) => {
       if (!drag || e.pointerId !== drag.id) return;
       const now = performance.now();
       drag.v = (e.clientY - drag.lastY) / Math.max(1, now - drag.lastT);
-      drag.lastY = e.clientY; drag.lastT = now;
+      drag.lastY = e.clientY;
+      drag.lastT = now;
       const raw = e.clientY - drag.y;
       drag.dy = raw > 0 ? raw : -Math.sqrt(-raw) * 2.2; // resists going up
       panel.style.transform = `translateY(${drag.dy.toFixed(1)}px)`;
     });
     const endDrag = (e) => {
       if (!drag || (e && e.pointerId !== drag.id)) return;
-      const { dy, v } = drag; drag = null;
-      panel.classList.remove("is-dragging"); panel.classList.add("is-settling");
+      const { dy, v } = drag;
+      drag = null;
+      panel.classList.remove("is-dragging");
+      panel.classList.add("is-settling");
       if (dy > panel.offsetHeight / 3 || (v > 0.5 && dy > 24)) {
         panel.style.transform = "translateY(100%)";
-        const done = () => { panel.removeEventListener("transitionend", done); close(true); };
+        const done = () => {
+          panel.removeEventListener("transitionend", done);
+          close(true);
+        };
         panel.addEventListener("transitionend", done);
         setTimeout(done, 400);
       } else {
@@ -3593,30 +5377,55 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       const r = panel.getBoundingClientRect();
       moving = { id: e.pointerId, dx: e.clientX - r.left, dy: e.clientY - r.top };
       html.classList.add("dsp-moving");
-      try { panel.setPointerCapture(e.pointerId); } catch (err) { /* not capturable */ }
+      try {
+        panel.setPointerCapture(e.pointerId);
+      } catch (err) {
+        /* not capturable */
+      }
     });
     panel.addEventListener("pointermove", (e) => {
       if (!moving || e.pointerId !== moving.id) return;
       spot = keepIn([e.clientX - moving.dx, e.clientY - moving.dy]);
       putAt(spot);
     });
-    const endMove = (e) => { if (!moving || e.pointerId !== moving.id) return; moving = null; html.classList.remove("dsp-moving"); };
+    const endMove = (e) => {
+      if (!moving || e.pointerId !== moving.id) return;
+      moving = null;
+      html.classList.remove("dsp-moving");
+    };
     panel.addEventListener("pointerup", endMove);
     panel.addEventListener("pointercancel", endMove);
-    window.addEventListener("resize", () => { if (!panel.hidden) place(); });
+    window.addEventListener("resize", () => {
+      if (!panel.hidden) place();
+    });
     let touchY = 0;
-    panel.addEventListener("touchstart", (e) => { touchY = e.touches[0].clientY; }, { passive: true });
-    panel.addEventListener("touchmove", (e) => {
-      if (e.target.closest(".dsp-vol-range")) return; // the volume slider drags sideways
-      const dy = e.touches[0].clientY - touchY;
-      const canScroll = panel.scrollHeight > panel.clientHeight + 1;
-      const atTop = panel.scrollTop <= 0, atEnd = panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 1;
-      if (!canScroll || (dy > 0 && atTop) || (dy < 0 && atEnd)) e.preventDefault();
-    }, { passive: false });
-    panel.addEventListener("wheel", (e) => {
-      const canScroll = panel.scrollHeight > panel.clientHeight + 1;
-      if (!canScroll) e.preventDefault();
-    }, { passive: false });
+    panel.addEventListener(
+      "touchstart",
+      (e) => {
+        touchY = e.touches[0].clientY;
+      },
+      { passive: true },
+    );
+    panel.addEventListener(
+      "touchmove",
+      (e) => {
+        if (e.target.closest(".dsp-vol-range")) return; // the volume slider drags sideways
+        const dy = e.touches[0].clientY - touchY;
+        const canScroll = panel.scrollHeight > panel.clientHeight + 1;
+        const atTop = panel.scrollTop <= 0,
+          atEnd = panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 1;
+        if (!canScroll || (dy > 0 && atTop) || (dy < 0 && atEnd)) e.preventDefault();
+      },
+      { passive: false },
+    );
+    panel.addEventListener(
+      "wheel",
+      (e) => {
+        const canScroll = panel.scrollHeight > panel.clientHeight + 1;
+        if (!canScroll) e.preventDefault();
+      },
+      { passive: false },
+    );
     apply();
   }
 
@@ -3627,13 +5436,22 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     let nbQueued = false;
     const nbDraw = () => {
       nbQueued = false;
-      if (reduce.matches) { nextBadge.style.translate = ""; return; }
-      const r = nextBadge.parentElement.getBoundingClientRect(), vh = window.innerHeight;
+      if (reduce.matches) {
+        nextBadge.style.translate = "";
+        return;
+      }
+      const r = nextBadge.parentElement.getBoundingClientRect(),
+        vh = window.innerHeight;
       if (r.bottom < 0 || r.top > vh) return;
       const off = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh));
       nextBadge.style.translate = `${(off * -18).toFixed(1)}px ${(off * 46).toFixed(1)}px`;
     };
-    const nbQueue = () => { if (!nbQueued) { nbQueued = true; requestAnimationFrame(nbDraw); } };
+    const nbQueue = () => {
+      if (!nbQueued) {
+        nbQueued = true;
+        requestAnimationFrame(nbDraw);
+      }
+    };
     window.addEventListener("scroll", nbQueue, { passive: true });
     window.addEventListener("resize", nbQueue);
     nbDraw();
@@ -3658,10 +5476,18 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     // reached, or once the page settles if the saber is already on), so it
     // plays the moment the saber lights instead of after a download.
     const SABER = "lightsaber.mp3";
-    const ignite_ = () => { sfx.load(SABER).then(() => { if (line.classList.contains("is-saber")) sfx.play(SABER, 0.6); }); };
+    const ignite_ = () => {
+      sfx.load(SABER).then(() => {
+        if (line.classList.contains("is-saber")) sfx.play(SABER, 0.6);
+      });
+    };
     const dspBtn = document.querySelector(".dsp-toggle");
-    if (dspBtn) ["pointerenter", "pointerdown", "focus"].forEach((ev) => dspBtn.addEventListener(ev, () => sfx.load(SABER), { once: true }));
-    if (document.documentElement.hasAttribute("data-saber")) (window.requestIdleCallback || setTimeout)(() => sfx.load(SABER));
+    if (dspBtn)
+      ["pointerenter", "pointerdown", "focus"].forEach((ev) =>
+        dspBtn.addEventListener(ev, () => sfx.load(SABER), { once: true }),
+      );
+    if (document.documentElement.hasAttribute("data-saber"))
+      (window.requestIdleCallback || setTimeout)(() => sfx.load(SABER));
     // Pressing the hilt plays it again.
     line.querySelector(".sb-hilt").addEventListener("click", ignite_);
     // A plain line by default; "Lightsaber" in the display settings lights
@@ -3677,7 +5503,11 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     // (Redrawn on a switch: the stub is longer with the saber on. It shows
     // straight away and stays a good 5 seconds before it rests; switching
     // back to the plain line rests at the usual pace.)
-    new MutationObserver(() => { syncSaber(true); queue(); wake(line.classList.contains("is-saber") ? 5000 : 1500); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-saber"] });
+    new MutationObserver(() => {
+      syncSaber(true);
+      queue();
+      wake(line.classList.contains("is-saber") ? 5000 : 1500);
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-saber"] });
     document.body.appendChild(line);
     // The saber's light on the page: a red wash under the lit part of the
     // blade that the content scrolls through. Its own layer on <body>, so
@@ -3698,8 +5528,10 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     // the chat sent the line back to nothing and jolted the stickers.
     const readScroll = () => {
       const vh = window.innerHeight;
-      if (inShellScroll()) return { y: shellScroll.scrollTop, max: shellScroll.scrollHeight - shellScroll.clientHeight };
-      if (document.body.style.position === "fixed") return { y: -parseFloat(document.body.style.top) || 0, max: document.body.scrollHeight - vh };
+      if (inShellScroll())
+        return { y: shellScroll.scrollTop, max: shellScroll.scrollHeight - shellScroll.clientHeight };
+      if (document.body.style.position === "fixed")
+        return { y: -parseFloat(document.body.style.top) || 0, max: document.body.scrollHeight - vh };
       return { y: window.scrollY, max: document.documentElement.scrollHeight - vh };
     };
     const draw = () => {
@@ -3719,14 +5551,16 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       const lit = line.classList.contains("is-saber") && !still;
       spill.hidden = !lit;
       if (lit) {
-        const lr = line.getBoundingClientRect(), br = blade.getBoundingClientRect();
+        const lr = line.getBoundingClientRect(),
+          br = blade.getBoundingClientRect();
         spill.style.transform = `scaleX(${clampN((br.right - lr.left) / (lr.width || 1), 0, 1).toFixed(4)})`;
         spill.style.setProperty("--sb-p", (0.25 + fill * 0.75).toFixed(3));
       }
       line.classList.toggle("is-lit", fill > 0.002);
       if (y > vh * 1.4 && !still) return; // the hero is long gone
       heroStickers.forEach((el, i) => {
-        const depth = 0.5 + (i % 3) * 0.25, turn = (i % 2 ? 1 : -1) * (0.06 + (i % 3) * 0.03);
+        const depth = 0.5 + (i % 3) * 0.25,
+          turn = (i % 2 ? 1 : -1) * (0.06 + (i % 3) * 0.03);
         el.style.translate = still ? "" : `0 ${(-y * depth).toFixed(1)}px`;
         el.style.rotate = still ? "" : `calc(var(--hr, 0deg) + ${(y * turn).toFixed(2)}deg)`; // on top of its own tilt
       });
@@ -3737,7 +5571,12 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
         });
       }
     };
-    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
+    const queue = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(draw);
+      }
+    };
     // It shows while the page moves and fades away a moment after it stops.
     // The plain line stays put at the very top of the page (where it is
     // empty anyway); the saber fades there too.
@@ -3746,9 +5585,17 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       line.classList.remove("is-idle");
       spill.classList.remove("is-idle");
       clearTimeout(idleTimer);
-      idleTimer = setTimeout(() => { if (readScroll().y > 4 || line.classList.contains("is-saber")) { line.classList.add("is-idle"); spill.classList.add("is-idle"); } }, stay);
+      idleTimer = setTimeout(() => {
+        if (readScroll().y > 4 || line.classList.contains("is-saber")) {
+          line.classList.add("is-idle");
+          spill.classList.add("is-idle");
+        }
+      }, stay);
     };
-    const onScroll = () => { queue(); wake(); };
+    const onScroll = () => {
+      queue();
+      wake();
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     if (shellScroll) shellScroll.addEventListener("scroll", onScroll, { passive: true });
     wake();
@@ -3763,6 +5610,12 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
    drawing frames for them while you're elsewhere on the page. */
 (() => {
   if (!("IntersectionObserver" in window)) return;
-  const io = new IntersectionObserver((list) => list.forEach((e) => e.target.classList.toggle("is-away", !e.isIntersecting)), { rootMargin: "100px 0px" });
-  document.querySelectorAll(".px-grass, .next-ch, .px-land, .px-clouds").forEach((el) => { el.classList.add("is-away"); io.observe(el); });
+  const io = new IntersectionObserver(
+    (list) => list.forEach((e) => e.target.classList.toggle("is-away", !e.isIntersecting)),
+    { rootMargin: "100px 0px" },
+  );
+  document.querySelectorAll(".px-grass, .next-ch, .px-land, .px-clouds").forEach((el) => {
+    el.classList.add("is-away");
+    io.observe(el);
+  });
 })();

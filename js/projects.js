@@ -51,23 +51,14 @@ window.CASE_STUDIES = [
       hook: "How do you give dozens of brokers their own trading app, without building dozens of apps?",
       text: "I designed a single white-label system that feels native under every brand.",
       metrics: [
-        [
-          "Branded broker apps launched",
-          "25+"
-        ],
-        [
-          "Trades placed every day",
-          "4M"
-        ]
-      ]
+        ["Branded broker apps launched", "25+"],
+        ["Trades placed every day", "4M"],
+      ],
     },
     works: {
       text: "A white-label trading app that lets brokers launch their own branded app. I designed core trading journeys, from curated watchlists to trading straight from the list.",
-      meta: [
-        "Product designer",
-        "11 months · team of 13"
-      ]
-    }
+      meta: ["Product designer", "11 months · team of 13"],
+    },
   },
   {
     // Case study: works/wealthbasket.html (Paytm Money)
@@ -88,23 +79,14 @@ window.CASE_STUDIES = [
       hook: "Would you put money into stocks you didn't pick?",
       text: "So the app earns trust first: it shows performance, then asks for money.",
       metrics: [
-        [
-          "Screens designed",
-          "30+"
-        ],
-        [
-          "Platforms: iOS, Android and web",
-          "3"
-        ]
-      ]
+        ["Screens designed", "30+"],
+        ["Platforms: iOS, Android and web", "3"],
+      ],
     },
     works: {
       text: "WealthBasket lets anyone on Paytm Money invest in expert-built portfolios of stocks and ETFs. I helped scope it with the client and designed the core journeys, from a guided first run to a monthly SIP.",
-      meta: [
-        "Product designer",
-        "About 12 months · agency team, for Paytm Money"
-      ]
-    }
+      meta: ["Product designer", "About 12 months · agency team, for Paytm Money"],
+    },
   },
   {
     // Case study: works/atlasdesignsystem.html (locked: full page in portfolio-auth/locked-pages)
@@ -127,13 +109,13 @@ window.CASE_STUDIES = [
       text: "So I set up one shared language for design and engineering: tokens, parts and rules.",
       metrics: [
         ["Token groups: colour, type, spacing, elevation, layout", "5"],
-        ["Things documented for every component", "5"]
-      ]
+        ["Things documented for every component", "5"],
+      ],
     },
     works: {
       text: "A design system that brings enterprise products onto one language of tokens, components and interaction patterns, so separate teams ship one consistent experience.",
-      meta: ["UX designer", "Enterprise SaaS, with design and engineering teams"]
-    }
+      meta: ["UX designer", "Enterprise SaaS, with design and engineering teams"],
+    },
   },
   {
     // Case study: works/supplychainmap.html (locked: full page in portfolio-auth/locked-pages)
@@ -156,13 +138,13 @@ window.CASE_STUDIES = [
       text: "The map makes that ripple visible, so teams can trace the risk instead of guessing.",
       metrics: [
         ["Views on one map: suppliers, materials, locations", "3"],
-        ["Analytical lenses: compliance and geography", "2"]
-      ]
+        ["Analytical lenses: compliance and geography", "2"],
+      ],
     },
     works: {
       text: "An interactive map of a supplier network across tiers, so teams can trace how a disruption spreads, judge the risk and move straight to recommended actions.",
-      meta: ["UX designer", "Enterprise SaaS, supply chain risk"]
-    }
+      meta: ["UX designer", "Enterprise SaaS, supply chain risk"],
+    },
   },
   {
     // Case study: works/askresilinc.html (page-only styles in css/ai-research.css)
@@ -177,8 +159,8 @@ window.CASE_STUDIES = [
     thumbAlt: "An AI assistant answering the same question two ways: padded and robotic, then short and direct",
     works: {
       text: "Research on making an in-house AI assistant talk like a sharp colleague: plain, direct and honest, without letting a friendlier tone change a single fact.",
-      meta: ["UX designer", "Enterprise SaaS, in-house AI assistant"]
-    }
+      meta: ["UX designer", "Enterprise SaaS, in-house AI assistant"],
+    },
   },
   {
     // Case study: works/barefootnomads.html
@@ -194,8 +176,8 @@ window.CASE_STUDIES = [
     thumbAlt: "Barefoot Nomads concept: group trip cards with seats left and travellers going",
     works: {
       text: "A concept for a community travel platform: curated group trips, the people going on them and booking, in one place instead of five apps.",
-      meta: ["Product designer", "Self-initiated concept, solo"]
-    }
+      meta: ["Product designer", "Self-initiated concept, solo"],
+    },
   },
   {
     // Case study: works/zacksinsight.html
@@ -211,7 +193,7 @@ window.CASE_STUDIES = [
     thumbAlt: "Zacks Insight concept: a portfolio chart, sector split and an AI answer",
     works: {
       text: "A concept for an AI investment tool that explains a portfolio instead of just reporting it, with answers that show the data behind them.",
-      meta: ["Product designer", "Self-initiated concept, solo"]
-    }
-  }
+      meta: ["Product designer", "Self-initiated concept, solo"],
+    },
+  },
 ];

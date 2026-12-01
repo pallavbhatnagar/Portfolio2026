@@ -28,19 +28,26 @@
   let queued = false;
   const draw = () => {
     queued = false;
-    const vh = innerHeight, hold = still();
+    const vh = innerHeight,
+      hold = still();
     for (const it of items) {
       const r = (it.kind === "cover" ? it.el.closest(".cs-cover-media") || it.el : it.el).getBoundingClientRect();
       if (!r.height) continue;
       let p;
       if (hold) p = it.kind === "cover" ? 0 : 0.5;
-      else if (it.kind === "cover") p = clamp((-r.top / r.height + 0.2) / 1.2); // exit -20% to exit 100%
+      else if (it.kind === "cover")
+        p = clamp((-r.top / r.height + 0.2) / 1.2); // exit -20% to exit 100%
       else p = clamp((vh - r.top) / (vh + r.height)); // cover
       if (!hold && (r.bottom < -50 || r.top > vh + 50)) continue;
       it.el.style.transform = frame(it, p);
     }
   };
-  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
+  const queue = () => {
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(draw);
+    }
+  };
   addEventListener("scroll", queue, { passive: true });
   const shell = document.getElementById("shellScroll");
   if (shell) shell.addEventListener("scroll", queue, { passive: true });

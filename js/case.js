@@ -12,7 +12,8 @@
   const root = document.getElementById("case");
   if (!root) return;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const esc = (s) =>
+    String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const text = (el) => (el ? el.textContent.replace(/\s+/g, " ").trim() : "");
   const name = text(root.querySelector(".cs-title"));
   const slug = root.dataset.slug || "";
@@ -25,7 +26,11 @@
   // the unlock has expired.
   if (root.hasAttribute("data-locked")) {
     document.body.classList.add("cs-gated");
-    try { sessionStorage.removeItem("caseStudiesUnlocked"); } catch (e) { /* private mode */ }
+    try {
+      sessionStorage.removeItem("caseStudiesUnlocked");
+    } catch (e) {
+      /* private mode */
+    }
   }
 
   // ---------- Back ----------
@@ -34,10 +39,14 @@
   // were. Only when there is no previous page (the case study opened in a
   // new tab) does the link open /works instead. Opening it in a new tab
   // (Ctrl/Cmd-click, middle click) is left to the browser.
-  const smartBack = (link) => link.addEventListener("click", (e) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-    if (history.length > 1) { e.preventDefault(); history.back(); }
-  });
+  const smartBack = (link) =>
+    link.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      if (history.length > 1) {
+        e.preventDefault();
+        history.back();
+      }
+    });
 
   document.querySelectorAll("[data-back]").forEach(smartBack);
 
@@ -64,8 +73,13 @@
     const to = Number(el.dataset.to);
     const pre = el.dataset.prefix || "";
     const suf = el.dataset.suffix || "";
-    const show = (v) => { el.textContent = `${pre}${v}${suf}`; };
-    if (reduce.matches) { show(to); return; }
+    const show = (v) => {
+      el.textContent = `${pre}${v}${suf}`;
+    };
+    if (reduce.matches) {
+      show(to);
+      return;
+    }
     const t0 = performance.now();
     const step = (now) => {
       const k = Math.min(1, (now - t0) / 1100);
@@ -87,9 +101,17 @@
   });
   const nums = Array.from(root.querySelectorAll(".cs-num, .cs-stat-num[data-to]"));
   if ("IntersectionObserver" in window) {
-    const numIo = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) { countUp(e.target); numIo.unobserve(e.target); } });
-    }, { threshold: 0.6 });
+    const numIo = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            countUp(e.target);
+            numIo.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.6 },
+    );
     nums.forEach((n) => numIo.observe(n));
   }
 
@@ -102,20 +124,29 @@
     ticking = false;
     const mark = window.innerHeight * 0.45;
     let active = -1;
-    sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top < mark) active = i; });
+    sections.forEach((s, i) => {
+      if (s && s.getBoundingClientRect().top < mark) active = i;
+    });
     // Short last chapters never reach the mark, so the page bottom selects the last one.
     const doc = document.documentElement;
-    const atBottom = (shell && shell.scrollHeight > shell.clientHeight + 1)
-      ? shell.scrollTop + shell.clientHeight >= shell.scrollHeight - 2
-      : window.scrollY + window.innerHeight >= doc.scrollHeight - 2;
+    const atBottom =
+      shell && shell.scrollHeight > shell.clientHeight + 1
+        ? shell.scrollTop + shell.clientHeight >= shell.scrollHeight - 2
+        : window.scrollY + window.innerHeight >= doc.scrollHeight - 2;
     if (atBottom && window.scrollY + (shell ? shell.scrollTop : 0) > 0) active = sections.length - 1;
     links.forEach((a, i) => {
       const on = i === Math.max(0, active);
       a.classList.toggle("is-active", on);
-      if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+      if (on) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
     });
   };
-  const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(render); } };
+  const request = () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(render);
+    }
+  };
   render();
   window.addEventListener("scroll", request, { passive: true });
   window.addEventListener("resize", request);
@@ -127,10 +158,15 @@
   // Questions about this project (by name, "this project", or a topic word)
   // are answered from this page's text; anything else falls through.
   const list = (items) => `<ul class="cs-ai-list">${items.map((t) => `<li>${t}</li>`).join("")}</ul>`;
-  const titled = (selector) => Array.from(root.querySelectorAll(selector)).map((el) =>
-    `<strong>${esc(text(el.querySelector("h3")))}.</strong> ${esc(text(el.querySelector("p")))}`);
-  const outcomes = () => Array.from(root.querySelectorAll(".cs-out, .cs-stat")).map((o) =>
-    `<strong>${esc(text(o.querySelector(".cs-num, .cs-stat-num")))}</strong> ${esc(text(o.querySelector(".cs-out-label")))}`);
+  const titled = (selector) =>
+    Array.from(root.querySelectorAll(selector)).map(
+      (el) => `<strong>${esc(text(el.querySelector("h3")))}.</strong> ${esc(text(el.querySelector("p")))}`,
+    );
+  const outcomes = () =>
+    Array.from(root.querySelectorAll(".cs-out, .cs-stat")).map(
+      (o) =>
+        `<strong>${esc(text(o.querySelector(".cs-num, .cs-stat-num")))}</strong> ${esc(text(o.querySelector(".cs-out-label")))}`,
+    );
   const chapterText = (id) => text(root.querySelector(`#${id} .cs-lead`) || root.querySelector(`#${id} > p`));
   const contextBlock = (heading) => {
     const h = Array.from(root.querySelectorAll(".cs-ctx-h")).find((x) => text(x) === heading);
@@ -152,7 +188,9 @@
       prev.disabled = track.scrollLeft < 4;
       next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
     };
-    [prev, next].forEach((b) => b.addEventListener("click", () => track.scrollBy({ left: Number(b.dataset.dir) * step() })));
+    [prev, next].forEach((b) =>
+      b.addEventListener("click", () => track.scrollBy({ left: Number(b.dataset.dir) * step() })),
+    );
     track.addEventListener("scroll", sync, { passive: true });
     // Re-check when the row changes size: on resize, as images load, and when
     // a locked page is unlocked (the row is hidden until then).
@@ -172,7 +210,9 @@
     btn.setAttribute("aria-label", `Play video: ${title}`);
     fetch(`https://vimeo.com/api/oembed.json?url=${encodeURIComponent("https://vimeo.com/" + id)}`)
       .then((r) => (r.ok ? r.json() : null))
-      .then((info) => { if (info) btn.hidden = false; })
+      .then((info) => {
+        if (info) btn.hidden = false;
+      })
       .catch(() => {});
     btn.addEventListener("click", () => {
       const frame = document.createElement("iframe");
@@ -207,11 +247,13 @@
       v.setAttribute("aria-label", title);
       const still = box.querySelector("img");
       if (still) v.poster = still.currentSrc || still.src;
-      const said = (playing) => document.dispatchEvent(new CustomEvent("ambient:media", { detail: { id: v, playing } }));
+      const said = (playing) =>
+        document.dispatchEvent(new CustomEvent("ambient:media", { detail: { id: v, playing } }));
       v.addEventListener("play", () => said(true));
       v.addEventListener("pause", () => said(false));
       v.addEventListener("ended", () => said(false));
-      if (still) still.replaceWith(v); else box.prepend(v);
+      if (still) still.replaceWith(v);
+      else box.prepend(v);
       btn.remove();
       box.classList.add("is-playing");
       v.play().catch(() => {});
@@ -231,13 +273,28 @@
         btn.setAttribute("aria-pressed", String(held));
         btn.setAttribute("aria-label", held ? "Play the screens video" : "Pause the screens video");
       }
-      if (seen && !held) { if (v.preload === "none") v.preload = "auto"; v.play().catch(() => {}); }
-      else v.pause();
+      if (seen && !held) {
+        if (v.preload === "none") v.preload = "auto";
+        v.play().catch(() => {});
+      } else v.pause();
     };
-    if (btn) btn.addEventListener("click", () => { held = !held; sync(); });
-    reduce.addEventListener("change", () => { held = reduce.matches; sync(); });
+    if (btn)
+      btn.addEventListener("click", () => {
+        held = !held;
+        sync();
+      });
+    reduce.addEventListener("change", () => {
+      held = reduce.matches;
+      sync();
+    });
     if ("IntersectionObserver" in window) {
-      new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }, { threshold: 0.35 }).observe(v);
+      new IntersectionObserver(
+        ([e]) => {
+          seen = e.isIntersecting;
+          sync();
+        },
+        { threshold: 0.35 },
+      ).observe(v);
     }
     sync();
   });
@@ -245,43 +302,72 @@
   window.pageAnswer = (q) => {
     const t = q.toLowerCase();
     const lower = name.toLowerCase();
-    const aboutThis = (lower && t.includes(lower)) || (slug && t.includes(slug)) || /\b(this|the) (project|case study|work)\b/.test(t);
+    const aboutThis =
+      (lower && t.includes(lower)) || (slug && t.includes(slug)) || /\b(this|the) (project|case study|work)\b/.test(t);
     const topics = [
-      [/problem|challenge|issue|wrong|why/, () => {
-        const p = chapterText("problem");
-        if (!p) return null;
-        const quote = text(root.querySelector("#problem .cs-quote p"));
-        return { text: esc(p) + (quote ? ` <em>${esc(quote)}</em>` : "") };
-      }],
-      [/learn|research|insight|found|discover/, () => {
-        const items = titled("#research .cs-insight");
-        return items.length ? { text: "What stood out from the research:", render: () => list(items) } : null;
-      }],
-      [/process|approach|steps|how did|method/, () => {
-        const items = titled(".cs-step");
-        return items.length ? { text: `The work ran in ${items.length} steps:`, render: () => list(items) } : null;
-      }],
-      [/decision|solution|design|chang|built|feature/, () => {
-        const items = titled(".cs-decision");
-        return items.length ? { text: "The key decisions:", render: () => list(items) } : null;
-      }],
-      [/result|impact|outcome|number|metric|work(ed)? out|success/, () => {
-        const items = outcomes();
-        return { text: esc(chapterText("results")), render: items.length ? () => list(items) : undefined };
-      }],
-      [/tool|software|figma|stack|app(s)? did you use/, () => {
-        const ts = tools();
-        return { text: ts.length ? `On ${esc(name)}, Pallav worked in ${esc(ts.slice(0, -1).join(", "))}${ts.length > 1 ? " and " : ""}${esc(ts[ts.length - 1])}.` : `The tools for ${esc(name)} aren't listed yet.` };
-      }],
-      [/role|team|who|timeline|long|platform/, () => {
-        const role = contextBlock("My role");
-        const when = contextBlock("Timeline and platform");
-        return role ? { text: `${esc(role)}${when ? ` (${esc(when)})` : ""}` } : null;
-      }],
-      [/reflect|differently|next time|looking back|improve/, () => {
-        const r = chapterText("reflection");
-        return r ? { text: esc(r) } : null;
-      }]
+      [
+        /problem|challenge|issue|wrong|why/,
+        () => {
+          const p = chapterText("problem");
+          if (!p) return null;
+          const quote = text(root.querySelector("#problem .cs-quote p"));
+          return { text: esc(p) + (quote ? ` <em>${esc(quote)}</em>` : "") };
+        },
+      ],
+      [
+        /learn|research|insight|found|discover/,
+        () => {
+          const items = titled("#research .cs-insight");
+          return items.length ? { text: "What stood out from the research:", render: () => list(items) } : null;
+        },
+      ],
+      [
+        /process|approach|steps|how did|method/,
+        () => {
+          const items = titled(".cs-step");
+          return items.length ? { text: `The work ran in ${items.length} steps:`, render: () => list(items) } : null;
+        },
+      ],
+      [
+        /decision|solution|design|chang|built|feature/,
+        () => {
+          const items = titled(".cs-decision");
+          return items.length ? { text: "The key decisions:", render: () => list(items) } : null;
+        },
+      ],
+      [
+        /result|impact|outcome|number|metric|work(ed)? out|success/,
+        () => {
+          const items = outcomes();
+          return { text: esc(chapterText("results")), render: items.length ? () => list(items) : undefined };
+        },
+      ],
+      [
+        /tool|software|figma|stack|app(s)? did you use/,
+        () => {
+          const ts = tools();
+          return {
+            text: ts.length
+              ? `On ${esc(name)}, Pallav worked in ${esc(ts.slice(0, -1).join(", "))}${ts.length > 1 ? " and " : ""}${esc(ts[ts.length - 1])}.`
+              : `The tools for ${esc(name)} aren't listed yet.`,
+          };
+        },
+      ],
+      [
+        /role|team|who|timeline|long|platform/,
+        () => {
+          const role = contextBlock("My role");
+          const when = contextBlock("Timeline and platform");
+          return role ? { text: `${esc(role)}${when ? ` (${esc(when)})` : ""}` } : null;
+        },
+      ],
+      [
+        /reflect|differently|next time|looking back|improve/,
+        () => {
+          const r = chapterText("reflection");
+          return r ? { text: esc(r) } : null;
+        },
+      ],
     ];
     // Ignore the project's own name when looking for a topic ("Lumen Learn"
     // shouldn't read as a question about what was learned).
@@ -289,11 +375,16 @@
     const hit = topics.find(([re]) => re.test(bare));
     if (!hit && !aboutThis) return null;
     if (document.body.classList.contains("cs-gated")) {
-      return { text: `The ${esc(name)} case study is password protected. Unlock it on this page, or email ${esc((window.SITE && window.SITE.email) || "bhatnagarpallav@outlook.com")} and Pallav will share it.` };
+      return {
+        text: `The ${esc(name)} case study is password protected. Unlock it on this page, or email ${esc((window.SITE && window.SITE.email) || "bhatnagarpallav@outlook.com")} and Pallav will share it.`,
+      };
     }
     const answer = hit && hit[1]();
     if (answer) return answer;
     const items = outcomes();
-    return { text: `${esc(name)}: ${esc(text(root.querySelector(".cs-headline")))} ${esc(chapterText("overview"))}`, render: items.length ? () => list(items) : undefined };
+    return {
+      text: `${esc(name)}: ${esc(text(root.querySelector(".cs-headline")))} ${esc(chapterText("overview"))}`,
+      render: items.length ? () => list(items) : undefined,
+    };
   };
 })();

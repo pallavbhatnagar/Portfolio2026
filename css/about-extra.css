@@ -7,40 +7,126 @@
    A small line under the intro: the time in Bengaluru and a guess at what
    I'm doing. The dot is green in working hours, amber outside them, and
    breathes gently (Lively only). */
-.ab-now-time { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.25rem; padding: 0.375rem 0.75rem 0.375rem 0.625rem; border: 1px solid var(--hairline); border-radius: 999px; background: color-mix(in srgb, var(--ink) 3%, var(--bg)); font-size: var(--fs-small); font-weight: 500; color: var(--ink-soft); }
-.ab-now-time:has(.ab-now-text:empty) { visibility: hidden; } /* its space is kept until the time is in */
-.ab-now-time b { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
-.ab-now-dot { position: relative; flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #1f9d55; }
-.ab-now-time.is-off .ab-now-dot { background: #d08a12; }
-@media (prefers-reduced-motion: no-preference) {
-  .ab-now-dot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: inherit; animation: now-breathe 2.4s ease-out infinite; }
+.ab-now-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  padding: 0.375rem 0.75rem 0.375rem 0.625rem;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 3%, var(--bg));
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--ink-soft);
 }
-@keyframes now-breathe { from { transform: scale(1); opacity: 0.55; } to { transform: scale(2.6); opacity: 0; } }
+.ab-now-time:has(.ab-now-text:empty) {
+  visibility: hidden;
+} /* its space is kept until the time is in */
+.ab-now-time b {
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.ab-now-dot {
+  position: relative;
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #1f9d55;
+}
+.ab-now-time.is-off .ab-now-dot {
+  background: #d08a12;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ab-now-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: inherit;
+    animation: now-breathe 2.4s ease-out infinite;
+  }
+}
+@keyframes now-breathe {
+  from {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
 
 /* ---------- Career path ----------
    Pointing at a job draws a bolder line along the path from
    the start up to that job and lifts its dot; the other jobs step back. */
-.pl-trace { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: var(--len, 0) 99999; transition: stroke-dasharray 0.6s cubic-bezier(0.23, 1, 0.32, 1); pointer-events: none; }
-.ab-path .pl-node.is-focus { transform: scale(1.45); }
-.ab-path.is-tracing .path-grid li { transition: opacity 0.25s ease; }
-.ab-path.is-tracing .path-grid li:not(.is-focus) { opacity: 0.45; }
-@media (prefers-reduced-motion: reduce) { .pl-trace { transition: none; } }
+.pl-trace {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: var(--len, 0) 99999;
+  transition: stroke-dasharray 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  pointer-events: none;
+}
+.ab-path .pl-node.is-focus {
+  transform: scale(1.45);
+}
+.ab-path.is-tracing .path-grid li {
+  transition: opacity 0.25s ease;
+}
+.ab-path.is-tracing .path-grid li:not(.is-focus) {
+  opacity: 0.45;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pl-trace {
+    transition: none;
+  }
+}
 /* Dark theme: the line glows softly, the bold trace a little more, and the
    "now" dot (and any dot you point at) carries a bright halo, with the
    pulsing ring glowing as it spreads. */
-:root[data-theme="dark"] .ab-path .pl-main { filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.35)) drop-shadow(0 0 8px rgba(170, 185, 255, 0.22)); }
-:root[data-theme="dark"] .ab-path .pl-trace { filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.45)) drop-shadow(0 0 12px rgba(170, 185, 255, 0.3)); }
-:root[data-theme="dark"] .ab-path .pl-now, :root[data-theme="dark"] .ab-path .pl-node.is-focus { filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.7)) drop-shadow(0 0 12px rgba(170, 185, 255, 0.45)); }
-:root[data-theme="dark"] .ab-path .pl-ring { filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.5)); }
-@media (forced-colors: active) { .ab-path .pl-main, .ab-path .pl-trace, .ab-path .pl-node, .ab-path .pl-ring { filter: none !important; } }
+:root[data-theme="dark"] .ab-path .pl-main {
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.35)) drop-shadow(0 0 8px rgba(170, 185, 255, 0.22));
+}
+:root[data-theme="dark"] .ab-path .pl-trace {
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.45)) drop-shadow(0 0 12px rgba(170, 185, 255, 0.3));
+}
+:root[data-theme="dark"] .ab-path .pl-now,
+:root[data-theme="dark"] .ab-path .pl-node.is-focus {
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.7)) drop-shadow(0 0 12px rgba(170, 185, 255, 0.45));
+}
+:root[data-theme="dark"] .ab-path .pl-ring {
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.5));
+}
+@media (forced-colors: active) {
+  .ab-path .pl-main,
+  .ab-path .pl-trace,
+  .ab-path .pl-node,
+  .ab-path .pl-ring {
+    filter: none !important;
+  }
+}
 
 /* ---------- Snapshots lean in ----------
    On the wide table, each photo near the pointer drifts a few pixels
    toward it and lifts a little (transform only; its own turn, size and
    scroll depth live in rotate, scale and translate). */
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .ab-pile .ab-snap.is-landed { transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.4s ease; }
-  .ab-pile .ab-snap.is-near { box-shadow: 0 0.25rem 0.5rem rgba(13, 13, 13, 0.08), 0 1.5rem 2.75rem -1rem rgba(13, 13, 13, 0.4); }
+  .ab-pile .ab-snap.is-landed {
+    transition:
+      transform 0.5s cubic-bezier(0.23, 1, 0.32, 1),
+      box-shadow 0.4s ease;
+  }
+  .ab-pile .ab-snap.is-near {
+    box-shadow:
+      0 0.25rem 0.5rem rgba(13, 13, 13, 0.08),
+      0 1.5rem 2.75rem -1rem rgba(13, 13, 13, 0.4);
+  }
 }
 
 /* ---------- The first screen arrives as one ----------
@@ -49,29 +135,79 @@
    just under them follow on the same beat, instead of the words showing at
    once and the rest fading in a second later. */
 @media (prefers-reduced-motion: no-preference) {
-  .ab-table :is(.ab-title .hl, .ab-lede, .ab-now-time) { transition: opacity 0.8s var(--ease-out), translate 0.8s var(--ease-out); }
-  .js .ab-table:not(.is-in) :is(.ab-title .hl, .ab-lede, .ab-now-time) { opacity: 0; translate: 0 0.75rem; }
-  .ab-table .ab-title .hl:nth-child(2) { transition-delay: 80ms; }
-  .ab-table .ab-lede { transition-delay: 160ms; }
-  .ab-table .ab-now-time { transition-delay: 240ms; }
-  .ab-table ~ .ab-stats.ab-r { transition-delay: 320ms; }
-  .ab-table ~ .ab-glance > .ab-h2.ab-r { transition-delay: 400ms; }
-  .ab-table ~ .ab-glance > .ab-facts.ab-r { transition-delay: 480ms; }
+  .ab-table :is(.ab-title .hl, .ab-lede, .ab-now-time) {
+    transition:
+      opacity 0.8s var(--ease-out),
+      translate 0.8s var(--ease-out);
+  }
+  .js .ab-table:not(.is-in) :is(.ab-title .hl, .ab-lede, .ab-now-time) {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+  .ab-table .ab-title .hl:nth-child(2) {
+    transition-delay: 80ms;
+  }
+  .ab-table .ab-lede {
+    transition-delay: 160ms;
+  }
+  .ab-table .ab-now-time {
+    transition-delay: 240ms;
+  }
+  .ab-table ~ .ab-stats.ab-r {
+    transition-delay: 320ms;
+  }
+  .ab-table ~ .ab-glance > .ab-h2.ab-r {
+    transition-delay: 400ms;
+  }
+  .ab-table ~ .ab-glance > .ab-facts.ab-r {
+    transition-delay: 480ms;
+  }
 }
 
 /* "Outside the brief": its typed last word (about-extra.js). A thin caret
    in the ink colour blinks on and off while it waits, and holds solid while
    typing. With motion reduced or in Calm there is no caret. */
-.ab-rot { white-space: nowrap; }
+.ab-rot {
+  white-space: nowrap;
+}
 /* The changing word, and its caret, in the site's blue (lighter in the
    dark theme). */
-.ab-rot { color: var(--blue-500); }
-:root[data-theme="dark"] .ab-rot { color: var(--blue-300); }
-@media (forced-colors: active) { .ab-rot { color: CanvasText; } .ab-caret { background: CanvasText; } }
-.ab-caret { display: inline-block; width: 0.06em; height: 0.82em; margin-left: 0.05em; vertical-align: -0.04em; background: currentColor; animation: ab-caret 1.05s steps(1) infinite; }
-.ab-rot.is-typing .ab-caret { animation: none; }
-@keyframes ab-caret { 50% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .ab-caret { display: none; } }
+.ab-rot {
+  color: var(--blue-500);
+}
+:root[data-theme="dark"] .ab-rot {
+  color: var(--blue-300);
+}
+@media (forced-colors: active) {
+  .ab-rot {
+    color: CanvasText;
+  }
+  .ab-caret {
+    background: CanvasText;
+  }
+}
+.ab-caret {
+  display: inline-block;
+  width: 0.06em;
+  height: 0.82em;
+  margin-left: 0.05em;
+  vertical-align: -0.04em;
+  background: currentColor;
+  animation: ab-caret 1.05s steps(1) infinite;
+}
+.ab-rot.is-typing .ab-caret {
+  animation: none;
+}
+@keyframes ab-caret {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ab-caret {
+    display: none;
+  }
+}
 
 /* ---------- At a glance: who ----------
    The photo (once the Home signature) at its old size, with the
@@ -79,91 +215,280 @@
    Pointing at the photo swaps it for the second one, as it did on Home
    (not with reduced motion or Calm, not on touch). */
 @media (min-width: 641px) {
-  .ab-glance .ab-h2 { grid-column: 1; grid-row: 1 / span 2; }
-  .ab-glance .ab-sig { grid-column: 2; grid-row: 1; }
-  .ab-glance .ab-facts { grid-column: 2; grid-row: 2; }
+  .ab-glance .ab-h2 {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+  .ab-glance .ab-sig {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .ab-glance .ab-facts {
+    grid-column: 2;
+    grid-row: 2;
+  }
 }
-.ab-glance { row-gap: 1.25rem; }
-.ab-sig { display: flex; align-items: center; gap: 0.875rem; margin: 0; }
-.ab-sig-dp { position: relative; flex: none; width: 3.25rem; height: 3.25rem; }
-.ab-sig-dp img { display: block; width: 100%; height: 100%; border-radius: 0.8125rem; object-fit: cover; }
-.ab-sig-alt { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.ab-glance {
+  row-gap: 1.25rem;
+}
+.ab-sig {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin: 0;
+}
+.ab-sig-dp {
+  position: relative;
+  flex: none;
+  width: 3.25rem;
+  height: 3.25rem;
+}
+.ab-sig-dp img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 0.8125rem;
+  object-fit: cover;
+}
+.ab-sig-alt {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-  html:not([data-motion="calm"]) .ab-sig-dp:hover .ab-sig-alt { opacity: 1; }
+  html:not([data-motion="calm"]) .ab-sig-dp:hover .ab-sig-alt {
+    opacity: 1;
+  }
 }
-.ab-sig-text b { display: block; font-size: 1.0625rem; font-weight: 600; line-height: 1.35; letter-spacing: 0.012em; color: var(--ink); }
-.ab-sig-text span { display: block; margin-top: 0.1875rem; font-size: 0.9375rem; line-height: 1.4; letter-spacing: 0.015em; color: var(--ink-soft); }
+.ab-sig-text b {
+  display: block;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.012em;
+  color: var(--ink);
+}
+.ab-sig-text span {
+  display: block;
+  margin-top: 0.1875rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  letter-spacing: 0.015em;
+  color: var(--ink-soft);
+}
 /* Phones: the cards are a plain swipeable row; touching one doesn't dim
    the others. */
 @media (max-width: 640px) {
-  .ab-path.is-tracing .path-grid li:not(.is-focus) { opacity: 1; }
-  .ab-path .path-grid li { transition: none; }
+  .ab-path.is-tracing .path-grid li:not(.is-focus) {
+    opacity: 1;
+  }
+  .ab-path .path-grid li {
+    transition: none;
+  }
 }
 
 /* The title's second line ("Engineer by degree, designer by habit.") on
    one line at every width: smaller than the greeting, never wider than
    the copy column (about 16.5 of its own em across) or the screen. */
-.ab-title .hl:last-child { font-size: min(0.72em, calc((100vw - 2.25rem) / 16.5)); white-space: nowrap; line-height: 1.15; margin-top: 0.15em; }
+.ab-title .hl:last-child {
+  font-size: min(0.72em, calc((100vw - 2.25rem) / 16.5));
+  white-space: nowrap;
+  line-height: 1.15;
+  margin-top: 0.15em;
+}
 
 /* ---------- Voice note (At a glance) ----------
    A small pill on the right of the name row: a round play button and a
    waveform that fills in as it plays (js/about-extra.js). Demo audio for
    now. Phones: its own row under the name. */
-.ab-sig .vn { order: 2; margin-left: auto; display: inline-flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0.875rem 0.5rem 0.5rem; border-radius: 999px; background: var(--surface); }
-:root[data-theme="dark"] .ab-sig .vn { background: var(--surface-2); }
-.vn-play { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; padding: 0; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--ink) 12%, transparent); color: var(--ink); cursor: pointer; transition: transform 0.16s var(--ease-out), background-color 0.2s ease; }
-.vn-play svg { width: 0.875rem; height: 0.875rem; }
-.vn-play .i-pause, .vn.is-playing .vn-play .i-play { display: none; }
-.vn.is-playing .vn-play .i-pause { display: block; }
-.vn-play:active { transform: scale(0.95); }
-.vn-play:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-@media (hover: hover) and (pointer: fine) { .vn-play:hover { background: color-mix(in srgb, var(--ink) 18%, transparent); } }
-.vn-wave { display: flex; align-items: center; gap: 2px; height: 1.5rem; cursor: pointer; }
-.vn-wave i { width: 2px; height: calc(var(--h) * 100%); border-radius: 1px; background: color-mix(in srgb, var(--ink) 22%, transparent); transition: background-color 0.15s linear; }
-.vn-wave i.is-on { background: var(--ink); }
-.ab-sig .ab-down { order: 3; }
-@media (max-width: 640px) {
-  .ab-glance .ab-sig { flex-wrap: wrap; }
-  .ab-sig .vn { order: 4; flex: 1 0 100%; margin: 0.25rem 0 0; justify-content: flex-start; }
-  .ab-sig .vn .vn-wave { flex: 1; justify-content: space-between; }
+.ab-sig .vn {
+  order: 2;
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.875rem 0.5rem 0.5rem;
+  border-radius: 999px;
+  background: var(--surface);
 }
-@media (forced-colors: active) { .vn-wave i { background: GrayText; } .vn-wave i.is-on { background: CanvasText; } }
+:root[data-theme="dark"] .ab-sig .vn {
+  background: var(--surface-2);
+}
+.vn-play {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    transform 0.16s var(--ease-out),
+    background-color 0.2s ease;
+}
+.vn-play svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+.vn-play .i-pause,
+.vn.is-playing .vn-play .i-play {
+  display: none;
+}
+.vn.is-playing .vn-play .i-pause {
+  display: block;
+}
+.vn-play:active {
+  transform: scale(0.95);
+}
+.vn-play:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .vn-play:hover {
+    background: color-mix(in srgb, var(--ink) 18%, transparent);
+  }
+}
+.vn-wave {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 1.5rem;
+  cursor: pointer;
+}
+.vn-wave i {
+  width: 2px;
+  height: calc(var(--h) * 100%);
+  border-radius: 1px;
+  background: color-mix(in srgb, var(--ink) 22%, transparent);
+  transition: background-color 0.15s linear;
+}
+.vn-wave i.is-on {
+  background: var(--ink);
+}
+.ab-sig .ab-down {
+  order: 3;
+}
+@media (max-width: 640px) {
+  .ab-glance .ab-sig {
+    flex-wrap: wrap;
+  }
+  .ab-sig .vn {
+    order: 4;
+    flex: 1 0 100%;
+    margin: 0.25rem 0 0;
+    justify-content: flex-start;
+  }
+  .ab-sig .vn .vn-wave {
+    flex: 1;
+    justify-content: space-between;
+  }
+}
+@media (forced-colors: active) {
+  .vn-wave i {
+    background: GrayText;
+  }
+  .vn-wave i.is-on {
+    background: CanvasText;
+  }
+}
 
 /* Phones: the voice note stays on the name row, at the right, compact
    (18 bars, js/about-extra.js). */
 @media (max-width: 640px) {
-  .ab-glance .ab-sig { flex-wrap: nowrap !important; gap: 0.625rem; }
-  .ab-sig .vn { order: 2 !important; flex: none !important; margin: 0 0 0 auto !important; padding: 0.375rem 0.625rem 0.375rem 0.375rem; gap: 0.5rem; }
-  .ab-sig .vn .vn-wave { flex: none !important; justify-content: flex-start; height: 1.25rem; }
-  .ab-sig .vn-play { width: 1.75rem; height: 1.75rem; }
-  .ab-sig .ab-down { margin-left: 0 !important; }
-  .ab-sig-dp { width: 2.75rem; height: 2.75rem; }
-  .ab-sig-text b { font-size: 1rem; }
+  .ab-glance .ab-sig {
+    flex-wrap: nowrap !important;
+    gap: 0.625rem;
+  }
+  .ab-sig .vn {
+    order: 2 !important;
+    flex: none !important;
+    margin: 0 0 0 auto !important;
+    padding: 0.375rem 0.625rem 0.375rem 0.375rem;
+    gap: 0.5rem;
+  }
+  .ab-sig .vn .vn-wave {
+    flex: none !important;
+    justify-content: flex-start;
+    height: 1.25rem;
+  }
+  .ab-sig .vn-play {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  .ab-sig .ab-down {
+    margin-left: 0 !important;
+  }
+  .ab-sig-dp {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .ab-sig-text b {
+    font-size: 1rem;
+  }
 }
 
 /* Phones, music card: the SoundCloud button moves under the video. */
 @media (max-width: 640px) {
-  .off-music.om-s .om-copy, .off-music.om-s .om-vid-cap { display: contents; }
-  .off-music.om-s .om-video { order: 1; width: 100%; margin-top: 1.25rem; }
-  .off-music.om-s .om-sc { order: 2; margin-top: 0.875rem; }
+  .off-music.om-s .om-copy,
+  .off-music.om-s .om-vid-cap {
+    display: contents;
+  }
+  .off-music.om-s .om-video {
+    order: 1;
+    width: 100%;
+    margin-top: 1.25rem;
+  }
+  .off-music.om-s .om-sc {
+    order: 2;
+    margin-top: 0.875rem;
+  }
 }
 /* Phones: the voice note flush right on the name row; the scroll hint
    moves out of the row and sits just under it, right-aligned. */
 @media (max-width: 640px) {
-  .ab-glance .ab-sig { position: relative; }
-  .ab-sig .vn { margin-left: auto !important; }
-  .ab-sig .ab-down { position: absolute !important; right: 0.25rem; top: calc(100% + 0.25rem); }
+  .ab-glance .ab-sig {
+    position: relative;
+  }
+  .ab-sig .vn {
+    margin-left: auto !important;
+  }
+  .ab-sig .ab-down {
+    position: absolute !important;
+    right: 0.25rem;
+    top: calc(100% + 0.25rem);
+  }
 }
 /* Phones: a wider voice note (28 bars), the name block takes what is left. */
 @media (max-width: 640px) {
-  .ab-sig .vn { padding-right: 0.75rem; gap: 0.625rem; }
-  .ab-sig-text { min-width: 0; }
-  .ab-sig-text b, .ab-sig-text span { white-space: nowrap; }
+  .ab-sig .vn {
+    padding-right: 0.75rem;
+    gap: 0.625rem;
+  }
+  .ab-sig-text {
+    min-width: 0;
+  }
+  .ab-sig-text b,
+  .ab-sig-text span {
+    white-space: nowrap;
+  }
 }
 /* Phones: the voice note fills the row from where the name block ends. */
 @media (max-width: 640px) {
-  .ab-sig .vn { flex: 1 1 auto !important; min-width: 0; margin-left: 0.25rem !important; }
-  .ab-sig .vn .vn-wave { flex: 1 1 auto !important; justify-content: space-between; }
+  .ab-sig .vn {
+    flex: 1 1 auto !important;
+    min-width: 0;
+    margin-left: 0.25rem !important;
+  }
+  .ab-sig .vn .vn-wave {
+    flex: 1 1 auto !important;
+    justify-content: space-between;
+  }
 }
 
 /* ---------- Voice note, redesigned ----------
@@ -172,33 +497,142 @@
    them that fills in ink as it plays, the playing bar a touch taller. While
    it plays, the button wears a soft pulsing ring. Same height as the photo
    beside it, so the name row stays even. */
-.ab-sig .vn { display: inline-flex !important; align-items: center; gap: 0.75rem; height: 3.25rem; padding: 0 1rem 0 0.4375rem !important; border: 1px solid var(--hairline); border-radius: 999px; background: var(--bg) !important; box-shadow: 0 0.25rem 1rem -0.75rem rgba(0, 0, 0, 0.25); }
-:root[data-theme="dark"] .ab-sig .vn { background: var(--surface) !important; box-shadow: none; }
-.vn .vn-play { position: relative; width: 2.375rem; height: 2.375rem; background: var(--ink); color: var(--bg); }
-.vn .vn-play svg { width: 0.9375rem; height: 0.9375rem; }
-.vn .vn-play .i-play { margin-left: 2px; }
-@media (hover: hover) and (pointer: fine) { .vn .vn-play:hover { background: var(--ink); transform: scale(1.05); } }
-.vn .vn-play::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--ink); opacity: 0; }
-.vn-body { display: flex; flex-direction: column; justify-content: center; gap: 0.3125rem; min-width: 0; flex: 1 1 auto; }
-.vn-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; line-height: 1; }
-.vn-label { font-size: 0.8125rem; font-weight: 600; color: var(--ink); white-space: nowrap; }
-.vn-time { font-size: 0.75rem; font-weight: 500; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
-.vn .vn-wave { height: 1rem; gap: 2px; width: 100%; justify-content: space-between; }
-.vn .vn-wave i { width: 2px; min-width: 2px; border-radius: 2px; background: color-mix(in srgb, var(--ink) 18%, transparent); transition: background-color 0.15s linear, transform 0.2s var(--ease-out); transform-origin: center; }
-.vn .vn-wave i.is-on { background: var(--ink); }
-.vn .vn-wave i.is-head { background: var(--ink); transform: scaleY(1.35); }
+.ab-sig .vn {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.75rem;
+  height: 3.25rem;
+  padding: 0 1rem 0 0.4375rem !important;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: var(--bg) !important;
+  box-shadow: 0 0.25rem 1rem -0.75rem rgba(0, 0, 0, 0.25);
+}
+:root[data-theme="dark"] .ab-sig .vn {
+  background: var(--surface) !important;
+  box-shadow: none;
+}
+.vn .vn-play {
+  position: relative;
+  width: 2.375rem;
+  height: 2.375rem;
+  background: var(--ink);
+  color: var(--bg);
+}
+.vn .vn-play svg {
+  width: 0.9375rem;
+  height: 0.9375rem;
+}
+.vn .vn-play .i-play {
+  margin-left: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .vn .vn-play:hover {
+    background: var(--ink);
+    transform: scale(1.05);
+  }
+}
+.vn .vn-play::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  opacity: 0;
+}
+.vn-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.3125rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.vn-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  line-height: 1;
+}
+.vn-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.vn-time {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.vn .vn-wave {
+  height: 1rem;
+  gap: 2px;
+  width: 100%;
+  justify-content: space-between;
+}
+.vn .vn-wave i {
+  width: 2px;
+  min-width: 2px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--ink) 18%, transparent);
+  transition:
+    background-color 0.15s linear,
+    transform 0.2s var(--ease-out);
+  transform-origin: center;
+}
+.vn .vn-wave i.is-on {
+  background: var(--ink);
+}
+.vn .vn-wave i.is-head {
+  background: var(--ink);
+  transform: scaleY(1.35);
+}
 @media (prefers-reduced-motion: no-preference) {
-  html:not([data-motion="calm"]) .vn.is-playing .vn-play::after { animation: vn-ring 1.6s var(--ease-out) infinite; }
+  html:not([data-motion="calm"]) .vn.is-playing .vn-play::after {
+    animation: vn-ring 1.6s var(--ease-out) infinite;
+  }
 }
-@keyframes vn-ring { from { opacity: 0.35; transform: scale(0.9); } to { opacity: 0; transform: scale(1.35); } }
-@media (min-width: 641px) { .ab-sig .vn { width: 15.5rem; } }
+@keyframes vn-ring {
+  from {
+    opacity: 0.35;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+@media (min-width: 641px) {
+  .ab-sig .vn {
+    width: 15.5rem;
+  }
+}
 @media (max-width: 640px) {
-  .ab-sig .vn { height: 2.875rem; gap: 0.5rem; padding: 0 0.75rem 0 0.3125rem !important; }
-  .vn .vn-play { width: 2.125rem; height: 2.125rem; }
-  .vn-label { font-size: 0.75rem; }
-  .vn .vn-wave { height: 0.8125rem; }
+  .ab-sig .vn {
+    height: 2.875rem;
+    gap: 0.5rem;
+    padding: 0 0.75rem 0 0.3125rem !important;
+  }
+  .vn .vn-play {
+    width: 2.125rem;
+    height: 2.125rem;
+  }
+  .vn-label {
+    font-size: 0.75rem;
+  }
+  .vn .vn-wave {
+    height: 0.8125rem;
+  }
 }
-@media (forced-colors: active) { .vn .vn-play { background: ButtonText; color: ButtonFace; } }
+@media (forced-colors: active) {
+  .vn .vn-play {
+    background: ButtonText;
+    color: ButtonFace;
+  }
+}
 
 /* ---------- Voice note, v3 ----------
    In the hero's highlight colour (teal by day, warm sand at night). A
@@ -208,103 +642,342 @@
    the bars still ahead ripple softly. */
 .ab-sig .vn {
   --vn-a: #1f6b5e;
-  height: 3.25rem; gap: 0.75rem; padding: 0 1.125rem 0 0.375rem !important;
-  border: 0; border-radius: 999px; box-shadow: none;
+  height: 3.25rem;
+  gap: 0.75rem;
+  padding: 0 1.125rem 0 0.375rem !important;
+  border: 0;
+  border-radius: 999px;
+  box-shadow: none;
   background: color-mix(in srgb, var(--vn-a) 9%, var(--bg)) !important;
 }
-:root[data-theme="dark"] .ab-sig .vn { --vn-a: #e9c58f; background: color-mix(in srgb, var(--vn-a) 10%, var(--bg)) !important; }
+:root[data-theme="dark"] .ab-sig .vn {
+  --vn-a: #e9c58f;
+  background: color-mix(in srgb, var(--vn-a) 10%, var(--bg)) !important;
+}
 .vn .vn-play {
-  width: 2.5rem; height: 2.5rem; background: var(--vn-a); color: var(--bg);
+  width: 2.5rem;
+  height: 2.5rem;
+  background: var(--vn-a);
+  color: var(--bg);
   box-shadow: 0 0.375rem 1rem -0.5rem color-mix(in srgb, var(--vn-a) 70%, transparent);
 }
 .vn .vn-play::after {
-  inset: -4px; border: 0; opacity: 1; animation: none !important;
-  background: conic-gradient(var(--vn-a) calc(var(--p, 0) * 360deg), color-mix(in srgb, var(--vn-a) 16%, transparent) 0);
+  inset: -4px;
+  border: 0;
+  opacity: 1;
+  animation: none !important;
+  background: conic-gradient(
+    var(--vn-a) calc(var(--p, 0) * 360deg),
+    color-mix(in srgb, var(--vn-a) 16%, transparent) 0
+  );
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
   mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
 }
-@media (hover: hover) and (pointer: fine) { .vn .vn-play:hover { background: var(--vn-a); transform: scale(1.06); } }
-.vn-label { color: color-mix(in srgb, var(--vn-a) 85%, var(--ink)); letter-spacing: 0.01em; }
-.vn-time { color: color-mix(in srgb, var(--vn-a) 70%, var(--ink-soft)); }
-.vn .vn-wave { height: 1.125rem; }
-.vn .vn-wave i { width: 2.5px; min-width: 2.5px; border-radius: 3px; background: color-mix(in srgb, var(--vn-a) 26%, transparent); }
-.vn .vn-wave i.is-on, .vn .vn-wave i.is-head { background: var(--vn-a); }
-.vn .vn-wave i.is-head { transform: scaleY(1.4); }
+@media (hover: hover) and (pointer: fine) {
+  .vn .vn-play:hover {
+    background: var(--vn-a);
+    transform: scale(1.06);
+  }
+}
+.vn-label {
+  color: color-mix(in srgb, var(--vn-a) 85%, var(--ink));
+  letter-spacing: 0.01em;
+}
+.vn-time {
+  color: color-mix(in srgb, var(--vn-a) 70%, var(--ink-soft));
+}
+.vn .vn-wave {
+  height: 1.125rem;
+}
+.vn .vn-wave i {
+  width: 2.5px;
+  min-width: 2.5px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--vn-a) 26%, transparent);
+}
+.vn .vn-wave i.is-on,
+.vn .vn-wave i.is-head {
+  background: var(--vn-a);
+}
+.vn .vn-wave i.is-head {
+  transform: scaleY(1.4);
+}
 @media (prefers-reduced-motion: no-preference) {
-  html:not([data-motion="calm"]) .vn.is-playing .vn-wave i:not(.is-on):not(.is-head) { animation: vn-ripple 1.1s ease-in-out calc(var(--d) * -70ms) infinite alternate; }
+  html:not([data-motion="calm"]) .vn.is-playing .vn-wave i:not(.is-on):not(.is-head) {
+    animation: vn-ripple 1.1s ease-in-out calc(var(--d) * -70ms) infinite alternate;
+  }
 }
-@keyframes vn-ripple { from { transform: scaleY(0.55); } to { transform: scaleY(1.15); } }
+@keyframes vn-ripple {
+  from {
+    transform: scaleY(0.55);
+  }
+  to {
+    transform: scaleY(1.15);
+  }
+}
 @media (max-width: 640px) {
-  .ab-sig .vn { height: 2.875rem; padding: 0 0.875rem 0 0.3125rem !important; gap: 0.5rem; }
-  .vn .vn-play { width: 2.125rem; height: 2.125rem; }
-  .vn .vn-wave i { width: 2px; min-width: 2px; }
+  .ab-sig .vn {
+    height: 2.875rem;
+    padding: 0 0.875rem 0 0.3125rem !important;
+    gap: 0.5rem;
+  }
+  .vn .vn-play {
+    width: 2.125rem;
+    height: 2.125rem;
+  }
+  .vn .vn-wave i {
+    width: 2px;
+    min-width: 2px;
+  }
 }
-html[data-contrast] .ab-sig .vn { --vn-a: #134a40; }
-html[data-contrast][data-theme="dark"] .ab-sig .vn { --vn-a: #f6dcb0; }
-@media (forced-colors: active) { .vn .vn-play::after { background: CanvasText; } .vn .vn-wave i.is-on { background: CanvasText; } }
+html[data-contrast] .ab-sig .vn {
+  --vn-a: #134a40;
+}
+html[data-contrast][data-theme="dark"] .ab-sig .vn {
+  --vn-a: #f6dcb0;
+}
+@media (forced-colors: active) {
+  .vn .vn-play::after {
+    background: CanvasText;
+  }
+  .vn .vn-wave i.is-on {
+    background: CanvasText;
+  }
+}
 
 /* Voice note: a bigger play button, and the waveform kept inside the
    capsule (thinner bars, clipped to its own box). */
-.ab-sig .vn { height: 3.5rem; padding: 0 1.25rem 0 0.375rem !important; }
-@media (min-width: 641px) { .ab-sig .vn { width: 17rem; } }
-.vn .vn-play { width: 2.875rem; height: 2.875rem; }
-.vn .vn-play svg { width: 1.0625rem; height: 1.0625rem; }
-.vn-body { overflow: hidden; }
-.vn .vn-wave { gap: 1.5px; overflow: hidden; }
-.vn .vn-wave i { width: 2px; min-width: 2px; flex: 0 0 2px; }
+.ab-sig .vn {
+  height: 3.5rem;
+  padding: 0 1.25rem 0 0.375rem !important;
+}
+@media (min-width: 641px) {
+  .ab-sig .vn {
+    width: 17rem;
+  }
+}
+.vn .vn-play {
+  width: 2.875rem;
+  height: 2.875rem;
+}
+.vn .vn-play svg {
+  width: 1.0625rem;
+  height: 1.0625rem;
+}
+.vn-body {
+  overflow: hidden;
+}
+.vn .vn-wave {
+  gap: 1.5px;
+  overflow: hidden;
+}
+.vn .vn-wave i {
+  width: 2px;
+  min-width: 2px;
+  flex: 0 0 2px;
+}
 @media (max-width: 640px) {
-  .ab-sig .vn { height: 3.125rem; padding: 0 0.875rem 0 0.3125rem !important; }
-  .vn .vn-play { width: 2.5rem; height: 2.5rem; }
+  .ab-sig .vn {
+    height: 3.125rem;
+    padding: 0 0.875rem 0 0.3125rem !important;
+  }
+  .vn .vn-play {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
 }
 
 /* ---------- Voice note under the name ----------
    Its own row under the name, the width of the name row; a softly rounded
    rectangle, the play button a rounded square with a bigger icon. */
-.ab-glance .ab-sig { flex-wrap: wrap !important; row-gap: 0.875rem; }
-.ab-sig .vn { order: 4 !important; flex: 1 0 100% !important; width: auto !important; margin: 0 !important; height: 3.5rem; border-radius: 0.875rem; padding: 0 1.125rem 0 0.4375rem !important; }
-.vn .vn-play { border-radius: 0.625rem; width: 2.75rem; height: 2.75rem; }
-.vn .vn-play svg { width: 1.375rem; height: 1.375rem; }
-.vn .vn-play::after { border-radius: 0.875rem; inset: -4px; -webkit-mask: none; mask: none; background: none; border: 2px solid color-mix(in srgb, var(--vn-a) 16%, transparent); }
-.vn .vn-play::before { content: ""; position: absolute; left: 0.375rem; right: 0.375rem; bottom: 0.3125rem; height: 2px; border-radius: 1px; background: color-mix(in srgb, var(--bg) 35%, transparent); transform-origin: left; transform: scaleX(var(--p, 0)); }
-.ab-sig .ab-down { order: 3; }
+.ab-glance .ab-sig {
+  flex-wrap: wrap !important;
+  row-gap: 0.875rem;
+}
+.ab-sig .vn {
+  order: 4 !important;
+  flex: 1 0 100% !important;
+  width: auto !important;
+  margin: 0 !important;
+  height: 3.5rem;
+  border-radius: 0.875rem;
+  padding: 0 1.125rem 0 0.4375rem !important;
+}
+.vn .vn-play {
+  border-radius: 0.625rem;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+.vn .vn-play svg {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+.vn .vn-play::after {
+  border-radius: 0.875rem;
+  inset: -4px;
+  -webkit-mask: none;
+  mask: none;
+  background: none;
+  border: 2px solid color-mix(in srgb, var(--vn-a) 16%, transparent);
+}
+.vn .vn-play::before {
+  content: "";
+  position: absolute;
+  left: 0.375rem;
+  right: 0.375rem;
+  bottom: 0.3125rem;
+  height: 2px;
+  border-radius: 1px;
+  background: color-mix(in srgb, var(--bg) 35%, transparent);
+  transform-origin: left;
+  transform: scaleX(var(--p, 0));
+}
+.ab-sig .ab-down {
+  order: 3;
+}
 @media (max-width: 640px) {
-  .ab-glance .ab-sig { flex-wrap: wrap !important; }
-  .ab-sig .vn { height: 3.25rem; margin: 0 !important; }
-  .vn .vn-play { width: 2.5rem; height: 2.5rem; }
-  .ab-sig .ab-down { position: static !important; margin-left: auto !important; }
+  .ab-glance .ab-sig {
+    flex-wrap: wrap !important;
+  }
+  .ab-sig .vn {
+    height: 3.25rem;
+    margin: 0 !important;
+  }
+  .vn .vn-play {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+  .ab-sig .ab-down {
+    position: static !important;
+    margin-left: auto !important;
+  }
 }
 
 /* ---------- Voice note, minimal ----------
    No card: a small round play button in ink, a fine waveform and the time,
    on one line under the name. Played bars in ink, the rest faint. */
-.ab-sig .vn { height: auto; padding: 0 !important; gap: 0.75rem; border-radius: 0; background: none !important; border: 0; box-shadow: none; }
-:root[data-theme="dark"] .ab-sig .vn { background: none !important; }
-.vn .vn-play { width: 2rem; height: 2rem; border-radius: 50%; background: var(--ink); color: var(--bg); box-shadow: none; }
-.vn .vn-play svg { width: 0.875rem; height: 0.875rem; }
-.vn .vn-play::before, .vn .vn-play::after { display: none; }
-@media (hover: hover) and (pointer: fine) { .vn .vn-play:hover { background: var(--ink); transform: scale(1.06); } }
-.vn-body { flex-direction: row; align-items: center; gap: 0.75rem; overflow: visible; }
-.vn-meta { display: contents; }
-.vn-label { display: none; }
-.vn-time { order: 2; flex: none; font-size: 0.75rem; color: var(--ink-soft); }
-.vn .vn-wave { order: 1; flex: 1 1 auto; height: 1rem; gap: 2px; }
-.vn .vn-wave i { width: 2px; min-width: 2px; flex: 0 0 2px; background: color-mix(in srgb, var(--ink) 20%, transparent); }
-.vn .vn-wave i.is-on, .vn .vn-wave i.is-head { background: var(--ink); }
-.vn .vn-wave i.is-head { transform: none; }
-@media (prefers-reduced-motion: no-preference) {
-  html:not([data-motion="calm"]) .vn.is-playing .vn-wave i:not(.is-on):not(.is-head) { animation: none; }
+.ab-sig .vn {
+  height: auto;
+  padding: 0 !important;
+  gap: 0.75rem;
+  border-radius: 0;
+  background: none !important;
+  border: 0;
+  box-shadow: none;
 }
-@media (max-width: 640px) { .ab-sig .vn { height: auto; } .vn .vn-play { width: 2rem; height: 2rem; } }
+:root[data-theme="dark"] .ab-sig .vn {
+  background: none !important;
+}
+.vn .vn-play {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: none;
+}
+.vn .vn-play svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+.vn .vn-play::before,
+.vn .vn-play::after {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .vn .vn-play:hover {
+    background: var(--ink);
+    transform: scale(1.06);
+  }
+}
+.vn-body {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+  overflow: visible;
+}
+.vn-meta {
+  display: contents;
+}
+.vn-label {
+  display: none;
+}
+.vn-time {
+  order: 2;
+  flex: none;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+.vn .vn-wave {
+  order: 1;
+  flex: 1 1 auto;
+  height: 1rem;
+  gap: 2px;
+}
+.vn .vn-wave i {
+  width: 2px;
+  min-width: 2px;
+  flex: 0 0 2px;
+  background: color-mix(in srgb, var(--ink) 20%, transparent);
+}
+.vn .vn-wave i.is-on,
+.vn .vn-wave i.is-head {
+  background: var(--ink);
+}
+.vn .vn-wave i.is-head {
+  transform: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="calm"]) .vn.is-playing .vn-wave i:not(.is-on):not(.is-head) {
+    animation: none;
+  }
+}
+@media (max-width: 640px) {
+  .ab-sig .vn {
+    height: auto;
+  }
+  .vn .vn-play {
+    width: 2rem;
+    height: 2rem;
+  }
+}
 /* "Outside the brief": the typed word in bold. */
-.ab-rot, .ab-rot .ab-rot-word { font-weight: 700; }
+.ab-rot,
+.ab-rot .ab-rot-word {
+  font-weight: 700;
+}
 /* Waveform from the clip's real loudness: even 3px bars, 2px apart,
    centred on a line, rounded. */
-.vn .vn-wave { display: flex; align-items: center; justify-content: flex-start; gap: 2px; height: 1.375rem; overflow: hidden; }
-.vn .vn-wave i { flex: 0 0 3px; width: 3px; min-width: 3px; height: calc(var(--h) * 100%); border-radius: 3px; }
+.vn .vn-wave {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2px;
+  height: 1.375rem;
+  overflow: hidden;
+}
+.vn .vn-wave i {
+  flex: 0 0 3px;
+  width: 3px;
+  min-width: 3px;
+  height: calc(var(--h) * 100%);
+  border-radius: 3px;
+}
 /* Voice note: a slightly bigger play button and icon. */
-.vn .vn-play { width: 2.375rem; height: 2.375rem; }
-.vn .vn-play svg { width: 1.125rem; height: 1.125rem; }
-@media (max-width: 640px) { .vn .vn-play { width: 2.25rem; height: 2.25rem; } }
+.vn .vn-play {
+  width: 2.375rem;
+  height: 2.375rem;
+}
+.vn .vn-play svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+@media (max-width: 640px) {
+  .vn .vn-play {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+}
 
 /* =========================================================
    Profile voice card (At a glance)
@@ -320,118 +993,368 @@ html[data-contrast][data-theme="dark"] .ab-sig .vn { --vn-a: #f6dcb0; }
   grid-template-columns: auto minmax(0, 1fr) auto;
   grid-template-areas: "dp text time" "dp wave wave";
   align-items: center;
-  column-gap: 1rem; row-gap: 0.625rem;
+  column-gap: 1rem;
+  row-gap: 0.625rem;
   padding: 1rem 1.25rem 1rem 1rem;
   border: 1px solid var(--hairline);
   border-radius: 1.25rem;
   background: color-mix(in srgb, var(--vc-a) 5%, var(--bg));
 }
-:root[data-theme="dark"] .ab-glance .ab-sig { --vc-a: #e9c58f; background: color-mix(in srgb, var(--vc-a) 6%, var(--bg)); }
-html[data-contrast] .ab-glance .ab-sig { --vc-a: #134a40; }
-html[data-contrast][data-theme="dark"] .ab-glance .ab-sig { --vc-a: #f6dcb0; }
+:root[data-theme="dark"] .ab-glance .ab-sig {
+  --vc-a: #e9c58f;
+  background: color-mix(in srgb, var(--vc-a) 6%, var(--bg));
+}
+html[data-contrast] .ab-glance .ab-sig {
+  --vc-a: #134a40;
+}
+html[data-contrast][data-theme="dark"] .ab-glance .ab-sig {
+  --vc-a: #f6dcb0;
+}
 /* The voice note's parts join the card's grid. */
-.ab-glance .ab-sig .vn, .ab-glance .ab-sig .vn-body, .ab-glance .ab-sig .vn-meta { display: contents !important; }
-.ab-glance .ab-sig .vn-label, .ab-glance .ab-sig .vn-audio { display: none !important; }
+.ab-glance .ab-sig .vn,
+.ab-glance .ab-sig .vn-body,
+.ab-glance .ab-sig .vn-meta {
+  display: contents !important;
+}
+.ab-glance .ab-sig .vn-label,
+.ab-glance .ab-sig .vn-audio {
+  display: none !important;
+}
 
 /* The photo, with the ring and the halo. */
-.ab-sig .ab-sig-dp { grid-area: dp; position: relative; width: 4.25rem !important; height: 4.25rem !important; border-radius: 50%; isolation: isolate; }
-.ab-sig .ab-sig-dp img { border-radius: 50% !important; }
+.ab-sig .ab-sig-dp {
+  grid-area: dp;
+  position: relative;
+  width: 4.25rem !important;
+  height: 4.25rem !important;
+  border-radius: 50%;
+  isolation: isolate;
+}
+.ab-sig .ab-sig-dp img {
+  border-radius: 50% !important;
+}
 .ab-sig .ab-sig-dp::before {
-  content: ""; position: absolute; inset: -8px; z-index: -1; border-radius: 50%;
+  content: "";
+  position: absolute;
+  inset: -8px;
+  z-index: -1;
+  border-radius: 50%;
   background: radial-gradient(closest-side, color-mix(in srgb, var(--vc-a) 50%, transparent), transparent);
-  transform: scale(calc(1 + var(--lvl, 0) * 0.4)); opacity: calc(var(--lvl, 0) * 1.8);
+  transform: scale(calc(1 + var(--lvl, 0) * 0.4));
+  opacity: calc(var(--lvl, 0) * 1.8);
 }
 .ab-sig .ab-sig-dp::after {
-  content: ""; position: absolute; inset: -5px; border-radius: 50%; pointer-events: none;
-  background: conic-gradient(var(--vc-a) calc(var(--p, 0) * 360deg), color-mix(in srgb, var(--vc-a) 18%, transparent) 0);
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: conic-gradient(
+    var(--vc-a) calc(var(--p, 0) * 360deg),
+    color-mix(in srgb, var(--vc-a) 18%, transparent) 0
+  );
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
   mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
 }
 /* The play button covers the photo; its badge sits on the corner. */
 .ab-glance .ab-sig .vn-play {
-  grid-area: dp; z-index: 2; position: relative;
-  width: 4.25rem !important; height: 4.25rem !important; padding: 0 !important;
-  border: 0; border-radius: 50% !important; background: transparent !important; box-shadow: none !important;
-  cursor: pointer; transform: none !important;
+  grid-area: dp;
+  z-index: 2;
+  position: relative;
+  width: 4.25rem !important;
+  height: 4.25rem !important;
+  padding: 0 !important;
+  border: 0;
+  border-radius: 50% !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  transform: none !important;
 }
-.ab-glance .ab-sig .vn-play::before, .ab-glance .ab-sig .vn-play::after { display: none !important; }
+.ab-glance .ab-sig .vn-play::before,
+.ab-glance .ab-sig .vn-play::after {
+  display: none !important;
+}
 .ab-glance .ab-sig .vn-play svg {
-  position: absolute; right: -3px; bottom: -3px; width: 1.75rem !important; height: 1.75rem !important;
-  padding: 0.4375rem; box-sizing: border-box; border-radius: 50%;
-  background: var(--vc-a); color: var(--bg);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--vc-a) 5%, var(--bg)), 0 0.375rem 0.875rem -0.25rem rgba(0, 0, 0, 0.35);
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 1.75rem !important;
+  height: 1.75rem !important;
+  padding: 0.4375rem;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--vc-a);
+  color: var(--bg);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--vc-a) 5%, var(--bg)),
+    0 0.375rem 0.875rem -0.25rem rgba(0, 0, 0, 0.35);
   transition: transform 0.2s var(--ease-out);
 }
-.ab-glance .ab-sig .vn-play .i-play { margin: 0 !important; padding-left: 0.5rem; }
-@media (hover: hover) and (pointer: fine) { .ab-glance .ab-sig .vn-play:hover svg { transform: scale(1.12); } }
-.ab-glance .ab-sig .vn-play:active svg { transform: scale(0.94); }
-.ab-glance .ab-sig .vn-play:focus-visible { outline: 2px solid var(--vc-a); outline-offset: 6px; }
+.ab-glance .ab-sig .vn-play .i-play {
+  margin: 0 !important;
+  padding-left: 0.5rem;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ab-glance .ab-sig .vn-play:hover svg {
+    transform: scale(1.12);
+  }
+}
+.ab-glance .ab-sig .vn-play:active svg {
+  transform: scale(0.94);
+}
+.ab-glance .ab-sig .vn-play:focus-visible {
+  outline: 2px solid var(--vc-a);
+  outline-offset: 6px;
+}
 
 /* Name and title; the time on the right. */
-.ab-sig .ab-sig-text { grid-area: text; align-self: end; }
-.ab-sig .ab-sig-text b { font-size: 1.125rem; }
+.ab-sig .ab-sig-text {
+  grid-area: text;
+  align-self: end;
+}
+.ab-sig .ab-sig-text b {
+  font-size: 1.125rem;
+}
 .ab-glance .ab-sig .vn-time {
-  grid-area: time; align-self: end; justify-self: end;
-  padding: 0.1875rem 0.5625rem; border-radius: 999px;
-  background: color-mix(in srgb, var(--vc-a) 12%, transparent); color: var(--vc-a);
-  font-size: 0.75rem; font-weight: 600; font-variant-numeric: tabular-nums;
+  grid-area: time;
+  align-self: end;
+  justify-self: end;
+  padding: 0.1875rem 0.5625rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--vc-a) 12%, transparent);
+  color: var(--vc-a);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 /* The waveform: real peaks, the played part in the accent. */
-.ab-glance .ab-sig .vn-wave { grid-area: wave; align-self: start; display: flex !important; width: 100%; height: 1.5rem !important; gap: 2px; overflow: hidden; cursor: pointer; }
-.ab-glance .ab-sig .vn-wave i { flex: 0 0 3px; width: 3px; min-width: 3px; border-radius: 3px; background: color-mix(in srgb, var(--vc-a) 22%, transparent); transform: none !important; animation: none !important; }
-.ab-glance .ab-sig .vn-wave i.is-on, .ab-glance .ab-sig .vn-wave i.is-head { background: var(--vc-a); }
+.ab-glance .ab-sig .vn-wave {
+  grid-area: wave;
+  align-self: start;
+  display: flex !important;
+  width: 100%;
+  height: 1.5rem !important;
+  gap: 2px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.ab-glance .ab-sig .vn-wave i {
+  flex: 0 0 3px;
+  width: 3px;
+  min-width: 3px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--vc-a) 22%, transparent);
+  transform: none !important;
+  animation: none !important;
+}
+.ab-glance .ab-sig .vn-wave i.is-on,
+.ab-glance .ab-sig .vn-wave i.is-head {
+  background: var(--vc-a);
+}
 
 /* The scroll hint (phones) tucks into the card's top-right. */
-.ab-glance .ab-sig .ab-down { grid-area: time; align-self: start; justify-self: end; position: static !important; margin: -0.625rem -0.625rem 0 0 !important; }
-
-@media (prefers-reduced-motion: reduce) { .ab-sig .ab-sig-dp::before { display: none; } }
-html[data-motion="calm"] .ab-sig .ab-sig-dp::before { display: none; }
-@media (max-width: 640px) {
-  .ab-glance .ab-sig { column-gap: 0.875rem; padding: 0.875rem 1rem 0.875rem 0.875rem; }
-  .ab-sig .ab-sig-dp, .ab-glance .ab-sig .vn-play { width: 3.75rem !important; height: 3.75rem !important; }
-  .ab-sig .ab-sig-text b { font-size: 1.0625rem; }
+.ab-glance .ab-sig .ab-down {
+  grid-area: time;
+  align-self: start;
+  justify-self: end;
+  position: static !important;
+  margin: -0.625rem -0.625rem 0 0 !important;
 }
-@media (forced-colors: active) { .ab-sig .ab-sig-dp::after { background: CanvasText; } .ab-glance .ab-sig .vn-wave i.is-on { background: CanvasText; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-sig .ab-sig-dp::before {
+    display: none;
+  }
+}
+html[data-motion="calm"] .ab-sig .ab-sig-dp::before {
+  display: none;
+}
+@media (max-width: 640px) {
+  .ab-glance .ab-sig {
+    column-gap: 0.875rem;
+    padding: 0.875rem 1rem 0.875rem 0.875rem;
+  }
+  .ab-sig .ab-sig-dp,
+  .ab-glance .ab-sig .vn-play {
+    width: 3.75rem !important;
+    height: 3.75rem !important;
+  }
+  .ab-sig .ab-sig-text b {
+    font-size: 1.0625rem;
+  }
+}
+@media (forced-colors: active) {
+  .ab-sig .ab-sig-dp::after {
+    background: CanvasText;
+  }
+  .ab-glance .ab-sig .vn-wave i.is-on {
+    background: CanvasText;
+  }
+}
 /* Voice card: a black play badge, bigger, with a bigger icon (Phosphor). */
-.ab-glance .ab-sig .vn-play svg { width: 2.125rem !important; height: 2.125rem !important; padding: 0.5rem; right: -5px; bottom: -5px; background: #111; color: #fff; box-shadow: 0 0 0 3px color-mix(in srgb, var(--vc-a) 5%, var(--bg)), 0 0.375rem 0.875rem -0.25rem rgba(0, 0, 0, 0.4); }
-.ab-glance .ab-sig .vn-play .i-play { padding-left: 0.5625rem; padding-right: 0.4375rem; }
-:root[data-theme="dark"] .ab-glance .ab-sig .vn-play svg { background: #000; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85); }
-@media (max-width: 640px) { .ab-glance .ab-sig .vn-play svg { width: 1.875rem !important; height: 1.875rem !important; padding: 0.4375rem; } }
+.ab-glance .ab-sig .vn-play svg {
+  width: 2.125rem !important;
+  height: 2.125rem !important;
+  padding: 0.5rem;
+  right: -5px;
+  bottom: -5px;
+  background: #111;
+  color: #fff;
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--vc-a) 5%, var(--bg)),
+    0 0.375rem 0.875rem -0.25rem rgba(0, 0, 0, 0.4);
+}
+.ab-glance .ab-sig .vn-play .i-play {
+  padding-left: 0.5625rem;
+  padding-right: 0.4375rem;
+}
+:root[data-theme="dark"] .ab-glance .ab-sig .vn-play svg {
+  background: #000;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
+}
+@media (max-width: 640px) {
+  .ab-glance .ab-sig .vn-play svg {
+    width: 1.875rem !important;
+    height: 1.875rem !important;
+    padding: 0.4375rem;
+  }
+}
 /* Voice card: the name in bold; the photo stays the same photo (no hover
    swap here, which flickered as the voice halo grew under the pointer). */
-.ab-glance .ab-sig .ab-sig-text b { font-weight: 700; }
-.ab-glance .ab-sig .ab-sig-alt { display: none !important; }
-.ab-glance .ab-sig .ab-sig-dp::before, .ab-glance .ab-sig .ab-sig-dp::after { pointer-events: none; }
+.ab-glance .ab-sig .ab-sig-text b {
+  font-weight: 700;
+}
+.ab-glance .ab-sig .ab-sig-alt {
+  display: none !important;
+}
+.ab-glance .ab-sig .ab-sig-dp::before,
+.ab-glance .ab-sig .ab-sig-dp::after {
+  pointer-events: none;
+}
 /* Voice card photo: the illustrated portrait, green hoodie by day, yellow
    sweater by night. */
-.ab-sig .ab-sig-dp .dp-night, :root[data-theme="dark"] .ab-sig .ab-sig-dp .dp-day { display: none; }
-:root[data-theme="dark"] .ab-sig .ab-sig-dp .dp-night { display: block; }
+.ab-sig .ab-sig-dp .dp-night,
+:root[data-theme="dark"] .ab-sig .ab-sig-dp .dp-day {
+  display: none;
+}
+:root[data-theme="dark"] .ab-sig .ab-sig-dp .dp-night {
+  display: block;
+}
 
 /* ---------- Voice card waveform, v2 ----------
    One smooth, mirrored wave of the recording (js/about-extra.js): faint
    accent at rest; the played part in a soft accent gradient; a playhead
    line with a dot that glows while it plays; pointing at the wave previews
    where a click would jump. */
-.ab-glance .ab-sig .vn-wave { position: relative; display: block !important; height: 2rem !important; gap: 0; overflow: visible; }
-.vn-wave svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
-.vn-wave svg path { fill: currentColor; }
-.vn-wave .vw-mid { fill: none; stroke: currentColor; stroke-width: 1; vector-effect: non-scaling-stroke; opacity: 0.5; }
-.vn-wave .vw-base { color: color-mix(in srgb, var(--vc-a, var(--ink)) 20%, transparent); }
-.vn-wave .vw-played, .vn-wave .vw-hover { position: absolute; inset: 0; pointer-events: none; }
-.vn-wave .vw-played { clip-path: inset(0 calc(100% - var(--p, 0) * 100%) 0 0); color: var(--vc-a, var(--ink)); }
-.vn-wave .vw-played svg { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--vc-a, var(--ink)) 35%, transparent)); }
-.vn-wave .vw-hover { clip-path: inset(0 calc(100% - var(--hx, 0) * 100%) 0 0); color: color-mix(in srgb, var(--vc-a, var(--ink)) 38%, transparent); opacity: 0; transition: opacity 0.2s ease; }
-.vn-wave.is-hover .vw-hover { opacity: 1; }
-.vn-wave .vw-head { position: absolute; top: -3px; bottom: -3px; left: calc(var(--p, 0) * 100%); width: 2px; margin-left: -1px; border-radius: 1px; background: var(--vc-a, var(--ink)); opacity: 0; transition: opacity 0.25s ease; }
-.vn-wave .vw-head::after { content: ""; position: absolute; left: 50%; top: -4px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--vc-a, var(--ink)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--vc-a, var(--ink)) 20%, transparent); }
-.vn.is-playing .vn-wave .vw-head, .vn-wave[style*="--p: 0."] .vw-head { opacity: 1; }
-@media (prefers-reduced-motion: no-preference) {
-  html:not([data-motion="calm"]) .vn.is-playing .vn-wave .vw-head::after { animation: vw-pulse 1.4s ease-out infinite; }
+.ab-glance .ab-sig .vn-wave {
+  position: relative;
+  display: block !important;
+  height: 2rem !important;
+  gap: 0;
+  overflow: visible;
 }
-@keyframes vw-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--vc-a, var(--ink)) 45%, transparent); } 100% { box-shadow: 0 0 0 7px transparent; } }
-@media (forced-colors: active) { .vn-wave .vw-played { color: CanvasText; } .vn-wave .vw-base { color: GrayText; } }
+.vn-wave svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+.vn-wave svg path {
+  fill: currentColor;
+}
+.vn-wave .vw-mid {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.5;
+}
+.vn-wave .vw-base {
+  color: color-mix(in srgb, var(--vc-a, var(--ink)) 20%, transparent);
+}
+.vn-wave .vw-played,
+.vn-wave .vw-hover {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.vn-wave .vw-played {
+  clip-path: inset(0 calc(100% - var(--p, 0) * 100%) 0 0);
+  color: var(--vc-a, var(--ink));
+}
+.vn-wave .vw-played svg {
+  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--vc-a, var(--ink)) 35%, transparent));
+}
+.vn-wave .vw-hover {
+  clip-path: inset(0 calc(100% - var(--hx, 0) * 100%) 0 0);
+  color: color-mix(in srgb, var(--vc-a, var(--ink)) 38%, transparent);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.vn-wave.is-hover .vw-hover {
+  opacity: 1;
+}
+.vn-wave .vw-head {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  left: calc(var(--p, 0) * 100%);
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--vc-a, var(--ink));
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.vn-wave .vw-head::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--vc-a, var(--ink));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--vc-a, var(--ink)) 20%, transparent);
+}
+.vn.is-playing .vn-wave .vw-head,
+.vn-wave[style*="--p: 0."] .vw-head {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="calm"]) .vn.is-playing .vn-wave .vw-head::after {
+    animation: vw-pulse 1.4s ease-out infinite;
+  }
+}
+@keyframes vw-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--vc-a, var(--ink)) 45%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 7px transparent;
+  }
+}
+@media (forced-colors: active) {
+  .vn-wave .vw-played {
+    color: CanvasText;
+  }
+  .vn-wave .vw-base {
+    color: GrayText;
+  }
+}
 /* The playhead only once there is a position (playing or paused mid-way). */
-.vn-wave .vw-head { opacity: 0 !important; }
-.vn-wave.has-pos .vw-head, .vn.is-playing .vn-wave .vw-head { opacity: 1 !important; }
-.ab-glance .ab-sig .vn-wave { margin-left: 0.25rem; }
+.vn-wave .vw-head {
+  opacity: 0 !important;
+}
+.vn-wave.has-pos .vw-head,
+.vn.is-playing .vn-wave .vw-head {
+  opacity: 1 !important;
+}
+.ab-glance .ab-sig .vn-wave {
+  margin-left: 0.25rem;
+}

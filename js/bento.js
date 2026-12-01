@@ -21,6 +21,8 @@
   };
   place();
   mq.addEventListener("change", place);
+  // A safety net for rotating a phone or resizing a window across 640px.
+  addEventListener("resize", place);
 })();
 
 /* About, "Who you'd be working with" on phones: the tools and the
@@ -33,9 +35,11 @@
   if (!foot || !grid) return;
   const mq = matchMedia("(max-width: 640px)");
   const place = () => {
-    if (mq.matches) { if (grid.nextElementSibling !== foot) grid.after(foot); }
-    else if (foot.parentElement !== copy) copy.append(foot);
+    if (mq.matches) {
+      if (grid.nextElementSibling !== foot) grid.after(foot);
+    } else if (foot.parentElement !== copy) copy.append(foot);
   };
   place();
   mq.addEventListener("change", place);
+  addEventListener("resize", place);
 })();

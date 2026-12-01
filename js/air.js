@@ -21,7 +21,14 @@
         b.setAttribute("aria-selected", String(on));
         b.tabIndex = on ? 0 : -1;
         const panel = document.getElementById(b.getAttribute("aria-controls"));
-        if (panel) { panel.hidden = !on; if (on) { panel.classList.remove("is-in"); void panel.offsetWidth; panel.classList.add("is-in"); } }
+        if (panel) {
+          panel.hidden = !on;
+          if (on) {
+            panel.classList.remove("is-in");
+            void panel.offsetWidth;
+            panel.classList.add("is-in");
+          }
+        }
       });
       if (focus) btns[k].focus();
       // Keep the chosen tab in view inside a sideways-scrolling tab row,
@@ -29,7 +36,11 @@
       const b = btns[k];
       if (list.scrollWidth > list.clientWidth + 1) {
         const left = b.offsetLeft - list.offsetLeft - 8;
-        if (left < list.scrollLeft || b.offsetLeft - list.offsetLeft + b.offsetWidth > list.scrollLeft + list.clientWidth) list.scrollTo({ left, behavior: "smooth" });
+        if (
+          left < list.scrollLeft ||
+          b.offsetLeft - list.offsetLeft + b.offsetWidth > list.scrollLeft + list.clientWidth
+        )
+          list.scrollTo({ left, behavior: "smooth" });
       }
       if (box.airRestart) box.airRestart();
     };
@@ -60,17 +71,34 @@
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   root.querySelectorAll(".air-explorer[data-air-tabs]").forEach((box) => {
     const btns = Array.from(box.querySelectorAll('[role="tab"]'));
-    btns.forEach((b) => { const bar = document.createElement("span"); bar.className = "air-tab-bar"; bar.setAttribute("aria-hidden", "true"); bar.appendChild(document.createElement("i")); b.appendChild(bar); });
+    btns.forEach((b) => {
+      const bar = document.createElement("span");
+      bar.className = "air-tab-bar";
+      bar.setAttribute("aria-hidden", "true");
+      bar.appendChild(document.createElement("i"));
+      b.appendChild(bar);
+    });
     let seen = false;
     const sync = () => box.classList.toggle("is-running", seen && !reduce.matches);
-    box.airRestart = () => { box.classList.remove("is-running"); void box.offsetWidth; sync(); };
+    box.airRestart = () => {
+      box.classList.remove("is-running");
+      void box.offsetWidth;
+      sync();
+    };
     box.classList.add("is-auto");
     box.addEventListener("animationend", (e) => {
       if (!e.target.closest(".air-tab-bar") || e.animationName !== "air-run") return;
       box.airSelect((box.airIndex() + 1) % btns.length, false);
     });
     reduce.addEventListener("change", sync);
-    if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }, { threshold: 0.4 }).observe(box);
+    if ("IntersectionObserver" in window)
+      new IntersectionObserver(
+        ([e]) => {
+          seen = e.isIntersecting;
+          sync();
+        },
+        { threshold: 0.4 },
+      ).observe(box);
   });
 
   // ---------- Response library filters ----------
@@ -78,17 +106,24 @@
     const chips = Array.from(lib.querySelectorAll("[data-air-filter]"));
     const pairs = Array.from(lib.querySelectorAll(".air-pair"));
     const none = lib.querySelector(".air-lib-none");
-    chips.forEach((c) => c.addEventListener("click", () => {
-      const f = c.dataset.airFilter;
-      chips.forEach((x) => x.setAttribute("aria-pressed", String(x === c)));
-      let shown = 0;
-      pairs.forEach((p) => {
-        const on = !f || (p.dataset.fam || "").split(" ").includes(f);
-        p.hidden = !on;
-        if (on) { shown++; p.classList.remove("is-in"); void p.offsetWidth; p.classList.add("is-in"); }
-      });
-      if (none) none.hidden = shown > 0;
-    }));
+    chips.forEach((c) =>
+      c.addEventListener("click", () => {
+        const f = c.dataset.airFilter;
+        chips.forEach((x) => x.setAttribute("aria-pressed", String(x === c)));
+        let shown = 0;
+        pairs.forEach((p) => {
+          const on = !f || (p.dataset.fam || "").split(" ").includes(f);
+          p.hidden = !on;
+          if (on) {
+            shown++;
+            p.classList.remove("is-in");
+            void p.offsetWidth;
+            p.classList.add("is-in");
+          }
+        });
+        if (none) none.hidden = shown > 0;
+      }),
+    );
   });
 
   // ---------- Open a closed section before jumping into it ----------
@@ -96,28 +131,35 @@
     const el = id && document.getElementById(id);
     if (!el) return null;
     let d = el.closest("details");
-    while (d) { d.open = true; d = d.parentElement && d.parentElement.closest("details"); }
+    while (d) {
+      d.open = true;
+      d = d.parentElement && d.parentElement.closest("details");
+    }
     if (el.tagName === "DETAILS") el.open = true;
     return el;
   };
   // Runs before case.js's own in-page jump handler (capture), which then
   // leaves the jump to this one.
-  document.addEventListener("click", (e) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-    const a = e.target.closest('a[href^="#"]');
-    if (!a) return;
-    const id = decodeURIComponent(a.getAttribute("href").slice(1));
-    const wasClosed = !!(document.getElementById(id) && document.getElementById(id).closest("details:not([open])"));
-    const el = openFor(id);
-    if (!el) return;
-    // Opening changes the layout (and glides open over about half a
-    // second), so jump straight there, then settle once it has opened.
-    e.preventDefault();
-    history.replaceState(history.state, "", "#" + id);
-    const go = () => el.scrollIntoView({ block: "start" });
-    requestAnimationFrame(go);
-    if (wasClosed) setTimeout(go, 520);
-  }, true);
+  document.addEventListener(
+    "click",
+    (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      const a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      const id = decodeURIComponent(a.getAttribute("href").slice(1));
+      const wasClosed = !!(document.getElementById(id) && document.getElementById(id).closest("details:not([open])"));
+      const el = openFor(id);
+      if (!el) return;
+      // Opening changes the layout (and glides open over about half a
+      // second), so jump straight there, then settle once it has opened.
+      e.preventDefault();
+      history.replaceState(history.state, "", "#" + id);
+      const go = () => el.scrollIntoView({ block: "start" });
+      requestAnimationFrame(go);
+      if (wasClosed) setTimeout(go, 520);
+    },
+    true,
+  );
   if (location.hash) {
     const el = openFor(decodeURIComponent(location.hash.slice(1)));
     if (el) requestAnimationFrame(() => el.scrollIntoView({ block: "start" }));

@@ -5,8 +5,16 @@
   if (!fig) return;
   const svg = fig.querySelector("svg");
   const [, , VW, VH] = svg.getAttribute("viewBox").split(" ").map(Number);
-  const W = VW * 0.46, H = VH * 0.5, x = VW * 0.5 - W / 2, y = VH * 0.5 - H / 2;
-  fig.querySelectorAll(".hx-win-rect, .hx-win-edge").forEach((r) => { r.setAttribute("x", x.toFixed(1)); r.setAttribute("y", y.toFixed(1)); r.setAttribute("width", W.toFixed(1)); r.setAttribute("height", H.toFixed(1)); });
+  const W = VW * 0.46,
+    H = VH * 0.5,
+    x = VW * 0.5 - W / 2,
+    y = VH * 0.5 - H / 2;
+  fig.querySelectorAll(".hx-win-rect, .hx-win-edge").forEach((r) => {
+    r.setAttribute("x", x.toFixed(1));
+    r.setAttribute("y", y.toFixed(1));
+    r.setAttribute("width", W.toFixed(1));
+    r.setAttribute("height", H.toFixed(1));
+  });
 })();
 
 /* Tablets (641-1024px): the blueprint sits under the end of the headline
@@ -19,22 +27,38 @@
   const win = fig && fig.querySelector(".hx-win-edge");
   if (!fig || !line || !win) return;
   const tablet = matchMedia("(min-width: 641px) and (max-width: 1024px)");
-  const textRect = () => { const n = [...line.childNodes].filter((x) => !(x.nodeType === 1 && x.classList.contains("hs"))); if (!n.length) return null; const r = document.createRange(); r.setStartBefore(n[0]); r.setEndAfter(n[n.length - 1]); return r.getBoundingClientRect(); };
+  const textRect = () => {
+    const n = [...line.childNodes].filter((x) => !(x.nodeType === 1 && x.classList.contains("hs")));
+    if (!n.length) return null;
+    const r = document.createRange();
+    r.setStartBefore(n[0]);
+    r.setEndAfter(n[n.length - 1]);
+    return r.getBoundingClientRect();
+  };
   const place = () => {
     fig.style.translate = "";
     if (!tablet.matches) return;
-    const t = textRect(), w = win.getBoundingClientRect();
+    const t = textRect(),
+      w = win.getBoundingClientRect();
     if (!t || !w.width) return;
-    let dx = (t.right - 0.5 * w.width) - w.left, dy = (t.top - 7) - w.top;
+    let dx = t.right - 0.5 * w.width - w.left,
+      dy = t.top - 7 - w.top;
     fig.style.translate = `${Math.round(dx)}px ${Math.round(dy)}px`;
     // A second pass corrects for anything the first move shifted.
-    const w2 = win.getBoundingClientRect(), t2 = textRect();
-    dx += (t2.right - 0.5 * w2.width) - w2.left; dy += (t2.top - 7) - w2.top;
+    const w2 = win.getBoundingClientRect(),
+      t2 = textRect();
+    dx += t2.right - 0.5 * w2.width - w2.left;
+    dy += t2.top - 7 - w2.top;
     fig.style.translate = `${Math.round(dx)}px ${Math.round(dy)}px`;
   };
   const later = () => requestAnimationFrame(() => requestAnimationFrame(place));
-  if (document.readyState === "complete") later(); else addEventListener("load", later);
+  if (document.readyState === "complete") later();
+  else addEventListener("load", later);
   document.fonts?.ready.then(later);
   tablet.addEventListener?.("change", later);
-  let t = 0; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(place, 120); });
+  let t = 0;
+  addEventListener("resize", () => {
+    clearTimeout(t);
+    t = setTimeout(place, 120);
+  });
 })();

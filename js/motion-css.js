@@ -11,12 +11,17 @@
 
   // Split a selector list on top-level commas (not those inside :is() etc).
   function parts(list) {
-    var out = [], depth = 0, cur = "";
+    var out = [],
+      depth = 0,
+      cur = "";
     for (var i = 0; i < list.length; i++) {
       var ch = list[i];
       if (ch === "(" || ch === "[") depth++;
       else if (ch === ")" || ch === "]") depth--;
-      if (ch === "," && depth === 0) { out.push(cur.trim()); cur = ""; } else cur += ch;
+      if (ch === "," && depth === 0) {
+        out.push(cur.trim());
+        cur = "";
+      } else cur += ch;
     }
     if (cur.trim()) out.push(cur.trim());
     return out;
@@ -26,13 +31,18 @@
   // on the element it styles ("inside an html that ..."), before any
   // ::pseudo-element.
   function scope(selector, cond) {
-    return parts(selector).map(function (s) {
-      var m = s.match(/^(html|:root)(?![\w-])/);
-      if (m) return m[1] + ":where(" + cond + ")" + s.slice(m[1].length);
-      var p = s.search(/::?(before|after|placeholder|marker|selection|backdrop|first-line|first-letter|-webkit-[\w-]+|-moz-[\w-]+)(\([^)]*\))?$/);
-      var base = p >= 0 ? s.slice(0, p) : s, pe = p >= 0 ? s.slice(p) : "";
-      return base + ":where(html" + cond + " *)" + pe;
-    }).join(", ");
+    return parts(selector)
+      .map(function (s) {
+        var m = s.match(/^(html|:root)(?![\w-])/);
+        if (m) return m[1] + ":where(" + cond + ")" + s.slice(m[1].length);
+        var p = s.search(
+          /::?(before|after|placeholder|marker|selection|backdrop|first-line|first-letter|-webkit-[\w-]+|-moz-[\w-]+)(\([^)]*\))?$/,
+        );
+        var base = p >= 0 ? s.slice(0, p) : s,
+          pe = p >= 0 ? s.slice(p) : "";
+        return base + ":where(html" + cond + " *)" + pe;
+      })
+      .join(", ");
   }
   function styleText(rule, cond) {
     if (rule.type === 1) return scope(rule.selectorText, cond) + " { " + rule.style.cssText + " }";
@@ -48,7 +58,10 @@
     var rules = owner.cssRules;
     for (var i = 0; i < rules.length; i++) {
       var r = rules[i];
-      if (r.type !== 4) { if (r.cssRules && r.type !== 7) walk(r); continue; } // 4: @media, 7: @keyframes
+      if (r.type !== 4) {
+        if (r.cssRules && r.type !== 7) walk(r);
+        continue;
+      } // 4: @media, 7: @keyframes
       var media = r.media.mediaText;
       if (/prefers-reduced-motion:\s*no-preference/.test(media)) {
         // Full motion: never while Calm is on.
@@ -61,13 +74,22 @@
         var copyMedia = media.replace(/\(\s*prefers-reduced-motion:\s*reduce\s*\)/g, "all");
         var inner = [];
         for (var k = 0; k < r.cssRules.length; k++) inner.push(styleText(r.cssRules[k], CALM));
-        try { owner.insertRule("@media " + copyMedia + " { " + inner.join(" ") + " }", i + 1); i++; } catch (e) { /* skip a rule the browser can't re-read */ }
+        try {
+          owner.insertRule("@media " + copyMedia + " { " + inner.join(" ") + " }", i + 1);
+          i++;
+        } catch (e) {
+          /* skip a rule the browser can't re-read */
+        }
       } else {
         walk(r);
       }
     }
   }
   for (var s = 0; s < document.styleSheets.length; s++) {
-    try { walk(document.styleSheets[s]); } catch (e) { /* another site's stylesheet */ }
+    try {
+      walk(document.styleSheets[s]);
+    } catch (e) {
+      /* another site's stylesheet */
+    }
   }
 })();

@@ -26,6 +26,6 @@ window.SITE = {
   socials: [
     { name: "LinkedIn", url: "#", icon: "/assets/icons/social/linkedin.svg" },
     { name: "Behance", url: "#", icon: "/assets/icons/social/behance.svg" },
-    { name: "Dribbble", url: "#", icon: "/assets/icons/social/dribbble.svg" }
-  ]
+    { name: "Dribbble", url: "#", icon: "/assets/icons/social/dribbble.svg" },
+  ],
 };

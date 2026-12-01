@@ -19,7 +19,10 @@
           const frag = document.createDocumentFragment();
           n.textContent.split(/(\s+)/).forEach((part) => {
             if (!part) return;
-            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            if (/^\s+$/.test(part)) {
+              frag.appendChild(document.createTextNode(part));
+              return;
+            }
             const w = document.createElement("span");
             w.className = "w";
             w.style.setProperty("--i", i++);
@@ -38,9 +41,20 @@
   // Once the line is well into view, its words light up one after another
   // and stay lit, so it is never left half-dim wherever the scrolling stops.
   const lightUp = (p) => p.classList.add("is-lit");
-  if (!("IntersectionObserver" in window) || reduce.matches || calm()) { scrolled.forEach(({ p }) => lightUp(p)); return; }
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) { lightUp(e.target); io.unobserve(e.target); } });
-  }, { rootMargin: "0px 0px -18% 0px" });
+  if (!("IntersectionObserver" in window) || reduce.matches || calm()) {
+    scrolled.forEach(({ p }) => lightUp(p));
+    return;
+  }
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          lightUp(e.target);
+          io.unobserve(e.target);
+        }
+      });
+    },
+    { rootMargin: "0px 0px -18% 0px" },
+  );
   scrolled.forEach(({ p }) => io.observe(p));
 })();

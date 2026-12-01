@@ -1,33 +1,77 @@
 /* =========================================================
    About, "Who you'd be working with", with the beliefs folded in.
    1) The tools list now sits in the intro (.im-foot), under "Tools
-      change, judgement stays": the same pills and hover as before,
-      always lit.
+      change, judgement stays", with a tinted hover.
    2) "Teams usually bring me in to": a tick before each line.
    ========================================================= */
-.im-foot .ab-tools { margin-top: 0.875rem; max-width: 30rem; }
-/* Always lit: the reading highlight they used to follow (the beliefs'
-   lines) is gone. */
-.im-foot .ab-tools li { --k: 1 !important; }
-@media (hover: hover) and (pointer: fine) {
-  .im-foot .ab-tools li { transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
-  .im-foot .ab-tools li:hover { background: color-mix(in srgb, var(--b) 12%, var(--bg)); border-color: color-mix(in srgb, var(--b) 45%, transparent); color: var(--ink); }
+.im-foot .ab-tools {
+  margin-top: 0.875rem;
+  max-width: 30rem;
 }
-.im-foot .im-rating { margin-top: 1.25rem; }
+@media (hover: hover) and (pointer: fine) {
+  .im-foot .ab-tools li {
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+  .im-foot .ab-tools li:hover {
+    background: color-mix(in srgb, var(--b) 12%, var(--bg));
+    border-color: color-mix(in srgb, var(--b) 45%, transparent);
+    color: var(--ink);
+  }
+}
+.im-foot .im-rating {
+  margin-top: 1.25rem;
+}
 /* Phones: the block sits after the cards (js/bento.js moves it). */
-@media (max-width: 640px) { .ab-impact > .im-foot { margin: 0; padding-top: 0; } }
+@media (max-width: 640px) {
+  .ab-impact > .im-foot {
+    margin: 0;
+    padding-top: 0;
+  }
+}
 
-.im-fit-list li { position: relative; padding-left: 1.625rem; }
-.im-fit-list li::before { content: ""; position: absolute; left: 0; top: 0.125em; width: 1.125rem; height: 1.125rem; border-radius: 50%; background: var(--lime-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f5a12' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 0.75rem no-repeat; }
-:root[data-theme="dark"] .im-fit-list li::before { background-color: #b6e37b; }
+.im-fit-list li {
+  position: relative;
+  padding-left: 1.625rem;
+}
+.im-fit-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.125em;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+  background: var(--lime-bg)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f5a12' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E")
+    center / 0.75rem no-repeat;
+}
+:root[data-theme="dark"] .im-fit-list li::before {
+  background-color: #b6e37b;
+}
 /* Phones: the lines are rows with a rule above; the tick sits in the row. */
-@media (max-width: 1024px) { .im-fit-list li::before { top: calc(0.5rem + 0.125em); } }
-@media (forced-colors: active) { .im-fit-list li::before { forced-color-adjust: none; border: 1px solid CanvasText; } }
+@media (max-width: 1024px) {
+  .im-fit-list li::before {
+    top: calc(0.5rem + 0.125em);
+  }
+}
+@media (forced-colors: active) {
+  .im-fit-list li::before {
+    forced-color-adjust: none;
+    border: 1px solid CanvasText;
+  }
+}
 
 /* The face pile before "Built alongside engineers, PMs and researchers":
    in colour (with the blush) on touch screens, iPads included, and on
    anything 1024px wide or less; elsewhere it colours on hover. */
 @media (hover: none), (max-width: 1024px) {
-  .im-avatars .av-bg { fill: var(--c); }
-  .im-avatars .av-blush { opacity: 0.6; }
+  .im-avatars .av-bg {
+    fill: var(--c);
+  }
+  .im-avatars .av-blush {
+    opacity: 0.6;
+  }
 }

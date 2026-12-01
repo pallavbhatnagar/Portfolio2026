@@ -12,7 +12,8 @@
   // name only for the switch, so nothing else on the page joins in.
   const KEY = "works-view";
   const bar = document.querySelector(".wk-filter-bar");
-  const ic = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const ic = (d) =>
+    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const view = document.createElement("div");
   view.className = "wk-view";
   view.setAttribute("role", "group");
@@ -26,16 +27,37 @@
   };
   // Two columns (grid) unless the visitor chose the list.
   let saved = "grid";
-  try { saved = localStorage.getItem(KEY) === "list" ? "list" : "grid"; } catch (e) { /* private mode */ }
+  try {
+    saved = localStorage.getItem(KEY) === "list" ? "list" : "grid";
+  } catch (e) {
+    /* private mode */
+  }
   setView(saved);
-  buttons.forEach((b) => b.addEventListener("click", () => {
-    const mode = b.dataset.view;
-    if (list.classList.contains("is-grid") === (mode === "grid")) return;
-    try { localStorage.setItem(KEY, mode); } catch (e) { /* private mode */ }
-    if (reduce.matches || typeof document.startViewTransition !== "function") { setView(mode); return; }
-    items.forEach((it, i) => { it.style.viewTransitionName = `wk-${i}`; it.style.viewTransitionClass = "wk-morph"; });
-    document.startViewTransition(() => setView(mode)).finished.finally(() => {
-      items.forEach((it) => { it.style.viewTransitionName = ""; it.style.viewTransitionClass = ""; });
-    });
-  }));
+  buttons.forEach((b) =>
+    b.addEventListener("click", () => {
+      const mode = b.dataset.view;
+      if (list.classList.contains("is-grid") === (mode === "grid")) return;
+      try {
+        localStorage.setItem(KEY, mode);
+      } catch (e) {
+        /* private mode */
+      }
+      if (reduce.matches || typeof document.startViewTransition !== "function") {
+        setView(mode);
+        return;
+      }
+      items.forEach((it, i) => {
+        it.style.viewTransitionName = `wk-${i}`;
+        it.style.viewTransitionClass = "wk-morph";
+      });
+      document
+        .startViewTransition(() => setView(mode))
+        .finished.finally(() => {
+          items.forEach((it) => {
+            it.style.viewTransitionName = "";
+            it.style.viewTransitionClass = "";
+          });
+        });
+    }),
+  );
 })();
