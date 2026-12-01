@@ -4254,9 +4254,13 @@ html[data-motion="calm"] .wk-item .wk-card { opacity: 1 !important; transform: n
 
 /* Theme switch (script.js 24b): the new theme grows out of the theme
    button as a circle, quick at first and settling as it reaches the far
-   corner. Reduced motion, Calm or touch screens: the theme switches in
-   place (see the script). */
+   corner. Reduced motion or Calm: the theme switches at once. Touch
+   screens draw the circle with .theme-wipe (below) instead of a snapshot. */
 ::view-transition-new(root) { animation: theme-grow 0.45s cubic-bezier(0.65, 0, 0.35, 1) both !important; }
+/* Touch screens: a fixed layer in the new theme's page colour, the size of
+   the screen, grown as a circle and then faded (script.js 24b). */
+.theme-wipe { position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; background: #ffffff; will-change: clip-path, opacity; }
+.theme-wipe[data-to="dark"] { background: var(--gray-900, #141414); }
 @keyframes theme-grow {
   from { clip-path: circle(0 at var(--tx, 50%) var(--ty, 50%)); }
   to { clip-path: circle(var(--tr, 150vmax) at var(--tx, 50%) var(--ty, 50%)); }

@@ -211,3 +211,20 @@
 @media (max-width: 640px) { .hc .hc-lede { font-size: 1.125rem !important; max-width: 26.5rem !important; } }
 @media (max-width: 400px) { .hc .hc-lede { font-size: 1.0625rem !important; } }
 @media (max-width: 374px) { .hc .hc-lede { font-size: 0.96875rem !important; } }
+
+/* ---------- 3c. How I work on phones: chips to the left, cards to swipe ----------
+   The chosen chip slides to the left of its row; the space after the last
+   chip (--vx-tail, script.js 11b) lets it get there too. The cards are a
+   row of their own, each in its skill's colour, the next one peeking in:
+   swipe to change the skill, or pick a chip to bring its card. */
+@media (max-width: 640px) {
+  .vx-list::after { content: ""; flex: none; width: var(--vx-tail, 0px); }
+  .vx-card { display: flex !important; gap: 0.75rem; width: auto !important; margin-inline: calc(var(--pad) * -1); padding: 0 var(--pad) !important; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); scrollbar-width: none; align-items: stretch; border: 0 !important; border-radius: 0 !important; background: none !important; }
+  .vx-card::-webkit-scrollbar { display: none; }
+  .vx-panel, .vx-panel.is-on { flex: 0 0 calc(100% - 1.75rem); visibility: visible; opacity: 1; animation: none !important; padding: 1.25rem 1.25rem 1.375rem; border: 1px solid color-mix(in srgb, var(--ink) 6%, transparent); border-radius: 1rem; scroll-snap-align: start; }
+  #vx-p0 { background: color-mix(in srgb, var(--sky-panel) 50%, var(--surface)); }
+  #vx-p1 { background: color-mix(in srgb, var(--mint-panel) 50%, var(--surface)); }
+  #vx-p2 { background: color-mix(in srgb, var(--lilac-panel) 50%, var(--surface)); }
+  #vx-p3 { background: color-mix(in srgb, var(--rose-panel) 50%, var(--surface)); }
+  #vx-p4 { background: color-mix(in srgb, var(--sand-panel) 50%, var(--surface)); }
+}

@@ -1136,8 +1136,35 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       setTimeout(() => { if (run === countRun) show(to); }, 1000);
     };
 
+    // Phones: the chosen chip slides to the left of its row (the row has
+    // room after the last chip for that: --vx-tail, css/home-phone.css), and
+    // the cards are a row you can swipe. Swiping to a card chooses its chip;
+    // choosing a chip brings its card. Reduced motion or Calm: they jump.
+    const phoneV = window.matchMedia("(max-width: 640px)");
+    const list = vx.querySelector(".vx-list");
+    let syncing = 0;
+    const behave = () => (reduceV.matches ? "auto" : "smooth");
+    const padOf = (el) => parseFloat(getComputedStyle(el).paddingLeft) || 0;
+    const sizeTail = () => {
+      if (!phoneV.matches) { list.style.removeProperty("--vx-tail"); return; }
+      const last = items[items.length - 1];
+      list.style.setProperty("--vx-tail", Math.max(0, list.clientWidth - last.offsetWidth - 2 * padOf(list)) + "px");
+    };
+    const chipToLeft = (i) => {
+      const d = items[i].getBoundingClientRect().left - list.getBoundingClientRect().left - padOf(list);
+      if (Math.abs(d) > 1) list.scrollBy({ left: d, behavior: behave() });
+    };
+    const cardInView = (i) => {
+      const d = panels[i].getBoundingClientRect().left - card.getBoundingClientRect().left - padOf(card);
+      if (Math.abs(d) < 2) return;
+      syncing++;
+      card.scrollBy({ left: d, behavior: behave() });
+      setTimeout(() => { syncing--; }, 700);
+    };
+
     const open = (i, moveFocus) => {
       current = i;
+      if (phoneV.matches) { chipToLeft(i); cardInView(i); }
       items.forEach((it, k) => {
         const on = k === i;
         it.classList.toggle("is-active", on);
@@ -1207,6 +1234,24 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     vx.addEventListener("focusout", (e) => {
       if (!vx.contains(e.relatedTarget)) { focused = false; syncPause(); }
     });
+
+    // Phones: a swipe that settles on another card chooses its chip.
+    let settle = 0;
+    card.addEventListener("scroll", () => {
+      if (!phoneV.matches) return;
+      clearTimeout(settle);
+      settle = setTimeout(() => {
+        if (syncing) return;
+        const left = card.getBoundingClientRect().left + padOf(card);
+        let k = 0, best = Infinity;
+        panels.forEach((p, j) => { const d = Math.abs(p.getBoundingClientRect().left - left); if (d < best) { best = d; k = j; } });
+        if (k !== current) choose(k);
+      }, 120);
+    }, { passive: true });
+    sizeTail();
+    addEventListener("resize", sizeTail);
+    phoneV.addEventListener("change", sizeTail);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeTail);
 
     if (!reduceV.matches && "IntersectionObserver" in window) {
       syncPause();
@@ -3132,46 +3177,76 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     }
   }
 
-  // 24b) Theme fade: switching light and dark crossfades the whole page to
-  //      the new theme in 0.3s (CSS: ::view-transition-new(root)). View
-  //      Transitions snapshot the page and the switch above runs unchanged
-  //      inside it. Reduced motion or Calm, checked at the moment of the
-  //      click, or a browser without View Transitions: the theme switches
-  //      at once. Touch screens skip the snapshot too: phones size it as if
-  //      the address bar were hidden, so the page jumped in height for the
-  //      length of the fade. There the colours cross-fade in place instead
-  //      (the "calm cross-fade between themes" in style.css).
-  if (themeToggle && typeof document.startViewTransition === "function") {
+  // 24b) Theme switch: the new theme grows out of the theme button in a
+  //      circle, on every screen. Reduced motion or Calm, checked at the
+  //      moment of the click: the theme simply switches at once, on every
+  //      screen.
+  //      Desktops (with View Transitions): the page is snapshotted and the
+  //      new page grows in the circle (CSS: ::view-transition-new(root)).
+  //      Touch screens (phones, iPads) and browsers without View
+  //      Transitions: phones size that snapshot as if the address bar were
+  //      hidden, so the page jumped. There a circle of the new theme's colour
+  //      grows over the page instead (.theme-wipe, a fixed layer the size of
+  //      the screen), the theme switches under it once it covers the screen,
+  //      and the layer fades away.
+  if (themeToggle) {
     const root = document.documentElement;
     const touch = window.matchMedia("(hover: none), (pointer: coarse)");
-    const still = () => touch.matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // The new theme grows out of the button in a circle (CSS:
-    // ::view-transition-new(root)); the circle starts at the button's centre
-    // and grows to reach the farthest corner of the window.
-    const fade = (change, from) => {
-      if (still()) { change(); return; }
+    const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const hasVT = typeof document.startViewTransition === "function";
+    let busy = false;
+    // The circle starts at the button's centre and grows to reach the
+    // farthest corner of the window.
+    const geometry = (from) => {
       const el = from || document.querySelector(".theme-toggle");
       const r = el && el.getBoundingClientRect();
       const x = r && r.width ? r.left + r.width / 2 : innerWidth / 2, y = r && r.height ? r.top + r.height / 2 : innerHeight / 2;
-      root.style.setProperty("--tx", x + "px"); root.style.setProperty("--ty", y + "px");
-      root.style.setProperty("--tr", Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + "px");
-      root.classList.add("theme-fading");
-      document.startViewTransition(change).finished.finally(() => root.classList.remove("theme-fading"));
+      return { x, y, r: Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 2 };
     };
-    // Catch the toggle's click first, then let its own handler run inside the transition.
+    const wipe = (change, toDark, from) => {
+      const { x, y, r } = geometry(from);
+      const o = document.createElement("div");
+      o.className = "theme-wipe";
+      o.dataset.to = toDark ? "dark" : "light";
+      o.setAttribute("aria-hidden", "true");
+      document.body.appendChild(o);
+      busy = true;
+      const done = () => { o.remove(); root.classList.remove("theme-fading"); busy = false; };
+      o.animate([{ clipPath: `circle(0px at ${x}px ${y}px)` }, { clipPath: `circle(${r}px at ${x}px ${y}px)` }], { duration: 450, easing: "cubic-bezier(0.65, 0, 0.35, 1)", fill: "forwards" })
+        .finished.then(() => {
+          // Covered: switch with the page's own colour transitions held, so
+          // the new theme is settled when the layer lifts.
+          root.classList.add("theme-fading");
+          change();
+          o.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: "ease", fill: "forwards" }).finished.then(done, done);
+        }, () => { change(); done(); });
+    };
+    const fade = (change, toDark, from) => {
+      if (busy) return;
+      if (still()) { change(); return; }
+      if (hasVT && !touch.matches) {
+        const { x, y, r } = geometry(from);
+        root.style.setProperty("--tx", x + "px"); root.style.setProperty("--ty", y + "px"); root.style.setProperty("--tr", r + "px");
+        root.classList.add("theme-fading");
+        document.startViewTransition(change).finished.finally(() => root.classList.remove("theme-fading"));
+        return;
+      }
+      wipe(change, toDark, from);
+    };
+    // Catch the toggle's click first, then let its own handler run inside the switch.
     let passing = false;
     document.addEventListener("click", (e) => {
       const btn = e.target.closest && e.target.closest(".theme-toggle");
       if (!btn || passing || still()) return;
       e.stopImmediatePropagation();
       e.preventDefault();
-      fade(() => { passing = true; btn.click(); passing = false; }, btn);
+      fade(() => { passing = true; btn.click(); passing = false; }, root.getAttribute("data-theme") !== "dark", btn);
     }, true);
     const setTheme = window.__setTheme;
     window.__setTheme = (mode) => {
       const after = mode === "dark" || (mode === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : null;
       if (root.getAttribute("data-theme") === after) { setTheme(mode); return; }
-      fade(() => setTheme(mode));
+      fade(() => setTheme(mode), after === "dark");
     };
   }
 
