@@ -1,0 +1,107 @@
+/* =========================================================
+   About, "Outside the brief" as a bento (js/bento.js).
+   Two rows on a 12-column grid: music (the words, then the scored
+   scenes) in the night-green of the music card, and books (the shelf,
+   then what I'm watching now) in sage and rose. Portrait tablets stack
+   the tiles; phones show the original cards (.off-phone) instead.
+   ========================================================= */
+.off-bento {
+  --bt-night: #141a12;
+  --bt-lime: #b6e37b;
+  --bt-pad: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.off-bento > .bt { min-width: 0; padding: var(--bt-pad); }
+.bt-music  { grid-column: 1 / span 5; }
+.bt-screen { grid-column: 6 / span 7; }
+.bt-books  { grid-column: 1 / span 8; }
+.off-bento > .bt-watch { grid-column: 9 / span 4; }
+
+/* One reveal for the whole grid, the tiles one after another. */
+@media (prefers-reduced-motion: no-preference) {
+  .off-bento > .off-card { transition-delay: calc(var(--i, 0) * 70ms); }
+}
+
+/* Music tiles: the night-green of the music card. */
+.off-bento .bt.om-s { background: radial-gradient(90% 120% at 0% 0%, rgba(182, 227, 123, 0.16), transparent 60%), var(--bt-night); color: #fff; box-shadow: none; }
+.bt-music { display: flex; flex-direction: column; }
+.bt-music .off-h { font-size: 1.375rem; line-height: 1.15; }
+.bt-music .off-p { margin-top: 0.5rem; }
+/* The sentence in three lines on wide screens; two on phones (below). */
+.off-bento .bt-music .off-p { max-width: 16em; font-size: 1.0625rem; line-height: 1.45; text-wrap: balance; }
+@media (max-width: 860px) { .off-bento .bt-music .off-p { max-width: none; } }
+/* Phones: the line runs the full width of the card (no 44ch limit, no
+   balancing); "pretty" only keeps a single word off the last line. */
+@media (max-width: 640px) { .off-phone .off-music .off-p { max-width: none; text-wrap: pretty; } }
+/* Small phones: a touch smaller, so it still fits in two lines. */
+@media (max-width: 380px) { .off-phone .off-music .off-p { font-size: 0.875rem; letter-spacing: -0.01em; } }
+.bt-music .om-genres { margin-top: auto; padding-top: 1rem; }
+.bt-music .om-sc { align-self: flex-start; margin-top: 1rem; }
+
+/* Phones get the original cards; everything else, the bento. */
+.off-phone { display: none; }
+@media (max-width: 640px) {
+  .off-bento { display: none; }
+  .off-phone { display: grid; }
+}
+
+/* The player, edge to edge in its tile. */
+.off-bento .bt-screen { display: flex; padding: 0; background: #000; }
+.bt-screen .om-video { display: flex; flex: 1; margin: 0; }
+.off-bento .bt-screen .om-screen { flex: 1; aspect-ratio: auto; min-height: 17rem; border-radius: 0 !important; background: #000; }
+.bt-screen .om-vid { object-fit: cover; }
+
+/* Books: the shelf runs edge to edge at the bottom of its tile. */
+.off-bento .bt-books { display: flex; flex-direction: column; }
+.off-bento .bt-books .off-h { margin-top: 1.125rem; }
+.off-bento .bt-books .off-p { max-width: 46ch; }
+.off-bento .bt-books .bm { width: calc(100% + 2 * var(--bt-pad)); min-width: 0; margin: 1rem calc(-1 * var(--bt-pad)) calc(-1 * var(--bt-pad)); }
+.off-bento .bt-books .bm-track { padding-inline: var(--bt-pad); }
+/* The book being read carries a "Now reading" tag on its cover
+   (script.js 15b), in either layout. */
+.off-grid .bcv.is-reading .bcv-tag { display: block; }
+
+/* Watching now: the title, then the poster, big and a little askew,
+   running off the bottom and right of the card (the card cuts it). The
+   poster opens IMDb too. */
+.bt-watch { --bt-pad: 1.5rem; --pw: 14rem; display: flex; flex-direction: column; min-height: 0; background: var(--rose-bg); }
+.bt-watch .off-tag { color: var(--rose-ink); }
+.bt-watch-t { display: flex; flex-direction: column; gap: 0.25rem; margin: 0.5rem 0 0; }
+.bt-poster { position: relative; display: block; flex: 1; min-height: 8rem; margin: 1.25rem calc(-1 * var(--bt-pad)) calc(-1 * var(--bt-pad)) 0; }
+.bt-poster img { position: absolute; top: 0.25rem; left: 0.25rem; width: var(--pw); max-width: none; height: auto; aspect-ratio: 259 / 384; object-fit: cover; border-radius: 0.5rem; rotate: -5deg; transform-origin: 0 0; background: color-mix(in srgb, var(--rose-ink) 12%, transparent); box-shadow: 0 0 0 1px rgba(87, 25, 15, 0.08), 0 1.5rem 2.5rem -1rem rgba(87, 25, 15, 0.55); transition: rotate 0.35s var(--ease-out), translate 0.35s var(--ease-out); }
+:root[data-theme="dark"] .bt-poster img { box-shadow: 0 1.5rem 2.5rem -1rem rgba(0, 0, 0, 0.85); }
+@media (hover: hover) and (pointer: fine) {
+  .bt-watch:hover .bt-poster img { rotate: -2deg; translate: 0 -0.375rem; }
+}
+.bt-watch-link { display: inline-flex; align-items: center; gap: 0.3125rem; align-self: flex-start; color: var(--ink); text-decoration: none; border-radius: 0.25rem; }
+.bt-watch-link strong { font-size: 1.125rem; font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; }
+.bt-watch-link svg { flex: none; color: var(--ink-soft); transition: transform 0.2s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .bt-watch:hover .bt-watch-link strong { text-decoration: underline; text-underline-offset: 0.15em; } .bt-watch:hover .bt-watch-link svg { transform: translate(1px, -1px); } }
+.bt-watch-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.bt-watch-a { font-size: 1rem; line-height: 1.4; color: var(--ink-soft); }
+
+/* Tablets in portrait: one tile under another, the Music
+   words first; Watching now sits as a row, the poster on the right. */
+@media (max-width: 860px) {
+  .off-bento { grid-template-columns: minmax(0, 1fr); }
+  .off-bento > .bt { grid-column: 1; }
+  .bt-music { order: -1; }
+  .bt-music .om-genres { margin-top: 0; }
+  /* The words on the left, the poster on the right, running off the
+     right and bottom edges. */
+  .bt-watch { --pw: 12rem; display: grid; grid-template-columns: minmax(0, 1fr) 13rem; grid-template-rows: auto 1fr; min-height: 13rem; }
+  .bt-watch .off-tag { grid-column: 1; grid-row: 1; }
+  .bt-watch-t { grid-column: 1; grid-row: 2; }
+  .bt-poster { grid-column: 2; grid-row: 1 / span 2; min-height: 0; margin: 0 calc(-1 * var(--bt-pad)) calc(-1 * var(--bt-pad)) 0; }
+}
+/* Phones: the movie card after the books card, the words on the left
+   and the poster running off the right and bottom edges. */
+@media (max-width: 640px) {
+  /* Two columns: the words on the left, the poster on the right,
+     running off the right and bottom edges (the card cuts it). */
+  .off-phone .bt-watch { --bt-pad: 1.25rem; --pw: 8rem; grid-template-columns: minmax(0, 1fr) 6.75rem; column-gap: 0.75rem; min-height: 0; }
+  .off-phone .bt-watch-a { font-size: 0.9375rem; }
+}
+@media (prefers-reduced-motion: reduce) { .bt-poster img, .bt-watch-link svg { transition: none; } .bt-watch:hover .bt-poster img { translate: none; } }

@@ -18,11 +18,13 @@
 <script>(function(){var d=document.documentElement;d.classList.add("js");try{if(!sessionStorage.getItem("preloaded"))d.classList.add("is-preloading");}catch(e){}try{var s=localStorage.getItem("theme");var dark=s?s==="dark":matchMedia("(prefers-color-scheme: dark)").matches;if(dark)d.setAttribute("data-theme","dark");}catch(e){}})();</script>
 <style>/* First paint, before the stylesheets load: the page colour for the theme, and the hello screen colour while it shows, so nothing flashes white. */html{background:#fff}html[data-theme="dark"]{background:#141414}html.is-preloading{background:#0d0d0d}html.is-preloading[data-theme="dark"]{background:#fff}</style>
 <script>/* Music carrying on from the last page: started here, before the rest of the page loads, so the gap between pages is as short as possible (script.js takes it over). Skipped where a page can't set the volume (iPhone, iPad). */(function(){try{if(sessionStorage.getItem("ambient")!=="on")return;var au=new Audio("/assets/audio/ambient/ambient.mp3");au.volume=0.5;if(au.volume!==0.5)return;au.loop=true;au.preload="auto";au.volume=0;var at=parseFloat(sessionStorage.getItem("ambient-at"))||0,lf=parseFloat(sessionStorage.getItem("ambient-left"))||0;if(at>0)au.addEventListener("loadedmetadata",function(){var g=lf>0?(Date.now()-lf)/1000:0;au.currentTime=(at+g)%(au.duration||at+g+1);},{once:true});window.__ambient=au;var p=au.play();if(p&&p.then)p.then(function(){var t0=performance.now();(function s(t){var k=Math.min(1,(t-t0)/200);if(!window.__ambTaken)au.volume=0.35*k;if(k<1&&!window.__ambTaken)requestAnimationFrame(s);})(t0);},function(){});}catch(e){}})();</script>
-<link rel="stylesheet" href="/css/style.css?v=20262126" />
-<link rel="stylesheet" href="/css/about-extra.css?v=20262126" />
-<link rel="stylesheet" href="/css/about-cards.css?v=20262126" />
-<link rel="stylesheet" href="/css/pixel.css?v=20262126" />
-<script src="/js/motion-css.js?v=20262126"></script>
+<link rel="stylesheet" href="/css/style.css?v=20262129" />
+<link rel="stylesheet" href="/css/about-extra.css?v=20262129" />
+<link rel="stylesheet" href="/css/about-cards.css?v=20262129" />
+<link rel="stylesheet" href="/css/pixel.css?v=20262129" />
+<link rel="stylesheet" href="/css/bento.css?v=20262129" />
+<link rel="stylesheet" href="/css/working.css?v=20262129" />
+<script src="/js/motion-css.js?v=20262129"></script>
 </head>
 <body>
 
@@ -151,7 +153,7 @@
 
   <!-- ============ STORY ============ -->
   <section id="story" class="ab-story">
-    <!-- ============ WHERE I'VE BEEN, part of Beliefs I design by (sample data). One <li> per job, oldest
+    <!-- ============ WHERE I'VE BEEN (sample data). One <li> per job, oldest
          first; the last one is "now". The line above them is drawn for four
          stops: to add or remove one, change the grid count in style.css
          (.path-grid) and the nodes in the SVG. ============ -->
@@ -172,26 +174,22 @@
       </ol>
     </div>
 
-    <h2 class="ab-h2 ab-r"><span class="hs-host">Beliefs I design by<span class="hs hs-steps" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19h5v-5h5V9h6" fill="none" stroke="#215452" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.5 5.5 20 9l-3.5 3.5" fill="none" stroke="#215452" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></h2>
-    <!-- The beliefs: a short line each and one sentence under it
-         (css/style.css, .ab-think). Outside .ab-story-body so the reading
-         highlight leaves them as written. -->
-    <ul class="ab-think ab-r">
-      <li><h3>I think in systems.</h3><p>Users, data, business rules and edge cases come first, so the design holds up in real use.</p></li>
-      <li><h3>Make complexity readable.</h3><p>The right hierarchy shows what is happening and what to do next, without hiding the detail people need.</p></li>
-      <li><h3>Tools change, judgement stays.</h3><p>Claude Code, Figma and code prototypes help me test ideas fast. Owning the decision stays with me.</p><!-- Tools I use (logos: Simple Icons, CC0) --><ul class="ab-tools" aria-label="Tools I use"><li style="--b:#f24e1e"><svg aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 24 24"><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></svg><span>Figma</span></li><li style="--b:#ee6723"><svg class="is-multi" aria-hidden="true" focusable="false" viewBox="0 0 256 205"><path fill="#fdbd39" d="m39.458 141.089l-13.392 4.892l-.72 39.841l46.36-16.936c-15.9-5.34-27.512-14.738-32.248-27.797"/><path fill="#f69833" d="M46.467 98.95L0 115.925l26.066 30.056l13.392-4.892c-4.722-13.021-1.81-27.74 7.009-42.139"/><path fill="#fecf33" d="M124.662 41.462c-59.171 21.616-97.318 66.22-85.204 99.627L253.735 62.81c-12.114-33.407-69.902-42.965-129.073-21.35"/><path fill="#ee6723" d="M168.532 162.438c59.17-21.616 97.39-66.023 85.203-99.627L39.458 141.089c12.186 33.604 69.903 42.964 129.074 21.349"/><path fill="#f69833" d="M253.735 62.81L39.458 141.09c4.196 11.57 20.196 17.27 42.647 17.27c21.887 0 49.905-5.413 79.115-16.084c59.171-21.616 100.802-56.614 92.515-79.464"/><path fill="#fdbd39" d="M211.089 45.54c-21.888 0-49.906 5.414-79.116 16.084c-59.17 21.616-100.801 56.614-92.515 79.465L253.735 62.81c-4.195-11.57-20.195-17.27-42.645-17.27"/><path fill="#ee6723" d="M199.255 187.932h-.002c-6.304 0-15.605-5.695-27.644-16.926c-14.244-13.287-30.56-32.748-45.942-54.799c-15.383-22.05-28.023-44.094-35.592-62.072c-8.247-19.593-9.423-31.64-3.495-35.806c1.3-.913 2.867-1.375 4.656-1.375c4.822 0 14.217 3.59 31.59 20.693l.38.374l-.052.531a227 227 0 0 0-.326 3.685l-.193 2.416l-1.705-1.717c-18.718-18.858-26.958-20.894-29.632-20.894c-.763 0-1.37.155-1.805.461c-2.572 1.807-2.737 10.655 5.258 29.648c7.434 17.658 19.89 39.37 35.074 61.133c15.185 21.766 31.25 40.94 45.24 53.99c15.084 14.071 21.882 15.59 24.104 15.59c.767 0 1.391-.164 1.853-.49c2.713-1.905 2.716-11.384-6.2-31.827l-.41-.938l.897-.49c.896-.491 1.763-.974 2.575-1.436l1.074-.61l.494 1.133c6.322 14.485 12.232 32.895 4.483 38.343c-1.306.917-2.88 1.383-4.68 1.383m-.002-2.235h.002l-.001 1.117z"/><path fill="#ee6723" d="m169.968 161.827l-.09 1.113c-1.496 18.51-5.435 40.764-15.705 41.664q-.31.028-.635.028c-6.976 0-13.577-9.996-19.617-29.71c-5.716-18.651-10.15-43.693-12.488-70.513c-2.338-26.815-2.303-52.25.098-71.618C124.15 11.685 129.132.662 136.341.03c.214-.02.435-.03.653-.03c5.061 0 12.689 5.73 20.497 32.424l-5.098.984c-2.607-8.92-5.449-16.175-8.27-21.16c-2.609-4.611-5.146-7.15-7.143-7.15q-.1 0-.197.007c-3.125.275-7.676 7.855-10.214 28.315c-2.358 19.022-2.387 44.075-.08 70.545c2.309 26.474 6.671 51.142 12.284 69.46c2.513 8.203 5.27 14.964 7.973 19.552c2.492 4.23 4.904 6.56 6.79 6.56q.098 0 .195-.008c2.99-.262 8.625-8.15 10.996-35.904z"/></svg><span>Zeplin</span></li><li style="--b:#d97757"><svg aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 24 24"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg><span>Claude Code</span></li><li style="--b:#e34f26"><svg aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 24 24"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></svg><span>HTML</span></li><li style="--b:#1572b6"><svg aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 24 24"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm17.09 4.413L5.41 4.41l.213 2.622 10.125.002-.255 2.716h-6.64l.24 2.573h6.182l-.366 3.523-2.91.804-2.956-.81-.188-2.11h-2.61l.29 3.855L12 19.288l5.373-1.53L18.59 4.414z"/></svg><span>CSS</span></li><li style="--b:#c9a400"><svg aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 24 24"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/></svg><span>JavaScript</span></li><li style="--b:#181717"><svg aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></li><li style="--b:#d9a400"><svg aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 24 24"><path d="M17.392 0H13.9L17 4.808 10.444 0H6.949l3.102 6.3L3.494 0H0l3.05 8.131L0 24h3.494L10.05 6.985 6.949 24h3.494L17 5.494 13.899 24h3.493L24 3.672 17.392 0z"/></svg><span>Miro</span></li><li style="--b:#0052cc"><svg aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 24 24"><path d="M11.571 11.513H0a5.218 5.218 0 0 0 5.232 5.215h2.13v2.057A5.215 5.215 0 0 0 12.575 24V12.518a1.005 1.005 0 0 0-1.005-1.005zm5.723-5.756H5.736a5.215 5.215 0 0 0 5.215 5.214h2.129v2.058a5.218 5.218 0 0 0 5.215 5.214V6.758a1.001 1.001 0 0 0-1.001-1.001zM23.013 0H11.455a5.215 5.215 0 0 0 5.215 5.215h2.129v2.057A5.215 5.215 0 0 0 24 12.483V1.005A1.001 1.001 0 0 0 23.013 0Z"/></svg><span>Jira</span></li><li style="--b:#0055ff"><svg aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 24 24"><path d="M4 0h16v8h-8zM4 8h8l8 8H4zM4 16h8v8z"/></svg><span>Framer</span></li></ul></li>
-    </ul>
 
   </section>
 
 
-<!-- ============ WORKING WITH ME: how I work, in three habits. Edit the sentences. ============ -->
+<!-- ============ WORKING WITH ME: how I work, in three habits, with the
+     beliefs I design by folded in (systems and readable complexity in the
+     first card; tools and judgement above the tools list). Edit the
+     sentences. css/working.css: the tools here and the ticks below. ============ -->
   <section id="working" class="ab-impact" aria-labelledby="impact-title">
     <div class="im-copy ab-r">
       <h2 class="ab-h2" id="impact-title"><span class="hs-host">Who you'd be working with<span class="hs hs-hand" aria-hidden="true"><span>&#129309;</span></span></span></h2>
       <p class="im-lede">A curious designer who builds, and who <strong>values clarity over novelty.</strong></p>
       <div class="im-foot">
-        <p><strong>The short version:</strong> I explore widely, question assumptions, test early and make sure every decision that ships has a reason behind it.</p>
+        <p><strong>Tools change, judgement stays.</strong> Claude Code, Figma and code prototypes help me test ideas fast. Owning the decision stays with me.</p>
+        <!-- Tools I use (logos: Simple Icons, CC0) -->
+        <ul class="ab-tools" aria-label="Tools I use"><li style="--b:#f24e1e"><svg aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 24 24"><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></svg><span>Figma</span></li><li style="--b:#ee6723"><svg class="is-multi" aria-hidden="true" focusable="false" viewBox="0 0 256 205"><path fill="#fdbd39" d="m39.458 141.089l-13.392 4.892l-.72 39.841l46.36-16.936c-15.9-5.34-27.512-14.738-32.248-27.797"/><path fill="#f69833" d="M46.467 98.95L0 115.925l26.066 30.056l13.392-4.892c-4.722-13.021-1.81-27.74 7.009-42.139"/><path fill="#fecf33" d="M124.662 41.462c-59.171 21.616-97.318 66.22-85.204 99.627L253.735 62.81c-12.114-33.407-69.902-42.965-129.073-21.35"/><path fill="#ee6723" d="M168.532 162.438c59.17-21.616 97.39-66.023 85.203-99.627L39.458 141.089c12.186 33.604 69.903 42.964 129.074 21.349"/><path fill="#f69833" d="M253.735 62.81L39.458 141.09c4.196 11.57 20.196 17.27 42.647 17.27c21.887 0 49.905-5.413 79.115-16.084c59.171-21.616 100.802-56.614 92.515-79.464"/><path fill="#fdbd39" d="M211.089 45.54c-21.888 0-49.906 5.414-79.116 16.084c-59.17 21.616-100.801 56.614-92.515 79.465L253.735 62.81c-4.195-11.57-20.195-17.27-42.645-17.27"/><path fill="#ee6723" d="M199.255 187.932h-.002c-6.304 0-15.605-5.695-27.644-16.926c-14.244-13.287-30.56-32.748-45.942-54.799c-15.383-22.05-28.023-44.094-35.592-62.072c-8.247-19.593-9.423-31.64-3.495-35.806c1.3-.913 2.867-1.375 4.656-1.375c4.822 0 14.217 3.59 31.59 20.693l.38.374l-.052.531a227 227 0 0 0-.326 3.685l-.193 2.416l-1.705-1.717c-18.718-18.858-26.958-20.894-29.632-20.894c-.763 0-1.37.155-1.805.461c-2.572 1.807-2.737 10.655 5.258 29.648c7.434 17.658 19.89 39.37 35.074 61.133c15.185 21.766 31.25 40.94 45.24 53.99c15.084 14.071 21.882 15.59 24.104 15.59c.767 0 1.391-.164 1.853-.49c2.713-1.905 2.716-11.384-6.2-31.827l-.41-.938l.897-.49c.896-.491 1.763-.974 2.575-1.436l1.074-.61l.494 1.133c6.322 14.485 12.232 32.895 4.483 38.343c-1.306.917-2.88 1.383-4.68 1.383m-.002-2.235h.002l-.001 1.117z"/><path fill="#ee6723" d="m169.968 161.827l-.09 1.113c-1.496 18.51-5.435 40.764-15.705 41.664q-.31.028-.635.028c-6.976 0-13.577-9.996-19.617-29.71c-5.716-18.651-10.15-43.693-12.488-70.513c-2.338-26.815-2.303-52.25.098-71.618C124.15 11.685 129.132.662 136.341.03c.214-.02.435-.03.653-.03c5.061 0 12.689 5.73 20.497 32.424l-5.098.984c-2.607-8.92-5.449-16.175-8.27-21.16c-2.609-4.611-5.146-7.15-7.143-7.15q-.1 0-.197.007c-3.125.275-7.676 7.855-10.214 28.315c-2.358 19.022-2.387 44.075-.08 70.545c2.309 26.474 6.671 51.142 12.284 69.46c2.513 8.203 5.27 14.964 7.973 19.552c2.492 4.23 4.904 6.56 6.79 6.56q.098 0 .195-.008c2.99-.262 8.625-8.15 10.996-35.904z"/></svg><span>Zeplin</span></li><li style="--b:#d97757"><svg aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 24 24"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg><span>Claude Code</span></li><li style="--b:#e34f26"><svg aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 24 24"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></svg><span>HTML</span></li><li style="--b:#1572b6"><svg aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 24 24"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm17.09 4.413L5.41 4.41l.213 2.622 10.125.002-.255 2.716h-6.64l.24 2.573h6.182l-.366 3.523-2.91.804-2.956-.81-.188-2.11h-2.61l.29 3.855L12 19.288l5.373-1.53L18.59 4.414z"/></svg><span>CSS</span></li><li style="--b:#181717"><svg aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></li><li style="--b:#d9a400"><svg aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 24 24"><path d="M17.392 0H13.9L17 4.808 10.444 0H6.949l3.102 6.3L3.494 0H0l3.05 8.131L0 24h3.494L10.05 6.985 6.949 24h3.494L17 5.494 13.899 24h3.493L24 3.672 17.392 0z"/></svg><span>Miro</span></li></ul>
         <div class="im-rating">
           <!-- Three ink-drawn teammates: grey at rest, each takes its colour when the row is hovered (style.css, .im-avatars). -->
           <span class="im-avatars" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" style="--g: #9d9d9d; --c: #f88c63"><defs><clipPath id="av1"><circle cx="24" cy="24" r="24"/></clipPath></defs><g clip-path="url(#av1)"><circle class="av-bg" cx="24" cy="24" r="24"/><g transform="translate(24 30) scale(1.16) translate(-24 -30)"><path d="M5 50c1.5-8 8-11 19-11s17.5 3 19 11z" fill="#111"/><path d="M21 30v7.5c2 2 6 2 8 0V30z" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/><path d="M16.5 23.5c0-6.5 3.8-11 9-11s8.5 4.5 8.5 11c0 7-3.8 11.5-8.7 11.5S16.5 30.5 16.5 23.5z" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/><path d="M14.5 24c-2-9 3-16 11-16 6 0 10 3.5 10 8.5-3.5-3-8.5-3.5-12.5-2-3 1.2-5.5 4-6 9.5z" fill="#111"/><path d="M17.4 22.5c-1.6-.6-2.8.6-2.4 2.4.4 1.8 1.6 2.5 2.8 2.2" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="27" cy="23.3" rx="1" ry="1.3" fill="#111"/><ellipse cx="32" cy="23.3" rx="1" ry="1.3" fill="#111"/><path d="M24.8 21.2l3.3-.6M30.6 20.7l3 .3" stroke="#111" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M30.3 24.5c.6 1.8 1 3.2.2 3.7" fill="none" stroke="#111" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/><path d="M27.8 30.8c1.5.7 3 .6 4.2-.3" fill="none" stroke="#111" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/><g class="av-blush"><ellipse cx="27" cy="27.3" rx="2" ry="1.2"/><ellipse cx="33.2" cy="27.3" rx="2" ry="1.2"/></g></g></g></svg><svg viewBox="0 0 48 48" aria-hidden="true" style="--g: #b0b0b0; --c: #ffc31f"><defs><clipPath id="av4"><circle cx="24" cy="24" r="24"/></clipPath></defs><g clip-path="url(#av4)"><circle class="av-bg" cx="24" cy="24" r="24"/><g transform="translate(24 30) scale(1.16) translate(-24 -30)"><path d="M13.5 24.5c-1.2-9.5 3.5-15.5 10.5-15.5s11.7 6 10.5 15.5c-.4 5 .7 9 2.6 12-3.4 2.2-7.6 2.6-10 1.6h-6.2c-2.4 1-6.6.6-10-1.6 1.9-3 3-7 2.6-12z" fill="#111"/><path d="M5 50c1.5-8 8-11 19-11s17.5 3 19 11z" fill="#111"/><path d="M20 30v7.5c2 2 6 2 8 0V30z" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/><path d="M15.8 22.8c0-6 3.7-9.5 8.2-9.5s8.2 3.5 8.2 9.5c0 7.3-3.6 12-8.2 12s-8.2-4.7-8.2-12z" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/><path d="M15.3 23c-.6-7 3.4-11.2 8.7-11.2 5.6 0 9.4 4.2 8.7 11.2-1.4-3.8-3.8-6.2-7.3-6.8-1.4 2.6-5 5-10.1 6.8z" fill="#111"/><ellipse cx="20.6" cy="24" rx="1" ry="1.3" fill="#111"/><ellipse cx="27.4" cy="24" rx="1" ry="1.3" fill="#111"/><path d="M24 25l-.5 2.8h1.1" fill="none" stroke="#111" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 30.3c1.3.9 2.7.9 4 0" fill="none" stroke="#111" stroke-width="1.5" stroke-linecap="round"/><g class="av-blush"><ellipse cx="19.3" cy="27.6" rx="2" ry="1.2"/><ellipse cx="28.7" cy="27.6" rx="2" ry="1.2"/></g></g></g></svg><svg viewBox="0 0 48 48" aria-hidden="true" style="--g: #8e8e8e; --c: #4ea4ff"><defs><clipPath id="av5"><circle cx="24" cy="24" r="24"/></clipPath></defs><g clip-path="url(#av5)"><circle class="av-bg" cx="24" cy="24" r="24"/><g transform="translate(24 30) scale(1.16) translate(-24 -30)"><path d="M5 50c1.5-8 8-11 19-11s17.5 3 19 11z" fill="#111"/><path d="M20 30v7.5c2 2 6 2 8 0V30z" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/><path d="M15.8 22.5c0-6 3.7-9.5 8.2-9.5s8.2 3.5 8.2 9.5c0 7.5-3.6 12.5-8.2 12.5s-8.2-5-8.2-12.5z" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/><path d="M15.2 21c-.8-7 3-12.5 9-12.5 5.8 0 9.5 4.5 8.8 12-1.2-2.5-2-4.8-2.4-6.5-3.5 1.4-8.2 1.4-12.5.3-.9 1.7-1.9 4-2.9 6.7z" fill="#111"/><path d="M15.9 24.5c.3 7.3 3.7 12.3 8.1 12.3s7.8-5 8.1-12.3c-1.3 2.3-2.6 3.3-3.9 3.3-1.4-.9-2.7-1.3-4.2-1.3s-2.8.4-4.2 1.3c-1.3 0-2.6-1-3.9-3.3z" fill="#111"/><path d="M21.8 30.5c1.4.6 3 .6 4.4 0" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/><g fill="none" stroke="#111" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><rect x="16.8" y="19.3" width="6" height="4.2" rx="1.3"/><rect x="25.2" y="19.3" width="6" height="4.2" rx="1.3"/><path d="M22.8 21h2.4"/></g><circle cx="19.8" cy="21.5" r=".9" fill="#111"/><circle cx="28.2" cy="21.5" r=".9" fill="#111"/><g class="av-blush"><ellipse cx="19.3" cy="25.6" rx="2" ry="1.2"/><ellipse cx="28.7" cy="25.6" rx="2" ry="1.2"/></g></g></g></svg></span>
@@ -205,7 +203,7 @@
         <p class="im-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.200-4.400L16.800 4a2.100 2.100 0 0 1 3 3L8.400 18.800z"/><path d="M14.500 6.500l3 3"/></svg>Where I start</p>
         <svg class="im-doodle" viewBox="0 0 150 52" fill="none" aria-hidden="true"><path class="dd" pathLength="1" d="M4 40 C 20 8, 32 58, 48 28 S 76 16, 92 32 S 122 46, 144 10"/><path class="dd dd2" pathLength="1" d="M124 4l10 10M134 4l-4 12"/></svg>
         <p class="im-big">With the system, not the screen.</p>
-        <p class="im-cap">Before any screen, I learn who uses the product, what the data looks like and which rules and odd cases shape it. The design follows from that.</p>
+        <p class="im-cap">Before any screen, I learn who uses the product, what the data looks like and which business rules and edge cases shape it. Then the hierarchy can show what is happening and what to do next, without hiding the detail people need.</p>
       </article>
       <article class="im-card" style="--tint: var(--blue-bg); --tone: var(--blue-ink)">
         <p class="im-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>How I collaborate</p>
@@ -951,28 +949,22 @@
       <p>The same curiosity, off the clock. Music and stories are where I play with structure when nobody is waiting on a deliverable.</p>
     </header>
 
-    <div class="off-grid">
-      <!-- Music: the words, the genres, a link to SoundCloud and the sound
-           videos (script.js 18). -->
-      <article class="off-card off-music om-s">
-        <div class="om-copy">
+    <!-- Outside the brief, as a bento (css/bento.css, js/bento.js): the
+         music words and the scored scenes; the shelf and what I'm
+         watching now. Phones get the two cards below instead. The player and the shelf are the same
+         as before (script.js 18, about-extra.js). -->
+    <div class="off-grid off-bento">
+      <article class="off-card bt bt-music om-s" style="--i: 0">
         <p class="off-tag">Music</p>
         <h3 class="off-h">I compose for films, as a hobby.</h3>
-        <p class="off-p">I write music for short films and rescore scenes I love, with synths, virtual instruments and sound libraries. It's another way to think about rhythm, layering and tension: how small parts add up to something that feels whole.</p>
+        <p class="off-p">I score short films and rescore scenes I love, with my favourite synths and sound libraries.</p>
         <ul class="om-genres"><li>Film scores</li><li>Experiments</li><li>Ambient</li></ul>
-        <div class="om-vid-cap">
-            <a class="om-sc" href="https://soundcloud.com/" target="_blank" rel="noopener">Listen more on SoundCloud<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
-          </div>
-        </div>
-        <!-- The sound video: plays silently on a loop; tap it for sound.
-             Put the file at assets/videos/music/sound.mp4 (and a still at
-             assets/videos/music/sound-poster.webp). Until then a placeholder
-             shows. "Listen on SoundCloud" opens the profile in a new tab:
-             set its href to your SoundCloud page. -->
-        <!-- More than one video: list them in .om-list (file, still, title,
-             credit). The arrows, a swipe or the arrow keys move between
-             them (script.js 18); the first one is the one in the markup. -->
-        <figure class="om-video" aria-roledescription="carousel" aria-label="Scenes I scored">
+        <a class="om-sc" href="https://soundcloud.com/" target="_blank" rel="noopener">Listen more on SoundCloud<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+      </article>
+
+      <!-- The scenes I scored: the video player. -->
+      <article class="off-card bt bt-screen om-s" style="--i: 1" aria-label="Scenes I scored, as video">
+        <i data-home="video" hidden></i><figure class="om-video" aria-roledescription="carousel" aria-label="Scenes I scored">
           <ol class="om-list" hidden>
             <li data-src="/assets/videos/music/sound.mp4" data-poster="/assets/videos/music/sound-poster.webp" data-label="Death in the Family: a scene I scored"><b>Batman v Superman: Dawn of Justice</b><span>Rescored by Pallav Bhatnagar</span></li>
             <li data-src="/assets/videos/music/fallen-scene.mp4" data-poster="/assets/videos/music/fallen-poster.webp" data-label="Fallen: a scene I scored"><b>Fallen</b><span>Music by Pallav Bhatnagar</span></li>
@@ -1005,15 +997,12 @@
         </figure>
       </article>
 
-      <!-- Books and comics: a slow marquee. Each cover is listed twice (the
-           second copy is hidden from screen readers) so the loop never shows
-           a seam; add or remove a book in both halves. -->
-      <article class="off-card off-books">
+      <!-- Books and comics: the shelf (drifts on its own; drag or swipe it). -->
+      <article class="off-card bt bt-books off-books" style="--i: 4">
         <p class="off-tag">Books and comics</p>
         <h3 class="off-h"><span class="sr-only">Pages that feed my work.</span><span aria-hidden="true">Pages that <span class="bk-edit"><span class="bk-old">distract<svg class="bk-strike" viewBox="0 0 200 20" preserveAspectRatio="none"><path pathLength="1" d="M4 13C40 6 70 15 104 9S170 6 196 11"/></svg></span><span class="bk-new">feed</span></span> my work.</span></h3>
         <p class="off-p">Design books for the craft; comics and graphic novels for pacing, framing and how a story holds together.</p>
-        <p class="off-p off-now">Now reading: <strong data-reading>Kolahal.</strong></p>
-        <div class="bm" role="list" aria-label="Books and comics I read" tabindex="0">
+        <i data-home="shelf" hidden></i><div class="bm" role="list" aria-label="Books and comics I read" tabindex="0">
           <div class="bm-track" role="none">
             <div class="bcv" role="listitem" data-book="0" style="--t: var(--mint-bg); --k: var(--mint-ink)"><img src="/assets/images/books/id-15155833.webp" alt="Harry Potter and the Philosopher&#39;s Stone cover" loading="lazy"><span class="bcv-meta"><span class="bcv-a">J.K. Rowling</span><span class="bcv-t">Harry Potter and the Philosopher&#39;s Stone</span></span></div>
             <div class="bcv" role="listitem" data-book="1" style="--t: var(--lilac-bg); --k: var(--lilac-ink)"><img src="/assets/images/books/id-798170.webp" alt="The Dark Knight Returns cover" loading="lazy"><span class="bcv-meta"><span class="bcv-a">Frank Miller</span><span class="bcv-t">The Dark Knight Returns</span></span></div>
@@ -1036,7 +1025,7 @@
             <div class="bcv" role="listitem" data-book="18" style="--t: var(--sky-bg); --k: var(--sky-ink)"><img src="/assets/images/books/id-11956378.webp" alt="All-Star Superman cover" loading="lazy"><span class="bcv-meta"><span class="bcv-a">Grant Morrison</span><span class="bcv-t">All-Star Superman</span></span></div>
             <div class="bcv" role="listitem" data-book="19" style="--t: var(--sand-bg); --k: var(--sand-ink)"><img src="/assets/images/books/id-4725161.webp" alt="X-Men: God Loves, Man Kills cover" loading="lazy"><span class="bcv-meta"><span class="bcv-a">Chris Claremont</span><span class="bcv-t">X-Men: God Loves, Man Kills</span></span></div>
             <div class="bcv" role="listitem" data-book="20" style="--t: var(--mint-bg); --k: var(--mint-ink)"><img src="/assets/images/books/raj-jaljala.webp" alt="Jaljala cover" loading="lazy"><span class="bcv-meta"><span class="bcv-a">Raj Comics</span><span class="bcv-t">Jaljala</span></span></div>
-            <div class="bcv is-reading" role="listitem" data-book="21" style="--t: var(--lilac-bg); --k: var(--lilac-ink)"><img src="/assets/images/books/raj-kolahal.webp" alt="Kolahal cover" loading="lazy"><span class="bcv-meta"><span class="bcv-a">Raj Comics</span><span class="bcv-t">Kolahal</span></span><span class="bcv-tag">Reading</span></div>
+            <div class="bcv" role="listitem" data-book="21" style="--t: var(--lilac-bg); --k: var(--lilac-ink)"><img src="/assets/images/books/raj-kolahal.webp" alt="Kolahal cover" loading="lazy"><span class="bcv-meta"><span class="bcv-a">Raj Comics</span><span class="bcv-t">Kolahal</span></span></div>
             <div class="bcv" role="listitem" data-book="22" style="--t: var(--rose-bg); --k: var(--rose-ink)"><img src="/assets/images/books/raj-kohram.webp" alt="Kohram cover" loading="lazy"><span class="bcv-meta"><span class="bcv-a">Raj Comics</span><span class="bcv-t">Kohram</span></span></div>
             <div class="bcv" role="listitem" aria-hidden="true" data-book="0" style="--t: var(--mint-bg); --k: var(--mint-ink)"><img src="/assets/images/books/id-15155833.webp" alt="" loading="lazy"><span class="bcv-meta"><span class="bcv-a">J.K. Rowling</span><span class="bcv-t">Harry Potter and the Philosopher&#39;s Stone</span></span></div>
             <div class="bcv" role="listitem" aria-hidden="true" data-book="1" style="--t: var(--lilac-bg); --k: var(--lilac-ink)"><img src="/assets/images/books/id-798170.webp" alt="" loading="lazy"><span class="bcv-meta"><span class="bcv-a">Frank Miller</span><span class="bcv-t">The Dark Knight Returns</span></span></div>
@@ -1059,10 +1048,64 @@
             <div class="bcv" role="listitem" aria-hidden="true" data-book="18" style="--t: var(--sky-bg); --k: var(--sky-ink)"><img src="/assets/images/books/id-11956378.webp" alt="" loading="lazy"><span class="bcv-meta"><span class="bcv-a">Grant Morrison</span><span class="bcv-t">All-Star Superman</span></span></div>
             <div class="bcv" role="listitem" aria-hidden="true" data-book="19" style="--t: var(--sand-bg); --k: var(--sand-ink)"><img src="/assets/images/books/id-4725161.webp" alt="" loading="lazy"><span class="bcv-meta"><span class="bcv-a">Chris Claremont</span><span class="bcv-t">X-Men: God Loves, Man Kills</span></span></div>
             <div class="bcv" role="listitem" aria-hidden="true" data-book="20" style="--t: var(--mint-bg); --k: var(--mint-ink)"><img src="/assets/images/books/raj-jaljala.webp" alt="" loading="lazy"><span class="bcv-meta"><span class="bcv-a">Raj Comics</span><span class="bcv-t">Jaljala</span></span></div>
-            <div class="bcv is-reading" role="listitem" aria-hidden="true" data-book="21" style="--t: var(--lilac-bg); --k: var(--lilac-ink)"><img src="/assets/images/books/raj-kolahal.webp" alt="" loading="lazy"><span class="bcv-meta"><span class="bcv-a">Raj Comics</span><span class="bcv-t">Kolahal</span></span><span class="bcv-tag">Reading</span></div>
+            <div class="bcv" role="listitem" aria-hidden="true" data-book="21" style="--t: var(--lilac-bg); --k: var(--lilac-ink)"><img src="/assets/images/books/raj-kolahal.webp" alt="" loading="lazy"><span class="bcv-meta"><span class="bcv-a">Raj Comics</span><span class="bcv-t">Kolahal</span></span></div>
             <div class="bcv" role="listitem" aria-hidden="true" data-book="22" style="--t: var(--rose-bg); --k: var(--rose-ink)"><img src="/assets/images/books/raj-kohram.webp" alt="" loading="lazy"><span class="bcv-meta"><span class="bcv-a">Raj Comics</span><span class="bcv-t">Kohram</span></span></div>
           </div>
         </div>
+      </article>
+
+      <!-- Watching now (phones have a copy in .off-phone below): change the poster (assets/images/watching/), the
+           title, the line under it and the IMDb link (on the title and the
+           poster). The poster runs off the card and is cut by its edge. -->
+      <article class="off-card bt bt-watch" style="--i: 3" aria-labelledby="bt-watch-tag">
+        <p class="off-tag" id="bt-watch-tag">Watching now</p>
+        <p class="bt-watch-t"><a class="bt-watch-link" href="https://www.imdb.com/title/tt13111040/" target="_blank" rel="noopener"><strong>The Offer</strong><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg><span class="sr-only"> on IMDb (opens in a new tab)</span></a><span class="bt-watch-a">A 2022 miniseries on the making of The Godfather</span></p>
+        <a class="bt-poster" href="https://www.imdb.com/title/tt13111040/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/assets/images/watching/the-offer.webp" alt="" width="259" height="384" loading="lazy" decoding="async"></a>
+        
+      </article>
+    </div>
+    <!-- Phones: the two original cards (the player and the shelf move here;
+         js/bento.js). -->
+    <div class="off-grid off-phone">
+      <!-- Music: the words, the genres, a link to SoundCloud and the sound
+           videos (script.js 18). -->
+      <article class="off-card off-music om-s">
+        <div class="om-copy">
+        <p class="off-tag">Music</p>
+        <h3 class="off-h">I compose for films, as a hobby.</h3>
+        <p class="off-p">I score short films and rescore scenes I love, with my favourite synths and sound libraries.</p>
+        <ul class="om-genres"><li>Film scores</li><li>Experiments</li><li>Ambient</li></ul>
+        <div class="om-vid-cap">
+            <a class="om-sc" href="https://soundcloud.com/" target="_blank" rel="noopener">Listen more on SoundCloud<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+          </div>
+        </div>
+        <!-- The sound video: plays silently on a loop; tap it for sound.
+             Put the file at assets/videos/music/sound.mp4 (and a still at
+             assets/videos/music/sound-poster.webp). Until then a placeholder
+             shows. "Listen on SoundCloud" opens the profile in a new tab:
+             set its href to your SoundCloud page. -->
+        <!-- More than one video: list them in .om-list (file, still, title,
+             credit). The arrows, a swipe or the arrow keys move between
+             them (script.js 18); the first one is the one in the markup. -->
+        <i data-home="video" hidden></i>
+      </article>
+
+      <!-- Books and comics: a slow marquee. Each cover is listed twice (the
+           second copy is hidden from screen readers) so the loop never shows
+           a seam; add or remove a book in both halves. -->
+      <article class="off-card off-books">
+        <p class="off-tag">Books and comics</p>
+        <h3 class="off-h"><span class="sr-only">Pages that feed my work.</span><span aria-hidden="true">Pages that <span class="bk-edit"><span class="bk-old">distract<svg class="bk-strike" viewBox="0 0 200 20" preserveAspectRatio="none"><path pathLength="1" d="M4 13C40 6 70 15 104 9S170 6 196 11"/></svg></span><span class="bk-new">feed</span></span> my work.</span></h3>
+        <p class="off-p">Design books for the craft; comics and graphic novels for pacing, framing and how a story holds together.</p>
+        <i data-home="shelf" hidden></i>
+      </article>
+
+      <!-- Watching now, for phones (the same as the bento tile above: change both). -->
+      <article class="off-card bt bt-watch" aria-labelledby="bt-watch-tag-ph">
+        <p class="off-tag" id="bt-watch-tag-ph">Watching now</p>
+        <p class="bt-watch-t"><a class="bt-watch-link" href="https://www.imdb.com/title/tt13111040/" target="_blank" rel="noopener"><strong>The Offer</strong><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg><span class="sr-only"> on IMDb (opens in a new tab)</span></a><span class="bt-watch-a">A 2022 miniseries on the making of The Godfather</span></p>
+        <a class="bt-poster" href="https://www.imdb.com/title/tt13111040/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/assets/images/watching/the-offer.webp" alt="" width="259" height="384" loading="lazy" decoding="async"></a>
+        
       </article>
     </div>
   </section>
@@ -1155,13 +1198,14 @@
 </div>
 
 <!-- Content: your details (js/content.js) and projects (js/projects.js). -->
-<script src="/js/content.js?v=20262126" defer fetchpriority="high"></script>
-<script src="/js/projects.js?v=20262126" defer fetchpriority="high"></script>
-<script src="/js/render.js?v=20262126" defer fetchpriority="high"></script>
-<script src="/js/script.js?v=20262126" defer fetchpriority="high"></script>
-<script src="/js/lumos.js?v=20262126" defer></script>
-<script src="/js/about-extra.js?v=20262126" defer fetchpriority="high"></script>
-<script src="/js/pixel-dog.js?v=20262126" defer fetchpriority="high"></script>
-<script src="/js/drift.js?v=20262126" defer></script>
+<script src="/js/content.js?v=20262129" defer fetchpriority="high"></script>
+<script src="/js/projects.js?v=20262129" defer fetchpriority="high"></script>
+<script src="/js/render.js?v=20262129" defer fetchpriority="high"></script>
+<script src="/js/script.js?v=20262129" defer fetchpriority="high"></script>
+<script src="/js/lumos.js?v=20262129" defer></script>
+<script src="/js/about-extra.js?v=20262129" defer fetchpriority="high"></script>
+<script src="/js/bento.js?v=20262129" defer></script>
+<script src="/js/pixel-dog.js?v=20262129" defer fetchpriority="high"></script>
+<script src="/js/drift.js?v=20262129" defer></script>
 </body>
 </html>

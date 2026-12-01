@@ -1698,7 +1698,9 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
     all.forEach((b) => b.style.setProperty("--s", String(SIZES[Number(b.dataset.book) % SIZES.length])));
   }
   const readingEl = document.querySelector("[data-reading]");
-  if (shelf && readingEl) {
+  // The pick is marked on the shelf even when the page has no "Now
+  // reading" line ([data-reading]).
+  if (shelf) {
     const covers = Array.from(shelf.querySelectorAll(".bcv[data-book]"));
     const n = covers.length / 2;
     const period = Math.floor((Date.now() - Date.UTC(2026, 0, 5)) / (14 * 864e5));
@@ -1707,11 +1709,11 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       const on = Number(cv.dataset.book) === pick;
       cv.classList.toggle("is-reading", on);
       const tag = cv.querySelector(".bcv-tag");
-      if (on && !tag) cv.insertAdjacentHTML("beforeend", '<span class="bcv-tag">Reading now</span>');
+      if (on && !tag) cv.insertAdjacentHTML("beforeend", '<span class="bcv-tag">Now reading</span>');
       if (!on && tag) tag.remove();
     });
     const title = covers.find((cv) => Number(cv.dataset.book) === pick)?.querySelector(".bcv-t")?.textContent;
-    if (title) readingEl.textContent = title;
+    if (title && readingEl) readingEl.textContent = title;
   }
 
   // Stickers (.hs) on headings: the heading gets .is-in the first time it
@@ -1995,16 +1997,34 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       const hug = () => {
         if (narrow.matches || !copyEl) return;
         const pr = pile.getBoundingClientRect();
-        const cr = copyEl.getBoundingClientRect();
+        // With the Ask panel open beside the page the column is narrow, so
+        // the snapshots hug the words' real edges (the longest line, not the
+        // box: a wrapped line leaves its box wider than the text in it).
+        const cr = !document.body.classList.contains("ask-open") ? copyEl.getBoundingClientRect() : (() => {
+          let l = Infinity, r = -Infinity;
+          const tw = document.createTreeWalker(copyEl, NodeFilter.SHOW_TEXT);
+          const rg = document.createRange();
+          for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+            if (!n.textContent.trim() || n.parentElement.closest(".say-tip")) continue;
+            rg.selectNodeContents(n);
+            for (const q of rg.getClientRects()) { if (q.width > 1) { l = Math.min(l, q.left); r = Math.max(r, q.right); } }
+          }
+          return l < r ? { left: l, right: r } : copyEl.getBoundingClientRect();
+        })();
         const H = pr.height;
         const side = cr.left - pr.left;
         const gap = 28;
-        const w = Math.max(70, Math.min(148, (side - gap) / 1.94));
+        // Panel open beside the page: the two columns on each side overlap
+        // more (a messier pile), so the snapshots stay big in the narrow column.
+        const open = document.body.classList.contains("ask-open");
+        const spread = open ? 0.58 : 0.94;
+        const w = Math.max(70, Math.min(148, (side - gap) / (1 + spread)));
         const h = w * 1.24;
         pile.style.setProperty("--w", `${w}px`);
+        pile.classList.toggle("is-tight", w < 124);
         const innerL = cr.left - pr.left - gap - w;
         const innerR = cr.right - pr.left + gap;
-        const step = w * 0.94;
+        const step = w * spread;
         // [x, y as a share of the free height] for the 8 spots.
         const free = Math.max(0, H - h);
         const spotsXY = [
@@ -2115,6 +2135,23 @@ window.addEventListener("pageshow", (e) => { if (e.persisted) requestAnimationFr
       if ("IntersectionObserver" in window) new IntersectionObserver(([en]) => { inView = en.isIntersecting; inView ? run() : halt(); }).observe(pile);
       narrow.addEventListener("change", () => { reset(); if (!narrow.matches) hug(); else pile.querySelectorAll(".ab-snap").forEach((el) => { el.style.left = ""; el.style.top = ""; }); });
       window.addEventListener("resize", () => { if (narrow.matches) measure(); else hug(); });
+      // The table's width also changes when the Ask panel opens or closes
+      // beside the page (no window resize then): lay the snapshots out
+      // again, and let them slide there (css: .ab-pile.is-refit).
+      if ("ResizeObserver" in window) {
+        let pw = 0, refitT = 0;
+        new ResizeObserver(([en]) => {
+          const nw = Math.round(en.contentRect.width);
+          if (nw === pw) return;
+          const first = !pw;
+          pw = nw;
+          if (first || narrow.matches) return;
+          pile.classList.add("is-refit");
+          clearTimeout(refitT);
+          refitT = setTimeout(() => pile.classList.remove("is-refit"), 450);
+          hug();
+        }).observe(pile);
+      }
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measure(); hug(); });
       reset();
       hug();
