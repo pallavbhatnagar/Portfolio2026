@@ -1358,3 +1358,50 @@ html[data-motion="calm"] .ab-sig .ab-sig-dp::before {
 .ab-glance .ab-sig .vn-wave {
   margin-left: 0.25rem;
 }
+
+/* A shorter step between the About sections (was up to 7.5rem on wide
+   screens and 6rem on phones), in line with Home. */
+.ab > section + section {
+  margin-top: clamp(4rem, 7.5vw, 6.25rem);
+}
+@media (max-width: 640px) {
+  .ab > section + section {
+    margin-top: 5rem;
+  }
+}
+
+/* Even gaps at the top of About, matching the sections below (the step
+   above is the same everywhere, but space inside these sections showed):
+   the timeline keeps no margin after its last line, and At a glance and
+   Where I've been come up by the room the photo pile and the facts keep
+   below themselves. */
+.ab > .ab-story .ab-path {
+  margin-bottom: 0;
+}
+@media (min-width: 1025px) {
+  .ab > #glance {
+    margin-top: 2.5rem;
+  }
+  .ab > #story {
+    margin-top: 4.375rem;
+  }
+}
+@media (min-width: 641px) and (max-width: 1024px) {
+  .ab > #glance {
+    margin-top: 1.3rem;
+  }
+  .ab > #story {
+    margin-top: 3.5rem;
+  }
+}
+@media (max-width: 640px) {
+  .ab > #glance {
+    margin-top: -1.75rem !important; /* over an older phone rule that uses !important */
+  }
+  .ab > #story {
+    margin-top: 4.125rem;
+  }
+  .ab > #working {
+    margin-top: 2.75rem;
+  }
+}

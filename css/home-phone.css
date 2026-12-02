@@ -763,3 +763,21 @@ html .next-actions .nav-ai-ic {
     min-height: 2.75rem;
   }
 }
+
+/* ---------- Home: a shorter step between sections ----------
+   (was 9rem on wide screens and 5.5rem on phones), and the footer closer to
+   the closing buttons (was a full step). */
+:root {
+  --home-gap: 7.5rem;
+}
+html .next-ch {
+  margin-bottom: 4.5rem;
+}
+@media (max-width: 640px) {
+  :root {
+    --home-gap: 4.75rem;
+  }
+  html .next-ch {
+    margin-bottom: 2.75rem !important;
+  }
+}

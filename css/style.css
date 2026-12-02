@@ -7551,27 +7551,6 @@ html:not(.js) .rd-ind {
   padding-top: calc(var(--pad) + 7.5rem);
   padding-bottom: 5.25rem;
 }
-.wk-sky {
-  position: absolute;
-  z-index: -1;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 100vw;
-  transform: translateX(-50%);
-  overflow: hidden;
-  pointer-events: none;
-}
-.wk-sky::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(color-mix(in srgb, var(--ink) 16%, transparent) 1px, transparent 1.4px);
-  background-size: 22px 22px;
-  -webkit-mask-image: radial-gradient(55% 60% at 50% 45%, #000 0%, transparent 75%);
-  mask-image: radial-gradient(55% 60% at 50% 45%, #000 0%, transparent 75%);
-  opacity: 0.8;
-}
 
 /* The picker sentence. */
 .rd-pick {
@@ -10740,12 +10719,6 @@ html[data-motion="calm"] .wl .w {
   .wl .w {
     opacity: 1;
   }
-}
-
-/* Works hero: a plain background, no texture (the About page keeps the
-   dot grid that .wk-sky draws). */
-.wk-reader .wk-sky::before {
-  display: none;
 }
 
 /* "Every product has a story.": an open-book sticker after "story", in the
