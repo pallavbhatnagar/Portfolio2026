@@ -1359,49 +1359,49 @@ html[data-motion="calm"] .ab-sig .ab-sig-dp::before {
   margin-left: 0.25rem;
 }
 
-/* A shorter step between the About sections (was up to 7.5rem on wide
-   screens and 6rem on phones), in line with Home. */
-.ab > section + section {
-  margin-top: clamp(4rem, 7.5vw, 6.25rem);
-}
-@media (max-width: 640px) {
-  .ab > section + section {
-    margin-top: 5rem;
-  }
-}
-
-/* Even gaps at the top of About, matching the sections below (the step
-   above is the same everywhere, but space inside these sections showed):
-   the timeline keeps no margin after its last line, and At a glance and
-   Where I've been come up by the room the photo pile and the facts keep
+/* ---------- The step between About sections, as on Home ----------
+   Home leaves 7.5rem (4.75rem on phones) from the end of one section to the
+   start of the next. Here the headings and their stickers sit a little
+   inside each section, so the step is set a touch larger to look the same
+   (--ab-gap). At a glance, Where I've been and (phones) Who you'd be working
+   with come up by the room the photo pile, the facts and the timeline keep
    below themselves. */
+.ab {
+  --ab-gap: 8.5rem;
+}
+.ab > section + section {
+  margin-top: var(--ab-gap);
+}
 .ab > .ab-story .ab-path {
   margin-bottom: 0;
 }
 @media (min-width: 1025px) {
   .ab > #glance {
-    margin-top: 2.5rem;
+    margin-top: calc(var(--ab-gap) - 3.75rem);
   }
   .ab > #story {
-    margin-top: 4.375rem;
+    margin-top: calc(var(--ab-gap) - 1.875rem);
   }
 }
 @media (min-width: 641px) and (max-width: 1024px) {
   .ab > #glance {
-    margin-top: 1.3rem;
+    margin-top: calc(var(--ab-gap) - 4.5rem);
   }
   .ab > #story {
-    margin-top: 3.5rem;
+    margin-top: calc(var(--ab-gap) - 1.875rem);
   }
 }
 @media (max-width: 640px) {
+  .ab {
+    --ab-gap: 5.75rem;
+  }
   .ab > #glance {
-    margin-top: -1.75rem !important; /* over an older phone rule that uses !important */
+    margin-top: calc(var(--ab-gap) - 6.75rem) !important; /* over an older phone rule that uses !important */
   }
   .ab > #story {
-    margin-top: 4.125rem;
+    margin-top: calc(var(--ab-gap) - 0.875rem);
   }
   .ab > #working {
-    margin-top: 2.75rem;
+    margin-top: calc(var(--ab-gap) - 2.25rem);
   }
 }
