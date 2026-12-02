@@ -445,3 +445,13 @@
     text-wrap: balance;
   }
 }
+
+/* The description on one line wherever it fits (820px and up); on narrower
+   screens it wraps as before. */
+@media (min-width: 820px) {
+  .hc > .hc-lede {
+    width: auto;
+    max-width: none;
+    white-space: nowrap;
+  }
+}

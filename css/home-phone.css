@@ -558,7 +558,8 @@
    the headline's longest line as --hc-title-w), centred under it. */
 @media (max-width: 640px) {
   .hc > .hc-ask {
-    width: var(--hc-title-w, 100%) !important;
+    /* never narrower than its questions need */
+    width: max(var(--hc-title-w, 100%), 21rem) !important;
     max-width: 100% !important;
     justify-self: center !important;
     margin-inline: auto !important;
@@ -706,5 +707,59 @@
   }
   #vx-p4 {
     background: color-mix(in srgb, var(--sand-panel) 50%, var(--surface));
+  }
+}
+
+/* ---------- Home, a step smaller (about 10%) ----------
+   The three figures under the hero and the closing "Currently" section with
+   its buttons. Written to settle the older layers above (hence html in front
+   and !important where they use it). */
+html .fl-cx .fl-num {
+  font-size: clamp(1.8rem, 2.75vw, 2.4rem) !important;
+}
+html .fl-cx .fl-txt b {
+  font-size: 0.9375rem !important;
+}
+html .fl-cx .fl-txt span {
+  font-size: 0.8125rem !important;
+}
+html .next-ch .next-badge {
+  font-size: 0.875rem;
+}
+html .next-ch h2 {
+  font-size: clamp(1.375rem, 2.43vw, 1.9rem);
+}
+html .next-ch p {
+  font-size: 1rem;
+}
+html .next-actions .btn {
+  min-width: 9rem;
+  min-height: 2.625rem;
+  padding: 0.3125rem 1rem;
+  font-size: 0.9375rem;
+}
+html .next-actions .nav-ai-ic {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+@media (max-width: 640px) {
+  html .fl-cx .fl-num {
+    font-size: 1.6875rem !important;
+  }
+  html .fl-cx .fl-txt b {
+    font-size: 0.75rem !important;
+  }
+  html .next-ch .next-badge {
+    font-size: 0.9375rem;
+  }
+  html .next-ch h2 {
+    font-size: 1.35rem !important;
+  }
+  html .next-ch p,
+  html .next-ch h2 + p {
+    font-size: 0.9375rem !important;
+  }
+  html .next-actions .btn {
+    min-height: 2.75rem;
   }
 }

@@ -45,7 +45,7 @@
         .map(
           (p, i) => `
     <article class="project pt" style="--n:${i}; --tile-tint: var(--${esc(p.tint)}-panel)"${p.locked ? " data-locked" : ""}>
-      <div class="pt-media">${p.home.video ? `<video src="${esc(p.home.video)}" poster="${esc(p.home.image || thumb(p))}" aria-label="${esc(p.home.imageAlt || thumbAlt(p))}" muted loop playsinline preload="none" data-card-video></video>` : p.home.image ? `<img src="${esc(p.home.image)}" alt="${esc(p.home.imageAlt || thumbAlt(p))}" loading="lazy" decoding="async">` : media(p, 'loading="lazy" decoding="async"')}<div class="pt-marks"><span class="pt-tag">${esc(p.category)}</span><span class="pt-kind${isExploration(p) ? " is-explore" : ""}">${esc(isExploration(p) ? "Exploration" : "Case study")}</span></div>${p.locked ? lockBadge : ""}</div>
+      <div class="pt-media">${p.home.video ? `<video src="${esc(p.home.video)}" poster="${esc(p.home.image || thumb(p))}" aria-label="${esc(p.home.imageAlt || thumbAlt(p))}" muted loop playsinline preload="none" data-card-video></video>` : p.home.image ? `<img src="${esc(p.home.image)}" alt="${esc(p.home.imageAlt || thumbAlt(p))}" loading="lazy" decoding="async">` : media(p, 'loading="lazy" decoding="async"')}<div class="pt-marks"><span class="pt-tag" style="--c-bg: var(--${esc(p.tint)}-panel); --c-ink: var(--${esc(p.tint)}-ink)">${esc(p.category)}</span><span class="pt-kind${isExploration(p) ? " is-explore" : ""}">${esc(isExploration(p) ? "Exploration" : "Case study")}</span></div>${p.locked ? lockBadge : ""}</div>
       <div class="pt-copy">
         <h3 class="pt-name">${esc(p.name)}</h3>
         ${p.home.hook ? `<p class="pt-hook">${esc(p.home.hook)}</p>` : ""}

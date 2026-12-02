@@ -5,10 +5,40 @@
 /* ---------- View switch ----------
    Two icons (rows, a 2 by 2 grid) in the same glass pill as the filter,
    at the right end of the sticky filter bar. */
-.wk-view {
+/* The right end of the bar: when the site was last updated (plain words),
+   then the switch. */
+.wk-end {
   position: absolute;
   right: 0;
   top: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  height: 100%;
+}
+.wk-updated {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  white-space: nowrap;
+  color: var(--ink-dim);
+}
+.wk-updated time {
+  color: var(--ink-soft);
+}
+.wk-filter-bar.is-over .wk-updated {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wk-updated {
+    transition: opacity 0.2s ease;
+  }
+}
+.wk-view {
+  position: relative;
   display: inline-flex;
   padding: 0.1875rem;
   border: 1px solid var(--hairline);
@@ -67,9 +97,9 @@
     justify-content: flex-start;
   }
 }
-/* Phones: one column either way, so no switch. */
+/* Phones: one column either way, so no switch (and no date beside it). */
 @media (max-width: 640px) {
-  .wk-view {
+  .wk-end {
     display: none;
   }
 }

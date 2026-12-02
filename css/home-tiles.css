@@ -774,3 +774,14 @@ html:has(.hc) body {
     background: var(--tint, var(--surface)) !important;
   }
 }
+
+/* The field tag on the home cards in the project's own colour, as on the
+   Works cards (render.js passes --c-bg and --c-ink). */
+.pt-tag {
+  background: var(--c-bg, #fff);
+  color: var(--c-ink, #141414);
+}
+:root[data-theme="dark"] .pt-tag {
+  background: color-mix(in srgb, var(--c-ink, #333) 85%, #000);
+  color: #fff;
+}

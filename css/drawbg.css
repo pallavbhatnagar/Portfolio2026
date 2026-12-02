@@ -1,25 +1,9 @@
-/* ---------- Home: the dot grid behind the hero (was the line drawing) ----------
-   The same fine dots as the About page used to have, fading out from the
-   middle, under the soft colour wash. */
+/* ---------- Home: no drawing or dots behind the hero (plain page) ---------- */
 .hc .hc-sky {
   background: none !important;
 }
 .hc .hc-sky::after {
   background: linear-gradient(to bottom, transparent 60%, var(--bg)) !important;
-}
-.hc .hc-dots {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image: radial-gradient(color-mix(in srgb, var(--ink) 16%, transparent) 1px, transparent 1.4px);
-  background-size: 22px 22px;
-  -webkit-mask-image: radial-gradient(60% 62% at 50% 45%, #000 0%, transparent 78%);
-  mask-image: radial-gradient(60% 62% at 50% 45%, #000 0%, transparent 78%);
-  opacity: 0.8;
-}
-html[data-plain] .hc .hc-dots {
-  visibility: hidden;
 }
 
 /* ---------- Work: the line drawing behind the opening (moved from Home) ---------- */

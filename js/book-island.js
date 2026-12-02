@@ -121,10 +121,18 @@
     if (!railFrame) railFrame = requestAnimationFrame(paintRail);
   };
   body.addEventListener("scroll", railSoon, { passive: true });
+  // The list of times beside the calendar scrolls on its own: a fade at its
+  // foot while more times wait below.
+  const timesMore = () => {
+    const l = view.querySelector(".bi-time-list");
+    if (l) l.classList.toggle("has-more", l.scrollTop + l.clientHeight < l.scrollHeight - 2);
+  };
+  view.addEventListener("scroll", timesMore, { capture: true, passive: true });
   if ("ResizeObserver" in window) {
     const ro = new ResizeObserver(railSoon);
     ro.observe(body);
     ro.observe(view);
+    new ResizeObserver(timesMore).observe(island);
   }
 
   // ---------- data ----------
@@ -166,6 +174,7 @@
     view.dataset.step = step;
     body.scrollTop = 0;
     railSoon();
+    requestAnimationFrame(timesMore);
     backBtn.hidden = step === "type" || step === "done";
     if (!still()) {
       view.classList.remove("is-in");
@@ -423,14 +432,13 @@
   const target = () => {
     const big = view.dataset.step === "form",
       w = Math.min(big ? 760 : 700, innerWidth - 32);
-    // Phones: as tall as what is inside (bar, sheet, the frame's foot), up to
-    // the screen less a margin, so the calendar and its times fit when they can.
-    let h = Math.min(big ? 556 : 456, innerHeight - 48);
-    if (innerWidth <= 640) {
-      view.style.minHeight = "0px"; // its own height, not the sheet's
-      h = Math.min(innerHeight - 32, Math.max(240, 52 + view.offsetHeight + 8));
-      view.style.minHeight = "";
-    }
+    // As tall as what is inside (bar, sheet, the frame's foot), up to the
+    // screen less a margin: no empty band under a short step, and the
+    // calendar and its times fit when they can.
+    view.style.minHeight = "0px"; // its own height, not the sheet's
+    const need = 52 + view.offsetHeight + 8;
+    view.style.minHeight = "";
+    const h = Math.min(innerHeight - (innerWidth <= 640 ? 32 : 48), Math.max(240, need));
     return { x: (innerWidth - w) / 2, y: (innerHeight - h) / 2, w, h };
   };
   const place = (r, radius) => {

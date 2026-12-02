@@ -1,0 +1,49 @@
+/* Tags, one shape everywhere: a soft corner and a thin edge in the tag's
+   own colour (its words, faded), so a violet tag has a violet edge, a mint
+   one a mint edge. Each keeps its own fill and words, as before: the cards'
+   field and Case study tags, a case study's cover tags, its impact tags,
+   "Open to new opportunities" (About) and "Currently" (Home).
+   Loaded last on every page, so it settles the older rules (some of which
+   use !important, hence these do too). */
+:root
+  :is(
+    .pt-tag,
+    .pt-kind,
+    .wk-dom,
+    .wk-badge,
+    .cs-cover-tags .cs-cover-tag,
+    .cs-tags.cs-impact li,
+    .ab-now-time,
+    .next-ch .next-badge
+  ) {
+  border: 1px solid color-mix(in srgb, currentColor 24%, transparent) !important;
+  border-radius: 0.5rem !important;
+  box-shadow: none !important;
+}
+
+/* ---------- More contrast / forced colours ---------- */
+html[data-contrast]
+  :is(
+    .pt-tag,
+    .pt-kind,
+    .wk-dom,
+    .wk-badge,
+    .cs-cover-tags .cs-cover-tag,
+    .cs-tags.cs-impact li,
+    .ab-now-time,
+    .next-ch .next-badge
+  ) {
+  border-color: currentColor !important;
+}
+@media (forced-colors: active) {
+  .pt-tag,
+  .pt-kind,
+  .wk-dom,
+  .wk-badge,
+  .cs-cover-tags .cs-cover-tag,
+  .cs-tags.cs-impact li,
+  .ab-now-time,
+  .next-ch .next-badge {
+    border-color: CanvasText !important;
+  }
+}

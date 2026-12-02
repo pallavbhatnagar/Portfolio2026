@@ -825,3 +825,32 @@ html[data-motion="calm"] .bi-view.is-in {
     background: CanvasText;
   }
 }
+
+/* Wider screens: the times run the calendar's full height beside it (they
+   add nothing to its height) and scroll on their own, with a thin bar that
+   stays in view and a fade at the foot while more times wait below. */
+@media (min-width: 641px) {
+  .bi-times {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .bi-time-list {
+    flex: 1 1 0;
+    min-height: 0;
+    max-height: none;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--ink) 28%, transparent) transparent;
+  }
+  .bi-time-list::-webkit-scrollbar {
+    width: 6px;
+  }
+  .bi-time-list::-webkit-scrollbar-thumb {
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--ink) 28%, transparent);
+  }
+  .bi-time-list.has-more {
+    -webkit-mask-image: linear-gradient(#000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(#000 calc(100% - 2.5rem), transparent);
+  }
+}
