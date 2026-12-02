@@ -559,7 +559,7 @@
 @media (max-width: 640px) {
   .hc > .hc-ask {
     /* never narrower than its questions need */
-    width: max(var(--hc-title-w, 100%), 21rem) !important;
+    width: max(var(--hc-title-w, 100%), 22rem) !important;
     max-width: 100% !important;
     justify-self: center !important;
     margin-inline: auto !important;
