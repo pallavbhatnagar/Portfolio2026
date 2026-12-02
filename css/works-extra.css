@@ -21,7 +21,7 @@
   align-items: center;
   gap: 0.25em;
   margin: 0;
-  font-size: 0.8125rem;
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
   font-weight: 400;
   white-space: nowrap;
   color: var(--ink-dim);
@@ -132,7 +132,7 @@
   }
   .wk-list.is-grid .wk-name {
     margin-top: 0.625rem;
-    font-size: 1.375rem;
+    font-size: max(var(--min-fs, 0px), 1.375rem);
   }
   /* Room between the end of the words and the divider above the meta. */
   .wk-list.is-grid .wk-what {
@@ -163,10 +163,10 @@
 /* The opening sentence a step smaller, about 10% (was up to 3rem; phones
    up to 2rem). */
 .rd-line {
-  font-size: clamp(1.625rem, 3.06vw, 2.7rem);
+  font-size: max(var(--min-fs, 0px), clamp(1.625rem, 3.06vw, 2.7rem));
 }
 @media (max-width: 640px) {
   .rd-line {
-    font-size: clamp(1.375rem, 6.3vw, 1.8rem);
+    font-size: max(var(--min-fs, 0px), clamp(1.375rem, 6.3vw, 1.8rem));
   }
 }

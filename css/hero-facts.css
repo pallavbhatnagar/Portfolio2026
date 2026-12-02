@@ -43,14 +43,14 @@ html.has-hero-facts .hc-facts-view {
   min-width: 0;
 }
 .fl-txt b {
-  font-size: 0.9375rem;
+  font-size: max(var(--min-fs, 0px), 0.9375rem);
   font-weight: 600;
   line-height: 1.3;
   color: var(--ink);
   white-space: nowrap;
 }
 .fl-txt span {
-  font-size: 0.8125rem;
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
   line-height: 1.4;
   color: var(--ink-soft);
   white-space: nowrap;
@@ -100,7 +100,7 @@ html.has-hero-facts .hc-facts-view {
 }
 .fl-num {
   grid-row: 1 / span 2;
-  font-size: clamp(2.5rem, 4.2vw, 3.5rem);
+  font-size: max(var(--min-fs, 0px), clamp(2.5rem, 4.2vw, 3.5rem));
   font-weight: 600;
   letter-spacing: -0.05em;
   line-height: 1;
@@ -108,7 +108,7 @@ html.has-hero-facts .hc-facts-view {
   font-variant-numeric: tabular-nums;
 }
 .fl-counters .fl-txt b {
-  font-size: 1rem;
+  font-size: max(var(--min-fs, 0px), 1rem);
 }
 @media (hover: hover) and (pointer: fine) {
   .fl-counters li:hover .fl-stk {
@@ -144,17 +144,17 @@ html.has-hero-facts .hc-facts-view {
   white-space: nowrap;
 }
 .fl-run b {
-  font-size: 1.0625rem;
+  font-size: max(var(--min-fs, 0px), 1.0625rem);
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--ink);
 }
 .fl-run span {
-  font-size: 0.9375rem;
+  font-size: max(var(--min-fs, 0px), 0.9375rem);
   color: var(--ink-soft);
 }
 .fl-star {
-  font-size: 0.875rem;
+  font-size: max(var(--min-fs, 0px), 0.875rem);
   color: var(--ink-soft);
   opacity: 0.6;
 }
@@ -181,7 +181,7 @@ html.has-hero-facts .hc-facts-view {
     padding: 0 0.75rem;
   }
   .fl-num {
-    font-size: clamp(2rem, 7vw, 2.75rem);
+    font-size: max(var(--min-fs, 0px), clamp(2rem, 7vw, 2.75rem));
   }
   .fl-counters .fl-txt span {
     display: none;
@@ -206,7 +206,7 @@ html.has-hero-facts .hc-facts-view {
     top: 0;
   }
   .fl-run b {
-    font-size: 0.9375rem;
+    font-size: max(var(--min-fs, 0px), 0.9375rem);
   }
 }
 
@@ -497,7 +497,7 @@ html[data-motion="calm"] .fl-cx .fl-txt {
   padding: 0 !important;
 }
 .fl-cx .fl-num {
-  font-size: clamp(2.25rem, 3.4vw, 3rem);
+  font-size: max(var(--min-fs, 0px), clamp(2.25rem, 3.4vw, 3rem));
   gap: 0.625rem;
 }
 .fl-cx .fl-counters > li {
@@ -510,7 +510,7 @@ html[data-motion="calm"] .fl-cx .fl-txt {
 }
 /* 10% under the original size. */
 .fl-cx .fl-num {
-  font-size: clamp(2.025rem, 3.06vw, 2.7rem);
+  font-size: max(var(--min-fs, 0px), clamp(2.025rem, 3.06vw, 2.7rem));
   gap: 0.5625rem;
 }
 .fl-cx .fl-counters > li {
@@ -523,10 +523,10 @@ html[data-motion="calm"] .fl-cx .fl-txt {
   border-radius: 0.625rem;
 }
 .fl-cx .fl-txt b {
-  font-size: 0.9rem;
+  font-size: max(var(--min-fs, 0px), 0.9rem);
 }
 .fl-cx .fl-txt span {
-  font-size: 0.73125rem;
+  font-size: max(var(--min-fs, 0px), 0.73125rem);
 }
 
 /* Phones: only the new ticker strip (stickers, facts, stars); no counters,
@@ -545,10 +545,10 @@ html[data-motion="calm"] .fl-cx .fl-txt {
 
 /* The second line under each counter, a size up. */
 .fl-cx .fl-txt span {
-  font-size: 0.875rem !important;
+  font-size: max(var(--min-fs, 0px), 0.875rem) !important;
 }
 .fl-cx .fl-txt b {
-  font-size: 1rem !important;
+  font-size: max(var(--min-fs, 0px), 1rem) !important;
 }
 
 /* Trial: no icons beside the figures; the figures stay in plain ink. */

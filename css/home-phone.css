@@ -39,11 +39,11 @@
   }
   .fl-cx .fl-num {
     margin: 0 !important;
-    font-size: 1.75rem !important;
+    font-size: max(var(--min-fs, 0px), 1.75rem) !important;
     line-height: 1;
   }
   .fl-cx .fl-txt b {
-    font-size: 0.875rem !important;
+    font-size: max(var(--min-fs, 0px), 0.875rem) !important;
   }
   .fl-cx .fl-txt span {
     display: none !important;
@@ -87,7 +87,7 @@
     overflow: hidden;
   }
   .proj-head p {
-    font-size: 1rem;
+    font-size: max(var(--min-fs, 0px), 1rem);
   }
 
   /* ---------- 3. How I untangle: chips, then the card ---------- */
@@ -116,7 +116,7 @@
     padding: 0.5rem 0.875rem !important;
     border: 1px solid var(--hairline) !important;
     border-radius: 999px;
-    font-size: 0.9375rem !important;
+    font-size: max(var(--min-fs, 0px), 0.9375rem) !important;
     white-space: nowrap;
     text-decoration: none !important;
   }
@@ -193,20 +193,20 @@
   }
   .tq-quote {
     margin-top: 1.25rem !important;
-    font-size: 1.0625rem !important;
+    font-size: max(var(--min-fs, 0px), 1.0625rem) !important;
     line-height: 1.5;
   }
   .tq-dp {
     width: 2.75rem;
     height: 2.75rem;
-    font-size: 0.875rem;
+    font-size: max(var(--min-fs, 0px), 0.875rem);
   }
   .tq-name {
     margin-top: auto !important;
     padding-top: 1.25rem;
   } /* always at the foot of the card */
   .tq-name strong {
-    font-size: 1rem;
+    font-size: max(var(--min-fs, 0px), 1rem);
     font-weight: 600;
   }
   .testi .tq-arrows {
@@ -302,7 +302,7 @@
   }
   .vx-panel .value-num {
     flex: none;
-    font-size: 2.5rem !important;
+    font-size: max(var(--min-fs, 0px), 2.5rem) !important;
     font-weight: 700;
     letter-spacing: -0.04em;
     line-height: 1;
@@ -311,13 +311,13 @@
     flex: 1;
     min-width: 0;
     max-width: 24ch;
-    font-size: 0.875rem !important;
+    font-size: max(var(--min-fs, 0px), 0.875rem) !important;
     line-height: 1.35;
     color: var(--ink-soft);
   }
   .vx-panel .value-text {
     margin: 0 !important;
-    font-size: 1rem !important;
+    font-size: max(var(--min-fs, 0px), 1rem) !important;
     line-height: 1.55;
   }
   .vx-panel .value-meta {
@@ -335,12 +335,12 @@
     margin: 0 !important;
   }
   .vx-panel .value-meta dt {
-    font-size: 0.75rem !important;
+    font-size: max(var(--min-fs, 0px), 0.75rem) !important;
     color: var(--ink-soft);
   }
   .vx-panel .value-meta dd {
     margin: 0;
-    font-size: 0.875rem !important;
+    font-size: max(var(--min-fs, 0px), 0.875rem) !important;
     line-height: 1.4;
     font-weight: 500;
   }
@@ -391,14 +391,14 @@
   }
   .fl-cx .fl-num {
     justify-content: center;
-    font-size: 1.875rem !important;
+    font-size: max(var(--min-fs, 0px), 1.875rem) !important;
   }
   .fl-cx .fl-txt {
     align-items: center;
     text-align: center;
   }
   .fl-cx .fl-txt b {
-    font-size: 0.8125rem !important;
+    font-size: max(var(--min-fs, 0px), 0.8125rem) !important;
     font-weight: 500;
     color: var(--ink-soft);
   }
@@ -482,7 +482,7 @@
   .next-ch h2 {
     max-width: none !important;
     margin-inline: auto;
-    font-size: 1.5rem !important;
+    font-size: max(var(--min-fs, 0px), 1.5rem) !important;
     line-height: 1.3 !important;
     text-wrap: balance;
   }
@@ -490,7 +490,7 @@
   .next-ch h2 + p {
     max-width: 32ch !important;
     margin-inline: auto;
-    font-size: 1rem !important;
+    font-size: max(var(--min-fs, 0px), 1rem) !important;
     text-wrap: balance;
   }
   .next-actions {
@@ -559,7 +559,7 @@
 @media (max-width: 640px) {
   .hc > .hc-ask {
     /* never narrower than its questions need */
-    width: max(var(--hc-title-w, 100%), 22rem) !important;
+    width: max(var(--hc-title-w, 100%), 23.25rem) !important;
     max-width: 100% !important;
     justify-self: center !important;
     margin-inline: auto !important;
@@ -576,7 +576,7 @@
 }
 @media (max-width: 374px) {
   .hc .hc-lede {
-    font-size: 0.9375rem !important;
+    font-size: max(var(--min-fs, 0px), 0.9375rem) !important;
   }
 }
 
@@ -586,7 +586,7 @@
 }
 @media (max-width: 1024px) {
   .fl-cx .fl-counters .fl-txt span {
-    font-size: 0.8125rem !important;
+    font-size: max(var(--min-fs, 0px), 0.8125rem) !important;
     line-height: 1.35;
     color: var(--ink-soft);
   }
@@ -600,7 +600,7 @@
     font-weight: 600 !important;
   }
   .fl-cx .fl-counters .fl-txt span {
-    font-size: 0.75rem !important;
+    font-size: max(var(--min-fs, 0px), 0.75rem) !important;
     max-width: 12ch;
     margin-inline: auto;
     text-wrap: balance;
@@ -632,18 +632,18 @@
 /* Phones: a touch larger, still on two lines. */
 @media (max-width: 640px) {
   .hc .hc-lede {
-    font-size: 1.125rem !important;
+    font-size: max(var(--min-fs, 0px), 1.125rem) !important;
     max-width: 26.5rem !important;
   }
 }
 @media (max-width: 400px) {
   .hc .hc-lede {
-    font-size: 1.0625rem !important;
+    font-size: max(var(--min-fs, 0px), 1.0625rem) !important;
   }
 }
 @media (max-width: 374px) {
   .hc .hc-lede {
-    font-size: 0.96875rem !important;
+    font-size: max(var(--min-fs, 0px), 0.96875rem) !important;
   }
 }
 
@@ -715,28 +715,28 @@
    its buttons. Written to settle the older layers above (hence html in front
    and !important where they use it). */
 html .fl-cx .fl-num {
-  font-size: clamp(1.8rem, 2.75vw, 2.4rem) !important;
+  font-size: max(var(--min-fs, 0px), clamp(1.8rem, 2.75vw, 2.4rem)) !important;
 }
 html .fl-cx .fl-txt b {
-  font-size: 0.9375rem !important;
+  font-size: max(var(--min-fs, 0px), 0.9375rem) !important;
 }
 html .fl-cx .fl-txt span {
-  font-size: 0.8125rem !important;
+  font-size: max(var(--min-fs, 0px), 0.8125rem) !important;
 }
 html .next-ch .next-badge {
-  font-size: 0.875rem;
+  font-size: max(var(--min-fs, 0px), 0.875rem);
 }
 html .next-ch h2 {
-  font-size: clamp(1.375rem, 2.43vw, 1.9rem);
+  font-size: max(var(--min-fs, 0px), clamp(1.375rem, 2.43vw, 1.9rem));
 }
 html .next-ch p {
-  font-size: 1rem;
+  font-size: max(var(--min-fs, 0px), 1rem);
 }
 html .next-actions .btn {
   min-width: 9rem;
   min-height: 2.625rem;
   padding: 0.3125rem 1rem;
-  font-size: 0.9375rem;
+  font-size: max(var(--min-fs, 0px), 0.9375rem);
 }
 html .next-actions .nav-ai-ic {
   width: 1.125rem;
@@ -744,20 +744,20 @@ html .next-actions .nav-ai-ic {
 }
 @media (max-width: 640px) {
   html .fl-cx .fl-num {
-    font-size: 1.6875rem !important;
+    font-size: max(var(--min-fs, 0px), 1.6875rem) !important;
   }
   html .fl-cx .fl-txt b {
-    font-size: 0.75rem !important;
+    font-size: max(var(--min-fs, 0px), 0.75rem) !important;
   }
   html .next-ch .next-badge {
-    font-size: 0.9375rem;
+    font-size: max(var(--min-fs, 0px), 0.9375rem);
   }
   html .next-ch h2 {
-    font-size: 1.35rem !important;
+    font-size: max(var(--min-fs, 0px), 1.35rem) !important;
   }
   html .next-ch p,
   html .next-ch h2 + p {
-    font-size: 0.9375rem !important;
+    font-size: max(var(--min-fs, 0px), 0.9375rem) !important;
   }
   html .next-actions .btn {
     min-height: 2.75rem;
@@ -765,7 +765,7 @@ html .next-actions .nav-ai-ic {
 }
 
 /* ---------- Home: a shorter step between sections ----------
-   (was 9rem on wide screens and 5.5rem on phones), and the footer closer to
+   (was 9rem on wide screens; phones 6rem), and the footer closer to
    the closing buttons (was a full step). */
 :root {
   --home-gap: 7.5rem;
@@ -775,7 +775,7 @@ html .next-ch {
 }
 @media (max-width: 640px) {
   :root {
-    --home-gap: 4.75rem;
+    --home-gap: 6rem;
   }
   html .next-ch {
     margin-bottom: 2.75rem !important;

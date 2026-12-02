@@ -23,26 +23,26 @@
   padding: 0.3125rem 0.75rem;
   border-radius: 99px;
   background: color-mix(in srgb, var(--tint-ink) 10%, transparent);
-  font-size: 0.875rem;
+  font-size: max(var(--min-fs, 0px), 0.875rem);
   font-weight: 600;
   line-height: 1.2;
 }
 .wk-name {
   margin-top: 0.875rem;
-  font-size: clamp(1.5rem, 2.3vw, 1.875rem);
+  font-size: max(var(--min-fs, 0px), clamp(1.5rem, 2.3vw, 1.875rem));
   letter-spacing: -0.03em;
   line-height: 1.15;
 }
 .wk-what {
   margin-top: 0.875rem;
   max-width: 34ch;
-  font-size: 1.0625rem;
+  font-size: max(var(--min-fs, 0px), 1.0625rem);
   line-height: 1.55;
   color: var(--ink-soft);
   text-wrap: pretty;
 }
 .wk-meta {
-  font-size: 0.875rem;
+  font-size: max(var(--min-fs, 0px), 0.875rem);
 }
 .wk-visual {
   margin: 0;
@@ -64,7 +64,7 @@
   }
   .wk-what {
     max-width: none;
-    font-size: 1rem;
+    font-size: max(var(--min-fs, 0px), 1rem);
   }
 }
 /* Grid view keeps its compact card. */
@@ -81,11 +81,11 @@
   padding: 1rem 1rem 1.25rem;
 }
 .wk-list.is-grid .wk-name {
-  font-size: 1.375rem;
+  font-size: max(var(--min-fs, 0px), 1.375rem);
 }
 .wk-list.is-grid .wk-what {
   max-width: none;
-  font-size: 0.9375rem;
+  font-size: max(var(--min-fs, 0px), 0.9375rem);
 }
 
 /* No role, time or team line on the cards. */
@@ -117,7 +117,7 @@
   border-radius: 99px;
   background: var(--fill);
   color: var(--fill-ink);
-  font-size: 0.9375rem;
+  font-size: max(var(--min-fs, 0px), 0.9375rem);
   font-weight: 600;
   line-height: 1.2;
   transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
@@ -170,7 +170,7 @@
   border-radius: 999px;
   background: #fff;
   color: #0d0d0d;
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   font-weight: 600;
   box-shadow: 0 0.25rem 0.75rem rgba(13, 13, 13, 0.14);
 }
@@ -309,7 +309,7 @@
   background: none;
   -webkit-mask: none;
   content: "\2713";
-  font-size: 0.875rem;
+  font-size: max(var(--min-fs, 0px), 0.875rem);
   font-weight: 700;
   line-height: 1;
   color: var(--ink);

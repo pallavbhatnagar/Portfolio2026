@@ -51,10 +51,10 @@
 .lumos-night::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle calc(var(--r) * 0.85) at var(--x) var(--y), rgba(255, 212, 140, var(--g)), rgba(255, 212, 140, 0) 70%); mix-blend-mode: soft-light; }
 .lumos-night.is-on { opacity: 1; }
 .lumos-fx { position: fixed; inset: 0; z-index: 9991; width: 100vw; height: 100vh; pointer-events: none; }
-.lumos-say { position: fixed; left: 50%; bottom: max(1.25rem, calc(env(safe-area-inset-bottom) + 0.75rem)); z-index: 9992; display: flex; align-items: center; gap: 0.875rem; padding: 0.375rem 0.375rem 0.375rem 0.875rem; border: 1px solid var(--hairline); border-radius: 0.75rem; background: var(--bg); color: var(--ink-soft); box-shadow: 0 0.5rem 1.5rem -0.75rem rgba(0, 0, 0, 0.45); font: 400 0.8125rem/1.3 var(--font), sans-serif; white-space: nowrap; translate: -50% 0.5rem; opacity: 0; pointer-events: none; transition: opacity 0.25s cubic-bezier(0.23, 1, 0.32, 1), translate 0.25s cubic-bezier(0.23, 1, 0.32, 1); }
+.lumos-say { position: fixed; left: 50%; bottom: max(1.25rem, calc(env(safe-area-inset-bottom) + 0.75rem)); z-index: 9992; display: flex; align-items: center; gap: 0.875rem; padding: 0.375rem 0.375rem 0.375rem 0.875rem; border: 1px solid var(--hairline); border-radius: 0.75rem; background: var(--bg); color: var(--ink-soft); box-shadow: 0 0.5rem 1.5rem -0.75rem rgba(0, 0, 0, 0.45); font: 400 max(var(--min-fs, 0px), 0.8125rem)/1.3 var(--font), sans-serif; white-space: nowrap; translate: -50% 0.5rem; opacity: 0; pointer-events: none; transition: opacity 0.25s cubic-bezier(0.23, 1, 0.32, 1), translate 0.25s cubic-bezier(0.23, 1, 0.32, 1); }
 .lumos-say.is-on { opacity: 1; translate: -50% 0; pointer-events: auto; }
 .lumos-say b { font-weight: 600; color: var(--ink); }
-.lumos-say kbd { display: inline-block; min-width: 1.25rem; padding: 0.0625rem 0.3125rem; border: 1px solid var(--hairline); border-bottom-width: 2px; border-radius: 0.3125rem; font: 500 0.75rem/1.3 var(--font), sans-serif; color: var(--ink); text-align: center; }
+.lumos-say kbd { display: inline-block; min-width: 1.25rem; padding: 0.0625rem 0.3125rem; border: 1px solid var(--hairline); border-bottom-width: 2px; border-radius: 0.3125rem; font: 500 max(var(--min-fs, 0px), 0.75rem)/1.3 var(--font), sans-serif; color: var(--ink); text-align: center; }
 .lumos-say .ls-touch { display: none; }
 /* The dark-theme nudge floats over the page (nothing moves for it), with a
    close button and a thin bar along its foot that runs out over 6 seconds.
@@ -68,7 +68,7 @@
 .lumos-nudge:hover .ln-bar, .lumos-nudge:focus-within .ln-bar { animation-play-state: paused; }
 @keyframes ln-run { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 @media (hover: none), (pointer: coarse) { .lumos-say .ls-keys { display: none; } .lumos-say .ls-touch { display: inline; } }
-.lumos-say button { padding: 0.375rem 0.75rem; border: 0; border-radius: 0.5rem; background: var(--ink); color: var(--bg); font: 500 0.8125rem/1.2 var(--font), sans-serif; cursor: pointer; transition: transform 0.16s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.16s ease; }
+.lumos-say button { padding: 0.375rem 0.75rem; border: 0; border-radius: 0.5rem; background: var(--ink); color: var(--bg); font: 500 max(var(--min-fs, 0px), 0.8125rem)/1.2 var(--font), sans-serif; cursor: pointer; transition: transform 0.16s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.16s ease; }
 @media (hover: hover) and (pointer: fine) { .lumos-say button:hover { opacity: 0.88; } }
 .lumos-say button:active { transform: scale(0.97); }
 .lumos-say button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }

@@ -379,7 +379,7 @@
 }
 .hx-bp .hx-num text {
   fill: var(--hx-red);
-  font-size: 4.2px;
+  font-size: max(var(--min-fs, 0px), 4.2px);
 }
 .hx-win-edge {
   fill: none;
@@ -446,12 +446,12 @@
   }
 }
 
-/* The description on one line wherever it fits (820px and up); on narrower
-   screens it wraps as before. */
+/* The description on two balanced lines (820px and up); narrower screens
+   wrap it to the headline's width as before. */
 @media (min-width: 820px) {
   .hc > .hc-lede {
     width: auto;
-    max-width: none;
-    white-space: nowrap;
+    max-width: 36em;
+    text-wrap: balance;
   }
 }

@@ -37,7 +37,7 @@
 .air-seg label {
   padding: 0.5rem 0.875rem;
   border-radius: 0.4375rem;
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   font-weight: 500;
   color: var(--ink-soft);
   cursor: pointer;
@@ -94,7 +94,7 @@
   border-radius: 1rem 1rem 0.25rem 1rem;
   background: var(--fill);
   color: var(--fill-ink);
-  font-size: 1rem;
+  font-size: max(var(--min-fs, 0px), 1rem);
   line-height: 1.45;
 }
 .air-bot {
@@ -103,7 +103,7 @@
   padding: 0.875rem 1.125rem;
   border-radius: 1rem 1rem 1rem 0.25rem;
   background: var(--bg);
-  font-size: 1rem;
+  font-size: max(var(--min-fs, 0px), 1rem);
   line-height: 1.55;
   box-shadow: 0 0 0 1px var(--hairline);
 }
@@ -119,7 +119,7 @@
   align-items: center;
   gap: 0.5rem;
   margin-top: 1rem;
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   color: var(--ink-soft);
 }
 .air-dial-note .air-fact {
@@ -143,12 +143,12 @@
 }
 .air-pair .air-me {
   max-width: 92%;
-  font-size: 0.9375rem;
+  font-size: max(var(--min-fs, 0px), 0.9375rem);
 }
 .air-reply {
   padding: 0.875rem 1rem;
   border-radius: 0.625rem;
-  font-size: 0.9375rem;
+  font-size: max(var(--min-fs, 0px), 0.9375rem);
   line-height: 1.55;
 }
 .air-reply.is-before {
@@ -167,7 +167,7 @@
 .air-tag {
   display: block;
   margin-bottom: 0.25rem;
-  font-size: 0.8125rem;
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
   font-weight: 600;
   color: var(--ink-soft);
 }
@@ -223,7 +223,7 @@
   margin-top: 0.875rem;
   padding: 0;
   list-style: none;
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   color: var(--ink-soft);
 }
 .air-legend li {
@@ -272,7 +272,7 @@
   padding: 0.625rem 1rem;
   border-radius: 0.625rem;
   background: color-mix(in srgb, var(--air-panel) var(--a), var(--bg));
-  font-size: 1rem;
+  font-size: max(var(--min-fs, 0px), 1rem);
   font-weight: 500;
 }
 .air-ladder li::before {
@@ -284,13 +284,13 @@
   height: 1.625rem;
   border-radius: 50%;
   background: var(--bg);
-  font-size: 0.8125rem;
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
   font-weight: 600;
   color: var(--air-ink);
 }
 .air-ladder span {
   margin-left: auto;
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   font-weight: 400;
   color: var(--ink-soft);
 }
@@ -349,12 +349,12 @@
   margin-top: 0;
 }
 .air-glance .cs-stat-num {
-  font-size: clamp(1.5rem, 2.6vw, 1.875rem);
+  font-size: max(var(--min-fs, 0px), clamp(1.5rem, 2.6vw, 1.875rem));
   white-space: nowrap;
 }
 .air-glance .cs-out-label {
   margin-top: 0.375rem;
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   line-height: 1.45;
   color: var(--ink-soft);
 }
@@ -369,7 +369,7 @@
 }
 .air-ways p {
   margin-right: 0.25rem;
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   color: var(--ink-soft);
 }
 .air-ways a {
@@ -377,7 +377,7 @@
   border-radius: 99px;
   background: var(--air-soft);
   color: var(--air-ink);
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   font-weight: 500;
   text-decoration: none;
   transition:
@@ -418,11 +418,11 @@
   border-radius: 99px;
   background: var(--air-soft);
   color: var(--air-ink);
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   font-weight: 600;
 }
 .air-part-head h2 {
-  font-size: clamp(1.75rem, 3.4vw, 2.375rem);
+  font-size: max(var(--min-fs, 0px), clamp(1.75rem, 3.4vw, 2.375rem));
   font-weight: 500;
   letter-spacing: -0.025em;
   line-height: 1.1;
@@ -430,7 +430,7 @@
 .air-part-meta {
   justify-self: end;
   padding-bottom: 0.3125rem;
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   color: var(--ink-soft);
 }
 
@@ -474,7 +474,7 @@ details.air-sec > summary:focus-visible {
   min-width: 0;
 }
 .air-sum-t {
-  font-size: clamp(1.125rem, 2vw, 1.3125rem);
+  font-size: max(var(--min-fs, 0px), clamp(1.125rem, 2vw, 1.3125rem));
   font-weight: 500;
   letter-spacing: var(--track-heading);
   line-height: 1.25;
@@ -482,12 +482,12 @@ details.air-sec > summary:focus-visible {
 }
 .air-sum-l {
   max-width: 64ch;
-  font-size: 0.9375rem;
+  font-size: max(var(--min-fs, 0px), 0.9375rem);
   line-height: 1.5;
   color: var(--ink-soft);
 }
 .air-sum-m {
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   color: var(--ink-soft);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -551,7 +551,7 @@ details.air-sec[open]::details-content {
   border-top: 1px solid var(--hairline);
 }
 .air-sec-h {
-  font-size: clamp(1.375rem, 2.6vw, 1.625rem);
+  font-size: max(var(--min-fs, 0px), clamp(1.375rem, 2.6vw, 1.625rem));
   font-weight: 500;
   letter-spacing: var(--track-heading);
   line-height: 1.15;
@@ -563,7 +563,7 @@ details.air-sec[open]::details-content {
 .air-lead {
   max-width: 64ch;
   margin-top: 0.625rem;
-  font-size: 1.0625rem;
+  font-size: max(var(--min-fs, 0px), 1.0625rem);
   line-height: 1.55;
   color: var(--ink);
 }
@@ -576,7 +576,7 @@ details.air-sec[open]::details-content {
 .air-sec.is-featured > p:not(.air-lead):not(.air-foot) {
   max-width: 68ch;
   margin-top: 0.875rem;
-  font-size: 1rem;
+  font-size: max(var(--min-fs, 0px), 1rem);
   line-height: 1.65;
   color: var(--ink-soft);
 }
@@ -589,7 +589,7 @@ details.air-sec[open]::details-content {
 }
 .air-h4 {
   margin-top: 2rem;
-  font-size: 1.0625rem;
+  font-size: max(var(--min-fs, 0px), 1.0625rem);
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.3;
@@ -627,7 +627,7 @@ details.air-sec[open]::details-content {
   border-radius: 0.3125rem;
   background: var(--air-soft);
   color: var(--air-ink);
-  font-size: 0.6875rem;
+  font-size: max(var(--min-fs, 0px), 0.6875rem);
   font-weight: 600;
   line-height: 1;
   text-decoration: none;
@@ -655,7 +655,7 @@ details.air-sec[open]::details-content {
 .air-table table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.9375rem;
+  font-size: max(var(--min-fs, 0px), 0.9375rem);
   line-height: 1.5;
 }
 .air-table th,
@@ -666,7 +666,7 @@ details.air-sec[open]::details-content {
 }
 .air-table thead th {
   background: var(--air-soft);
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   font-weight: 600;
   color: var(--ink);
   white-space: nowrap;
@@ -690,7 +690,7 @@ details.air-sec[open]::details-content {
   border-radius: 0.3125rem;
   background: var(--air-panel);
   color: var(--air-ink);
-  font-size: 0.8125rem;
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -721,21 +721,21 @@ details.air-sec[open]::details-content {
 }
 .air-card h4 {
   margin: 0;
-  font-size: 1.0625rem;
+  font-size: max(var(--min-fs, 0px), 1.0625rem);
   font-weight: 500;
   letter-spacing: -0.01em;
   line-height: 1.3;
 }
 .air-card p {
   margin-top: 0.625rem;
-  font-size: 0.9375rem;
+  font-size: max(var(--min-fs, 0px), 0.9375rem);
   line-height: 1.6;
   color: var(--ink-soft);
 }
 .air-card p strong {
   display: block;
   margin-bottom: 0.125rem;
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   font-weight: 600;
   color: var(--air-ink);
 }
@@ -750,13 +750,13 @@ details.air-sec[open]::details-content {
   border-top: 1px solid var(--hairline);
 }
 .air-card dt {
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   font-weight: 600;
   color: var(--air-ink);
 }
 .air-card dd {
   margin: 0;
-  font-size: 0.9375rem;
+  font-size: max(var(--min-fs, 0px), 0.9375rem);
   line-height: 1.6;
   color: var(--ink-soft);
 }
@@ -764,13 +764,13 @@ details.air-sec[open]::details-content {
 /* Pairs */
 .air-pair h4 {
   margin: 0;
-  font-size: 1rem;
+  font-size: max(var(--min-fs, 0px), 1rem);
   font-weight: 500;
   line-height: 1.3;
 }
 .air-when {
   display: block;
-  font-size: 0.75rem;
+  font-size: max(var(--min-fs, 0px), 0.75rem);
   opacity: 0.7;
 }
 .air-reply p + p,
@@ -791,7 +791,7 @@ details.air-sec[open]::details-content {
   padding: 1.25rem 1.5rem;
   border-radius: 0.75rem;
   background: var(--air-soft);
-  font-size: 1.0625rem;
+  font-size: max(var(--min-fs, 0px), 1.0625rem);
   line-height: 1.6;
 }
 .air-quote p + p {
@@ -806,7 +806,7 @@ details.air-sec[open]::details-content {
   margin: 1rem 0 0;
   padding-left: 2.25rem;
   list-style: decimal;
-  font-size: 0.875rem;
+  font-size: max(var(--min-fs, 0px), 0.875rem);
   line-height: 1.55;
   color: var(--ink-soft);
 }
@@ -859,7 +859,7 @@ details.air-sec[open]::details-content {
   box-shadow: inset 0 0 0 1px var(--hairline);
   color: var(--ink-soft);
   font: inherit;
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   font-weight: 500;
   text-align: left;
   cursor: pointer;
@@ -897,7 +897,7 @@ details.air-sec[open]::details-content {
   border-radius: 0.4375rem;
   background: var(--air-panel);
   color: var(--air-ink);
-  font-size: 0.75rem;
+  font-size: max(var(--min-fs, 0px), 0.75rem);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -905,7 +905,7 @@ details.air-sec[open]::details-content {
   padding: 0 0.375rem;
   border-radius: 99px;
   background: color-mix(in srgb, var(--ink) 7%, transparent);
-  font-size: 0.75rem;
+  font-size: max(var(--min-fs, 0px), 0.75rem);
   font-variant-numeric: tabular-nums;
 }
 .air-panels {
@@ -969,12 +969,12 @@ details.air-sec[open]::details-content {
   background: var(--air-soft);
 }
 .air-x-group {
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   color: var(--ink-soft);
 }
 .air-x-n {
   margin-top: 0.75rem;
-  font-size: 2.75rem;
+  font-size: max(var(--min-fs, 0px), 2.75rem);
   font-weight: 600;
   letter-spacing: -0.04em;
   line-height: 1;
@@ -983,7 +983,7 @@ details.air-sec[open]::details-content {
 }
 .air-x-h {
   margin-top: 0.75rem;
-  font-size: 1.25rem;
+  font-size: max(var(--min-fs, 0px), 1.25rem);
   font-weight: 500;
   letter-spacing: -0.015em;
   line-height: 1.3;
@@ -999,13 +999,13 @@ details.air-sec[open]::details-content {
   background: var(--bg);
 }
 .air-x-dl dt {
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   font-weight: 600;
   color: var(--air-ink);
 }
 .air-x-dl dd {
   margin: 0.25rem 0 0;
-  font-size: 0.9375rem;
+  font-size: max(var(--min-fs, 0px), 0.9375rem);
   line-height: 1.55;
   color: var(--ink);
 }
@@ -1014,7 +1014,7 @@ details.air-sec[open]::details-content {
 }
 .air-foot {
   margin-top: 1rem;
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   color: var(--ink-soft);
 }
 
@@ -1031,13 +1031,13 @@ details.air-sec[open]::details-content {
   background: var(--surface);
 }
 .air-found-k {
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   font-weight: 600;
   color: var(--air-ink);
 }
 .air-found-i p + p {
   margin-top: 0.375rem;
-  font-size: 0.9375rem;
+  font-size: max(var(--min-fs, 0px), 0.9375rem);
   line-height: 1.55;
   color: var(--ink-soft);
 }
@@ -1067,12 +1067,12 @@ details.air-sec[open]::details-content {
 }
 .air-better p {
   margin-top: 0.25rem;
-  font-size: 0.9375rem;
+  font-size: max(var(--min-fs, 0px), 0.9375rem);
   line-height: 1.6;
 }
 .air-rules {
   margin-top: 0.875rem;
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   color: var(--ink-soft);
 }
 .air-rules strong {
@@ -1101,12 +1101,12 @@ details.air-sec[open]::details-content {
   background: var(--bg);
 }
 .air-rule {
-  font-size: 0.9375rem;
+  font-size: max(var(--min-fs, 0px), 0.9375rem);
   line-height: 1.55;
   color: var(--ink);
 }
 .air-rule-why {
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   line-height: 1.5;
   color: var(--ink-soft);
 }
@@ -1150,7 +1150,7 @@ details.air-sec[open]::details-content {
   box-shadow: inset 0 0 0 1px var(--hairline);
   color: var(--ink-soft);
   font: inherit;
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   font-weight: 500;
   cursor: pointer;
   transition:
@@ -1264,10 +1264,10 @@ details.air-sec[open]::details-content {
   }
   .air-quote {
     padding: 1rem 1.125rem;
-    font-size: 1rem;
+    font-size: max(var(--min-fs, 0px), 1rem);
   }
   .air-x-n {
-    font-size: 2.25rem;
+    font-size: max(var(--min-fs, 0px), 2.25rem);
   }
 }
 @media print {

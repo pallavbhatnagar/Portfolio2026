@@ -260,6 +260,31 @@ html {
     font-size: calc(81% * var(--text-scale, 1));
   }
 }
+/* Desktop (a mouse, 1025px and up): the whole site a step smaller again
+   (0.9), so the middle text size is what the small one used to be, and the
+   small one goes a step below that. Tablets and phones keep their sizes. */
+@media (min-width: 1025px) and (any-pointer: fine) {
+  html {
+    font-size: calc(90% * 0.9 * var(--text-scale, 1));
+  }
+}
+@media (min-width: 1025px) and (max-width: 1699px) and (any-pointer: fine) {
+  html {
+    font-size: calc(81% * 0.9 * var(--text-scale, 1));
+  }
+}
+/* Desktop: no text below 12px. Every font size in the stylesheets reads
+   max(var(--min-fs, 0px), its own size), so this one value sets the floor;
+   phones and tablets have none (0px). The three A letters in the display
+   settings keep their own sizes, which show what each choice does. */
+@media (min-width: 1025px) and (any-pointer: fine) {
+  :root {
+    --min-fs: 12px;
+  }
+  .dsp-a {
+    --min-fs: 0px;
+  }
+}
 /* Focus never hidden (WCAG 2.4.11): when the keyboard moves focus, the
    browser scrolls the item clear of the fixed nav, and on Works clear of the
    sticky filter bar too. The chat panel's scroll area gets the same offset. */
@@ -277,7 +302,7 @@ body {
   color: var(--ink);
   font-family: var(--font);
   letter-spacing: 0.006em;
-  font-size: 1rem;
+  font-size: max(var(--min-fs, 0px), 1rem);
   font-optical-sizing: auto;
   font-feature-settings: "kern", "calt";
   -webkit-font-smoothing: antialiased;
@@ -434,7 +459,7 @@ html.edge-hover::-webkit-scrollbar-thumb,
 /* Home follows the same rule as the other nav links: grey at rest, full ink
    on hover, focus, or when it is the page you're on. */
 .nav-home {
-  font-size: var(--fs-body);
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
   font-weight: 500;
   color: var(--ink-soft);
   padding: 0.25rem 0;
@@ -458,7 +483,7 @@ html.edge-hover::-webkit-scrollbar-thumb,
 /* Page links rest in grey and darken to full ink on hover or focus; the
    link for the page you're on stays full ink. Home keeps its own style. */
 .nav-links a {
-  font-size: var(--fs-body);
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
   font-weight: 500;
   color: var(--ink-soft);
   padding: 0.25rem 0;
@@ -523,7 +548,7 @@ html.edge-hover::-webkit-scrollbar-thumb,
   padding: 0.375rem 1.125rem;
   border: 1px solid transparent;
   border-radius: var(--radius-btn);
-  font-size: 1rem;
+  font-size: max(var(--min-fs, 0px), 1rem);
   font-weight: 500;
   white-space: nowrap;
   transition:
@@ -685,7 +710,7 @@ html.edge-hover::-webkit-scrollbar-thumb,
 .value-head h2,
 .testi-head h2 {
   max-width: 26ch;
-  font-size: clamp(1.625rem, 3.1vw, 2.5rem);
+  font-size: max(var(--min-fs, 0px), clamp(1.625rem, 3.1vw, 2.5rem));
   font-weight: 500;
   letter-spacing: -0.025em;
   line-height: 1.06;
@@ -722,7 +747,7 @@ html.edge-hover::-webkit-scrollbar-thumb,
 .proj-intro p {
   max-width: 52ch;
   margin-top: 1rem;
-  font-size: 1.125rem;
+  font-size: max(var(--min-fs, 0px), 1.125rem);
   line-height: 1.5;
   color: var(--ink-soft);
 }
@@ -801,7 +826,7 @@ html.edge-hover::-webkit-scrollbar-thumb,
   background: var(--tip-bg, var(--fill));
   color: var(--tip-ink, var(--fill-ink));
   border: 2px solid currentColor;
-  font-size: 1rem;
+  font-size: max(var(--min-fs, 0px), 1rem);
   font-weight: 700;
   white-space: nowrap;
   box-shadow: 0 0.5rem 1.25rem -0.25rem rgba(13, 13, 13, 0.25);
@@ -896,14 +921,14 @@ html.edge-hover::-webkit-scrollbar-thumb,
   background: var(--surface);
 }
 .lock-form h2 {
-  font-size: 1.375rem;
+  font-size: max(var(--min-fs, 0px), 1.375rem);
   font-weight: 500;
   letter-spacing: var(--track-heading);
   line-height: 1.2;
 }
 .lock-form p {
   margin-top: 0.375rem;
-  font-size: var(--fs-body);
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
   line-height: 1.5;
   color: var(--ink-soft);
 }
@@ -914,7 +939,7 @@ html.edge-hover::-webkit-scrollbar-thumb,
 }
 .lock-label {
   margin-top: 1rem;
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   font-weight: 500;
 }
 .lock-input {
@@ -926,7 +951,7 @@ html.edge-hover::-webkit-scrollbar-thumb,
   background: var(--bg);
   color: var(--ink);
   font: inherit;
-  font-size: var(--fs-body);
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
 }
 .lock-input:focus-visible {
   outline: 2px solid var(--ink);
@@ -939,7 +964,7 @@ html.edge-hover::-webkit-scrollbar-thumb,
 .lock-form .lock-error {
   min-height: 1.4em;
   margin-top: 0.3125rem;
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   color: #c0392b;
 }
 :root[data-theme="dark"] .lock-form .lock-error {
@@ -1090,7 +1115,7 @@ html.edge-hover::-webkit-scrollbar-thumb,
 .value-head p {
   max-width: 52ch;
   margin-top: 1rem;
-  font-size: 1.125rem;
+  font-size: max(var(--min-fs, 0px), 1.125rem);
   line-height: 1.5;
   color: var(--ink-soft);
 }
@@ -1120,7 +1145,7 @@ html.edge-hover::-webkit-scrollbar-thumb,
   border: 0;
   background: none;
   font: inherit;
-  font-size: 1.25rem;
+  font-size: max(var(--min-fs, 0px), 1.25rem);
   font-weight: 500;
   letter-spacing: var(--track-heading);
   line-height: 1.15;
@@ -1241,7 +1266,7 @@ html[data-motion="calm"] .vx-card {
 }
 .value-text {
   max-width: 44ch;
-  font-size: var(--fs-lead);
+  font-size: max(var(--min-fs, 0px), var(--fs-lead));
   font-weight: 500;
   line-height: 1.45;
   letter-spacing: -0.01em;
@@ -1256,12 +1281,12 @@ html[data-motion="calm"] .vx-card {
   border-top: 1px solid var(--hairline);
 }
 .value-meta dt {
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   color: var(--ink-soft);
 }
 .value-meta dd {
   margin: 0.1875rem 0 0;
-  font-size: var(--fs-body);
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
   line-height: 1.45;
   color: var(--ink);
 }
@@ -1272,7 +1297,7 @@ html[data-motion="calm"] .vx-card {
   margin-top: var(--space-4);
 }
 .value-num {
-  font-size: 1.625rem;
+  font-size: max(var(--min-fs, 0px), 1.625rem);
   font-weight: 800;
   letter-spacing: var(--track-heading);
   line-height: 1;
@@ -1287,7 +1312,7 @@ html[data-motion="calm"] .vx-card {
   color: var(--ink);
 }
 .value-cap {
-  font-size: var(--fs-body);
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
   color: var(--ink-soft);
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -1442,7 +1467,7 @@ body.ask-open .page:has(> main[data-locked]) {
    keyboard focus. The icons are Tabler Icons line marks (LinkedIn, Behance,
    Dribbble), drawn with currentColor strokes. */
 .footer-mail {
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   font-weight: 600;
   letter-spacing: 0.01em;
   color: var(--ink-soft);
@@ -1635,7 +1660,7 @@ body.ask-open .to-top {
 .testi-head p {
   max-width: 52ch;
   margin-top: 1rem;
-  font-size: 1.125rem;
+  font-size: max(var(--min-fs, 0px), 1.125rem);
   line-height: 1.5;
   color: var(--ink-soft);
 }
@@ -1702,7 +1727,7 @@ body.ask-open .to-top {
   border-radius: 50%;
   background: var(--tint);
   color: var(--tint-ink);
-  font-size: 0.9375rem;
+  font-size: max(var(--min-fs, 0px), 0.9375rem);
   font-weight: 500;
   letter-spacing: 0.03em;
 }
@@ -1717,7 +1742,7 @@ body.ask-open .to-top {
 }
 .tq-quote {
   margin: 2rem 0 0;
-  font-size: 0.875rem;
+  font-size: max(var(--min-fs, 0px), 0.875rem);
   line-height: 1.5;
   quotes: "\201C" "\201D";
 }
@@ -1734,13 +1759,13 @@ body.ask-open .to-top {
   margin-top: auto;
 }
 .tq-name strong {
-  font-size: 1.125rem;
+  font-size: max(var(--min-fs, 0px), 1.125rem);
   font-weight: 500;
   letter-spacing: -0.01em;
   line-height: 1.2;
 }
 .tq-name span {
-  font-size: 0.8125rem;
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
   color: var(--ink-soft);
 }
 .tq-card--pink .tq-name span {
@@ -2175,7 +2200,7 @@ body.ask-open .to-top {
   font-family: var(--font-mono);
 }
 .value-meta dt {
-  font-size: 0.875rem;
+  font-size: max(var(--min-fs, 0px), 0.875rem);
   letter-spacing: 0.01em;
 }
 .value-num {
@@ -2322,7 +2347,7 @@ body.ask-open .to-top {
   }
 }
 .copy-note {
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   font-weight: 400;
   color: var(--ink-soft);
   opacity: 0;
@@ -2364,7 +2389,7 @@ body.ask-open .to-top {
   margin-top: clamp(4.75rem, 9vw, 7.5rem);
 }
 .ab-h2 {
-  font-size: var(--fs-h2);
+  font-size: max(var(--min-fs, 0px), var(--fs-h2));
   font-weight: 500;
   letter-spacing: var(--track-heading);
   line-height: 1.08;
@@ -2380,7 +2405,7 @@ body.ask-open .to-top {
 /* About type follows the home page scale: the title matches the home hero
    headline, the intro matches the home hero intro. */
 .ab-title {
-  font-size: clamp(2.25rem, 5.56vw, 3.25rem);
+  font-size: max(var(--min-fs, 0px), clamp(2.25rem, 5.56vw, 3.25rem));
   font-weight: 500;
   letter-spacing: -0.024em;
   line-height: 0.98;
@@ -2395,7 +2420,7 @@ body.ask-open .to-top {
 .ab-lede {
   max-width: 58ch;
   margin: 2rem auto 0;
-  font-size: clamp(1rem, 2.1vw, 1.1875rem);
+  font-size: max(var(--min-fs, 0px), clamp(1rem, 2.1vw, 1.1875rem));
   font-weight: 400;
   line-height: 1.5;
   color: var(--ink);
@@ -2412,7 +2437,7 @@ body.ask-open .to-top {
 }
 .ab-num {
   margin: 0;
-  font-size: 2rem;
+  font-size: max(var(--min-fs, 0px), 2rem);
   font-weight: 500;
   letter-spacing: var(--track-heading);
   line-height: 1.1;
@@ -2434,7 +2459,7 @@ body.ask-open .to-top {
 .ab-story-body p {
   max-width: 52ch;
   margin: 0;
-  font-size: var(--fs-lead);
+  font-size: max(var(--min-fs, 0px), var(--fs-lead));
   line-height: 1.6;
   color: var(--ink-soft);
 }
@@ -2511,12 +2536,12 @@ body.ask-open .to-top {
   }
 }
 .ab-facts dt {
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   color: var(--ink-soft);
 }
 .ab-facts dd {
   margin: 0.1875rem 0 0;
-  font-size: var(--fs-lead);
+  font-size: max(var(--min-fs, 0px), var(--fs-lead));
   font-weight: 500;
   line-height: 1.4;
 }
@@ -2537,7 +2562,7 @@ body.ask-open .to-top {
 }
 .im-lede {
   margin: 0.3125rem 0 0;
-  font-size: var(--fs-lead);
+  font-size: max(var(--min-fs, 0px), var(--fs-lead));
   line-height: 1.5;
   color: var(--ink-soft);
 }
@@ -2557,7 +2582,7 @@ body.ask-open .to-top {
 }
 .im-fit-h {
   margin: 0;
-  font-size: var(--fs-body);
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
   font-weight: 500;
   color: var(--ink);
 }
@@ -2570,7 +2595,7 @@ body.ask-open .to-top {
   list-style: none;
 }
 .im-fit-list li {
-  font-size: var(--fs-body);
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
   line-height: 1.5;
   color: var(--ink-soft);
 }
@@ -2595,7 +2620,7 @@ body.ask-open .to-top {
 .im-foot p {
   max-width: 36ch;
   margin: 0;
-  font-size: var(--fs-body);
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
   line-height: 1.5;
   color: var(--ink-soft);
 }
@@ -2610,7 +2635,7 @@ body.ask-open .to-top {
   margin-top: 0.875rem;
 }
 .im-rating-text {
-  font-size: var(--fs-body);
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
   font-weight: 500;
   color: var(--ink);
 }
@@ -2674,7 +2699,7 @@ body.ask-open .to-top {
   border-radius: 50%;
   background: var(--tint);
   color: var(--tone);
-  font-size: 0.75rem;
+  font-size: max(var(--min-fs, 0px), 0.75rem);
   font-style: normal;
   font-weight: 500;
 }
@@ -2708,7 +2733,7 @@ body.ask-open .to-top {
   align-items: center;
   gap: 0.3125rem;
   margin: 0;
-  font-size: 0.875rem;
+  font-size: max(var(--min-fs, 0px), 0.875rem);
   font-weight: 500;
   color: color-mix(in srgb, var(--tone) 80%, var(--ink-soft));
 }
@@ -2718,21 +2743,21 @@ body.ask-open .to-top {
 .im-cap {
   margin: 0.5rem 0 0;
   max-width: 30ch;
-  font-size: var(--fs-body);
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
   line-height: 1.4;
   color: color-mix(in srgb, var(--ink) 68%, transparent);
 }
 .im-big {
   margin: auto 0 0;
   padding-top: 1rem;
-  font-size: clamp(1rem, 2vw, 1.125rem);
+  font-size: max(var(--min-fs, 0px), clamp(1rem, 2vw, 1.125rem));
   font-weight: 500;
   letter-spacing: var(--track-heading);
   line-height: 1.2;
   color: var(--ink);
 }
 .im-wide .im-big {
-  font-size: clamp(1.125rem, 2.6vw, 1.375rem);
+  font-size: max(var(--min-fs, 0px), clamp(1.125rem, 2.6vw, 1.375rem));
 }
 .im-cap {
   max-width: 42ch;
@@ -2889,7 +2914,7 @@ body.ask-open .to-top {
 .ab-off-head p {
   max-width: none;
   margin-top: 0.3125rem;
-  font-size: 1rem;
+  font-size: max(var(--min-fs, 0px), 1rem);
   line-height: 1.5;
   color: var(--ink-soft);
 }
@@ -2910,13 +2935,13 @@ body.ask-open .to-top {
 }
 .off-tag {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: max(var(--min-fs, 0px), 0.875rem);
   font-weight: 500;
   color: var(--ink-soft);
 }
 .off-h {
   margin: 0.5rem 0 0;
-  font-size: clamp(1.375rem, 2.75vw, 1.5rem);
+  font-size: max(var(--min-fs, 0px), clamp(1.375rem, 2.75vw, 1.5rem));
   font-weight: 500;
   letter-spacing: var(--track-heading);
   line-height: 1.12;
@@ -2924,7 +2949,7 @@ body.ask-open .to-top {
 .off-p {
   margin: 0.4375rem 0 0;
   max-width: 44ch;
-  font-size: var(--fs-body);
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
   line-height: 1.5;
   color: color-mix(in srgb, var(--ink) 68%, transparent);
 }
@@ -2975,7 +3000,7 @@ body.ask-open .to-top {
   padding: 0.1875rem 0.4375rem;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 0.25rem;
-  font-size: 0.875rem;
+  font-size: max(var(--min-fs, 0px), 0.875rem);
   font-weight: 500;
   color: rgba(255, 255, 255, 0.72);
 }
@@ -3071,7 +3096,7 @@ body.ask-open .to-top {
   position: absolute;
   left: 50%;
   bottom: 82%;
-  font-size: 0.72em;
+  font-size: max(var(--min-fs, 0px), 0.72em);
   font-weight: 600;
   letter-spacing: 0;
   white-space: nowrap;
@@ -3177,7 +3202,7 @@ body.ask-open .to-top {
 }
 .bcv-a {
   display: block;
-  font-size: 0.75rem;
+  font-size: max(var(--min-fs, 0px), 0.75rem);
   font-weight: 500;
   letter-spacing: 0.03em;
   color: rgba(255, 255, 255, 0.88);
@@ -3185,7 +3210,7 @@ body.ask-open .to-top {
 .bcv-t {
   display: block;
   margin-top: 0.125rem;
-  font-size: 0.9375rem;
+  font-size: max(var(--min-fs, 0px), 0.9375rem);
   font-weight: 500;
   letter-spacing: var(--track-heading);
   line-height: 1.15;
@@ -3200,7 +3225,7 @@ body.ask-open .to-top {
   border-radius: 0.1875rem;
   background: var(--fill);
   color: var(--fill-ink);
-  font-size: 0.625rem;
+  font-size: max(var(--min-fs, 0px), 0.625rem);
   font-weight: 500;
 }
 @media (hover: hover) and (pointer: fine) {
@@ -3363,7 +3388,7 @@ body.ask-open .to-top {
   top: 0.25rem;
   pointer-events: none;
   font-family: var(--font);
-  font-size: 0.875rem;
+  font-size: max(var(--min-fs, 0px), 0.875rem);
   font-weight: 700;
   line-height: 1;
   color: var(--ink-soft);
@@ -3401,7 +3426,7 @@ body.ask-open .to-top {
    ========================================================= */
 .ab-sub {
   margin: 0.3125rem 0 0;
-  font-size: 1rem;
+  font-size: max(var(--min-fs, 0px), 1rem);
   line-height: 1.5;
   color: var(--ink-soft);
 }
@@ -3458,27 +3483,27 @@ body.ask-open .to-top {
 }
 .path-yr {
   margin: 0;
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   font-weight: 500;
   color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
 }
 .path-co {
   margin: 0.375rem 0 0;
-  font-size: 1.125rem;
+  font-size: max(var(--min-fs, 0px), 1.125rem);
   font-weight: 500;
   letter-spacing: var(--track-heading);
   line-height: 1.2;
 }
 .path-role {
   margin: 0.125rem 0 0;
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   color: var(--ink-soft);
 }
 .path-p {
   max-width: 30ch;
   margin: 0.625rem 0 0;
-  font-size: var(--fs-body);
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
   line-height: 1.5;
   color: color-mix(in srgb, var(--ink) 72%, transparent);
 }
@@ -3490,7 +3515,7 @@ body.ask-open .to-top {
   border-radius: 0.3125rem;
   background: var(--mint-bg);
   color: var(--mint-ink);
-  font-size: 0.75rem;
+  font-size: max(var(--min-fs, 0px), 0.75rem);
   font-weight: 700;
   letter-spacing: 0.08em;
   line-height: 1.4;
@@ -3561,7 +3586,7 @@ body.ask-open .to-top {
 .now-stamp {
   display: block;
   margin: 0.875rem 0 0;
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   color: var(--ink-soft);
 }
 .now-stamp::before {
@@ -3594,12 +3619,12 @@ body.ask-open .to-top {
 }
 .now-list dt {
   padding-top: 0.125rem;
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   color: var(--ink-soft);
 }
 .now-list dd {
   margin: 0;
-  font-size: var(--fs-lead);
+  font-size: max(var(--min-fs, 0px), var(--fs-lead));
   font-weight: 500;
   line-height: 1.45;
 }
@@ -3633,7 +3658,7 @@ body.ask-open .to-top {
 .faq-side p {
   max-width: 34ch;
   margin: 0.625rem 0 0;
-  font-size: var(--fs-body);
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
   line-height: 1.5;
   color: var(--ink-soft);
 }
@@ -3654,7 +3679,7 @@ body.ask-open .to-top {
 }
 .faq-more p {
   margin: 0;
-  font-size: var(--fs-body);
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
   font-weight: 500;
   color: var(--ink);
 }
@@ -3675,7 +3700,7 @@ body.ask-open .to-top {
   padding: 1rem 0;
   list-style: none;
   cursor: pointer;
-  font-size: 1.125rem;
+  font-size: max(var(--min-fs, 0px), 1.125rem);
   font-weight: 500;
   letter-spacing: var(--track-heading);
 }
@@ -3714,7 +3739,7 @@ body.ask-open .to-top {
 .faq-list details p {
   max-width: 54ch;
   margin: 0;
-  font-size: var(--fs-body);
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
   line-height: 1.55;
   color: var(--ink-soft);
 }
@@ -3795,7 +3820,7 @@ body.ask-open .to-top {
   background: var(--bg);
   color: var(--ink-soft);
   font-family: inherit;
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   font-weight: 500;
   cursor: pointer;
   transition:
@@ -3886,7 +3911,7 @@ body.ask-open .to-top {
   border-radius: 999px;
   background: none;
   font: inherit;
-  font-size: var(--fs-body);
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
   font-weight: 500;
   white-space: nowrap;
   color: var(--ink-soft);
@@ -3894,7 +3919,7 @@ body.ask-open .to-top {
   transition: color 0.25s ease;
 }
 .wk-seg-n {
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   font-variant-numeric: tabular-nums;
 }
 .wk-seg[aria-pressed="true"] {
@@ -3974,7 +3999,7 @@ body.ask-open .to-top {
   align-items: baseline;
   justify-content: space-between;
   gap: 0.625rem;
-  font-size: var(--fs-body);
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
   font-weight: 500;
 }
 .wk-cat {
@@ -3986,7 +4011,7 @@ body.ask-open .to-top {
 }
 .wk-name {
   margin: 1rem 0 0;
-  font-size: var(--fs-h3);
+  font-size: max(var(--min-fs, 0px), var(--fs-h3));
   font-weight: 500;
   letter-spacing: var(--track-heading);
   line-height: 1.08;
@@ -3994,7 +4019,7 @@ body.ask-open .to-top {
 .wk-what {
   margin: 0.625rem 0 0;
   max-width: 52ch;
-  font-size: var(--fs-body);
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
   line-height: 1.6;
   color: #444444;
 }
@@ -4005,7 +4030,7 @@ body.ask-open .to-top {
   margin-top: auto;
   padding-top: 1.125rem;
   border-top: 1px solid rgba(13, 13, 13, 0.1);
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   color: var(--ink-soft);
 }
 .wk-meta span:first-child {
@@ -4042,7 +4067,7 @@ body.ask-open .to-top {
   padding: 0.25rem 0.5rem;
   border-radius: 999px;
   color: #0d0d0d;
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   font-weight: 500;
 }
 .wk-media {
@@ -4176,7 +4201,7 @@ body.ask-open .to-top {
   margin-top: 0;
 }
 .ag-who {
-  font-size: 0.75rem;
+  font-size: max(var(--min-fs, 0px), 0.75rem);
   font-weight: 500;
   letter-spacing: 0.02em;
   color: var(--mint-ink);
@@ -4187,11 +4212,11 @@ body.ask-open .to-top {
   border-radius: 0.5rem;
   background: var(--fill);
   color: var(--fill-ink);
-  font-size: var(--fs-body);
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
   line-height: 1.5;
 }
 .ag-content {
-  font-size: var(--fs-body);
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
   line-height: 1.6;
   color: var(--ink);
 }
@@ -4230,7 +4255,7 @@ body.ask-open .to-top {
   height: 0.9375rem;
 }
 .ag-think-label {
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   font-weight: 500;
   line-height: 1.3;
   color: var(--ink-soft);
@@ -4285,7 +4310,7 @@ body.ask-open .to-top {
   display: flex;
   align-items: center;
   gap: 0.375rem;
-  font-size: 0.9375rem;
+  font-size: max(var(--min-fs, 0px), 0.9375rem);
   font-weight: 500;
   line-height: 1.3;
   letter-spacing: var(--track-heading);
@@ -4299,12 +4324,12 @@ body.ask-open .to-top {
   height: 0.75rem;
 }
 .ag-card-desc {
-  font-size: 0.8125rem;
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
   line-height: 1.4;
   color: var(--ink-soft);
 }
 .ag-card-meta {
-  font-size: 0.75rem;
+  font-size: max(var(--min-fs, 0px), 0.75rem);
   line-height: 1.4;
   font-weight: 500;
   color: var(--tint-ink);
@@ -4312,7 +4337,7 @@ body.ask-open .to-top {
 .ag-card-metric {
   display: block;
   margin-top: 0.375rem;
-  font-size: 0.8125rem;
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
   color: var(--ink-soft);
 }
 .ag-card-metric b {
@@ -4378,7 +4403,7 @@ body.ask-open .to-top {
   margin-left: auto;
   flex-shrink: 0;
   font-style: normal;
-  font-size: 0.875rem;
+  font-size: max(var(--min-fs, 0px), 0.875rem);
   color: var(--ink-soft);
 }
 
@@ -4392,12 +4417,12 @@ body.ask-open .to-top {
 }
 .ag-info b {
   display: block;
-  font-size: 1rem;
+  font-size: max(var(--min-fs, 0px), 1rem);
   font-weight: 500;
 }
 .ag-info span {
   display: block;
-  font-size: 0.875rem;
+  font-size: max(var(--min-fs, 0px), 0.875rem);
   color: var(--ink-soft);
 }
 .ag-form-label {
@@ -4762,7 +4787,7 @@ body.ask-open .shell-scrollbar {
 }
 .ask-panel-lede {
   margin: 0;
-  font-size: var(--fs-body);
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
   line-height: 1.5;
   color: var(--ink-soft);
 }
@@ -4810,7 +4835,7 @@ body.ask-open .shell-scrollbar {
   resize: none;
   background: transparent;
   font-family: inherit;
-  font-size: var(--fs-body);
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
   line-height: 1.45;
   color: var(--ink);
   max-height: 122px;
@@ -5114,13 +5139,13 @@ body.ask-open .shell-scrollbar {
   padding: 0.25rem 0.5rem;
   border-radius: 879.12px;
   color: #0d0d0d;
-  font-size: 1rem;
+  font-size: max(var(--min-fs, 0px), 1rem);
   font-weight: 500;
 }
 /* A calm, modest title: the work carries the page, not the heading. */
 .cs-title {
   margin-top: 0.3125rem;
-  font-size: clamp(1.5rem, 2.8vw, 1.875rem);
+  font-size: max(var(--min-fs, 0px), clamp(1.5rem, 2.8vw, 1.875rem));
   font-weight: 500;
   letter-spacing: -0.022em;
   line-height: 1.1;
@@ -5128,7 +5153,7 @@ body.ask-open .shell-scrollbar {
 .cs-headline {
   max-width: 56ch;
   margin-top: 0.5rem;
-  font-size: 1.125rem;
+  font-size: max(var(--min-fs, 0px), 1.125rem);
   font-weight: 400;
   line-height: 1.55;
   color: var(--ink-soft);
@@ -5151,7 +5176,7 @@ body.ask-open .shell-scrollbar {
   margin-top: 1.75rem;
 }
 .cs-ctx-h {
-  font-size: var(--fs-body);
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
   font-weight: 600;
   letter-spacing: 0;
   line-height: 1.3;
@@ -5160,7 +5185,7 @@ body.ask-open .shell-scrollbar {
 .cs-ctx-block p {
   max-width: 52ch;
   margin-top: 0.5rem;
-  font-size: var(--fs-body);
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
   line-height: 1.6;
   color: var(--ink-soft);
 }
@@ -5185,7 +5210,7 @@ body.ask-open .shell-scrollbar {
   background: var(--a-bg, var(--surface));
   color: var(--a-ink, var(--ink));
   box-shadow: 0 0 0 2px var(--bg);
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   font-weight: 600;
 }
 /* Team pictures: assets/projects/<slug>/team/*.png, cropped to a circle. */
@@ -5213,7 +5238,7 @@ body.ask-open .shell-scrollbar {
   padding: 0.25rem 0.5625rem;
   border: 1px solid var(--line);
   border-radius: 0.375rem;
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   font-weight: 500;
   line-height: 1.4;
   color: var(--ink);
@@ -5231,7 +5256,7 @@ body.ask-open .shell-scrollbar {
   display: inline-flex;
   align-items: center;
   gap: 0.4375rem;
-  font-size: var(--fs-body);
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
   font-weight: 500;
   color: var(--ink);
 }
@@ -5243,7 +5268,7 @@ body.ask-open .shell-scrollbar {
   border-radius: 0.375rem;
   background: var(--tool);
   color: var(--tool-ink, #fff);
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   font-weight: 700;
 }
 /* Tool logos: assets/projects/<slug>/tools/*.png, in the badge's place. */
@@ -5297,7 +5322,7 @@ body.ask-open .shell-scrollbar {
   padding: 0;
 }
 .cs-num {
-  font-size: 2rem;
+  font-size: max(var(--min-fs, 0px), 2rem);
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1;
@@ -5307,7 +5332,7 @@ body.ask-open .shell-scrollbar {
 .cs-out-label {
   max-width: 26ch;
   margin-top: 0.5rem;
-  font-size: 1rem;
+  font-size: max(var(--min-fs, 0px), 1rem);
   line-height: 1.45;
   color: var(--ink-soft);
 }
@@ -5342,7 +5367,7 @@ body.ask-open .shell-scrollbar {
   align-items: center;
   min-height: 24px;
   padding: 0.0625rem 0;
-  font-size: 1rem;
+  font-size: max(var(--min-fs, 0px), 1rem);
   font-weight: 500;
   color: var(--ink-soft);
   transition: color 0.25s ease;
@@ -5374,7 +5399,7 @@ body.ask-open .shell-scrollbar {
   border-radius: var(--radius-btn);
   background: var(--bg);
   font: inherit;
-  font-size: 1rem;
+  font-size: max(var(--min-fs, 0px), 1rem);
   font-weight: 500;
   white-space: nowrap;
   color: var(--ink);
@@ -5426,7 +5451,7 @@ body.ask-open .shell-scrollbar {
   align-items: flex-start;
   gap: 0.875rem;
   margin-bottom: 0.25rem;
-  font-size: 1rem;
+  font-size: max(var(--min-fs, 0px), 1rem);
   font-weight: 500;
   color: var(--ink-soft);
 }
@@ -5474,7 +5499,7 @@ body.ask-open .shell-scrollbar {
 .cs-rail-name {
   max-width: 11rem;
   margin: 1.25rem 0 0.625rem;
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   line-height: 1.35;
   color: var(--ink-soft);
 }
@@ -5529,7 +5554,7 @@ body.ask-open .cs-side {
   margin-top: 4.125rem;
 }
 .cs-ch h2 {
-  font-size: clamp(1.375rem, 2.6vw, 1.625rem);
+  font-size: max(var(--min-fs, 0px), clamp(1.375rem, 2.6vw, 1.625rem));
   font-weight: 500;
   letter-spacing: var(--track-heading);
   line-height: 1.1;
@@ -5537,12 +5562,12 @@ body.ask-open .cs-side {
 .cs-ch > p {
   max-width: 62ch;
   margin-top: 0.75rem;
-  font-size: var(--fs-lead);
+  font-size: max(var(--min-fs, 0px), var(--fs-lead));
   line-height: 1.6;
   color: #3f3f3f;
 }
 .cs-ch > .cs-lead {
-  font-size: 1.0625rem;
+  font-size: max(var(--min-fs, 0px), 1.0625rem);
   line-height: 1.55;
   color: var(--ink);
 }
@@ -5556,7 +5581,7 @@ body.ask-open .cs-side {
   border-left: 2px solid var(--tint-ink);
 }
 .cs-quote p {
-  font-size: clamp(1.125rem, 2.4vw, 1.375rem);
+  font-size: max(var(--min-fs, 0px), clamp(1.125rem, 2.4vw, 1.375rem));
   font-weight: 400;
   letter-spacing: -0.015em;
   line-height: 1.3;
@@ -5565,7 +5590,7 @@ body.ask-open .cs-side {
 .cs-quote cite {
   display: block;
   margin-top: 0.5rem;
-  font-size: 1rem;
+  font-size: max(var(--min-fs, 0px), 1rem);
   font-style: normal;
   color: var(--ink-soft);
 }
@@ -5582,14 +5607,14 @@ body.ask-open .cs-side {
   background: color-mix(in srgb, var(--tint) 60%, var(--bg));
 }
 .cs-insight h3 {
-  font-size: 1.125rem;
+  font-size: max(var(--min-fs, 0px), 1.125rem);
   font-weight: 500;
   letter-spacing: -0.01em;
   line-height: 1.3;
 }
 .cs-insight p {
   margin-top: 0.375rem;
-  font-size: var(--fs-body);
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
   line-height: 1.6;
   color: color-mix(in srgb, var(--ink) 70%, transparent);
 }
@@ -5612,18 +5637,18 @@ body.ask-open .cs-side {
   display: contents;
 }
 .cs-step-n {
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   color: var(--tint-ink);
 }
 .cs-step h3 {
-  font-size: 1.125rem;
+  font-size: max(var(--min-fs, 0px), 1.125rem);
   font-weight: 500;
   letter-spacing: -0.01em;
 }
 .cs-step p {
-  font-size: var(--fs-body);
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
   line-height: 1.6;
   color: var(--ink-soft);
 }
@@ -5661,7 +5686,7 @@ body.ask-open .cs-side {
   transform: scale(1.7);
 }
 .cs-decision-copy h3 {
-  font-size: clamp(1.125rem, 2.4vw, 1.375rem);
+  font-size: max(var(--min-fs, 0px), clamp(1.125rem, 2.4vw, 1.375rem));
   font-weight: 500;
   letter-spacing: -0.015em;
   line-height: 1.25;
@@ -5669,7 +5694,7 @@ body.ask-open .cs-side {
 .cs-decision-copy p {
   max-width: 44ch;
   margin-top: 0.4375rem;
-  font-size: var(--fs-body);
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
   line-height: 1.65;
   color: var(--ink-soft);
 }
@@ -5682,7 +5707,7 @@ body.ask-open .cs-side {
    --fs-body, labels --fs-small; hairlines and the project tint for surfaces. */
 .cs-sub {
   margin-top: 2.25rem;
-  font-size: 1.125rem;
+  font-size: max(var(--min-fs, 0px), 1.125rem);
   font-weight: 500;
   letter-spacing: -0.01em;
   line-height: 1.3;
@@ -5709,7 +5734,7 @@ body.ask-open .cs-side {
   padding: 0.1875rem 0.5rem;
   border: 1px solid var(--line);
   border-radius: 0.375rem;
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   font-weight: 500;
   line-height: 1.4;
   color: var(--ink);
@@ -5727,7 +5752,7 @@ body.ask-open .cs-side {
   list-style: disc;
 }
 .cs-bullets li {
-  font-size: var(--fs-body);
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
   line-height: 1.55;
   color: var(--ink-soft);
 }
@@ -5760,13 +5785,13 @@ body.ask-open .cs-side {
   transform-origin: left center;
 }
 .cs-row h3 {
-  font-size: 1.125rem;
+  font-size: max(var(--min-fs, 0px), 1.125rem);
   font-weight: 500;
   letter-spacing: -0.01em;
   line-height: 1.3;
 }
 .cs-row p {
-  font-size: var(--fs-body);
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
   line-height: 1.6;
   color: var(--ink-soft);
 }
@@ -5784,25 +5809,25 @@ body.ask-open .cs-side {
   border-radius: 0.4375rem;
 }
 .cs-persona-kind {
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   color: var(--ink-soft);
 }
 .cs-persona h3 {
   margin-top: 0.25rem;
-  font-size: 1.125rem;
+  font-size: max(var(--min-fs, 0px), 1.125rem);
   font-weight: 500;
   letter-spacing: -0.01em;
   line-height: 1.3;
 }
 .cs-persona-line {
   margin-top: 0.375rem;
-  font-size: var(--fs-body);
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
   line-height: 1.55;
   color: var(--ink-soft);
 }
 .cs-persona-h {
   margin-top: 1rem;
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   font-weight: 600;
   color: var(--ink);
 }
@@ -5829,14 +5854,14 @@ body.ask-open .cs-side {
   transform-origin: left center;
 }
 .cs-principle h3 {
-  font-size: 1.125rem;
+  font-size: max(var(--min-fs, 0px), 1.125rem);
   font-weight: 500;
   letter-spacing: -0.01em;
   line-height: 1.3;
 }
 .cs-principle > p {
   margin-top: 0.375rem;
-  font-size: var(--fs-body);
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
   line-height: 1.55;
   color: var(--ink);
 }
@@ -5861,7 +5886,7 @@ body.ask-open .cs-side {
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent);
 }
 .cs-quad-label {
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   font-weight: 600;
   color: var(--ink);
 }
@@ -5877,7 +5902,7 @@ body.ask-open .cs-side {
   padding: 0.1875rem 0.5rem;
   border-radius: 0.375rem;
   background: var(--bg);
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   font-weight: 500;
   color: var(--ink);
 }
@@ -5886,7 +5911,7 @@ body.ask-open .cs-side {
   justify-content: space-between;
   gap: 1rem;
   margin-top: 0.625rem;
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   color: var(--ink-soft);
 }
 
@@ -5907,7 +5932,7 @@ body.ask-open .cs-side {
   background: color-mix(in srgb, var(--tint) 75%, var(--bg));
 }
 .cs-side-label {
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   font-weight: 600;
   color: var(--ink);
 }
@@ -5923,7 +5948,7 @@ body.ask-open .cs-side {
   margin-top: 1.5rem;
 }
 .cs-stat-num {
-  font-size: 1.75rem;
+  font-size: max(var(--min-fs, 0px), 1.75rem);
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1;
@@ -5932,11 +5957,11 @@ body.ask-open .cs-side {
 }
 .cs-note {
   margin-top: 1rem;
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   color: var(--ink-soft);
 }
 .cs-ch > .cs-note {
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   color: var(--ink-soft);
 }
 
@@ -5994,7 +6019,7 @@ body.ask-open .cs-side {
 .cs-figure figcaption {
   max-width: 62ch;
   margin-top: 0.625rem;
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   line-height: 1.5;
   color: var(--ink-soft);
 }
@@ -6068,14 +6093,14 @@ body.ask-open .cs-side {
   margin-bottom: 0.75rem;
 }
 .cs-flow-head h3 {
-  font-size: 1.125rem;
+  font-size: max(var(--min-fs, 0px), 1.125rem);
   font-weight: 500;
   letter-spacing: -0.01em;
   line-height: 1.3;
 }
 .cs-flow-head p {
   margin-top: 0.125rem;
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   color: var(--ink-soft);
 }
 .cs-flow-nav {
@@ -6086,7 +6111,7 @@ body.ask-open .cs-side {
 }
 .cs-flow-count {
   margin-right: 0.375rem;
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   font-variant-numeric: tabular-nums;
   color: var(--ink-soft);
 }
@@ -6187,7 +6212,7 @@ body.ask-open .cs-side {
 }
 .cs-next-label {
   grid-column: 1 / -1;
-  font-size: 1rem;
+  font-size: max(var(--min-fs, 0px), 1rem);
   font-weight: 500;
   color: var(--ink-soft);
 }
@@ -6195,7 +6220,7 @@ body.ask-open .cs-side {
   display: inline-flex;
   align-items: center;
   gap: 0.625rem;
-  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  font-size: max(var(--min-fs, 0px), clamp(1.75rem, 3.6vw, 2.5rem));
   font-weight: 500;
   letter-spacing: -0.03em;
   line-height: 1;
@@ -6257,12 +6282,12 @@ body.ask-open .cs-side {
   min-width: 0;
 }
 .gate-facts dt {
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   color: var(--ink-soft);
 }
 .gate-facts dd {
   margin: 0.1875rem 0 0;
-  font-size: 1rem;
+  font-size: max(var(--min-fs, 0px), 1rem);
   font-weight: 500;
   line-height: 1.4;
 }
@@ -6329,14 +6354,14 @@ body.ask-open .cs-side {
   height: 1.25rem;
 }
 .gate-card h2 {
-  font-size: 1.375rem;
+  font-size: max(var(--min-fs, 0px), 1.375rem);
   font-weight: 500;
   letter-spacing: var(--track-heading);
   line-height: 1.2;
 }
 .gate-card > p:not(.gate-error) {
   margin-top: 0.375rem;
-  font-size: var(--fs-body);
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
   line-height: 1.5;
   color: var(--ink-soft);
   text-wrap: pretty;
@@ -6348,7 +6373,7 @@ body.ask-open .cs-side {
 }
 .gate-label {
   margin-top: 1rem;
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   font-weight: 500;
 }
 .gate-input {
@@ -6360,7 +6385,7 @@ body.ask-open .cs-side {
   background: var(--bg);
   color: var(--ink);
   font: inherit;
-  font-size: var(--fs-body);
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
 }
 .gate-input:focus-visible {
   outline: 2px solid var(--ink);
@@ -6376,7 +6401,7 @@ body.ask-open .cs-side {
 .gate-card .gate-error {
   min-height: 1.4em;
   margin-top: 0.3125rem;
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   color: #c0392b;
 }
 :root[data-theme="dark"] .gate-card .gate-error {
@@ -6392,7 +6417,7 @@ body.ask-open .cs-side {
 .gate-card .gate-ask {
   flex: 1 1 auto;
   min-width: 0;
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   line-height: 1.5;
   color: var(--ink-soft);
   text-wrap: pretty;
@@ -6432,11 +6457,11 @@ body.ask-open .cs-side {
   padding-bottom: 0.625rem;
 }
 .gate-inside-head h3 {
-  font-size: 1rem;
+  font-size: max(var(--min-fs, 0px), 1rem);
   font-weight: 500;
 }
 .gate-inside-head span {
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   color: var(--ink-soft);
 }
 .gate-chapters {
@@ -6453,10 +6478,10 @@ body.ask-open .cs-side {
   gap: 0.875rem;
   padding: 0.8125rem 0;
   border-top: 1px solid var(--hairline);
-  font-size: 1rem;
+  font-size: max(var(--min-fs, 0px), 1rem);
 }
 .gate-n {
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
 }
@@ -6841,7 +6866,7 @@ html[data-motion="calm"] .lumos-hint {
 }
 /* One size that scales smoothly with the window; lines stay apart when it wraps. */
 .nf-title {
-  font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.5rem);
+  font-size: max(var(--min-fs, 0px), clamp(1.75rem, 1.2rem + 2.2vw, 2.5rem));
   font-weight: 500;
   letter-spacing: -0.024em;
   line-height: 1.1;
@@ -6850,7 +6875,7 @@ html[data-motion="calm"] .lumos-hint {
 .nf-lede {
   text-wrap: balance;
   margin: 0.5rem auto 0;
-  font-size: 0.95625rem;
+  font-size: max(var(--min-fs, 0px), 0.95625rem);
   line-height: 1.5;
   color: var(--ink-soft);
 }
@@ -6862,7 +6887,7 @@ html[data-motion="calm"] .lumos-hint {
 .nf-actions .btn {
   min-height: 2.6rem;
   padding: 0.3125rem 1rem;
-  font-size: 0.9rem;
+  font-size: max(var(--min-fs, 0px), 0.9rem);
 }
 /* Very narrow phones: the two buttons stack, each on one line. */
 @media (max-width: 359px) {
@@ -7249,7 +7274,7 @@ html.is-preloading.pl-ready::before {
     "Gurmukhi Sangam MN", "Gurmukhi MN", "Mukta Mahee", "Yu Gothic UI", "Hiragino Sans", "Noto Sans JP", "Malgun Gothic",
     "Apple SD Gothic Neo", "Noto Sans KR", "Microsoft YaHei UI", "PingFang SC", "Noto Sans SC", "Segoe UI", "Geeza Pro",
     "Noto Sans Arabic", sans-serif;
-  font-size: clamp(2.75rem, 6.5vw, 5rem);
+  font-size: max(var(--min-fs, 0px), clamp(2.75rem, 6.5vw, 5rem));
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.1;
@@ -7289,7 +7314,7 @@ html.is-preloading.pl-ready::before {
     right: 1.5rem;
     bottom: max(2rem, calc(env(safe-area-inset-bottom) + 1.25rem));
     margin: 0;
-    font-size: 0.875rem;
+    font-size: max(var(--min-fs, 0px), 0.875rem);
     line-height: 1.45;
     text-align: center;
     text-wrap: balance;
@@ -7324,7 +7349,7 @@ html.is-preloading.pl-ready::before {
   background: none;
   color: var(--ink-dim);
   font: inherit;
-  font-size: var(--fs-body);
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
   font-weight: 400;
   cursor: pointer;
   transition: color 0.2s ease;
@@ -7359,7 +7384,7 @@ html.is-preloading.pl-ready::before {
   grid-area: 1 / 1;
   max-width: 24em;
   margin: 0;
-  font-size: clamp(1.625rem, 3.5vw, 2.625rem);
+  font-size: max(var(--min-fs, 0px), clamp(1.625rem, 3.5vw, 2.625rem));
   font-weight: 500;
   letter-spacing: -0.03em;
   line-height: 1.16;
@@ -7410,7 +7435,7 @@ html.is-preloading.pl-ready::before {
 }
 .rd-start-label {
   margin-right: 0.25rem;
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   font-weight: 500;
   color: var(--ink-soft);
 }
@@ -7423,7 +7448,7 @@ html.is-preloading.pl-ready::before {
   border-radius: 999px;
   background: var(--c-bg);
   color: var(--c-ink);
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   font-weight: 600;
   text-decoration: none;
   transition:
@@ -7561,7 +7586,7 @@ html:not(.js) .rd-ind {
   justify-content: center;
   align-items: baseline;
   gap: 0 0.4em;
-  font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+  font-size: max(var(--min-fs, 0px), clamp(1.125rem, 1.8vw, 1.375rem));
   font-weight: 500;
   letter-spacing: -0.015em;
   color: var(--ink-soft);
@@ -7653,7 +7678,7 @@ html:not(.js) .rd-pick {
   padding: 0.5rem 0.75rem;
   border-radius: 0.625rem;
   color: var(--ink-soft);
-  font-size: 1rem;
+  font-size: max(var(--min-fs, 0px), 1rem);
   font-weight: 500;
   white-space: nowrap;
   transition:
@@ -7703,7 +7728,7 @@ html:not(.js) .rd-pick {
 }
 .rd-line {
   max-width: 19em;
-  font-size: clamp(1.75rem, 3.4vw, 3rem);
+  font-size: max(var(--min-fs, 0px), clamp(1.75rem, 3.4vw, 3rem));
   font-weight: 600;
   letter-spacing: -0.035em;
   line-height: 1.14;
@@ -7729,7 +7754,7 @@ html:not(.js) .rd-pick {
     padding-bottom: 3.5rem;
   }
   .rd-pick {
-    font-size: 1.0625rem;
+    font-size: max(var(--min-fs, 0px), 1.0625rem);
   }
   .rd-lines {
     margin-top: 1.25rem;
@@ -7741,7 +7766,7 @@ html:not(.js) .rd-pick {
     }
   }
   .rd-line {
-    font-size: clamp(1.5rem, 7vw, 2rem);
+    font-size: max(var(--min-fs, 0px), clamp(1.5rem, 7vw, 2rem));
     line-height: 1.16;
   }
   .rd-foot {
@@ -7789,7 +7814,7 @@ main.ab:has(.ab-table) {
   pointer-events: auto;
 }
 .ab-title {
-  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-size: max(var(--min-fs, 0px), clamp(2.5rem, 5vw, 4rem));
   font-weight: 600;
   letter-spacing: -0.04em;
 }
@@ -7854,7 +7879,7 @@ main.ab:has(.ab-table) {
 }
 .ab-snap figcaption {
   padding: 0.5rem 0.125rem 0.625rem;
-  font-size: 0.8125rem;
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
   font-weight: 500;
   line-height: 1.3;
   letter-spacing: -0.005em;
@@ -7982,7 +8007,7 @@ main.ab:has(.ab-table) {
   padding: 0.375rem 0.375rem 0;
 }
 .ab-pile.is-tight .ab-snap figcaption {
-  font-size: 0.6875rem;
+  font-size: max(var(--min-fs, 0px), 0.6875rem);
   padding: 0.375rem 0.0625rem 0.5rem;
 }
 
@@ -8062,7 +8087,7 @@ main.ab:has(.ab-table) {
     --k: var(--mint-ink);
   }
   .path-yr {
-    font-size: 1.375rem;
+    font-size: max(var(--min-fs, 0px), 1.375rem);
     font-weight: 600;
     letter-spacing: -0.02em;
     color: var(--k);
@@ -8070,7 +8095,7 @@ main.ab:has(.ab-table) {
   .path-co {
     margin-top: auto;
     padding-top: 1.5rem;
-    font-size: 1.25rem;
+    font-size: max(var(--min-fs, 0px), 1.25rem);
     font-weight: 600;
   }
   .path-p {
@@ -8129,7 +8154,7 @@ main.ab:has(.ab-table) {
   }
   .ab-facts dd {
     margin-top: 0.375rem;
-    font-size: 1.0625rem;
+    font-size: max(var(--min-fs, 0px), 1.0625rem);
     font-weight: 600;
     line-height: 1.35;
   }
@@ -8258,7 +8283,7 @@ main.ab:has(.ab-table) {
   gap: 0.75rem;
   background: radial-gradient(120% 90% at 50% 0%, #2a2a2e, #111111);
   color: rgba(255, 255, 255, 0.7);
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   font-weight: 500;
 }
 .om-video.is-empty .om-vid-empty {
@@ -8310,7 +8335,7 @@ main.ab:has(.ab-table) {
   border-radius: 0.375rem;
   background: var(--ink);
   color: var(--bg);
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   font-weight: 600;
   text-decoration: none;
   transition: transform 0.2s var(--ease-out);
@@ -8457,7 +8482,7 @@ main.ab:has(.ab-table) {
   --hr: 10deg;
 }
 .hs-ask span {
-  font-size: 0.6em;
+  font-size: max(var(--min-fs, 0px), 0.6em);
   font-weight: 800;
   line-height: 1;
 }
@@ -8498,7 +8523,7 @@ main.ab:has(.ab-table) {
   --hr: 12deg;
 }
 .hs-plus span {
-  font-size: 0.9em;
+  font-size: max(var(--min-fs, 0px), 0.9em);
   font-weight: 800;
   line-height: 1;
   translate: 0 -0.04em;
@@ -8554,7 +8579,7 @@ main.ab:has(.ab-table) {
   --hr: 10deg;
 }
 .hs-hand span {
-  font-size: 0.68em;
+  font-size: max(var(--min-fs, 0px), 0.68em);
   line-height: 1;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -8590,13 +8615,13 @@ main.ab:has(.ab-table) {
   pointer-events: none;
 }
 .om-vid-tag b {
-  font-size: 1rem;
+  font-size: max(var(--min-fs, 0px), 1rem);
   font-weight: 600;
   letter-spacing: -0.015em;
   color: #fff;
 }
 .om-vid-tag span:last-child {
-  font-size: 0.8125rem;
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
   color: rgba(255, 255, 255, 0.7);
 }
 .om-video.is-empty .om-vid-tag {
@@ -8604,23 +8629,23 @@ main.ab:has(.ab-table) {
 }
 @media (max-width: 640px) {
   .om-vid-tag b {
-    font-size: 0.9375rem;
+    font-size: max(var(--min-fs, 0px), 0.9375rem);
   }
   .om-vid-tag span:last-child {
-    font-size: 0.75rem;
+    font-size: max(var(--min-fs, 0px), 0.75rem);
   }
 }
 /* The film title always on one line; it scales down on narrow screens. */
 .om-vid-tag b {
   white-space: nowrap;
-  font-size: clamp(0.8125rem, 3.6vw, 1rem);
+  font-size: max(var(--min-fs, 0px), clamp(0.8125rem, 3.6vw, 1rem));
 }
 @media (max-width: 640px) {
   .om-vid-tag {
     max-width: calc(100% - 6.5rem);
   }
   .om-vid-tag b {
-    font-size: clamp(0.75rem, 3.5vw, 0.9375rem);
+    font-size: max(var(--min-fs, 0px), clamp(0.75rem, 3.5vw, 0.9375rem));
   }
 }
 @media (max-width: 640px) {
@@ -8638,10 +8663,10 @@ main.ab:has(.ab-table) {
     max-width: 24em;
   }
   .ab-table .ab-title {
-    font-size: clamp(2rem, 4.6vw, 3rem);
+    font-size: max(var(--min-fs, 0px), clamp(2rem, 4.6vw, 3rem));
   }
   .ab-snap figcaption {
-    font-size: 0.6875rem;
+    font-size: max(var(--min-fs, 0px), 0.6875rem);
     padding: 0.375rem 0.0625rem 0.5rem;
   }
   .ab-snap {
@@ -8706,7 +8731,7 @@ main.ab:has(.ab-table) {
 .hs-steps,
 .hs-plus,
 .hs-heart {
-  font-size: 1.22em;
+  font-size: max(var(--min-fs, 0px), 1.22em);
 }
 .hs-hand {
   position: absolute;
@@ -8719,7 +8744,7 @@ main.ab:has(.ab-table) {
   height: 1.05em;
 }
 .hs-talk {
-  font-size: 1.15em;
+  font-size: max(var(--min-fs, 0px), 1.15em);
 }
 
 /* Heading stickers sit in the heading's own top-right corner, in room kept
@@ -8763,7 +8788,7 @@ main.ab:has(.ab-table) {
 }
 @media (max-width: 360px) {
   .ab-title {
-    font-size: clamp(1.75rem, 9.6vw, 2.25rem);
+    font-size: max(var(--min-fs, 0px), clamp(1.75rem, 9.6vw, 2.25rem));
   }
 }
 
@@ -8799,7 +8824,7 @@ main.ab:has(.ab-table) {
   border-radius: 0.5rem;
   background: var(--ink);
   color: var(--bg);
-  font-size: 0.8125rem;
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
   font-weight: 500;
   letter-spacing: 0;
   line-height: 1.2;
@@ -8850,7 +8875,7 @@ button.say {
 /* Both name tooltips (About title, Home) look the same, whatever text
    they sit in: fixed sizes, white on ink, no inherited colour. */
 .say .say-tip {
-  font-size: 0.875rem;
+  font-size: max(var(--min-fs, 0px), 0.875rem);
   font-weight: 500;
   line-height: 1.4;
   letter-spacing: 0.012em;
@@ -8866,7 +8891,7 @@ button.say {
   font-weight: inherit;
 }
 .say .say-tip .say-hint {
-  font-size: 0.75rem;
+  font-size: max(var(--min-fs, 0px), 0.75rem);
 }
 
 /* The spread: hovering a snapshot straightens it and opens a line about it. */
@@ -8879,7 +8904,7 @@ button.say {
   overflow: hidden;
   display: block;
   padding-top: 0;
-  font-size: 0.75rem;
+  font-size: max(var(--min-fs, 0px), 0.75rem);
   font-weight: 400;
   line-height: 1.35;
   color: #555555;
@@ -8926,7 +8951,7 @@ button.say {
   flex-direction: column;
 }
 .hs-cam {
-  font-size: 1.22em;
+  font-size: max(var(--min-fs, 0px), 1.22em);
   right: 0;
   top: -0.5em;
   width: 0.9em;
@@ -8978,7 +9003,7 @@ button.say {
   left: 0.875rem;
   top: 0.75rem;
   z-index: 1;
-  font-size: 1rem;
+  font-size: max(var(--min-fs, 0px), 1rem);
   font-weight: 500;
   color: #fff;
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
@@ -8986,7 +9011,7 @@ button.say {
 .lf-fig figcaption {
   margin-top: 0.75rem;
   padding-right: 0.5rem;
-  font-size: 0.875rem;
+  font-size: max(var(--min-fs, 0px), 0.875rem);
   line-height: 1.45;
   color: var(--ink-soft);
 }
@@ -9367,14 +9392,14 @@ html[data-plain] :is(.hs, .im-doodle, .pxdog, .scroll-line, .sb-spill) {
 }
 .dsp-title {
   margin: 0;
-  font-size: 1.125rem;
+  font-size: max(var(--min-fs, 0px), 1.125rem);
   font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1.25;
 }
 .dsp-sub {
   margin: 0.125rem 0 0;
-  font-size: 0.8125rem;
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
   line-height: 1.4;
   white-space: nowrap;
   color: var(--ink-soft);
@@ -9414,7 +9439,7 @@ html[data-plain] :is(.hs, .im-doodle, .pxdog, .scroll-line, .sb-spill) {
   background: color-mix(in srgb, var(--ink) 7%, transparent);
   color: var(--ink);
   font: inherit;
-  font-size: 0.75rem;
+  font-size: max(var(--min-fs, 0px), 0.75rem);
   font-weight: 500;
   cursor: pointer;
   transition:
@@ -9461,7 +9486,7 @@ html[data-plain] :is(.hs, .im-doodle, .pxdog, .scroll-line, .sb-spill) {
   border-bottom: 1px solid var(--dsp-line);
 }
 .dsp-line-label {
-  font-size: 0.875rem;
+  font-size: max(var(--min-fs, 0px), 0.875rem);
   font-weight: 500;
 }
 .dsp-seg {
@@ -9482,7 +9507,7 @@ html[data-plain] :is(.hs, .im-doodle, .pxdog, .scroll-line, .sb-spill) {
   padding: 0 0.625rem;
   border-radius: 999px;
   color: var(--ink-soft);
-  font-size: 0.8125rem;
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
   font-weight: 500;
   cursor: pointer;
   transition:
@@ -9532,13 +9557,13 @@ html[data-plain] :is(.hs, .im-doodle, .pxdog, .scroll-line, .sb-spill) {
   text-box: trim-both cap alphabetic;
 }
 .dsp-a0 {
-  font-size: 0.75rem;
+  font-size: max(var(--min-fs, 0px), 0.75rem);
 }
 .dsp-a1 {
-  font-size: 1rem;
+  font-size: max(var(--min-fs, 0px), 1rem);
 }
 .dsp-a2 {
-  font-size: 1.3125rem;
+  font-size: max(var(--min-fs, 0px), 1.3125rem);
 }
 /* Motion icons: sparkles for Lively, a stack of balanced stones for Calm.
    Pointing at Lively makes its sparkles twinkle in turn (it shows what the
@@ -9583,7 +9608,7 @@ html[data-plain] :is(.hs, .im-doodle, .pxdog, .scroll-line, .sb-spill) {
   background: color-mix(in srgb, var(--ink) 5%, transparent);
   color: var(--ink);
   font: inherit;
-  font-size: 0.8125rem;
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
   font-weight: 500;
   line-height: 1.2;
   text-align: left;
@@ -9632,7 +9657,7 @@ html[data-plain] :is(.hs, .im-doodle, .pxdog, .scroll-line, .sb-spill) {
   min-height: 2.5em;
   min-height: 2lh;
   margin: 0.625rem 0.125rem 0;
-  font-size: 0.75rem;
+  font-size: max(var(--min-fs, 0px), 0.75rem);
   line-height: 1.25;
   color: var(--ink-soft);
 }
@@ -9719,12 +9744,12 @@ html .dsp .dsp-hint {
   flex-direction: column;
 }
 .dsp-music-name {
-  font-size: 0.8125rem;
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
   font-weight: 500;
   line-height: 1.3;
 }
 .dsp-music-state {
-  font-size: 0.75rem;
+  font-size: max(var(--min-fs, 0px), 0.75rem);
   line-height: 1.3;
   color: var(--ink-soft);
   white-space: nowrap;
@@ -9917,7 +9942,7 @@ html.dsp-moving * {
   }
   html[data-text] .wk-seg {
     padding-inline: 0.5rem;
-    font-size: calc(var(--fs-body) / var(--text-scale));
+    font-size: max(var(--min-fs, 0px), calc(var(--fs-body) / var(--text-scale)));
   }
 }
 /* Larger text on small phones: the nav keeps its normal size (there is no
@@ -9966,7 +9991,7 @@ html.dsp-moving * {
 }
 .om-vid-tag .om-count {
   margin-bottom: 0.25rem;
-  font-size: 0.75rem;
+  font-size: max(var(--min-fs, 0px), 0.75rem);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
@@ -10337,7 +10362,7 @@ html.theme-swap *::after {
   display: inline-grid;
   margin-left: 0.18em;
   vertical-align: middle;
-  font-size: 0.85em;
+  font-size: max(var(--min-fs, 0px), 0.85em);
 }
 
 /* Home's closing chapter (index.html .next-ch): where the story is now, and
@@ -10360,7 +10385,7 @@ html.theme-swap *::after {
   border-radius: 999px;
   background: var(--mint-panel);
   color: var(--mint-ink);
-  font-size: 0.9375rem;
+  font-size: max(var(--min-fs, 0px), 0.9375rem);
   font-weight: 600;
   rotate: -3deg;
   will-change: translate;
@@ -10392,7 +10417,7 @@ html.theme-swap *::after {
 }
 .next-ch h2 {
   max-width: 38ch;
-  font-size: clamp(1.5rem, 2.7vw, 2.125rem);
+  font-size: max(var(--min-fs, 0px), clamp(1.5rem, 2.7vw, 2.125rem));
   font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1.22;
@@ -10430,7 +10455,7 @@ html.theme-swap *::after {
 .next-ch p {
   max-width: 52ch;
   margin-top: 1rem;
-  font-size: 1.125rem;
+  font-size: max(var(--min-fs, 0px), 1.125rem);
   line-height: 1.5;
   color: var(--ink-soft);
 }
@@ -10544,7 +10569,7 @@ html.theme-swap *::after {
   position: absolute;
   left: 1.375rem;
   top: 0.875rem;
-  font-size: 3.75rem;
+  font-size: max(var(--min-fs, 0px), 3.75rem);
   font-weight: 600;
   line-height: 1;
   color: var(--tint-ink, var(--ink));
@@ -10555,7 +10580,7 @@ html.theme-swap *::after {
 }
 .cs-belief blockquote p {
   max-width: 30ch;
-  font-size: clamp(1.375rem, 2.8vw, 1.875rem);
+  font-size: max(var(--min-fs, 0px), clamp(1.375rem, 2.8vw, 1.875rem));
   font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1.18;
@@ -10564,7 +10589,7 @@ html.theme-swap *::after {
 }
 .cs-belief figcaption {
   margin-top: 0.75rem;
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   color: var(--ink-soft);
 }
 @media (max-width: 640px) {
@@ -10574,7 +10599,7 @@ html.theme-swap *::after {
   .cs-belief::before {
     left: 1rem;
     top: 0.75rem;
-    font-size: 2.75rem;
+    font-size: max(var(--min-fs, 0px), 2.75rem);
   }
 }
 @media (forced-colors: active) {
@@ -10641,7 +10666,7 @@ html.theme-swap *::after {
   margin-top: clamp(2.5rem, 5vw, 3.5rem);
 }
 .ab-path .path-h {
-  font-size: clamp(1.375rem, 2.6vw, 1.75rem);
+  font-size: max(var(--min-fs, 0px), clamp(1.375rem, 2.6vw, 1.75rem));
 }
 /* (The section now runs on past the story, so its heading no longer sticks:
    it would slide over the timeline.) */
@@ -10787,21 +10812,21 @@ html.js:not(.fonts-in) .hs {
 .proj-head .proj-intro p {
   max-width: 52ch;
   margin-top: 1rem;
-  font-size: 1.125rem;
+  font-size: max(var(--min-fs, 0px), 1.125rem);
   line-height: 1.5;
   color: var(--ink-soft);
 }
 
 /* Testimonials, a size up for easier reading. */
 .tq-quote {
-  font-size: 1.0625rem;
+  font-size: max(var(--min-fs, 0px), 1.0625rem);
   line-height: 1.55;
 }
 .tq-name strong {
-  font-size: 1.1875rem;
+  font-size: max(var(--min-fs, 0px), 1.1875rem);
 }
 .tq-name span {
-  font-size: 0.875rem;
+  font-size: max(var(--min-fs, 0px), 0.875rem);
 }
 
 /* The bottom-edge band keeps its own layer through page view transitions
@@ -10869,7 +10894,7 @@ html.js:not(.fonts-in) .hs {
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   font-weight: 500;
   line-height: 1.4;
   color: var(--ink-soft);
@@ -10935,7 +10960,7 @@ html.js:not(.fonts-in) .hs {
   position: static;
   padding: 0.25rem 0.625rem;
   border-radius: 999px;
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   font-weight: 500;
   line-height: 1.3;
   box-shadow: none;
@@ -10968,7 +10993,7 @@ html.js:not(.fonts-in) .hs {
   }
   .cs-cover-tags .cs-cover-tag {
     padding: 0.1875rem 0.5rem;
-    font-size: 0.8125rem;
+    font-size: max(var(--min-fs, 0px), 0.8125rem);
   }
 }
 
@@ -11183,10 +11208,10 @@ html[data-contrast] .ab-story-body .w {
   padding: 2.25rem 0.625rem 0.625rem 0.75rem;
 }
 .off-books .bcv-t {
-  font-size: 0.8125rem;
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
 }
 .off-books .bcv-a {
-  font-size: 0.6875rem;
+  font-size: max(var(--min-fs, 0px), 0.6875rem);
 }
 
 /* Beliefs, "Tools change": the tools I use, as small logo chips that
@@ -11206,7 +11231,7 @@ html[data-contrast] .ab-story-body .w {
   padding: 0.375rem 0.75rem 0.375rem 0.5625rem;
   border: 1px solid var(--hairline);
   border-radius: 999px;
-  font-size: 0.875rem;
+  font-size: max(var(--min-fs, 0px), 0.875rem);
   font-weight: 500;
   color: var(--ink);
 }
@@ -11250,7 +11275,7 @@ html[data-contrast] .ab-story-body .w {
   border-radius: 999px;
   background: var(--ink);
   color: var(--bg);
-  font-size: 0.6875rem;
+  font-size: max(var(--min-fs, 0px), 0.6875rem);
   font-weight: 600;
   box-shadow: 0 0.25rem 0.625rem -0.25rem rgba(0, 0, 0, 0.5);
 }
@@ -11323,106 +11348,6 @@ html[data-motion="calm"] .off-books .bcv.is-loop {
   }
 }
 
-/* ---------- Grass above the footer (every page but About) ----------
-   A painted strip of grass, day or night with the theme, spanning the
-   width at its own proportions. It runs 3px past the page's rounded
-   bottom edge (the page clips it), so no hairline of page colour ever
-   shows between the grass and the footer bar. */
-.px-grass {
-  position: relative;
-  aspect-ratio: 2172 / 194;
-  margin-top: 1rem;
-  pointer-events: none;
-}
-.px-grass img {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: calc(100% + 3px);
-  object-fit: cover;
-  object-position: 50% 0;
-}
-.pg-night,
-:root[data-theme="dark"] .pg-day {
-  display: none;
-}
-:root[data-theme="dark"] .pg-night {
-  display: block;
-}
-.page:has(.px-grass) {
-  overflow: clip;
-}
-.px-grass + .page-end {
-  margin-top: -1px;
-  position: relative;
-}
-@media (max-width: 640px) {
-  .px-grass {
-    aspect-ratio: auto;
-    height: 3.75rem;
-  }
-  .px-grass img {
-    object-position: 30% 0;
-  }
-}
-@media (forced-colors: active) {
-  .px-grass {
-    display: none;
-  }
-}
-/* Grass sits lower: the strip is shorter than the picture, and the
-   picture's foot runs on under the page's bottom edge (clipped there), so
-   less of it shows above the footer. */
-.px-grass {
-  aspect-ratio: 2172 / 130;
-}
-.px-grass img {
-  height: auto;
-  aspect-ratio: 2172 / 194;
-  object-fit: cover;
-}
-@media (max-width: 640px) {
-  .px-grass {
-    aspect-ratio: auto;
-    height: 2.75rem;
-  }
-  .px-grass img {
-    height: 3.75rem;
-    width: auto;
-    min-width: 100%;
-    aspect-ratio: auto;
-  }
-}
-/* Grass a little lower still. */
-.px-grass {
-  aspect-ratio: 2172 / 100;
-}
-@media (max-width: 640px) {
-  .px-grass {
-    aspect-ratio: auto;
-    height: 2.125rem;
-  }
-}
-.px-grass {
-  aspect-ratio: 2172 / 122;
-}
-@media (max-width: 640px) {
-  .px-grass {
-    aspect-ratio: auto;
-    height: 2.5rem;
-  }
-}
-.px-grass {
-  aspect-ratio: 2172 / 140;
-}
-@media (max-width: 640px) {
-  .px-grass {
-    aspect-ratio: auto;
-    height: 3rem;
-  }
-}
-
 /* Tool chips: on hover each takes its tool's colour (logo in the brand
    colour, a light tint behind, a tinted edge; css/working.css). Zeplin's
    logo is in colour: grey until hovered. */
@@ -11465,68 +11390,6 @@ html[data-motion="calm"] .off-books .bcv.is-loop {
 @media (max-width: 640px) {
   .page:has(> .nf) .nf {
     min-height: calc(100dvh - var(--footer-h) - 4.5rem);
-  }
-}
-
-/* Grass footer: leaves drift in from the right and sail left over the
-   grass, tumbling as they go. Still with motion reduced or in Calm. */
-.pg-leaves {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  width: 100%;
-  height: 15rem;
-  overflow: visible;
-  pointer-events: none;
-  z-index: 1;
-}
-.pgl {
-  fill: #7fa63e;
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-.pgl.is-dark {
-  fill: #4f7a2e;
-}
-:root[data-theme="dark"] .pgl {
-  fill: #9a9440;
-}
-:root[data-theme="dark"] .pgl.is-dark {
-  fill: #6a7a34;
-}
-@media (prefers-reduced-motion: no-preference) {
-  html:not([data-motion="calm"]) .pgl {
-    animation: pg-leaf calc(11s + var(--i) * 0.55s) cubic-bezier(0.3, 0, 0.6, 1) calc(var(--i) * -1.1s) infinite;
-  }
-}
-@keyframes pg-leaf {
-  0% {
-    transform: translate(0, 0) rotate(0deg);
-    opacity: 0;
-  }
-  6% {
-    opacity: 1;
-  }
-  35% {
-    transform: translate(-620px, 30px) rotate(-240deg);
-  }
-  70% {
-    transform: translate(-1250px, 8px) rotate(-470deg);
-    opacity: 1;
-  }
-  100% {
-    transform: translate(-1900px, 60px) rotate(-720deg);
-    opacity: 0;
-  }
-}
-html[data-plain] .pg-leaves {
-  display: none;
-}
-@media (max-width: 640px) {
-  .pg-leaves {
-    height: 9rem;
   }
 }
 
@@ -11680,15 +11543,14 @@ html {
    doesn't make iPad and iPhone Safari zoom the page. */
 @media (hover: none) {
   .ask-panel-input {
-    font-size: max(16px, var(--fs-body));
+    font-size: max(var(--min-fs, 0px), max(16px, var(--fs-body)));
   }
 }
 
 /* Loops that can't be seen hold still (script.js marks them .is-away when
-   off screen): the footer leaves and the "Currently" dot. Left running, they
-   kept the browser drawing new frames of the whole page while you read the
-   top of it. */
-.is-away .pgl,
+   off screen): the About footer's leaves and sway, and the "Currently" dot.
+   Left running, they kept the browser drawing new frames of the whole page
+   while you read the top of it. */
 .is-away .next-dot::after,
 .is-away .fp-leaf,
 .is-away .fp-sway {
@@ -11790,5 +11652,107 @@ html.theme-fading .edge-blur {
     top: var(--ask-gap);
     bottom: var(--ask-gap);
     right: var(--ask-panel-w);
+  }
+}
+
+/* ---------- Chat: messages and the next question ----------
+   Your messages: a dark rounded bubble on the right. Answers: plain words,
+   without a name above them (screen readers still hear "Guide"). Under an
+   answer, one question to ask next: a small white card with a soft shadow
+   and a turn arrow before the words. (The questions at the start keep
+   their own look.) */
+.ag-turn.from-user {
+  align-items: flex-end;
+}
+.ag-turn .ag-bubble {
+  max-width: 85%;
+  padding: 0.6875rem 1rem;
+  border-radius: 1rem 1rem 0.25rem 1rem; /* the corner by the sender stays nearly square */
+  background: #171717;
+  color: #fff;
+  font-weight: 400;
+  line-height: 1.45;
+}
+:root[data-theme="dark"] .ag-turn .ag-bubble {
+  background: var(--fill);
+  color: var(--fill-ink);
+}
+.ag-turn .ag-who {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.ag-next {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.ag-next .wk-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 100%;
+  padding: 0.4375rem 0.75rem 0.4375rem 0.625rem;
+  border: 0;
+  border-radius: 0.625rem;
+  background: var(--bg);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ink) 3.5%, transparent),
+    0 1px 3px color-mix(in srgb, var(--ink) 4.5%, transparent);
+  color: var(--ink-dim);
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  font-weight: 400;
+  text-align: left;
+}
+:root[data-theme="dark"] .ag-next .wk-chip {
+  background: var(--surface-2);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+.ag-next .wk-chip::before {
+  content: "";
+  flex: none;
+  width: 1.0625rem;
+  height: 1.0625rem;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 7.5H8.5a4.25 4.25 0 0 0 0 8.5H20'/%3E%3Cpath d='m16.5 12.5 3.5 3.5-3.5 3.5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 7.5H8.5a4.25 4.25 0 0 0 0 8.5H20'/%3E%3Cpath d='m16.5 12.5 3.5 3.5-3.5 3.5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ag-next .wk-chip:hover {
+    background: var(--bg);
+    color: var(--ink);
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--ink) 6%, transparent),
+      0 2px 6px color-mix(in srgb, var(--ink) 6%, transparent);
+  }
+  :root[data-theme="dark"] .ag-next .wk-chip:hover {
+    background: var(--surface-2);
+  }
+}
+.ag-next .wk-chip:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+@media (forced-colors: active) {
+  .ag-next .wk-chip {
+    border: 1px solid CanvasText;
+  }
+  .ag-next .wk-chip::before {
+    background: CanvasText;
+  }
+}
+
+/* Desktop: the chat panel reads a size up. The site is a step smaller on
+   desktop (the base size, above), which left the chat at about 11.7px; its
+   contents are enlarged by a fifth inside the same 400px panel. */
+@media (min-width: 1025px) and (any-pointer: fine) {
+  .ask-panel-inner {
+    zoom: 1.2;
+    width: calc(min(var(--ask-panel-w), 100vw) / 1.2); /* the same 400px once enlarged */
   }
 }

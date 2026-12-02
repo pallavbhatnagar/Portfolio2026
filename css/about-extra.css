@@ -16,7 +16,7 @@
   border: 1px solid var(--hairline);
   border-radius: 999px;
   background: color-mix(in srgb, var(--ink) 3%, var(--bg));
-  font-size: var(--fs-small);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
   font-weight: 500;
   color: var(--ink-soft);
 }
@@ -263,7 +263,7 @@
 }
 .ab-sig-text b {
   display: block;
-  font-size: 1.0625rem;
+  font-size: max(var(--min-fs, 0px), 1.0625rem);
   font-weight: 600;
   line-height: 1.35;
   letter-spacing: 0.012em;
@@ -272,7 +272,7 @@
 .ab-sig-text span {
   display: block;
   margin-top: 0.1875rem;
-  font-size: 0.9375rem;
+  font-size: max(var(--min-fs, 0px), 0.9375rem);
   line-height: 1.4;
   letter-spacing: 0.015em;
   color: var(--ink-soft);
@@ -292,7 +292,7 @@
    one line at every width: smaller than the greeting, never wider than
    the copy column (about 16.5 of its own em across) or the screen. */
 .ab-title .hl:last-child {
-  font-size: min(0.72em, calc((100vw - 2.25rem) / 16.5));
+  font-size: max(var(--min-fs, 0px), min(0.72em, calc((100vw - 2.25rem) / 16.5)));
   white-space: nowrap;
   line-height: 1.15;
   margin-top: 0.15em;
@@ -429,7 +429,7 @@
     height: 2.75rem;
   }
   .ab-sig-text b {
-    font-size: 1rem;
+    font-size: max(var(--min-fs, 0px), 1rem);
   }
 }
 
@@ -556,13 +556,13 @@
   line-height: 1;
 }
 .vn-label {
-  font-size: 0.8125rem;
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
   font-weight: 600;
   color: var(--ink);
   white-space: nowrap;
 }
 .vn-time {
-  font-size: 0.75rem;
+  font-size: max(var(--min-fs, 0px), 0.75rem);
   font-weight: 500;
   color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
@@ -621,7 +621,7 @@
     height: 2.125rem;
   }
   .vn-label {
-    font-size: 0.75rem;
+    font-size: max(var(--min-fs, 0px), 0.75rem);
   }
   .vn .vn-wave {
     height: 0.8125rem;
@@ -905,7 +905,7 @@ html[data-contrast][data-theme="dark"] .ab-sig .vn {
 .vn-time {
   order: 2;
   flex: none;
-  font-size: 0.75rem;
+  font-size: max(var(--min-fs, 0px), 0.75rem);
   color: var(--ink-soft);
 }
 .vn .vn-wave {
@@ -1114,7 +1114,7 @@ html[data-contrast][data-theme="dark"] .ab-glance .ab-sig {
   align-self: end;
 }
 .ab-sig .ab-sig-text b {
-  font-size: 1.125rem;
+  font-size: max(var(--min-fs, 0px), 1.125rem);
 }
 .ab-glance .ab-sig .vn-time {
   grid-area: time;
@@ -1124,7 +1124,7 @@ html[data-contrast][data-theme="dark"] .ab-glance .ab-sig {
   border-radius: 999px;
   background: color-mix(in srgb, var(--vc-a) 12%, transparent);
   color: var(--vc-a);
-  font-size: 0.75rem;
+  font-size: max(var(--min-fs, 0px), 0.75rem);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -1182,7 +1182,7 @@ html[data-motion="calm"] .ab-sig .ab-sig-dp::before {
     height: 3.75rem !important;
   }
   .ab-sig .ab-sig-text b {
-    font-size: 1.0625rem;
+    font-size: max(var(--min-fs, 0px), 1.0625rem);
   }
 }
 @media (forced-colors: active) {
@@ -1360,7 +1360,7 @@ html[data-motion="calm"] .ab-sig .ab-sig-dp::before {
 }
 
 /* ---------- The step between About sections, as on Home ----------
-   Home leaves 7.5rem (4.75rem on phones) from the end of one section to the
+   Home leaves 7.5rem (6rem on phones) from the end of one section to the
    start of the next. Here the headings and their stickers sit a little
    inside each section, so the step is set a touch larger to look the same
    (--ab-gap). At a glance, Where I've been and (phones) Who you'd be working
@@ -1393,7 +1393,7 @@ html[data-motion="calm"] .ab-sig .ab-sig-dp::before {
 }
 @media (max-width: 640px) {
   .ab {
-    --ab-gap: 5.75rem;
+    --ab-gap: 7rem;
   }
   .ab > #glance {
     margin-top: calc(var(--ab-gap) - 6.75rem) !important; /* over an older phone rule that uses !important */

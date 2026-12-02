@@ -3768,7 +3768,10 @@ window.addEventListener("pageshow", (e) => {
         const extra = typeof content === "object" && content.render ? content.render() : "";
         const next =
           typeof content === "object" && content.next && content.next.length
-            ? `<div class="ag-next" role="group" aria-label="Ask next">${content.next.map((q) => `<button class="wk-chip" type="button">${q}</button>`).join("")}</div>`
+            ? `<div class="ag-next" role="group" aria-label="Ask next">${content.next
+                .slice(0, 1)
+                .map((q) => `<button class="wk-chip" type="button">${q}</button>`)
+                .join("")}</div>`
             : "";
         body.innerHTML = `<p>${text}</p>${extra}${next}`;
         turn.appendChild(body);
@@ -5887,8 +5890,8 @@ window.addEventListener("pageshow", (e) => {
   }
 })();
 
-/* Pause loops while they're off screen (CSS .is-away): the footer leaves and
-   the "Currently" dot. Nothing visible changes; the browser just stops
+/* Pause loops while they're off screen (CSS .is-away): the About footer's
+   leaves and the "Currently" dot. Nothing visible changes; the browser just stops
    drawing frames for them while you're elsewhere on the page. */
 (() => {
   if (!("IntersectionObserver" in window)) return;
@@ -5896,7 +5899,7 @@ window.addEventListener("pageshow", (e) => {
     (list) => list.forEach((e) => e.target.classList.toggle("is-away", !e.isIntersecting)),
     { rootMargin: "100px 0px" },
   );
-  document.querySelectorAll(".px-grass, .next-ch, .px-land, .px-clouds").forEach((el) => {
+  document.querySelectorAll(".next-ch, .px-land, .px-clouds").forEach((el) => {
     el.classList.add("is-away");
     io.observe(el);
   });
