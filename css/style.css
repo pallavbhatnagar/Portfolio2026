@@ -10423,35 +10423,6 @@ html.theme-swap *::after {
   line-height: 1.22;
   text-wrap: balance;
 }
-/* Once it comes into view, a sweep of the AI colours (blue, violet, pink)
-   passes through the line, rests in plain ink, and comes round again
-   (script.js 1c). */
-@media (prefers-reduced-motion: no-preference) {
-  html:not([data-motion="calm"]) #next-title.is-swept {
-    background: linear-gradient(100deg, var(--ink) 38%, #3965fa 45%, #9b62e0 50%, #f2369a 55%, var(--ink) 62%) 100% 0 /
-      300% 100% no-repeat;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: next-sweep 10s linear 1s infinite backwards;
-  }
-}
-@keyframes next-sweep {
-  0% {
-    background-position: 100% 0;
-    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
-  }
-  34%,
-  100% {
-    background-position: 0 0;
-  }
-} /* first sweep 1s after the line is in view: 3.4s of sweep, then 6.6s of plain ink before the next */
-@media (forced-colors: active) {
-  #next-title.is-swept {
-    background: none !important;
-    color: CanvasText !important;
-  }
-}
 .next-ch p {
   max-width: 52ch;
   margin-top: 1rem;
@@ -11158,11 +11129,8 @@ html[data-contrast][data-theme="dark"]
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
 }
 /* Decoration behind text steps aside. */
-html[data-contrast] :is(.hc .hc-sky, .hx-fig) {
+html[data-contrast] .hx-fig {
   visibility: hidden !important;
-}
-html[data-contrast] .next-ch::before {
-  display: none !important;
 }
 html[data-contrast] :is(.hc-title.hc-big, #next-title) {
   text-shadow: none !important;
@@ -11432,27 +11400,6 @@ html[data-motion="calm"] .wk-item .wk-card {
    timelines above followed the clipped frame, which never scrolls). */
 .js-drift :is(.wk-media img, .wk-media video, .cs-cover-media img, .cs-cover-media video, .cs-crop img) {
   animation: none !important;
-}
-
-/* Touch screens (iPad, phones): the colour passes through the closing line
-   once, then it rests in ink. Looping, its repaints sat beside the footer
-   leaves and halved Safari's frame rate there. */
-@media (prefers-reduced-motion: no-preference) and (hover: none) {
-  html:not([data-motion="calm"]) #next-title.is-swept {
-    animation-iteration-count: 1;
-    animation-duration: 3.4s;
-    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
-    animation-name: next-sweep-once;
-    animation-fill-mode: both;
-  }
-}
-@keyframes next-sweep-once {
-  from {
-    background-position: 100% 0;
-  }
-  to {
-    background-position: 0 0;
-  }
 }
 
 /* The "Currently" dot's pulse as a ring that grows and fades (transform and

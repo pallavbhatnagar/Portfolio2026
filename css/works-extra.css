@@ -150,13 +150,13 @@
   height: 100%;
 }
 
-/* The footer closer to the last card (was 7.5rem below it). */
+/* Room between the last card and the footer (was 7.5rem, then 4rem). */
 .wk {
-  padding-bottom: 4rem;
+  padding-bottom: 5.5rem;
 }
 @media (max-width: 640px) {
   .wk {
-    padding-bottom: 3.5rem;
+    padding-bottom: 4.5rem;
   }
 }
 

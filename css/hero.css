@@ -20,32 +20,6 @@
   padding-bottom: 6.5rem;
 }
 
-/* ---------- Atmosphere (full width, behind everything) ---------- */
-.hc-sky {
-  position: absolute;
-  z-index: -1;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 100vw;
-  transform: translateX(-50%);
-  overflow: hidden;
-  pointer-events: none;
-}
-/* Faint dot grid, strongest in the middle, fading to nothing. */
-.hc-sky::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(color-mix(in srgb, var(--ink) 16%, transparent) 1px, transparent 1.4px);
-  background-size: 22px 22px;
-  -webkit-mask-image: radial-gradient(60% 55% at 50% 45%, #000 0%, transparent 75%);
-  mask-image: radial-gradient(60% 55% at 50% 45%, #000 0%, transparent 75%);
-  opacity: 0.8;
-}
-/* The dots fade out through their own mask (above), so nothing is painted
-   over the page here and its film grain carries on unbroken. */
-
 /* ---------- Words ---------- */
 .hc-title {
   max-width: 17em;
@@ -231,14 +205,6 @@
   width: 0.9375rem;
   height: 0.9375rem;
 }
-@media (hover: hover) and (pointer: fine) {
-  .hc-ask:hover {
-    transform: translateY(-2px);
-  }
-  .hc-ask:hover .hc-go {
-    transform: rotate(-12deg) scale(1.05);
-  }
-}
 .hc-ask:active {
   transform: scale(0.99);
 }
@@ -383,9 +349,6 @@
 @media (forced-colors: active) {
   .hc-ask {
     border: 1px solid CanvasText;
-  }
-  .hc-sky {
-    display: none;
   }
 }
 
@@ -682,48 +645,6 @@
   --hx-a: #172a52;
   --hx-b: #43192f;
   --hx-c: #261a47;
-}
-.hc .hc-sky::before {
-  inset: -15% -10%;
-  background: radial-gradient(38% 46% at 16% 72%, var(--hx-a), transparent 70%),
-    radial-gradient(36% 44% at 84% 26%, var(--hx-b), transparent 70%),
-    radial-gradient(30% 36% at 58% 88%, var(--hx-c), transparent 70%);
-  background-size: auto;
-  -webkit-mask-image: none;
-  mask-image: none;
-  opacity: 1;
-  filter: blur(24px);
-}
-.hc .hc-sky::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, transparent 62%, var(--bg));
-}
-@media (prefers-reduced-motion: no-preference) {
-  html:not([data-motion="calm"]) .hc .hc-sky::before {
-    animation: hx-drift 28s ease-in-out infinite alternate;
-  }
-}
-@keyframes hx-drift {
-  from {
-    transform: translate3d(-3%, 2%, 0) scale(1.04);
-  }
-  to {
-    transform: translate3d(3%, -2.5%, 0) scale(1);
-  }
-}
-/* Softer in the dark theme, so the colour stays a glow behind the type. */
-.hc .hc-sky::before {
-  opacity: 0.6;
-} /* softer wash */
-:root[data-theme="dark"] .hc .hc-sky::before {
-  opacity: 0.42;
-}
-@media (forced-colors: active) {
-  .hc .hc-sky {
-    display: none;
-  }
 }
 /* On "untangle" in the "How I untangle a product." heading, the highlight
    is drawn deeper and wider so it reads as boldly as it did on the hero's
@@ -1424,11 +1345,6 @@ html[data-motion="calm"] .hc-down {
     animation: hc-turn 6s linear infinite !important;
   }
 }
-/* Trial: no colour wash behind the hero; plain page colour. */
-.hc .hc-sky,
-.hc-sky {
-  display: none !important;
-}
 /* Trial: no shadow under the ask box; only the light travelling round
    its edge moves. */
 html .hc .hc-ask,
@@ -1620,7 +1536,6 @@ html[data-contrast][data-theme="dark"] .hc-blue {
 /* Off screen, the hero's loops hold still (js/hero.js): nothing is seen, and
    Safari stops repainting the Ask ring every frame. */
 .hc.is-away .hc-ask::before,
-.hc.is-away .hc-sky::before,
 .hc.is-away .hc-down svg {
   animation-play-state: paused !important;
 }
@@ -1687,8 +1602,10 @@ html[data-contrast][data-theme="dark"] .hc-blue {
 }
 
 /* The ask box as an input field: the page colour with a thin edge, soft
-   corners and a send key to match, no edge at rest. The AI light shows round its edge only
-   while you point at it or reach it with the keyboard, and only runs then. */
+   corners and a send key to match. Its AI light always travels round the
+   edge, a 2px stroke in rich blue, violet and pink, with a soft glow of the
+   same colours behind the box. No hover change. Still (resting on the top left)
+   in Calm or with motion reduced, and paused while the hero is off screen. */
 .hc .hc-ask {
   border-color: color-mix(in srgb, var(--ink) 16%, transparent);
   border-radius: 1rem; /* a squarish pill: soft corners, not fully round */
@@ -1701,32 +1618,102 @@ html[data-contrast][data-theme="dark"] .hc-blue {
   border-color: color-mix(in srgb, var(--ink) 18%, transparent);
   background: var(--bg);
 }
-@media (hover: hover) and (pointer: fine) {
-  .hc .hc-ask:hover,
-  :root[data-theme="dark"] .hc .hc-ask:hover {
-    border-color: color-mix(in srgb, var(--ink) 30%, transparent);
-  }
-}
 .hc .hc-go {
   border-radius: 0.625rem;
 }
-/* Its AI edge: the light travelling round, hidden at rest (and stopped, so
-   it costs nothing), fading in and moving while you point at the box or
-   reach it with the keyboard. Each lap runs the full turn, 0 to 360 degrees
-   (the older lap started from the resting angle and jumped back). Still in
-   Calm or with motion reduced. */
+/* The light: a 2px ring. */
 html .hc .hc-ask::before,
 :root[data-theme="dark"] .hc .hc-ask::before {
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  will-change: opacity; /* kept drawn while hidden: no hitch when it appears */
+  padding: 2px;
+  opacity: 1;
+  background: conic-gradient(
+    from var(--hc-a),
+    #2f5bff,
+    #8b5cf6 12%,
+    #ff2d95 24%,
+    transparent 36%,
+    transparent 64%,
+    #2f5bff
+  ) !important;
+  filter: saturate(1.25);
+}
+:root[data-theme="dark"] .hc .hc-ask::before {
+  opacity: 0.9;
+}
+/* Its glow sits on its own layer behind the box (.hc-glow). Layers, back
+   to front: the glow, the field's fill (::after), the travelling line
+   (::before), the words. */
+html:not([data-motion="none"]) .hc .hc-ask {
+  box-shadow: none !important; /* over the older rules */
+  background: transparent;
+}
+:root[data-theme="dark"] .hc .hc-ask {
+  background: transparent;
+}
+.hc .hc-ask::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: inherit;
+  background: var(--bg);
+  pointer-events: none;
+}
+/* The glow takes the box's own shape: two copies of the rounded box in
+   the line's colours (blue, violet, pink across), set just under it and
+   blurred, so light spills out evenly from beneath the edge. A tight one
+   close in, a wide faint one further out. Still, drawn once. */
+.hc-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  border-radius: inherit;
+  pointer-events: none;
+  --glow: linear-gradient(90deg, #2f5bff, #8b5cf6 50%, #ff2d95);
+  --glow-near: 0.32;
+  --glow-far: 0.16;
+}
+.hc-glow::before,
+.hc-glow::after {
+  content: "";
+  position: absolute;
+  border-radius: inherit;
+  background: var(--glow);
+}
+.hc-glow::before {
+  inset: 0.25rem 0.5rem -0.125rem;
+  filter: blur(0.875rem);
+  opacity: var(--glow-near);
+}
+.hc-glow::after {
+  inset: 0.5rem 1.5rem -0.75rem;
+  filter: blur(2.25rem);
+  opacity: var(--glow-far);
+}
+:root[data-theme="dark"] .hc-glow {
+  --glow-near: 0.5;
+  --glow-far: 0.32;
+}
+/* The words above and below stay over the glow, untinted. */
+html .hc > .hc-ask {
+  z-index: 0;
+}
+.hc > .hc-lede,
+.hc > .hc-resume {
+  position: relative;
+  z-index: 1;
+}
+@media (forced-colors: active) {
+  .hc-glow {
+    display: none;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-motion="calm"]) .hc .hc-ask::before {
-    animation: hc-lap 6s linear infinite paused !important;
+    animation: hc-lap 6s linear infinite !important;
   }
-  html:not([data-motion="calm"]) .hc .hc-ask:is(:hover, :focus-visible)::before {
-    animation-play-state: running !important;
+  html:not([data-motion="calm"]) .hc.is-away .hc-ask::before {
+    animation-play-state: paused !important;
   }
 }
 @keyframes hc-lap {
@@ -1737,22 +1724,8 @@ html .hc .hc-ask::before,
     --hc-a: 360deg;
   }
 }
-@media (hover: hover) and (pointer: fine) {
-  html .hc .hc-ask:hover::before {
-    opacity: 1;
-  }
-  :root[data-theme="dark"] .hc .hc-ask:hover::before {
-    opacity: 0.55;
-  }
-}
-html .hc .hc-ask:focus-visible::before,
-:root[data-theme="dark"] .hc .hc-ask:focus-visible::before {
-  opacity: 1;
-}
-/* On hover the send key nudges toward its arrow (right) instead of tilting:
-   a tilt reads as crooked on its soft square. */
-@media (hover: hover) and (pointer: fine) {
-  .hc .hc-ask:hover .hc-go {
-    transform: translateX(2px);
+@media (forced-colors: active) {
+  html .hc .hc-ask {
+    box-shadow: none !important;
   }
 }

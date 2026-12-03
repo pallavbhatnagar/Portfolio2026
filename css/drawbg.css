@@ -1,7 +1,0 @@
-/* ---------- Home: no drawing or dots behind the hero (plain page) ---------- */
-.hc .hc-sky {
-  background: none !important;
-}
-.hc .hc-sky::after {
-  background: linear-gradient(to bottom, transparent 60%, var(--bg)) !important;
-}
