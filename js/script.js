@@ -1959,33 +1959,6 @@ window.addEventListener("pageshow", (e) => {
     });
   }
 
-  // 14) About page: the three numbers count up once when they scroll into view.
-  const abStats = document.querySelector(".ab-stats");
-  if (abStats && !reduce.matches && "IntersectionObserver" in window) {
-    const nums = abStats.querySelectorAll(".ab-num");
-    nums.forEach((el) => {
-      el.textContent = `0${el.dataset.suf || ""}`;
-    });
-    const io2 = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        io2.disconnect();
-        const t0 = performance.now();
-        const tick = (t) => {
-          const k = Math.min(1, (t - t0) / 1100);
-          const e = 1 - Math.pow(1 - k, 3);
-          nums.forEach((el) => {
-            el.textContent = `${Math.round(parseFloat(el.dataset.to) * e)}${el.dataset.suf || ""}`;
-          });
-          if (k < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      },
-      { threshold: 0.4 },
-    );
-    io2.observe(abStats);
-  }
-
   // 14b) About "Now": stamp it with the current month, so it never reads stale.
   document.querySelectorAll("[data-now-month]").forEach((t) => {
     const d = new Date();
@@ -3091,91 +3064,6 @@ window.addEventListener("pageshow", (e) => {
     reach();
   }
 
-  // 17) About story: a reading highlight that moves line by line. Words are
-  //     grouped into their rendered lines; a reading line sits 60% down the
-  //     screen and each line darkens as it passes it (a little left to right
-  //     within the line), so the whole text lights up one line at a time.
-  //     Runs only while the story is on screen; skipped for reduced motion.
-  const storyPs = Array.from(document.querySelectorAll(".ab-story-body p")); // the intro
-  if (storyPs.length && !reduce.matches) {
-    const paras = storyPs.map((p) => {
-      const words = p.textContent.trim().split(/\s+/);
-      p.textContent = "";
-      const spans = words.map((w, i) => {
-        const el = document.createElement("span");
-        el.className = "w";
-        el.textContent = w;
-        el.style.setProperty("--k", "0");
-        p.appendChild(el);
-        if (i < words.length - 1) p.appendChild(document.createTextNode(" "));
-        return el;
-      });
-      return { p, spans, lines: [], lh: 24 };
-    });
-    const layout = () => {
-      paras.forEach((g) => {
-        g.lh = parseFloat(getComputedStyle(g.p).lineHeight) || 24;
-        const byTop = new Map();
-        g.spans.forEach((el) => {
-          const key = Math.round(el.offsetTop / 4);
-          if (!byTop.has(key)) byTop.set(key, []);
-          byTop.get(key).push(el);
-        });
-        g.lines = Array.from(byTop.values()).map((els) => ({ els, last: -1 }));
-      });
-    };
-    let ticking2 = false;
-    let live = true;
-    const paint = () => {
-      ticking2 = false;
-      if (!live) return;
-      const readY = window.innerHeight * 0.6;
-      paras.forEach((g) => {
-        g.lines.forEach((line) => {
-          const top = line.els[0].getBoundingClientRect().top;
-          const k = Math.min(1, Math.max(0, (readY - top) / g.lh));
-          if (Math.abs(k - line.last) < 0.01) return; // follows the scroll both ways
-          line.last = k;
-          const m = line.els.length;
-          line.els.forEach((el, j) => {
-            const kw = Math.min(1, Math.max(0, k * 1.7 - (j / m) * 0.7));
-            el.style.setProperty("--k", kw.toFixed(2));
-          });
-        });
-      });
-    };
-    const request2 = () => {
-      if (!ticking2) {
-        ticking2 = true;
-        requestAnimationFrame(paint);
-      }
-    };
-    const relayout = () => {
-      layout();
-      paras.forEach((g) =>
-        g.lines.forEach((l) => {
-          l.last = -1;
-        }),
-      );
-      request2();
-    };
-    window.addEventListener("scroll", request2, { passive: true });
-    window.addEventListener("resize", relayout);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
-    const storySec = document.querySelector(".ab-story"); // holds the intro and the beliefs
-    if (storySec && "IntersectionObserver" in window) {
-      new IntersectionObserver(
-        ([entry]) => {
-          live = entry.isIntersecting;
-          if (live) request2();
-        },
-        { rootMargin: "20% 0px" },
-      ).observe(storySec);
-    }
-    layout();
-    paint();
-  }
-
   // 18) About, music: the sound video. Like the Home testimonial video, it
   //     plays silently on a loop while on screen (never on its own for
   //     reduced motion), with play / pause and sound buttons in the corner.
@@ -3861,15 +3749,19 @@ window.addEventListener("pageshow", (e) => {
     // you: Safari zooms and shifts the whole page when a text box gets
     // focus by itself (the whole screen seemed to blink as the chat opened),
     // and the keyboard would jump up unasked. There, on opening, focus goes
-    // to the chat's close button (so a screen reader starts in the chat),
-    // and after an answer it stays where it is.
+    // to the chat panel itself, so a screen reader starts in the chat
+    // without the close button looking selected (on the close button, phones
+    // sometimes drew its focus ring). After an answer it stays where it is.
     const touchOnly = window.matchMedia("(hover: none)");
     const focusAskInput = (opening) => {
       if (!touchOnly.matches) {
         askInput.focus({ preventScroll: true });
         return;
       }
-      if (opening && askClose) askClose.focus({ preventScroll: true });
+      if (opening) {
+        askPanel.tabIndex = -1;
+        askPanel.focus({ preventScroll: true });
+      }
     };
 
     let askBusy = false;

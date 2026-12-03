@@ -80,21 +80,6 @@
     },
   };
 
-  const countUp = (root) =>
-    root.querySelectorAll(".fl-d[data-to]").forEach((el, k) => {
-      const to = +el.dataset.to,
-        suf = el.dataset.suf || "";
-      if (calm()) return;
-      const t0 = performance.now() + k * 120;
-      const step = (t) => {
-        const p = Math.max(0, Math.min(1, (t - t0) / 1100));
-        el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))) + suf;
-        if (p < 1) requestAnimationFrame(step);
-      };
-      el.textContent = "0" + suf;
-      requestAnimationFrame(step);
-    });
-
   const roll = (root) => {
     const items = [...root.querySelectorAll(".fl-counters > li")];
     if (calm()) {

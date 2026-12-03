@@ -153,9 +153,6 @@
   .ab-table .ab-now-time {
     transition-delay: 240ms;
   }
-  .ab-table ~ .ab-stats.ab-r {
-    transition-delay: 320ms;
-  }
   .ab-table ~ .ab-glance > .ab-h2.ab-r {
     transition-delay: 400ms;
   }

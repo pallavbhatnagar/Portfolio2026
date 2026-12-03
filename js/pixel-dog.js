@@ -439,13 +439,27 @@
     if (e && e.detail === 0) barkNow();
   };
 
-  // Where he can stand: the gap above each section (never on its text).
-  // Never on the footer, on any screen.
-  const perches = () =>
-    Array.from(host.querySelectorAll(":scope > section")).filter((s) => !s.classList.contains("ab-hero"));
+  // Where he can stand: the gap above each section (never on its text), and
+  // the top of the footer. The footer tucks up under the page's rounded
+  // bottom, so he stands on the page's own end (.page-end), which is the
+  // footer's visible top edge.
+  const foot = document.querySelector(".page-end");
+  const perches = () => {
+    const list = Array.from(host.querySelectorAll(":scope > section")).filter((s) => !s.classList.contains("ab-hero"));
+    if (foot) list.push(foot);
+    return list;
+  };
   // Cards he can peek over: his head pops up from behind their top edge.
   const peeks = () => Array.from(document.querySelectorAll(".now-card, .im-wide"));
   const hostBox = () => host.getBoundingClientRect();
+  // On phones the back-to-top button floats just above the footer, where he
+  // would stand there: on the footer he stops short of it.
+  const toTop = document.querySelector(".to-top");
+  const clearOf = (s, right, hb, w) => {
+    if (s !== foot || !toTop) return right;
+    const t = toTop.getBoundingClientRect();
+    return t.width && t.top < s.getBoundingClientRect().top ? Math.min(right, t.left - hb.left - w - 8) : right;
+  };
   const size = () => el.getBoundingClientRect();
   const span = (s) => {
     // In a two-column section he walks only on the right-hand column, whose
@@ -458,7 +472,10 @@
     const hb = hostBox(),
       sb = (two ? s.lastElementChild : s).getBoundingClientRect(),
       d = size();
-    return { left: Math.max(sb.left, hb.left) - hb.left, right: Math.min(sb.right, hb.right) - hb.left - d.width };
+    return {
+      left: Math.max(sb.left, hb.left) - hb.left,
+      right: clearOf(s, Math.min(sb.right, hb.right) - hb.left - d.width, hb, d.width),
+    };
   };
   const perchY = (s) => s.getBoundingClientRect().top - hostBox().top - size().height + 2;
   const onScreen = (s, lo, hi) => {
@@ -490,7 +507,7 @@
       perchTop: pb.top,
       perchOff: pb.top - hb.top, // his perch, relative to the page column
       left: Math.max(pb.left, hb.left) - hb.left,
-      right: Math.min(pb.right, hb.right) - hb.left - d.width,
+      right: clearOf(perch, Math.min(pb.right, hb.right) - hb.left - d.width, hb, d.width),
     };
     stale = false;
     return m;
@@ -567,7 +584,7 @@
       requestAnimationFrame(tick);
       return;
     }
-    const ok = perches().filter((s) => onScreen(s, 0.1, 0.92));
+    const ok = perches().filter((s) => onScreen(s, 0.1, s === foot ? 0.99 : 0.92));
     if (!ok.length) return later(1200);
     el.classList.add("is-on"); // measured while shown, so his size is real
     perch = pick(ok);

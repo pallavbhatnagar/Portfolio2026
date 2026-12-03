@@ -367,7 +367,6 @@
 .hx-bp .iso-line[data-tone="faint"] {
   stroke: var(--hx-bp-faint);
 }
-.hx-bp .iso-dot,
 .hx-bp circle:not(.hx-dot) {
   fill: var(--hx-bp);
 }

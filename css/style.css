@@ -251,26 +251,15 @@
 html {
   font-size: calc(90% * var(--text-scale, 1));
 }
-/* Laptops (a mouse and a window 1025-1699px wide): everything a step
-   smaller, the way the site looks at 90% browser zoom. Bigger desktop
-   monitors (1700px and up) keep the full size. Sizes are in rem, so they
-   all follow. */
-@media (min-width: 1025px) and (max-width: 1699px) and (any-pointer: fine) {
-  html {
-    font-size: calc(81% * var(--text-scale, 1));
-  }
-}
-/* Desktop (a mouse, 1025px and up): the whole site a step smaller again
-   (0.9), so the middle text size is what the small one used to be, and the
-   small one goes a step below that. Tablets and phones keep their sizes. */
+/* Desktop (a mouse, 1025px wide and up): everything a step smaller than on
+   tablets, growing gently with the width of the window, from 72.9% of the
+   browser's text size at 1440px to 81% at 1920px and wider. Sizes are in
+   rem, so they all follow. A smooth ramp, not a jump at one width: browser
+   zoom narrows the page, and a jump to a smaller size as it crossed that
+   width made the first zoom step look like zooming out. */
 @media (min-width: 1025px) and (any-pointer: fine) {
   html {
-    font-size: calc(90% * 0.9 * var(--text-scale, 1));
-  }
-}
-@media (min-width: 1025px) and (max-width: 1699px) and (any-pointer: fine) {
-  html {
-    font-size: calc(81% * 0.9 * var(--text-scale, 1));
+    font-size: calc(clamp(72.9%, 72.9% + (100vw - 1440px) * 0.0027, 81%) * var(--text-scale, 1));
   }
 }
 /* Desktop: no text below 12px. Every font size in the stylesheets reads
@@ -2426,25 +2415,6 @@ body.ask-open .to-top {
   color: var(--ink);
 }
 
-.ab-stats {
-  display: flex;
-  justify-content: center;
-  gap: clamp(1.5rem, 6vw, 3.125rem);
-  text-align: center;
-}
-.ab-stat {
-  padding: 0.875rem 0;
-}
-.ab-num {
-  margin: 0;
-  font-size: max(var(--min-fs, 0px), 2rem);
-  font-weight: 500;
-  letter-spacing: var(--track-heading);
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink);
-}
-
 .ab-story,
 .ab-glance {
   display: grid;
@@ -2455,24 +2425,6 @@ body.ask-open .to-top {
 .ab-story .ab-h2 {
   position: sticky;
   top: 4.625rem;
-}
-.ab-story-body p {
-  max-width: 52ch;
-  margin: 0;
-  font-size: max(var(--min-fs, 0px), var(--fs-lead));
-  line-height: 1.6;
-  color: var(--ink-soft);
-}
-.ab-story-body p + p {
-  margin-top: 0.875rem;
-}
-/* Scroll highlight: each word moves from a faint grey to ink as its line
-   passes the reading line (script.js sets --k per word). Unread text starts
-   faint on purpose, so the change is clear; it is all in full ink by the
-   time it reaches the middle of the screen. Without the effect (reduced
-   motion, Calm) the text is the usual readable grey. */
-.ab-story-body .w {
-  color: color-mix(in srgb, var(--ink) calc(var(--k, 1) * 100%), color-mix(in srgb, var(--ink) 26%, var(--bg)));
 }
 
 .ab-facts {
@@ -2887,10 +2839,6 @@ body.ask-open .to-top {
 @media (max-width: 640px) {
   .ab-hero {
     padding-top: calc(var(--pad) + 6.5rem);
-  }
-  .ab-stats {
-    flex-wrap: wrap;
-    row-gap: 0.375rem;
   }
   .ab-story,
   .ab-glance {
@@ -7977,9 +7925,6 @@ main.ab:has(.ab-table) {
     min-height: 40rem;
     padding-bottom: 0;
   }
-  .ab-table + .ab-stats {
-    margin-top: 2.5rem;
-  }
 }
 /* With the Ask panel open beside the page (1300px and up, iPad landscape
    included), the table is the page's column, not the whole screen, so no
@@ -8020,10 +7965,6 @@ main.ab:has(.ab-table) {
   }
   .ab > section + section {
     margin-top: 6rem;
-  }
-  /* The numbers follow the opening spread closely. */
-  .ab > .ab-table + .ab-stats {
-    margin-top: 1.25rem;
   }
   .cs-ch + .cs-ch {
     margin-top: 4rem;
@@ -8555,16 +8496,6 @@ main.ab:has(.ab-table) {
 .hs-ai path {
   fill: #3b2a8c;
 }
-.hs-steps {
-  right: -1em;
-  top: -0.32em;
-  width: 0.84em;
-  height: 0.84em;
-  border-radius: 50%;
-  background: #cfe7b0;
-  padding: 0.16em;
-  --hr: -8deg;
-}
 .hs-hand {
   position: relative;
   right: auto;
@@ -8728,7 +8659,6 @@ main.ab:has(.ab-table) {
 /* Stickers on section headings, a size up (the Home headline's stay as
    they are). */
 .hs-ask,
-.hs-steps,
 .hs-plus,
 .hs-heart {
   font-size: max(var(--min-fs, 0px), 1.22em);
@@ -11039,17 +10969,6 @@ html[data-plain] .hx-fig {
   visibility: hidden !important;
 } /* hidden, but its place kept, so the words do not move */
 
-/* Home: "Hello" anchored where "Hi, I'm Pallav Bhatnagar" will appear
-   (script.js 0b sets its position); its top edge on that line. */
-.preloader.is-anchored {
-  display: block;
-}
-.preloader.is-anchored .pl-word {
-  position: absolute;
-  white-space: nowrap;
-  margin-top: -0.35em;
-}
-
 /* Scroll to top, light theme: a dark button over the page, a white one
    once it sits over the dark footer (script.js marks .is-over-footer). */
 :root:not([data-theme="dark"]) .to-top {
@@ -11142,27 +11061,9 @@ html[data-contrast] :focus-visible {
   outline-offset: 3px !important;
 }
 
-/* About, The path so far: with motion reduced (the device setting) or in
-   Calm, the reading highlight does not run, so the story is shown whole,
-   in full ink, from the start. */
-@media (prefers-reduced-motion: reduce) {
-  .ab-story-body p,
-  .ab-story-body .w {
-    color: var(--ink) !important;
-  }
-}
-html[data-motion="calm"] :is(.ab-story-body p, .ab-story-body .w) {
-  color: var(--ink) !important;
-}
-
 .ab-story > .ab-path:first-child {
   margin-top: 0;
   margin-bottom: clamp(3.5rem, 7vw, 5.5rem);
-}
-
-/* More contrast: the story's words are shown whole from the start. */
-html[data-contrast] .ab-story-body .w {
-  color: inherit !important;
 }
 
 /* Books card: smaller covers, so the card is shorter (about 78% of the old
@@ -11499,8 +11400,7 @@ html {
    Left running, they kept the browser drawing new frames of the whole page
    while you read the top of it. */
 .is-away .next-dot::after,
-.is-away .fp-leaf,
-.is-away .fp-sway {
+.is-away .fp-leaf {
   animation-play-state: paused !important;
 }
 
@@ -11701,5 +11601,45 @@ html.theme-fading .edge-blur {
   .ask-panel-inner {
     zoom: 1.2;
     width: calc(min(var(--ask-panel-w), 100vw) / 1.2); /* the same 400px once enlarged */
+    --min-fs: 10px; /* 12px on screen once enlarged */
   }
+  /* The starting questions at 13px on screen (the panel is enlarged by
+     1.2), so the four sit on two rows with room to spare. */
+  #askPanelSuggest .wk-chip {
+    font-size: calc(13px / 1.2);
+  }
+}
+
+/* Touch screens: the small controls get a touch area of at least 44 by 44px
+   (an invisible layer centred on each), so a thumb finds them easily. Nothing
+   visible changes: the nav links, the theme and display buttons, and the
+   footer's copy email and social links. */
+@media (hover: none) and (pointer: coarse) {
+  .nav-home,
+  .nav-links a,
+  .dsp-toggle,
+  .theme-toggle,
+  .copy-mail,
+  .footer-links a {
+    position: relative;
+  }
+  .nav-home::after,
+  .nav-links a::after,
+  .dsp-toggle::before /* its ::after is the "settings changed" dot */,
+  .theme-toggle::after,
+  .copy-mail::after,
+  .footer-links a::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+}
+/* On touch screens the chat panel itself takes focus when it opens (so a
+   screen reader starts in it); it shows no ring for that. */
+.ask-panel:focus {
+  outline: none;
 }
