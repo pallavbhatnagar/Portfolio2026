@@ -250,7 +250,7 @@
 }
 :root[data-theme="dark"] .wk-dom {
   background: color-mix(in srgb, var(--c-ink) 85%, #000) !important;
-  color: #fff !important;
+  color: #141414 !important; /* dark words on the light chip: white was about 2:1 */
 }
 .wk-badge {
   background: #e7e3fb !important;

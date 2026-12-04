@@ -783,5 +783,5 @@ html:has(.hc) body {
 }
 :root[data-theme="dark"] .pt-tag {
   background: color-mix(in srgb, var(--c-ink, #333) 85%, #000);
-  color: #fff;
+  color: #141414; /* dark words on the light chip: white was about 2:1 */
 }

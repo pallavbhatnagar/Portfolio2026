@@ -2928,6 +2928,7 @@ window.addEventListener("pageshow", (e) => {
       };
       track.addEventListener("pointerdown", (e) => {
         if (!narrow.matches || drag) return;
+        dragged = false;
         drag = { id: e.pointerId, x: e.clientX, y: e.clientY, p: pos, t: performance.now(), lx: e.clientX, on: false };
       });
       track.addEventListener("pointermove", (e) => {
@@ -2940,6 +2941,7 @@ window.addEventListener("pageshow", (e) => {
           }
           if (Math.abs(dx) < 6) return;
           drag.on = true;
+          dragged = true;
           closeOpen();
           track.setPointerCapture(e.pointerId);
         }
@@ -2954,15 +2956,29 @@ window.addEventListener("pageshow", (e) => {
       });
       const end = (e) => {
         if (!drag || e.pointerId !== drag.id) return;
-        const tapped = !drag.on && e.type === "pointerup";
+        const wasDrag = drag.on;
         drag = null;
-        if (tapped) {
-          vel = 0;
-          tapSnap(e.target.closest(".ab-snap"));
-        } else if (!held) vel = vel || -DRIFT;
+        if (wasDrag && !held) vel = vel || -DRIFT;
       };
       track.addEventListener("pointerup", end);
       track.addEventListener("pointercancel", end);
+      // A tap opens or closes a snapshot, read from the click: phones send
+      // no click for a touch that only stops the page scrolling (or a
+      // scroll that starts on the strip), so scrolling past the strip never
+      // opens and closes them. Ignored after a sideways pull, and while the
+      // page is still moving from a scroll.
+      let dragged = false,
+        scrolledAt = 0;
+      addEventListener("scroll", () => (scrolledAt = performance.now()), { passive: true });
+      track.addEventListener("click", (e) => {
+        if (!narrow.matches) return;
+        if (dragged || performance.now() - scrolledAt < 250) {
+          dragged = false;
+          return;
+        }
+        vel = 0;
+        tapSnap(e.target.closest(".ab-snap"));
+      });
       document.addEventListener("visibilitychange", () => (document.hidden ? halt() : run()));
       if (reduce.addEventListener) reduce.addEventListener("change", run);
       if ("IntersectionObserver" in window)
