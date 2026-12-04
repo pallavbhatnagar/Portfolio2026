@@ -1122,6 +1122,10 @@ html.edge-hover::-webkit-scrollbar-thumb,
 }
 .vx-list {
   border-bottom: 1px solid var(--hairline);
+  /* As tall as its skills: when the card is the taller one, the list's
+     closing line stays under the last skill instead of dropping to the
+     card's bottom with a gap above it. */
+  align-self: start;
 }
 .vx-item {
   position: relative;
