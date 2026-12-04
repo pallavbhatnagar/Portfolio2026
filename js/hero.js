@@ -24,12 +24,13 @@
     "How do you work with engineers?",
     "When could you start?",
   ];
-  // The Lumos easter egg (lumos.js) gets every other turn, so anyone who
-  // watches the box for a few seconds sees it. Not where there is no
+  // The Lumos easter egg (lumos.js) gets one turn in five, after the four
+  // questions, so anyone who watches the box for a little while still sees
+  // it (it had every other turn, which was too often). Not where there is no
   // keyboard to type it with. With motion reduced or in Calm the box holds
   // still on one question, and the spell is off, so the hint never shows.
   if (!window.matchMedia("(hover: none), (pointer: coarse), (max-width: 640px)").matches)
-    QS = QS.flatMap((q) => [q, "Psst: Try typing lumos"]);
+    QS = [...QS, "Psst: Try typing lumos"];
   if (!ask || !qBox) return;
   let qi = 0;
   let cur = qBox.firstElementChild;

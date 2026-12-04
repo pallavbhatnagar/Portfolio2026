@@ -1322,8 +1322,10 @@ html[data-contrast][data-theme="dark"] .hc-blue {
   border-color: color-mix(in srgb, var(--ink) 18%, transparent);
   background: var(--bg);
 }
+/* The send key: a full circle, ink on the page colour (black in light,
+   white in dark). */
 .hc .hc-go {
-  border-radius: 0.625rem;
+  border-radius: 50%;
 }
 /* The light: a 2px ring. */
 html .hc .hc-ask::before,
@@ -1374,8 +1376,11 @@ html:not([data-motion="none"]) .hc .hc-ask {
   border-radius: inherit;
   pointer-events: none;
   --glow: linear-gradient(90deg, #2f5bff, #8b5cf6 50%, #ff2d95);
-  --glow-near: 0.27;
-  --glow-far: 0.13;
+  /* At rest the layer sits at 0.8, so a hover can brighten it to 1; its two
+     parts are set a quarter higher to look the same at rest (0.27 and 0.13). */
+  --glow-near: 0.3375;
+  --glow-far: 0.1625;
+  opacity: 0.8;
 }
 .hc-glow::before,
 .hc-glow::after {
@@ -1395,8 +1400,8 @@ html:not([data-motion="none"]) .hc .hc-ask {
   opacity: var(--glow-far);
 }
 :root[data-theme="dark"] .hc-glow {
-  --glow-near: 0.5;
-  --glow-far: 0.32;
+  --glow-near: 0.625; /* 0.5 at rest */
+  --glow-far: 0.4; /* 0.32 at rest */
 }
 /* The words above and below stay over the glow, untinted. */
 html .hc > .hc-ask {
@@ -1431,5 +1436,56 @@ html .hc > .hc-ask {
 @media (forced-colors: active) {
   html .hc .hc-ask {
     box-shadow: none !important;
+  }
+}
+
+/* ---------- The ask box on hover ----------
+   Pointing at it (mouse or trackpad only): the box rises 2px, its glow
+   brightens and spreads a little, the sparkle gives a quarter turn and the
+   send arrow nudges toward the chat. All ease out over about a quarter of a
+   second and return the same way. Keyboard focus brightens the glow too.
+   In Calm or with motion reduced only the glow brightens; nothing moves. */
+.hc-glow {
+  transition:
+    opacity 0.35s ease,
+    scale 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.hc .hc-ask:focus-visible .hc-glow {
+  opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hc .hc-ask:hover .hc-glow {
+    opacity: 1;
+  }
+  .hc .hc-ask:hover,
+  :root[data-theme="dark"] .hc .hc-ask:hover {
+    border-color: color-mix(in srgb, var(--ink) 26%, transparent);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* Keeps the page-load rise (opacity, transform, blur, with its delay)
+     and adds the hover lift and edge, which start at once. */
+  html:not([data-motion="calm"]) .hc .hc-ask {
+    transition:
+      opacity 0.9s var(--hc-out) calc(var(--d, 0) * 1ms),
+      transform 0.9s var(--hc-out) calc(var(--d, 0) * 1ms),
+      filter 0.9s var(--hc-out) calc(var(--d, 0) * 1ms),
+      translate 0.25s cubic-bezier(0.23, 1, 0.32, 1) 0s,
+      border-color 0.2s ease 0s;
+  }
+  html:not([data-motion="calm"]) .hc .hc-ask .nav-ai-ic {
+    transition:
+      rotate 0.5s cubic-bezier(0.23, 1, 0.32, 1),
+      scale 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  html:not([data-motion="calm"]) .hc .hc-ask:hover {
+    translate: 0 -2px;
+  }
+  html:not([data-motion="calm"]) .hc .hc-ask:hover .hc-glow {
+    scale: 1.03;
+  }
+  html:not([data-motion="calm"]) .hc .hc-ask:hover .nav-ai-ic {
+    rotate: 90deg;
+    scale: 1.1;
   }
 }

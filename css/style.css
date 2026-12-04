@@ -4750,13 +4750,14 @@ body.ask-open .shell-scrollbar {
 .ask-panel-suggest {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.3125rem;
+  gap: 0.5rem 0.3125rem; /* a little more air between the two rows */
   margin-top: 14px;
 }
 /* Suggested questions: rounded squares, not pills (the Works filters keep
    their pill shape). */
 .ask-panel-suggest .wk-chip {
   border-radius: 8px;
+  font-size: max(var(--min-fs, 0px), 12px);
 }
 /* On hover only the text darkens; the border stays its resting grey. */
 @media (hover: hover) and (pointer: fine) {
@@ -11636,10 +11637,10 @@ html.theme-fading .edge-blur {
     width: calc(min(var(--ask-panel-w), 100vw) / 1.2); /* the same 400px once enlarged */
     --min-fs: 10px; /* 12px on screen once enlarged */
   }
-  /* The starting questions at 13px on screen (the panel is enlarged by
+  /* The starting questions at 12px on screen (the panel is enlarged by
      1.2), so the four sit on two rows with room to spare. */
   #askPanelSuggest .wk-chip {
-    font-size: calc(13px / 1.2);
+    font-size: calc(12px / 1.2);
   }
 }
 
