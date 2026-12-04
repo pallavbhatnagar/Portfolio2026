@@ -1372,6 +1372,7 @@ html[data-motion="calm"] .vx-card {
 .page-end {
   display: block;
   height: 1px;
+  margin-top: 2rem; /* a little more room above the footer, on every page */
 }
 /* The page sits above the footer, on its own colour, so it covers it. */
 .page {

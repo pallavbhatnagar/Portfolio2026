@@ -390,7 +390,7 @@ main.ab {
 /* No white hairline under the footer painting: the 1px page-end marker
    sits over the painting's foot instead of below it. */
 .px-land.is-photo + .page-end {
-  margin-top: -1px;
+  margin-top: calc(2rem - 1px); /* the room above the footer, less the 1px overlap */
   position: relative;
 }
 @media (max-width: 640px) {

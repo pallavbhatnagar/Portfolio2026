@@ -1402,3 +1402,13 @@ html[data-motion="calm"] .ab-sig .ab-sig-dp::before {
     margin-top: calc(var(--ab-gap) - 2.25rem);
   }
 }
+
+/* About hero: the title, the intro and the "Open to" badge on one even beat,
+   on every screen (the intro sat a long way under the title, the badge
+   tight under the intro). */
+.ab-table .ab-lede {
+  margin-top: 1.25rem !important;
+}
+.ab-table .ab-now-time {
+  margin-top: 1.25rem !important;
+}

@@ -859,12 +859,12 @@ html[data-motion="calm"] .hc-down {
 @media (min-width: 641px) {
   .hc {
     grid-template-rows: 0 auto auto auto auto auto minmax(4rem, 1fr) auto;
-    padding-top: calc(var(--pad) + 7.5rem);
+    padding-top: calc(var(--pad) + 6.2rem); /* a little higher (was 7.5rem) */
   }
 }
 @media (min-width: 641px) and (max-height: 700px) {
   .hc {
-    padding-top: calc(var(--pad) + 5rem);
+    padding-top: calc(var(--pad) + 3.7rem); /* was 5rem, moved up with the rest */
   }
 }
 /* iPad and desktop: the three facts always stay on one row. The foot may
@@ -1151,7 +1151,7 @@ html:not([data-motion="calm"]) .hc .hc-ask {
 @media (min-width: 641px) and (max-width: 1024px) and (orientation: portrait) {
   .hc {
     min-height: 0 !important;
-    grid-template-rows: 0 auto auto auto auto auto 5rem auto !important;
+    grid-template-rows: 0 auto auto auto auto auto 6.3rem auto !important; /* was 5rem: the content moved up 1.3rem, the facts stay put */
     padding-bottom: 1rem !important;
   }
   .projects {

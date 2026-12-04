@@ -224,7 +224,7 @@
 }
 @media (min-width: 1025px) {
   .hc {
-    padding-top: calc(var(--pad) + 11rem) !important;
+    padding-top: calc(var(--pad) + 9.7rem) !important; /* a little higher (was 11rem); the facts stay at the foot */
   }
 }
 /* On a reload the hero settles its height after first paint, and the

@@ -776,13 +776,13 @@ html .next-actions .nav-ai-ic {
   --home-gap: 7.5rem;
 }
 html .next-ch {
-  margin-bottom: 6rem;
+  margin-bottom: 8rem; /* more room above the footer (was 6rem) */
 }
 @media (max-width: 640px) {
   :root {
     --home-gap: 6rem;
   }
   html .next-ch {
-    margin-bottom: 5.75rem !important; /* more room above the footer (was 3.75rem) */
+    margin-bottom: 7.75rem !important; /* more room above the footer (was 5.75rem) */
   }
 }
