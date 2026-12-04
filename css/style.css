@@ -4747,30 +4747,16 @@ body.ask-open .shell-scrollbar {
   line-height: 1.5;
   color: var(--ink-soft);
 }
-/* The four starting questions, always two to a row: a grid, so a slightly
-   bigger font (the larger-text setting, a browser minimum font size) can't
-   push the last one onto a third row. A chip too long for its column wraps
-   its own text instead. */
 .ask-panel-suggest {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, max-content));
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem 0.3125rem; /* a little more air between the two rows */
   margin-top: 14px;
 }
 /* Suggested questions: rounded squares, not pills (the Works filters keep
    their pill shape). */
-/* The narrowest phones (320px): the chips wrap freely, a third row being
-   tidier than questions broken over two lines. */
-@media (max-width: 359px) {
-  .ask-panel-suggest {
-    display: flex;
-    flex-wrap: wrap;
-  }
-}
 .ask-panel-suggest .wk-chip {
   border-radius: 8px;
-  text-align: left;
-  font-size: max(var(--min-fs, 0px), 12px);
 }
 /* On hover only the text darkens; the border stays its resting grey. */
 @media (hover: hover) and (pointer: fine) {
@@ -11643,17 +11629,19 @@ html.theme-fading .edge-blur {
 
 /* Desktop: the chat panel reads a size up. The site is a step smaller on
    desktop (the base size, above), which left the chat at about 11.7px; its
-   contents are enlarged by a fifth inside the same 400px panel. */
+   contents are enlarged by a tenth (was a fifth) inside the same 400px panel.
+   The smaller step keeps the starting questions near 12px in the code, so a
+   browser minimum font size (Edge: Appearance > Fonts) barely grows them and
+   the four stay on two rows. */
 @media (min-width: 1025px) and (any-pointer: fine) {
   .ask-panel-inner {
-    zoom: 1.2;
-    width: calc(min(var(--ask-panel-w), 100vw) / 1.2); /* the same 400px once enlarged */
-    --min-fs: 10px; /* 12px on screen once enlarged */
+    zoom: 1.1;
+    width: calc(min(var(--ask-panel-w), 100vw) / 1.1); /* the same 400px once enlarged */
+    --min-fs: calc(12px / 1.1); /* 12px on screen once enlarged */
   }
-  /* The starting questions at 12px on screen (the panel is enlarged by
-     1.2), so the four sit on two rows with room to spare. */
+  /* The starting questions at 13px on screen. */
   #askPanelSuggest .wk-chip {
-    font-size: calc(12px / 1.2);
+    font-size: calc(13px / 1.1);
   }
 }
 
