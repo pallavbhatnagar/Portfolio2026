@@ -566,13 +566,18 @@
     margin-inline: auto !important;
   }
 }
-/* Phones: the description as wide as the headline, so it can sit on two
-   balanced lines wherever the screen allows. */
+/* Phones: the description runs the full width of the column on every
+   phone (each line fills it, rather than balanced shorter lines). A little
+   more air between the greeting, the headline and the description. */
 @media (max-width: 640px) {
   .hc .hc-lede {
     width: 100% !important;
-    max-width: 25rem !important;
-    text-wrap: balance !important;
+    max-width: none !important;
+    text-wrap: pretty !important;
+    margin-top: 1.375rem !important; /* was 0.9rem */
+  }
+  .hc > .hc-hi {
+    margin-bottom: 0.875rem !important; /* was 0.45rem */
   }
 }
 @media (max-width: 374px) {
@@ -634,7 +639,6 @@
 @media (max-width: 640px) {
   .hc .hc-lede {
     font-size: max(var(--min-fs, 0px), 1.125rem) !important;
-    max-width: 26.5rem !important;
   }
 }
 @media (max-width: 400px) {
