@@ -4747,16 +4747,29 @@ body.ask-open .shell-scrollbar {
   line-height: 1.5;
   color: var(--ink-soft);
 }
+/* The four starting questions, always two to a row: a grid, so a slightly
+   bigger font (the larger-text setting, a browser minimum font size) can't
+   push the last one onto a third row. A chip too long for its column wraps
+   its own text instead. */
 .ask-panel-suggest {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, max-content));
   gap: 0.5rem 0.3125rem; /* a little more air between the two rows */
   margin-top: 14px;
 }
 /* Suggested questions: rounded squares, not pills (the Works filters keep
    their pill shape). */
+/* The narrowest phones (320px): the chips wrap freely, a third row being
+   tidier than questions broken over two lines. */
+@media (max-width: 359px) {
+  .ask-panel-suggest {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
 .ask-panel-suggest .wk-chip {
   border-radius: 8px;
+  text-align: left;
   font-size: max(var(--min-fs, 0px), 12px);
 }
 /* On hover only the text darkens; the border stays its resting grey. */

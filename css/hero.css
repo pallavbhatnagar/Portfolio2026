@@ -1323,9 +1323,15 @@ html[data-contrast][data-theme="dark"] .hc-blue {
   background: var(--bg);
 }
 /* The send key: a full circle, ink on the page colour (black in light,
-   white in dark). */
+   white in dark), a size down (was 2.5rem). */
 .hc .hc-go {
+  width: 2.1875rem;
+  height: 2.1875rem;
   border-radius: 50%;
+}
+.hc .hc-go svg {
+  width: 0.875rem;
+  height: 0.875rem;
 }
 /* The light: a 2px ring. */
 html .hc .hc-ask::before,
