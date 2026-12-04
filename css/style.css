@@ -7702,7 +7702,7 @@ html:not(.js) .rd-pick {
 }
 @media (max-width: 640px) {
   .wk-reader {
-    padding-top: calc(var(--pad) + 5.5rem);
+    padding-top: calc(var(--pad) + 7.5rem); /* the same space under the nav as Home's hero */
     padding-bottom: 3.5rem;
   }
   .rd-pick {

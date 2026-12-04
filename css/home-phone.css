@@ -516,13 +516,13 @@
   .hc {
     min-height: 100vh !important;
     min-height: 100svh !important;
-    padding-bottom: 1rem !important;
+    padding-bottom: 0.25rem !important; /* the figures sit a little lower (was 1rem) */
     grid-template-rows: auto auto auto auto auto auto minmax(3rem, 1fr) auto !important;
   }
   .hc-down {
     display: inline-flex !important;
     align-self: center;
-    margin-top: 0.75rem;
+    margin-top: 0.25rem; /* was 0.75rem */
   }
   .hc-foot {
     gap: 0 !important;
@@ -531,11 +531,12 @@
     margin-top: 4rem !important;
   }
 }
-/* The words sit a little above the middle of what is left, not stuck to the top. */
+/* The words start a set distance under the nav, the same as the Works
+   page's intro (all the spare space goes below them). */
 @media (max-width: 640px) {
   .hc {
-    padding-top: calc(var(--pad) + 5.5rem) !important;
-    grid-template-rows: minmax(0, 0.55fr) auto auto auto auto auto minmax(3rem, 1fr) auto !important;
+    padding-top: calc(var(--pad) + 7.5rem) !important;
+    grid-template-rows: 0 auto auto auto auto auto minmax(3rem, 1fr) auto !important;
   }
 }
 /* The green app sticker hangs beside "into", outside the line, so both
