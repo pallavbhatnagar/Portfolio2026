@@ -2866,9 +2866,21 @@ window.addEventListener("pageshow", (e) => {
         held = false;
       // A tap on a snapshot straightens it and opens its line, and the strip
       // stops; a second tap closes it and the strip runs on.
+      // While one is open the strip keeps its closed height (.is-held lets
+      // the taller card hang below it), so the section, and the clouds
+      // drawn to its size, never stretch; it lets go once the card has
+      // closed again.
+      let unholdT = 0;
       const closeOpen = () => {
+        const had = !!track.querySelector(".ab-snap.is-open");
         track.querySelectorAll(".ab-snap.is-open").forEach((x) => x.classList.remove("is-open"));
         held = false;
+        clearTimeout(unholdT);
+        if (!had) return;
+        unholdT = setTimeout(() => {
+          pile.classList.remove("is-held");
+          pile.style.height = "";
+        }, 450);
       };
       const tapSnap = (el) => {
         if (!el || el.classList.contains("is-open")) {
@@ -2876,6 +2888,11 @@ window.addEventListener("pageshow", (e) => {
           return;
         }
         closeOpen();
+        clearTimeout(unholdT);
+        if (!pile.classList.contains("is-held")) {
+          pile.style.height = `${pile.offsetHeight}px`;
+          pile.classList.add("is-held");
+        }
         el.classList.add("is-open");
         held = true;
       };

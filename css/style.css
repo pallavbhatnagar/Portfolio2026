@@ -5077,6 +5077,12 @@ body.ask-open .shell-scrollbar {
   margin: 0 auto;
   padding: 0 var(--pad) 4.25rem;
 }
+/* Phones: more room above the footer. */
+@media (max-width: 640px) {
+  .cs {
+    padding-bottom: 6.25rem;
+  }
+}
 
 /* Hero */
 .cs-hero {
@@ -7882,6 +7888,13 @@ main.ab:has(.ab-table) {
     padding: 1.25rem 0 2rem;
     overflow: hidden;
     pointer-events: auto;
+  }
+  /* A snapshot open in the strip: the strip keeps its height (script.js)
+     and lets the taller card hang below its edge, still clipped at the
+     sides. */
+  .ab-pile.is-held {
+    overflow-x: clip;
+    overflow-y: visible;
   }
   .ab-track {
     display: flex;

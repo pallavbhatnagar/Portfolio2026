@@ -492,6 +492,6 @@ main.ab {
 }
 @media (max-width: 640px) {
   .ab:has(+ .px-land.is-leaves) {
-    padding-bottom: 4.5rem;
+    padding-bottom: 6.5rem; /* more room above the footer (was 4.5rem) */
   }
 }
