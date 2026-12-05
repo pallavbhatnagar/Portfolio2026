@@ -6,7 +6,7 @@
    The send arrow (and the keep and cancel keys that take its place while
    dictating) stay fully round. Sizes are in px like the rest of the panel
    (the desktop panel is enlarged as a whole). */
-@property --vc-a {
+@property --vc-spin {
   syntax: "<angle>";
   inherits: false;
   initial-value: 0deg;
@@ -383,7 +383,7 @@
   filter: blur(22px);
   opacity: calc(0.45 + var(--lvl, 0) * 0.55);
   scale: calc(0.9 + var(--lvl, 0) * 0.2);
-  rotate: var(--vc-a);
+  rotate: var(--vc-spin);
   animation: vc-turn 14s linear infinite;
 }
 :root[data-theme="dark"] .vc-halo {
@@ -518,7 +518,7 @@
   position: absolute;
   inset: -20%;
   z-index: 1;
-  background: conic-gradient(from var(--vc-a), transparent 0 70%, rgba(255, 255, 255, 0.35) 80%, transparent 90%);
+  background: conic-gradient(from var(--vc-spin), transparent 0 70%, rgba(255, 255, 255, 0.35) 80%, transparent 90%);
   filter: blur(8px);
   opacity: 0;
   transition: opacity 0.4s ease;
@@ -534,7 +534,7 @@
 }
 @keyframes vc-turn {
   to {
-    --vc-a: 360deg;
+    --vc-spin: 360deg;
   }
 }
 @keyframes vc-rise {
@@ -677,14 +677,10 @@
   gap: 12px;
   padding: 4px 10px 18px;
   text-align: center;
-  /* Only the bottom fades (for long answers still to come); the top fades
-     too once the captions have scrolled. Short lines are never faded. */
+  /* Only the bottom fades, for the rest of a long answer still to come.
+     The top is never faded: the box scrolls by whole lines instead. */
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 18px), transparent);
   mask-image: linear-gradient(to bottom, #000 calc(100% - 18px), transparent);
-}
-.vc-cap.is-scrolled {
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 24px, #000 calc(100% - 18px), transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 24px, #000 calc(100% - 18px), transparent);
 }
 .vc[data-state="ended"] .vc-cap {
   display: none;
@@ -932,6 +928,122 @@
   }
   .vc-stage {
     gap: 12px;
+  }
+}
+
+/* Phones: the call fills the drawer, so it's sized for a hand rather than
+   a side panel (the desktop panel is also zoomed up 1.1). The controls are
+   44px touch targets; the captions get the room that sat empty. */
+@media (max-width: 640px) {
+  .vc-stage {
+    gap: 20px;
+  }
+  .vc-orb {
+    width: 136px;
+    height: 136px;
+    margin-top: 0;
+  }
+  .vc-name {
+    font-size: max(var(--min-fs, 0px), 17px);
+  }
+  .vc-state {
+    height: 27px;
+    padding: 0 10px 0 9px;
+    border-radius: 7px;
+    font-size: max(var(--min-fs, 0px), 13.5px);
+  }
+  .vc-cap {
+    max-height: 270px;
+  }
+  .vc-you {
+    padding: 6px 12px;
+    font-size: max(var(--min-fs, 0px), 14.5px);
+  }
+  .vc-say {
+    font-size: max(var(--min-fs, 0px), 19px);
+  }
+  .vc-say.is-hint {
+    font-size: max(var(--min-fs, 0px), 15px);
+  }
+  .vc-try .wk-chip {
+    font-size: max(var(--min-fs, 0px), 14px);
+  }
+  .vc-dock {
+    gap: 4px;
+    padding: 4px;
+    border-radius: 14px;
+  }
+  .vc-btn,
+  .vc-end {
+    height: 44px;
+    border-radius: 10px;
+  }
+  .vc-btn {
+    width: 50px;
+  }
+  .vc-btn .vi {
+    width: 20px;
+    height: 20px;
+  }
+  .vc-end {
+    gap: 7px;
+    padding: 0 17px 0 15px;
+    font-size: max(var(--min-fs, 0px), 15px);
+  }
+  .vc-end .vi {
+    width: 18px;
+    height: 18px;
+  }
+  .vc-fine {
+    margin-top: 12px;
+    font-size: max(var(--min-fs, 0px), 12.5px);
+  }
+  .vc-done-acts .btn {
+    min-height: 2.9rem;
+  }
+  /* Talk, a size up for a thumb; the call clock that replaces it matches. */
+  .ask-talk {
+    gap: 8px;
+    height: 36px;
+    padding: 0 13px 0 4px;
+    border-radius: 10px;
+    font-size: max(var(--min-fs, 0px), 14px);
+  }
+  .ask-talk-dp {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+  }
+  .ask-talk.is-resting {
+    padding-left: 11px;
+  }
+  .ask-talk.is-resting .vi {
+    width: 15px;
+    height: 15px;
+  }
+  .vc-timer {
+    gap: 6px;
+    height: 36px;
+    padding: 0 12px 0 10px;
+    border-radius: 10px;
+    font-size: max(var(--min-fs, 0px), 14px);
+  }
+  .vc-timer svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+/* Short phones keep a smaller orb, so the captions keep their room. */
+@media (max-width: 640px) and (max-height: 700px) {
+  .vc-orb {
+    width: 104px;
+    height: 104px;
+  }
+  .vc-stage {
+    gap: 14px;
+  }
+  .vc-cap {
+    max-height: 190px;
   }
 }
 

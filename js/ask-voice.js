@@ -411,10 +411,14 @@
   const warn = vc.querySelector(".vc-warn");
   const vMic = vc.querySelector(".vc-mic");
 
-  // ---------- The orb: liquid ink in a glass sphere (WebGL) ----------
-  // Domain-warped noise in the Bloom colours, lit like a sphere, with a
-  // fine film grain. It flows a little with the voice, churns while
-  // thinking and slows when idle. Calm and reduced motion: time stands
+  // ---------- The orb: colour blobs of liquid gel (WebGL) ----------
+  // Translucent lobes layered like coloured gels, in the site's AI colours
+  // (the ask box's ring and the AI sparkle): a pastel shell running blue to
+  // lilac to pink, a brand-blue lobe deepening to violet with fine silky
+  // streaks, an orchid blush and a glowing pink core.
+  // Liquid flows inside each one (domain-warped noise) and their edges
+  // ripple. The voice swells them, pushes them apart, raises the ripples
+  // and brightens the core; thinking turns them faster; idle slows them. Calm and reduced motion: time stands
   // still; only the brightness follows the voice. Without WebGL the CSS
   // orb underneath shows instead.
   const ink = (() => {
@@ -425,32 +429,50 @@
       return { start() {}, stop() {} };
     }
     const VS = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
-    const FS = `precision mediump float;
-uniform vec2 r;uniform float t,lvl,busy;
+    const FS = `#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec2 r;uniform float t,lvl,busy,dk;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);
 return mix(mix(h(i),h(i+vec2(1,0)),u.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),u.x),u.y);}
-float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<3;i++){v+=a*n(p);p=p*2.1+vec2(3.1,1.7);a*=.5;}return v/.875;}
-vec3 bloom(float k){vec3 a=vec3(.22,.40,.98),b=vec3(.54,.38,.88),c=vec3(.77,.33,.77),d=vec3(.95,.21,.60);
-k=clamp(k,0.,1.);return k<.34?mix(a,b,k/.34):k<.68?mix(b,c,(k-.34)/.34):mix(c,d,(k-.68)/.32);}
-vec3 lobe(vec2 uv,vec2 c,float s){vec2 d=uv-c;return vec3(exp(-dot(d,d)/(s*s)));}
+float fbm(vec2 p){float v=0.,a=.5;mat2 m=mat2(.8,.6,-.6,.8);for(int i=0;i<3;i++){v+=a*n(p);p=m*p*2.02+vec2(3.1,1.7);a*=.5;}return v/.875;}
+vec3 C;float A;
+void over(vec3 c,float a){C=c*a+C*(1.-a);A=a+A*(1.-a);}
+float lobe(vec2 p,vec2 c,float rad,float ph,float wv){vec2 d=p-c;float L=length(d);vec2 u=d/max(L,1e-4);
+float an=atan(d.y,d.x);
+float R=rad*(1.+(n(u*1.5+vec2(ph,t*.32))-.5)*.3+wv*(sin(an*5.+t*2.6+ph)+sin(an*3.-t*1.9+ph*2.))*.5);
+return L/R;}
+float body(float e,float soft,float rim){return (1.-smoothstep(1.-soft,1.+soft*.25,e))+rim*exp(-pow((e-.96)/.06,2.));}
 void main(){
-float S=1.55;vec2 uv=(gl_FragCoord.xy*2.-r)/min(r.x,r.y)*S;
-float k=1.+lvl*.7+busy*.25;float sw=1.+lvl*.16;
-vec2 c1=vec2(-.40,.10)+.13*k*vec2(sin(t*1.10),cos(t*.90));
-vec2 c2=vec2(-.12,.36)+.12*k*vec2(cos(t*.80+1.),sin(t*1.30));
-vec2 c3=vec2(.06,-.04)+.10*k*vec2(sin(t*.70+2.),cos(t*1.20+.5));
-vec2 c4=vec2(.38,.06)+.13*k*vec2(cos(t*1.05+3.),sin(t*.60));
-vec2 c5=vec2(.14,-.36)+.12*k*vec2(sin(t*.95+4.),cos(t*.75+1.5));
-float w1=lobe(uv,c1,.48*sw).x,w2=lobe(uv,c2,.40*sw).x,w3=lobe(uv,c3,.40*sw).x,w4=lobe(uv,c4,.46*sw).x,w5=lobe(uv,c5,.36*sw).x;
-vec3 B=vec3(.22,.40,.98),V=vec3(.54,.38,.88),O=vec3(1.,.48,.18),P=vec3(.95,.21,.60),M=vec3(.77,.33,.77);
-float q1=w1*w1,q2=w2*w2,q3=w3*w3*1.15,q4=w4*w4,q5=w5*w5;float Q=q1+q2+q3+q4+q5+1e-5;
-vec3 col=(q1*B+q2*V+q3*O+q4*P+q5*M)/Q;
-float F=w1+w2+w3+w4+w5;
-col*=.92+.12*smoothstep(.6,1.8,F);
-float a=smoothstep(.22,.95,F)*.96;
-col+=(h(gl_FragCoord.xy+fract(t*7.)*97.)-.5)*.05;
-gl_FragColor=vec4(col*a,a);}`;
+float S=1.6;float m0=min(r.x,r.y);vec2 p=(gl_FragCoord.xy*2.-r)/m0*S;
+float k=1.+lvl*.8+busy*.3;float sw=1.+lvl*.1;float wv=.012+lvl*.07;
+float ro=busy*sin(t*.5)*.5;p=mat2(cos(ro),sin(ro),-sin(ro),cos(ro))*p;
+vec2 w=vec2(fbm(p*1.6+vec2(t*.22,-t*.17)),fbm(p*1.6+vec2(-t*.19,t*.21)+4.7));
+float liq=fbm(p*2.2+w*2.+vec2(t*.08,-t*.05));
+vec2 fl=p*2.4+w*1.5;float str=pow(.5+.5*sin(fl.x*5.+fl.y*2.2+liq*6.-t*.9),3.);
+float dA=1.+dk*.18;
+vec2 c1=vec2(.24,.16)+.05*k*vec2(sin(t*.5),cos(t*.43));
+float e1=lobe(p,c1,1.*sw,.3,wv);
+float gs=clamp(dot(p-c1,vec2(.71,-.71))*.6+.5,0.,1.);vec3 k1=gs<.5?mix(vec3(.8,.85,1.),vec3(.93,.83,.98),gs*2.):mix(vec3(.93,.83,.98),vec3(.98,.82,.89),gs*2.-1.);k1=mix(k1,k1*vec3(.84,.8,.96),smoothstep(.55,1.,e1));k1=mix(k1,vec3(.97,.96,1.),(liq-.5)*.7);
+C=vec3(0.);A=0.;over(k1,clamp(body(e1,.14,.6)*.62*dA,0.,1.));
+vec2 c4=vec2(.12,-.02)+.06*k*vec2(cos(t*.55+3.),sin(t*.75+1.5));
+vec2 c2=vec2(-.4,-.08)+.08*k*vec2(cos(t*.6+1.),sin(t*.7));
+float e2=lobe(p,c2,.7*sw,1.7,wv*1.2);
+float g2=clamp(dot(p-c2,normalize(c4-c2))/(.7*sw)*.5+.5,0.,1.);
+vec3 k2=mix(vec3(.16,.32,.96),vec3(.54,.38,.88),g2);k2=mix(k2,vec3(.3,.45,1.),(liq-.45)*.6);k2+=vec3(.12,.13,.14)*str*(1.-g2*.6);
+over(k2,clamp(body(e2,.4,.12)*(.78-.2*g2)*dA,0.,1.));
+vec2 c3=vec2(-.06,-.04)+.07*k*vec2(sin(t*.8+2.),cos(t*.65+.5));
+float e3=lobe(p,c3,.46*sw,3.1,wv);
+over(vec3(.77,.33,.77),clamp(body(e3,.6,0.)*.42*dA,0.,1.));
+float e4=lobe(p,c4,.66*(1.+lvl*.14),4.4,wv*.8);
+vec3 k4=mix(vec3(.97,.17,.56),vec3(.96,.52,.76),smoothstep(.05,1.,e4));k4=mix(k4,vec3(1.,.34,.66),(liq-.5)*.9);
+k4+=vec3(.06,.1,.08)*lvl*(1.-e4);
+over(k4,clamp((1.-smoothstep(.15,1.05,e4))*(.93+lvl*.07),0.,1.));
+C+=(h(gl_FragCoord.xy+fract(t*7.)*97.)-.5)*.035*A;
+gl_FragColor=vec4(C,A*(1.-dk*.5));}`;
     const sh = (type, src) => {
       const o = gl.createShader(type);
       gl.shaderSource(o, src);
@@ -476,7 +498,7 @@ gl_FragColor=vec4(col*a,a);}`;
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const U = {};
-    ["r", "t", "lvl", "busy"].forEach((k) => (U[k] = gl.getUniformLocation(prog, k)));
+    ["r", "t", "lvl", "busy", "dk"].forEach((k) => (U[k] = gl.getUniformLocation(prog, k)));
     vc.classList.add("has-gl");
     let raf = 0,
       prev = 0,
@@ -504,6 +526,7 @@ gl_FragColor=vec4(col*a,a);}`;
       gl.uniform1f(U.t, clockT);
       gl.uniform1f(U.lvl, lv);
       gl.uniform1f(U.busy, busy);
+      gl.uniform1f(U.dk, document.documentElement.getAttribute("data-theme") === "dark" ? 1 : 0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
     return {
@@ -545,7 +568,7 @@ gl_FragColor=vec4(col*a,a);}`;
   };
   const hint = (text) => {
     cap.scrollTop = 0;
-    cap.classList.remove("is-scrolled");
+    cap.style.paddingBottom = "";
     sayEl.className = "vc-say is-hint";
     sayEl.textContent = text;
   };
@@ -648,12 +671,31 @@ gl_FragColor=vec4(col*a,a);}`;
   const markTo = (n) => {
     words.forEach((w, i) => w.classList.toggle("is-said", i <= n));
     const w = words[Math.min(n, words.length - 1)];
-    if (w) {
-      const top = Math.max(0, w.offsetTop - cap.clientHeight * 0.45);
-      cap.scrollTo({ top, behavior: still() ? "auto" : "smooth" });
-      // The top fade only once earlier lines have scrolled up out of view.
-      cap.classList.toggle("is-scrolled", top > 0);
-    }
+    if (!w) return;
+    // The box scrolls only when the spoken line would reach the bottom
+    // fade, and then always to the top of a line, so no line is ever cut.
+    // Lines are read from the words themselves, in the box's own scroll
+    // coordinates (it isn't the words' offsetParent).
+    const origin = cap.getBoundingClientRect().top - cap.scrollTop;
+    const tops = [];
+    let cur = 0;
+    words.forEach((x) => {
+      const t = Math.round(x.getBoundingClientRect().top - origin);
+      if (!tops.length || t > tops[tops.length - 1] + 2) tops.push(t);
+      if (x === w) cur = tops.length - 1;
+    });
+    const h = w.getBoundingClientRect().height;
+    const pitch = tops.length > 1 ? tops[1] - tops[0] : h;
+    const room = cap.clientHeight - 18;
+    const line = tops[cur];
+    if (line >= cap.scrollTop && line + h <= cap.scrollTop + room) return;
+    // Keep the line before it as context when there is room for both.
+    const top = Math.max(0, tops[Math.max(0, cur - (room >= pitch * 2.5 ? 1 : 0))] - 1);
+    // Near the end there may be too little below to scroll that far: add
+    // the space, rather than stopping part-way through a line.
+    const short = top - (cap.scrollHeight - cap.clientHeight);
+    if (short > 0) cap.style.paddingBottom = 18 + short + 1 + "px";
+    cap.scrollTo({ top, behavior: still() ? "auto" : "smooth" });
   };
   // Speaking (the cloned voice goes here).
   const speak = (text) => {
@@ -672,7 +714,7 @@ gl_FragColor=vec4(col*a,a);}`;
       words.push(w);
     });
     cap.scrollTop = 0;
-    cap.classList.remove("is-scrolled");
+    cap.style.paddingBottom = "";
     // A sentence ends at . ! or ? before a space, so "2.0" and emails stay whole.
     const sentences = text.split(/(?<=[.!?]["')\]]*)\s+/);
     let at = 0;
@@ -714,7 +756,10 @@ gl_FragColor=vec4(col*a,a);}`;
         if (my !== turn) return;
         clearInterval(walkT);
         markTo(first + count - 1);
-        if (i === sentences.length - 1 || at >= words.length) setTimeout(() => my === turn && startListen(), 450);
+        // Listen again only after the last sentence. (`at` is already the
+        // full count here, since every sentence is queued up front.)
+        if (i === sentences.length - 1 || first + count >= words.length)
+          setTimeout(() => my === turn && startListen(), 450);
       };
       u.onend = end;
       u.onerror = (e) => {

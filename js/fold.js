@@ -1,4 +1,4 @@
-/* "Selected work, this way" (the foot of Home's first screen): scrolls to
+/* "Featured work, this way" (the foot of Home's first screen): scrolls to
    the point where the projects heading settles in its pinned spot under
    the nav (its sticky top), not just to the top of the section. Jumps
    there with motion reduced or in Calm; otherwise a slow, eased glide. */

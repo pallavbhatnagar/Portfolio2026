@@ -18,18 +18,18 @@
 <script>(function(){var d=document.documentElement;d.classList.add("js");try{if(!sessionStorage.getItem("preloaded"))d.classList.add("is-preloading");}catch(e){}try{var s=localStorage.getItem("theme");var dark=s?s==="dark":matchMedia("(prefers-color-scheme: dark)").matches;if(dark){d.setAttribute("data-theme","dark");var tc=document.querySelector("meta[name=theme-color]");if(tc)tc.setAttribute("content","#141414");}}catch(e){}})();</script>
 <style>/* First paint, before the stylesheets load: the page colour for the theme, and the hello screen colour while it shows, so nothing flashes white. */html{background:#fff}html[data-theme="dark"]{background:#141414}html.is-preloading{background:#0d0d0d}html.is-preloading[data-theme="dark"]{background:#fff}</style>
 <script>/* Music carrying on from the last page: started here, before the rest of the page loads, so the gap between pages is as short as possible (script.js takes it over). Skipped where a page can't set the volume (iPhone, iPad). */(function(){try{if(sessionStorage.getItem("ambient")!=="on")return;var au=new Audio("/assets/audio/ambient/ambient.mp3");au.volume=0.5;if(au.volume!==0.5)return;au.loop=true;au.preload="auto";au.volume=0;var at=parseFloat(sessionStorage.getItem("ambient-at"))||0,lf=parseFloat(sessionStorage.getItem("ambient-left"))||0;if(at>0)au.addEventListener("loadedmetadata",function(){var g=lf>0?(Date.now()-lf)/1000:0;au.currentTime=(at+g)%(au.duration||at+g+1);},{once:true});window.__ambient=au;var p=au.play();if(p&&p.then)p.then(function(){var t0=performance.now();(function s(t){var k=Math.min(1,(t-t0)/200);if(!window.__ambTaken)au.volume=0.35*k;if(k<1&&!window.__ambTaken)requestAnimationFrame(s);})(t0);},function(){});}catch(e){}})();</script>
-<link rel="stylesheet" href="/css/style.css?v=20262295" />
-<link rel="stylesheet" href="/css/ask-voice.css?v=20262295" />
-<link rel="stylesheet" href="/css/book-island.css?v=20262295" />
-<link rel="stylesheet" href="/css/hero.css?v=20262295" />
-<link rel="stylesheet" href="/css/hero-facts.css?v=20262295" />
-<link rel="stylesheet" href="/css/hero-figure.css?v=20262295" />
-<link rel="stylesheet" href="/css/home-tiles.css?v=20262295" />
-<link rel="stylesheet" href="/css/testi-strip.css?v=20262295" />
-<link rel="stylesheet" href="/css/home-phone.css?v=20262295" />
-<link rel="stylesheet" href="/css/home-bg.css?v=20262295" />
-<link rel="stylesheet" href="/css/tags.css?v=20262295" />
-<script src="/js/motion-css.js?v=20262295"></script>
+<link rel="stylesheet" href="/css/style.css?v=20262302" />
+<link rel="stylesheet" href="/css/ask-voice.css?v=20262302" />
+<link rel="stylesheet" href="/css/book-island.css?v=20262302" />
+<link rel="stylesheet" href="/css/hero.css?v=20262302" />
+<link rel="stylesheet" href="/css/hero-facts.css?v=20262302" />
+<link rel="stylesheet" href="/css/hero-figure.css?v=20262302" />
+<link rel="stylesheet" href="/css/home-tiles.css?v=20262302" />
+<link rel="stylesheet" href="/css/testi-strip.css?v=20262302" />
+<link rel="stylesheet" href="/css/home-phone.css?v=20262302" />
+<link rel="stylesheet" href="/css/home-bg.css?v=20262302" />
+<link rel="stylesheet" href="/css/tags.css?v=20262302" />
+<script src="/js/motion-css.js?v=20262302"></script>
 </head>
 <body>
 
@@ -104,7 +104,7 @@
       <li class="hc-fact"><span class="hc-fact-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 6.5 6.5 4-4L21 17"/><path d="M15 17h6v-6"/></svg></span><span class="hc-fact-txt"><b>41% fewer checkout drop-offs</b><span>After a redesign, tested with users</span></span></li>
     </ul>
     </div>
-    <a class="hc-down" href="#projects" aria-label="Selected work, this way"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5 8 10l3.5-3.5"/></svg></a>
+    <a class="hc-down" href="#projects" aria-label="Featured work, this way"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5 8 10l3.5-3.5"/></svg></a>
   </div>
 </main>
 
@@ -117,7 +117,7 @@
 <section class="projects" id="projects" aria-labelledby="projects-title">
   <header class="proj-head">
     <div class="proj-intro">
-      <h2 id="projects-title"><span class="hs-nw-wrap">Selected <span class="hs-nw">work.<span class="hs hs-book" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7C10 5.4 7 4.9 4 5.4v12.2c3-.5 6 0 8 1.6 2-1.6 5-2.1 8-1.6V5.4c-3-.5-6 0-8 1.6zM12 7v12.2"/></svg></span></span></span></h2>
+      <h2 id="projects-title"><span class="hs-nw-wrap">Featured <span class="hs-nw">work.<span class="hs hs-book" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7C10 5.4 7 4.9 4 5.4v12.2c3-.5 6 0 8 1.6 2-1.6 5-2.1 8-1.6V5.4c-3-.5-6 0-8 1.6zM12 7v12.2"/><path class="hs-page" d="M12 7c2-1.6 5-2.1 8-1.6v12.2c-3-.5-6 0-8 1.6z"/></svg></span></span></span></h2>
       <p>Each case study shows the problem, my role, the decisions I made and what changed once it shipped.</p>    </div>
   </header>
 
@@ -400,19 +400,19 @@
 </dialog>
 
 <!-- Content: your details (js/content.js) and projects (js/projects.js). -->
-<script src="/js/content.js?v=20262295" defer fetchpriority="high"></script>
-<script src="/js/projects.js?v=20262295" defer fetchpriority="high"></script>
-<script src="/js/render.js?v=20262295" defer fetchpriority="high"></script>
-<script src="/js/script.js?v=20262295" defer fetchpriority="high"></script>
-<script src="/js/ask-voice.js?v=20262295" defer></script>
-<script src="/js/lumos.js?v=20262295" defer></script>
-<script src="/js/hero.js?v=20262295" defer fetchpriority="high"></script>
-<script src="/js/words.js?v=20262295" defer></script>
-<script src="/js/fold.js?v=20262295" defer></script>
-<script src="/js/hero-facts.js?v=20262295" defer></script>
-<script src="/js/hero-figure.js?v=20262295" defer></script>
-<script src="/js/testi-strip.js?v=20262295" defer></script>
-<script src="/js/book-island.js?v=20262295" defer></script>
-<script src="/js/drift.js?v=20262295" defer></script>
+<script src="/js/content.js?v=20262302" defer fetchpriority="high"></script>
+<script src="/js/projects.js?v=20262302" defer fetchpriority="high"></script>
+<script src="/js/render.js?v=20262302" defer fetchpriority="high"></script>
+<script src="/js/script.js?v=20262302" defer fetchpriority="high"></script>
+<script src="/js/ask-voice.js?v=20262302" defer></script>
+<script src="/js/lumos.js?v=20262302" defer></script>
+<script src="/js/hero.js?v=20262302" defer fetchpriority="high"></script>
+<script src="/js/words.js?v=20262302" defer></script>
+<script src="/js/fold.js?v=20262302" defer></script>
+<script src="/js/hero-facts.js?v=20262302" defer></script>
+<script src="/js/hero-figure.js?v=20262302" defer></script>
+<script src="/js/testi-strip.js?v=20262302" defer></script>
+<script src="/js/book-island.js?v=20262302" defer></script>
+<script src="/js/drift.js?v=20262302" defer></script>
 </body>
 </html>
