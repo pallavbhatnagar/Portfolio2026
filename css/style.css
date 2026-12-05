@@ -3911,6 +3911,13 @@ body.ask-open .to-top {
   padding: 0;
   list-style: none;
 }
+/* The cards are built by js/render.js once the scripts have loaded. Until
+   then the list holds a screen's height, so the page never paints short
+   with the footer pulled up into view and then jumps as the cards arrive. */
+html.js .wk-list[data-render]:not(:has(.wk-item)) {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
 @media (max-width: 640px) {
   .wk-list {
     margin-top: 30px;
