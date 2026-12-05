@@ -81,6 +81,20 @@
       ctx = null,
       want = false;
     const els = new Set();
+    // The word being read aloud. The browser's voice can't be measured, so
+    // each word gets a loudness of its own shape: it rises at the start,
+    // pulses once per syllable, comes through a little stronger for names
+    // and numbers, and drops at a comma or full stop. (A real voice stream,
+    // e.g. ElevenLabs, would feed the analyser above instead.)
+    let sw = null;
+    const said = () => {
+      if (!sw) return 0;
+      const e = (performance.now() - sw.t0) / sw.dur;
+      if (e < 1) return sw.peak * Math.min(1, e * 5) * (0.4 + 0.6 * Math.abs(Math.sin(Math.PI * sw.syl * e)));
+      if (e < 1.5 && !sw.stop) return sw.peak * 0.3 * ((1.5 - e) / 0.5);
+      sw = null;
+      return 0;
+    };
     const tick = () => {
       let live = 0;
       if (an) {
@@ -93,8 +107,8 @@
         live = Math.min(1, Math.sqrt(s / buf.length) * 5);
       }
       kick *= 0.9;
-      const goal = Math.max(live, kick);
-      v += (goal - v) * (goal > v ? 0.3 : 0.07);
+      const goal = Math.max(live, kick, said());
+      v += (goal - v) * (goal > v ? 0.4 : 0.14);
       els.forEach((el) => el.style.setProperty("--lvl", v.toFixed(3)));
       raf = requestAnimationFrame(tick);
     };
@@ -115,6 +129,22 @@
       },
       bump(n = 0.35) {
         kick = Math.min(1, kick + n);
+      },
+      // A word starts being read aloud (rate: the voice's speaking rate).
+      word(w = "", rate = 1) {
+        const bare = w.replace(/[^\p{L}\p{N}]/gu, "");
+        const syl = Math.max(1, (bare.toLowerCase().match(/[aeiouy]+/g) || []).length);
+        sw = {
+          t0: performance.now(),
+          dur: (90 + Math.min(syl, 5) * 140) / rate,
+          syl: Math.min(syl, 5),
+          peak: Math.min(
+            1,
+            0.45 + Math.min(syl, 4) * 0.09 + (/^[A-Z0-9]/.test(bare) ? 0.12 : 0) + Math.random() * 0.08,
+          ),
+          stop: /[.,;:!?]["')\]]*$/.test(w),
+        };
+        if (!raf && els.size) raf = requestAnimationFrame(tick);
       },
       async on() {
         want = true;
@@ -387,7 +417,7 @@
       <div class="vc-done" hidden>
         
         <div class="vc-done-acts">
-          <button class="btn btn-primary vc-back" type="button">${ic(IC.keys)}Keep chatting</button>
+          <button class="btn btn-primary vc-back" type="button">${ic(IC.keys)}Go back to chat</button>
           <a class="btn btn-secondary vc-mailto" href="${MAILTO}">${ic(IC.mail)}Email Pallav</a>
         </div>
       </div>
@@ -511,15 +541,15 @@ gl_FragColor=vec4(C,A*(1.-dk*.5));}`;
     // Always moving a little; quicker while listening and speaking, quickest
     // while thinking.
     const SPEED = { listening: 0.34, speaking: 0.4, thinking: 0.75, idle: 0.16, paused: 0.1, ended: 0.06 };
-    // The level, smoothed: it rises fast with the voice and falls back slowly,
-    // so the bloom swells with each phrase and settles between them.
+    // The level, lightly smoothed: it rises fast with each word and falls
+    // back quickly, so the bloom pulses with the words as they are read.
     let lvS = 0;
     const frame = (now) => {
       raf = requestAnimationFrame(frame);
       const dt = prev ? Math.min(0.05, (now - prev) / 1000) : 0;
       prev = now;
       const raw = meter.level();
-      lvS += (raw - lvS) * (raw > lvS ? 0.35 : 0.07);
+      lvS += (raw - lvS) * (raw > lvS ? 0.6 : 0.22);
       const lv = lvS;
       const goal = state === "thinking" ? 1 : 0;
       busy += (goal - busy) * 0.06;
@@ -743,10 +773,11 @@ gl_FragColor=vec4(C,A*(1.-dk*.5));}`;
       u.lang = (v && v.lang) || lang;
       u.rate = 1.02;
       let heardBoundary = false;
+      const lineWords = line.match(/\S+/g) || [];
       u.onstart = () => {
         if (my !== turn) return;
         markTo(first);
-        meter.bump(0.4);
+        meter.word(lineWords[0], u.rate);
         // Voices that don't report each word: walk the captions at a
         // speaking pace instead, until a word is reported.
         clearInterval(walkT);
@@ -755,7 +786,7 @@ gl_FragColor=vec4(C,A*(1.-dk*.5));}`;
           if (heardBoundary || my !== turn) return clearInterval(walkT);
           k = Math.min(count - 1, k + 1);
           markTo(first + k);
-          meter.bump(0.3);
+          meter.word(lineWords[k], u.rate);
         }, 330);
       };
       u.onboundary = (e) => {
@@ -763,7 +794,7 @@ gl_FragColor=vec4(C,A*(1.-dk*.5));}`;
         heardBoundary = true;
         const k = (line.slice(0, e.charIndex).match(/\S+/g) || []).length;
         markTo(first + k);
-        meter.bump(0.45);
+        meter.word(lineWords[k], u.rate);
       };
       const end = () => {
         if (my !== turn) return;

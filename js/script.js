@@ -5820,20 +5820,28 @@ window.addEventListener("pageshow", (e) => {
    stretching past the footer shows more footer; near the top it stays the
    page colour. The footer's own computed colour is used, so the theme and
    contrast settings carry over. Pages too short to scroll keep the page
-   colour, as their top is always in view. */
+   colour, as their top is always in view. While the chat panel is open the
+   page is a card on the panel's grey, so the stretch shows that grey. */
 (() => {
   const foot = document.querySelector(".site-footer");
   if (!foot) return;
   const root = document.documentElement;
-  let low = null;
+  const frame = document.querySelector(".app-row");
+  let mode = null;
   const paint = (force) => {
     const max = root.scrollHeight - innerHeight;
     const y = scrollY;
     // Safari reports the bounce itself (below 0 or past the end).
-    const next = max > 0 && (y > max || (y >= 0 && y > max / 2));
-    if (next === low && !force) return;
-    low = next;
-    root.style.backgroundColor = low ? getComputedStyle(foot).backgroundColor : "";
+    const open = !!frame && document.body.classList.contains("ask-open");
+    const next = open ? "panel" : max > 0 && (y > max || (y >= 0 && y > max / 2)) ? "foot" : "page";
+    if (next === mode && !force) return;
+    mode = next;
+    root.style.backgroundColor =
+      mode === "panel"
+        ? getComputedStyle(frame).backgroundColor
+        : mode === "foot"
+          ? getComputedStyle(foot).backgroundColor
+          : "";
   };
   addEventListener("scroll", () => paint(false), { passive: true });
   addEventListener("resize", () => paint(true), { passive: true });
@@ -5842,5 +5850,7 @@ window.addEventListener("pageshow", (e) => {
     attributes: true,
     attributeFilter: ["data-theme", "data-contrast"],
   });
+  // Opening or closing the chat panel.
+  new MutationObserver(() => paint(true)).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   paint(true);
 })();
