@@ -4739,7 +4739,7 @@ body.ask-open .shell-scrollbar {
   /* Reach past the panel's right padding so the scrollbar sits in the
      panel's far-right edge; the padding keeps the text where it was. */
   margin-right: -19px;
-  padding: 23px 19px 32px 0;
+  padding: 8px 19px 32px 0; /* the intro sits close under the top bar, leaving more room to read */
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
   mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
 }
@@ -4756,14 +4756,19 @@ body.ask-open .shell-scrollbar {
   margin-top: 14px;
 }
 /* Suggested questions: rounded squares, not pills (the Works filters keep
-   their pill shape). */
-.ask-panel-suggest .wk-chip {
+   their pill shape), on a soft fill with no outline. */
+.ask-panel-suggest .wk-chip,
+.vc-try .wk-chip {
+  border-color: transparent;
   border-radius: 8px;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
 }
-/* On hover only the text darkens; the border stays its resting grey. */
+/* On hover the fill deepens a little and the text darkens. */
 @media (hover: hover) and (pointer: fine) {
-  .ask-panel-suggest .wk-chip:not([aria-pressed="true"]):hover {
-    border-color: var(--line);
+  .ask-panel-suggest .wk-chip:not([aria-pressed="true"]):hover,
+  .vc-try .wk-chip:hover {
+    border-color: transparent;
+    background: color-mix(in srgb, var(--ink) 10%, transparent);
     color: var(--ink);
   }
 }
@@ -4779,11 +4784,8 @@ body.ask-open .shell-scrollbar {
   position: relative;
   margin-top: 10px;
   background: #fff;
-  border-radius: 16px;
+  border-radius: 12px; /* no outline: the white box sits on the panel's grey */
   padding: 14px 18px 47px;
-  box-shadow:
-    inset 0 0 0 1px var(--control-edge),
-    0 1px 2px rgba(0, 0, 0, 0.03);
 }
 .ask-panel-input {
   display: block;
@@ -4848,7 +4850,6 @@ body.ask-open .shell-scrollbar {
    to stay visible on its now-light circle. */
 :root[data-theme="dark"] .ask-panel-form {
   background: var(--bg);
-  box-shadow: inset 0 0 0 1px var(--control-edge);
 }
 /* Dark theme: the chat box's glowing caret (script.js 24a). The browser's
    caret is hidden there; this one stands in for it. */
@@ -7059,7 +7060,7 @@ html[data-motion="calm"] .lumos-hint {
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
-  border-radius: 19px;
+  border-radius: calc(1rem + 3px); /* the typing box's corner, plus the 3px it reaches out */
   opacity: 0;
   visibility: hidden;
   -webkit-filter: blur(10px);
@@ -11655,7 +11656,8 @@ html.theme-fading .edge-blur {
     --min-fs: calc(12px / 1.1); /* 12px on screen once enlarged */
   }
   /* The starting questions at 13px on screen. */
-  #askPanelSuggest .wk-chip {
+  #askPanelSuggest .wk-chip,
+  .vc-try .wk-chip {
     font-size: calc(13px / 1.1);
   }
 }

@@ -1119,10 +1119,10 @@ html:not([data-motion="calm"]) .hc .hc-ask {
   border-radius: 1rem;
 }
 .ask-panel-form {
-  border-radius: 1.5rem !important;
+  border-radius: 1rem !important;
 }
 .ask-panel-send {
-  border-radius: 1rem !important;
+  border-radius: 50% !important; /* the send key: a full circle */
 }
 
 /* The headline bold (700). */

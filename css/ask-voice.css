@@ -1,0 +1,995 @@
+/* The Ask panel, by voice (js/ask-voice.js): the Talk button, the live
+   dictation bar in the typing box, and the call view with its orb. The orb
+   is liquid ink in the hero's Bloom colours (blue, violet, orchid, pink),
+   drawn by a small WebGL shader; the CSS sphere under it is the fallback.
+   Corners are rounded squares; nothing in the call view casts a shadow.
+   The send arrow (and the keep and cancel keys that take its place while
+   dictating) stay fully round. Sizes are in px like the rest of the panel
+   (the desktop panel is enlarged as a whole). */
+@property --vc-a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.ask-panel-inner {
+  position: relative;
+  --vc-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --vc-bloom: linear-gradient(135deg, #3965fa, #8a62e0 42%, #c454c4 72%, #f2369a);
+  --vc-raise: #fff;
+  --vc-soft: color-mix(in srgb, var(--ink) 6%, transparent);
+  --vc-r: 8px; /* the rounded-square corner */
+}
+:root[data-theme="dark"] .ask-panel-inner {
+  --vc-raise: color-mix(in srgb, var(--bg) 88%, #fff);
+}
+
+/* ---------- Talk, top right: Pallav's picture and the word ---------- */
+.ask-panel-head.has-talk {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 28px;
+}
+.ask-talk {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  margin-right: 1px;
+  padding: 0 10px 0 3px;
+  border: 1px solid transparent;
+  border-radius: var(--vc-r);
+  background:
+    linear-gradient(var(--vc-raise), var(--vc-raise)) padding-box,
+    linear-gradient(120deg, rgba(57, 101, 250, 0.55), rgba(196, 84, 196, 0.5), rgba(242, 54, 154, 0.55)) border-box;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: max(var(--min-fs, 0px), 12px);
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.16s var(--vc-ease);
+}
+.ask-talk[hidden] {
+  display: none;
+}
+.ask-talk-dp {
+  position: relative;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  overflow: hidden;
+  border-radius: 5px;
+}
+.ask-talk-dp img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ask-talk:active {
+  transform: scale(0.96);
+}
+.ask-talk:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ask-talk:not(.is-resting):hover {
+    background:
+      linear-gradient(
+          115deg,
+          color-mix(in srgb, #3965fa 8%, var(--vc-raise)),
+          color-mix(in srgb, #f2369a 7%, var(--vc-raise))
+        )
+        padding-box,
+      linear-gradient(120deg, rgba(57, 101, 250, 0.7), rgba(196, 84, 196, 0.65), rgba(242, 54, 154, 0.7)) border-box;
+  }
+}
+/* The day's voice minutes are used up. */
+.ask-talk.is-resting {
+  padding-left: 8px;
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+.ask-talk.is-resting .vi {
+  width: 13px;
+  height: 13px;
+}
+
+/* The call clock, in place of Talk during a call. */
+.vc-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  margin-right: 1px;
+  padding: 0 9px 0 7px;
+  border: 1px solid var(--line);
+  border-radius: var(--vc-r);
+  background: var(--vc-raise);
+  color: var(--ink);
+  font-size: max(var(--min-fs, 0px), 12px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+.vc-timer[hidden] {
+  display: none;
+}
+.vc-timer svg {
+  width: 14px;
+  height: 14px;
+  rotate: -90deg;
+}
+.vc-timer circle {
+  fill: none;
+  stroke-width: 2.4;
+}
+.vc-timer-track {
+  stroke: color-mix(in srgb, var(--ink) 12%, transparent);
+}
+.vc-timer-fill {
+  stroke: #8a62e0;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s linear;
+}
+.vc-timer.is-low {
+  color: #c41f78;
+  border-color: rgba(242, 54, 154, 0.5);
+}
+.vc-timer.is-low .vc-timer-fill {
+  stroke: #f2369a;
+}
+:root[data-theme="dark"] .vc-timer.is-low {
+  color: #ff7ab8;
+}
+
+/* ---------- Dictation ---------- */
+.vi {
+  display: block;
+  flex: none;
+}
+/* The send arrow stays a full circle. */
+.ask-panel-send {
+  border-radius: 50%;
+}
+.ask-panel-send svg {
+  width: 13px;
+  height: 13px;
+}
+.ask-mic {
+  position: absolute;
+  right: 46px;
+  bottom: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--vc-r);
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease,
+    transform 0.12s ease;
+}
+.ask-mic .vi {
+  width: 17px;
+  height: 17px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ask-mic:hover {
+    background: rgba(127, 127, 127, 0.12);
+    color: var(--ink);
+  }
+}
+.ask-mic:active {
+  transform: scale(0.92);
+}
+.ask-mic:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+/* While you speak, the box's bottom row becomes a live waveform, a timer,
+   cancel and keep. */
+.ask-panel-form.is-dictating .ask-mic,
+.ask-panel-form.is-dictating .ask-panel-send {
+  visibility: hidden;
+}
+.ask-panel-form.is-dictating .ask-panel-input::placeholder {
+  color: transparent;
+}
+.ask-dict {
+  position: absolute;
+  left: 16px;
+  right: 12px;
+  bottom: 11px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  animation: vc-rise 0.28s var(--vc-ease) both;
+}
+.ask-dict[hidden] {
+  display: none;
+}
+.ask-dict-wave {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 22px;
+}
+.ask-dict-time {
+  margin: 0 4px 0 2px;
+  font-size: max(var(--min-fs, 0px), 12px);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+.ask-dict-x,
+.ask-dict-ok {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    transform 0.12s ease;
+}
+.ask-dict-x {
+  background: rgba(127, 127, 127, 0.12);
+  color: var(--ink);
+}
+.ask-dict-ok {
+  background: #202020;
+  color: #fff;
+}
+:root[data-theme="dark"] .ask-dict-ok {
+  background: #fff;
+  color: #141414;
+}
+.ask-dict-x .vi,
+.ask-dict-ok .vi {
+  width: 13px;
+  height: 13px;
+}
+.ask-dict-x:active,
+.ask-dict-ok:active {
+  transform: scale(0.92);
+}
+.ask-dict-x:focus-visible,
+.ask-dict-ok:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ask-dict-x:hover {
+    background: rgba(127, 127, 127, 0.2);
+  }
+}
+/* Sits clear of the typing box's glow (which reaches about 13px out). */
+.ask-note {
+  margin: 10px 4px 16px;
+  font-size: max(var(--min-fs, 0px), 11px);
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.ask-note[hidden] {
+  display: none;
+}
+
+/* ---------- The call view, over the chat ---------- */
+.ask-panel-scroll,
+.ask-panel-form,
+.ask-note {
+  transition:
+    opacity 0.3s ease,
+    visibility 0s linear 0s;
+}
+.ask-panel.is-talking .ask-panel-scroll,
+.ask-panel.is-talking .ask-panel-form,
+.ask-panel.is-talking .ask-note {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.2s ease,
+    visibility 0s linear 0.2s;
+}
+.vc {
+  position: absolute;
+  inset: 56px 19px 18px 17px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  scale: 0.98;
+  filter: blur(4px);
+  transition:
+    opacity 0.35s var(--vc-ease),
+    scale 0.45s var(--vc-ease),
+    filter 0.35s var(--vc-ease);
+}
+.vc[hidden] {
+  display: none;
+}
+.vc.is-in {
+  opacity: 1;
+  scale: 1;
+  filter: none;
+}
+.vc-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* The orb: a soft halo, rings that leave it as it speaks or hears you,
+   and the sphere itself. */
+.vc-orb {
+  position: relative;
+  flex: none;
+  width: 92px;
+  height: 92px;
+  margin-top: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    filter 0.6s ease,
+    opacity 0.6s ease,
+    scale 0.6s var(--vc-ease);
+}
+.vc-orb:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 12px;
+}
+.vc-halo {
+  position: absolute;
+  inset: -32%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 40%, rgba(57, 101, 250, 0.45), transparent 55%),
+    radial-gradient(circle at 68% 62%, rgba(242, 54, 154, 0.38), transparent 55%),
+    radial-gradient(circle, rgba(138, 98, 224, 0.3), transparent 65%);
+  filter: blur(22px);
+  opacity: calc(0.45 + var(--lvl, 0) * 0.55);
+  scale: calc(0.9 + var(--lvl, 0) * 0.2);
+  rotate: var(--vc-a);
+  animation: vc-turn 14s linear infinite;
+}
+:root[data-theme="dark"] .vc-halo {
+  opacity: calc(0.4 + var(--lvl, 0) * 0.45);
+}
+.vc-ripple {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(138, 98, 224, 0.35);
+  border-radius: 50%;
+  opacity: 0;
+}
+.vc[data-state="speaking"] .vc-ripple,
+.vc[data-state="listening"] .vc-ripple {
+  animation: vc-ripple 2.8s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
+}
+.vc[data-state="listening"] .vc-ripple {
+  animation-duration: 3.6s;
+}
+.vc-ripple + .vc-ripple {
+  animation-delay: -1.4s !important;
+}
+@keyframes vc-ripple {
+  0% {
+    scale: 1;
+    opacity: 0.8;
+  }
+  100% {
+    scale: 1.5;
+    opacity: 0;
+  }
+}
+.vc-core {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #7f9bff, transparent 55%),
+    radial-gradient(circle at 75% 80%, #ff6fb5, transparent 55%),
+    linear-gradient(150deg, #4a6dfb, #8a62e0 45%, #c454c4 75%, #f2369a);
+  scale: calc(0.97 + var(--lvl, 0) * 0.07);
+  transition: scale 0.12s linear;
+  transform: translateZ(0);
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+}
+/* The liquid ink (WebGL). With it, the CSS colour blobs step aside. */
+/* The shader draws past the sphere (its edge moves and it glows), so its
+   canvas is larger and nothing clips it. */
+.vc-gl {
+  position: absolute;
+  inset: -30%;
+  width: 160%;
+  height: 160%;
+}
+.vc.has-gl .vc-core {
+  overflow: visible;
+  background: none;
+  scale: 1;
+  -webkit-mask-image: none;
+}
+.vc.has-gl .vc-halo,
+.vc.has-gl .vc-ripple,
+.vc.has-gl .vc-core i,
+.vc.has-gl .vc-core b,
+.vc.has-gl .vc-core::before,
+.vc.has-gl .vc-core::after {
+  display: none;
+}
+/* Fallback colour, drifting inside. */
+.vc-core i {
+  position: absolute;
+  width: 70%;
+  height: 70%;
+  border-radius: 50%;
+  filter: blur(14px);
+  mix-blend-mode: screen;
+  opacity: 0.85;
+  animation: vc-drift var(--t, 10s) linear infinite;
+}
+.vc-core i:nth-child(1) {
+  left: -8%;
+  top: -6%;
+  background: #4d7bff;
+  transform-origin: 80% 72%;
+  --t: 9s;
+}
+.vc-core i:nth-child(2) {
+  right: -12%;
+  top: 2%;
+  background: #ff4fa8;
+  transform-origin: 18% 74%;
+  --t: 12s;
+  animation-direction: reverse;
+}
+.vc-core i:nth-child(3) {
+  left: 12%;
+  bottom: -16%;
+  background: #9b6bff;
+  transform-origin: 50% 8%;
+  --t: 15s;
+}
+.vc-core i:nth-child(4) {
+  right: 6%;
+  bottom: -4%;
+  width: 44%;
+  height: 44%;
+  background: #ffc2e2;
+  transform-origin: 0% 0%;
+  --t: 7s;
+  animation-direction: reverse;
+  opacity: 0.6;
+}
+/* Glass: a top highlight (fallback only) and a rim of light. */
+.vc-core::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 50%;
+  background: radial-gradient(ellipse 60% 42% at 38% 16%, rgba(255, 255, 255, 0.48), rgba(255, 255, 255, 0) 70%);
+}
+.vc-core::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+}
+/* A slow sheen that sweeps across while thinking. */
+.vc-core b {
+  position: absolute;
+  inset: -20%;
+  z-index: 1;
+  background: conic-gradient(from var(--vc-a), transparent 0 70%, rgba(255, 255, 255, 0.35) 80%, transparent 90%);
+  filter: blur(8px);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.vc[data-state="thinking"] .vc-core b {
+  opacity: 1;
+  animation: vc-turn 1.6s linear infinite;
+}
+@keyframes vc-drift {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes vc-turn {
+  to {
+    --vc-a: 360deg;
+  }
+}
+@keyframes vc-rise {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+@keyframes vc-breathe {
+  50% {
+    scale: 0.95;
+  }
+}
+.vc[data-state="thinking"] .vc-core {
+  animation: vc-breathe 1.6s ease-in-out infinite;
+}
+.vc[data-state="thinking"] .vc-core i {
+  animation-duration: calc(var(--t) * 0.35);
+}
+.vc[data-state="idle"] .vc-orb {
+  filter: saturate(0.55);
+  opacity: 0.85;
+}
+.vc[data-state="paused"] .vc-orb {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+.vc[data-state="ended"] .vc-orb {
+  filter: saturate(0.6);
+  opacity: 0.75;
+  scale: 0.75;
+  cursor: default;
+}
+.vc[data-state="idle"] :is(.vc-halo, .vc-core i),
+.vc[data-state="paused"] :is(.vc-halo, .vc-core i),
+.vc[data-state="ended"] :is(.vc-halo, .vc-core i) {
+  animation-play-state: paused;
+}
+
+/* Who you're talking to, and what it's doing. */
+.vc-id {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+}
+.vc-name {
+  margin: 0;
+  font-size: max(var(--min-fs, 0px), 14px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.vc-state {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  margin: 0;
+  padding: 0 8px 0 7px;
+  border-radius: 6px;
+  background: var(--vc-soft);
+  font-size: max(var(--min-fs, 0px), 11.5px);
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+.vc-bars {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 11px;
+}
+.vc-bars i {
+  width: 2.5px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--vc-bloom);
+  background-size: 12px 100%;
+  scale: 1 0.25;
+  transition: scale 0.12s linear;
+}
+.vc-bars i:nth-child(2) {
+  background-position: -3px 0;
+}
+.vc-bars i:nth-child(3) {
+  background-position: -7px 0;
+}
+.vc-bars i:nth-child(4) {
+  background-position: -11px 0;
+}
+.vc[data-state="listening"] .vc-bars i,
+.vc[data-state="speaking"] .vc-bars i {
+  scale: 1 calc(0.25 + var(--lvl, 0) * var(--k, 0.75));
+}
+.vc-bars i:nth-child(1) {
+  --k: 0.55;
+}
+.vc-bars i:nth-child(2) {
+  --k: 0.9;
+}
+.vc-bars i:nth-child(3) {
+  --k: 0.7;
+}
+.vc-bars i:nth-child(4) {
+  --k: 0.45;
+}
+.vc[data-state="thinking"] .vc-bars i {
+  animation: vc-dots 1.1s ease-in-out infinite;
+}
+.vc[data-state="thinking"] .vc-bars i:nth-child(2) {
+  animation-delay: 0.12s;
+}
+.vc[data-state="thinking"] .vc-bars i:nth-child(3) {
+  animation-delay: 0.24s;
+}
+.vc[data-state="thinking"] .vc-bars i:nth-child(4) {
+  animation-delay: 0.36s;
+}
+@keyframes vc-dots {
+  50% {
+    scale: 1 0.8;
+  }
+}
+.vc:is([data-state="idle"], [data-state="paused"], [data-state="ended"]) .vc-bars i {
+  background: var(--ink-soft);
+  opacity: 0.6;
+}
+
+/* Captions: what you said in a soft bubble; the answer larger, each word
+   lighting up as it is spoken. The box scrolls to keep the word in view. */
+.vc-cap {
+  flex: 0 1 auto;
+  width: 100%;
+  max-height: 12.5em;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 10px 18px;
+  text-align: center;
+  /* Only the bottom fades (for long answers still to come); the top fades
+     too once the captions have scrolled. Short lines are never faded. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 18px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 18px), transparent);
+}
+.vc-cap.is-scrolled {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 24px, #000 calc(100% - 18px), transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 24px, #000 calc(100% - 18px), transparent);
+}
+.vc[data-state="ended"] .vc-cap {
+  display: none;
+}
+.vc-you {
+  max-width: 92%;
+  margin: 0;
+  padding: 5px 10px;
+  border-radius: var(--vc-r);
+  background: var(--vc-soft);
+  font-size: max(var(--min-fs, 0px), 12.5px);
+  line-height: 1.45;
+  color: var(--ink-soft);
+  text-wrap: balance;
+}
+.vc-you:empty,
+.vc-say:empty {
+  display: none;
+}
+.vc-you.is-live::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 3px;
+  vertical-align: -0.15em;
+  border-radius: 1px;
+  background: #f2369a;
+  animation: vc-blink 1s steps(2, jump-none) infinite;
+}
+@keyframes vc-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.vc-say {
+  margin: 0;
+  font-size: max(var(--min-fs, 0px), 17px);
+  font-weight: 500;
+  line-height: 1.42;
+  letter-spacing: -0.014em;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.vc-say span {
+  opacity: 0.22;
+  transition: opacity 0.35s ease;
+}
+.vc-say span.is-said {
+  opacity: 1;
+}
+.vc-say.is-past {
+  opacity: 0.45;
+  transition: opacity 0.3s ease;
+}
+.vc-say.is-hint {
+  font-size: max(var(--min-fs, 0px), 13.5px);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--ink-soft);
+  text-wrap: balance;
+}
+
+/* Starting questions: the same chips as the chat's (style.css). */
+.vc-try {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 0.3125rem;
+  max-width: 300px;
+  margin-top: -4px;
+}
+.vc-try[hidden],
+.vc-done[hidden],
+.vc-warn[hidden] {
+  display: none;
+}
+/* After the call: how long, and where to go next (the site's own
+   buttons). */
+.vc-done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 290px;
+  text-align: center;
+  animation: vc-rise 0.4s var(--vc-ease) both;
+}
+.vc-done-t {
+  margin: 0;
+  font-size: max(var(--min-fs, 0px), 14px);
+  line-height: 1.5;
+  color: var(--ink-soft);
+  text-wrap: balance;
+}
+.vc-done-t b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.vc-done-acts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.vc-done-acts .btn {
+  gap: 0.4375rem;
+  min-height: 2.6rem;
+  white-space: nowrap;
+  cursor: pointer;
+  font-family: inherit;
+  text-decoration: none;
+}
+.vc-done-acts .vi {
+  width: 16px;
+  height: 16px;
+}
+/* No lift on hover here. */
+@media (hover: hover) and (pointer: fine) {
+  .vc-done-acts .btn:hover {
+    transform: none;
+  }
+}
+
+/* A minute left. */
+.vc-warn {
+  margin: 0 0 10px;
+  padding: 7px 12px;
+  border-radius: var(--vc-r);
+  background: rgba(242, 54, 154, 0.1);
+  color: #b01a6b;
+  font-size: max(var(--min-fs, 0px), 12px);
+  font-weight: 500;
+  animation: vc-rise 0.35s var(--vc-ease) both;
+}
+:root[data-theme="dark"] .vc-warn {
+  background: rgba(242, 54, 154, 0.16);
+  color: #ff8cc4;
+}
+
+/* The controls: one bar. Type instead, mute, end. */
+.vc-dock {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--vc-raise);
+  transition:
+    opacity 0.25s ease,
+    translate 0.35s var(--vc-ease);
+}
+.vc[data-state="ended"] .vc-dock {
+  opacity: 0;
+  translate: 0 8px;
+  pointer-events: none;
+  visibility: hidden;
+}
+.vc-btn,
+.vc-end {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  -webkit-appearance: none;
+  appearance: none;
+  font-family: inherit;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.12s ease;
+}
+.vc-btn {
+  width: 34px;
+  background: transparent;
+  color: var(--ink);
+}
+.vc-btn .vi {
+  width: 16px;
+  height: 16px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .vc-btn:hover {
+    background: color-mix(in srgb, var(--ink) 7%, transparent);
+  }
+  .vc-end:hover {
+    background: #c42e34;
+  }
+}
+.vc-mic .i-off,
+.vc-mic[aria-pressed="true"] .i-on {
+  display: none;
+}
+.vc-mic[aria-pressed="true"] .i-off {
+  display: block;
+}
+.vc-mic[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+.vc-end {
+  gap: 5px;
+  padding: 0 11px 0 10px;
+  background: #d93a40;
+  color: #fff;
+  font-size: max(var(--min-fs, 0px), 12px);
+  font-weight: 600;
+}
+.vc-end .vi {
+  width: 14px;
+  height: 14px;
+}
+.vc-btn:active,
+.vc-end:active {
+  transform: scale(0.95);
+}
+.vc-btn:focus-visible,
+.vc-end:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.vc-fine {
+  margin: 10px 0 0;
+  max-width: 280px;
+  font-size: max(var(--min-fs, 0px), 11px);
+  line-height: 1.45;
+  color: var(--ink-soft);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* Short screens: a smaller orb, so the captions keep their room. */
+@media (max-height: 700px) {
+  .vc-orb {
+    width: 76px;
+    height: 76px;
+    margin-top: 2px;
+  }
+  .vc-stage {
+    gap: 12px;
+  }
+}
+
+/* Calm and reduced motion: the orb holds still and only brightens with
+   the voice; no rings; captions mark words without fading. */
+@media (prefers-reduced-motion: reduce) {
+  .vc-halo,
+  .vc-ripple,
+  .vc-core,
+  .vc-core i,
+  .vc-core b,
+  .vc-bars i,
+  .vc-you.is-live::after,
+  .ask-dict,
+  .vc-done,
+  .vc-warn {
+    animation: none !important;
+  }
+  .vc-core,
+  .vc-halo {
+    scale: 1 !important;
+  }
+  .vc,
+  .vc-say span {
+    transition: none;
+  }
+  .vc {
+    scale: 1;
+    filter: none;
+  }
+}
+html[data-motion="calm"]
+  :is(
+    .vc-halo,
+    .vc-ripple,
+    .vc-core,
+    .vc-core i,
+    .vc-core b,
+    .vc-bars i,
+    .vc-you.is-live::after,
+    .ask-dict,
+    .vc-done,
+    .vc-warn
+  ) {
+  animation: none !important;
+}
+html[data-motion="calm"] :is(.vc-core, .vc-halo) {
+  scale: 1 !important;
+}
+
+@media (forced-colors: active) {
+  .vc-core,
+  .vc-halo {
+    forced-color-adjust: none;
+  }
+  .vc-chip,
+  .vc-state,
+  .vc-you {
+    border: 1px solid CanvasText;
+  }
+}

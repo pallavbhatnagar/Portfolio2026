@@ -1,0 +1,913 @@
+/* The Ask panel, by voice. Two parts:
+   1. Dictation: the mic in the typing box. While you speak, the box shows
+      a live waveform and a timer, your words fill in as you go, and a tick
+      keeps them (a cross puts back what was there).
+   2. Talk: a call with "AI Pallav" over the chat. A glass orb in the
+      panel's colours listens, thinks and speaks; the answer runs below as
+      captions, each word lighting up as it is said. A call lasts up to
+      CAP seconds, shown as a countdown in the panel's top bar, with a
+      notice a minute before the end. When it ends, a short summary hands
+      over to the chat or to email. Everything said is kept in the chat.
+   UI first: speech here is the browser's own recognition and synthesis,
+   standing in until ElevenLabs (Scribe for dictation, an Agent in Pallav's
+   cloned voice for calls) is connected through the Cloudflare Worker. The
+   swap points are listen() and speak(). Answers come from the chat itself
+   (script.js 23): the question goes in through the chat's own form and
+   the reply is read back from the conversation.
+   Preview states: ?voice=short (a 75 second call, to see the warning and
+   the end), ?voice=resting (the daily voice budget is used up).
+   Icons: Lucide (ISC), inlined; the send caret matches the home page. Calm and reduced motion: the orb holds
+   still and only brightens. Styles: css/ask-voice.css. */
+(() => {
+  const panel = document.getElementById("askPanel");
+  const form = document.getElementById("askPanelForm");
+  const input = document.getElementById("askPanelInput");
+  const thread = document.getElementById("askPanelThread");
+  if (!panel || !form || !input || !thread) return;
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return;
+  const synth = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window ? window.speechSynthesis : null;
+  const inner = panel.querySelector(".ask-panel-inner");
+  const head = panel.querySelector(".ask-panel-head");
+  const html = document.documentElement;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const still = () => reduce.matches || html.dataset.motion === "calm";
+  const touch = matchMedia("(hover: none)");
+  const lang = /^en/i.test(navigator.language || "") ? navigator.language : "en-US";
+  const isIOS =
+    /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const qs = new URLSearchParams(location.search);
+  const CAP = qs.get("voice") === "short" ? 75 : 8 * 60; // seconds in a call
+  const RESTING = qs.get("voice") === "resting";
+  // The contact link the page already has (footer), reused for "Email Pallav".
+  const mailEl = document.querySelector('a[href^="mailto:"]');
+  const MAILTO = mailEl ? mailEl.getAttribute("href") : "/about";
+
+  // Icons: Lucide (ISC licence), drawn in lines like the home page's caret.
+  const ic = (d, cls = "") =>
+    `<svg class="vi ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const IC = {
+    mic: '<path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/>',
+    micOff:
+      '<path d="M12 19v3"/><path d="M15 9.34V5a3 3 0 0 0-5.68-1.33"/><path d="M16.95 16.95A7 7 0 0 1 5 12v-2"/><path d="M18.89 13.23A7 7 0 0 0 19 12v-2"/><path d="m2 2 20 20"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12"/>',
+    keys: '<path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/>',
+    mail: '<path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/>',
+    hangup:
+      '<path d="M10.1 13.9a14 14 0 0 0 3.732 2.668 1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2 18 18 0 0 1-12.728-5.272"/><path d="M22 2 2 22"/><path d="M4.76 13.582A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 .244.473"/>',
+    x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    moon: '<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>',
+  };
+  // The send key: the same caret as the home page's ask box.
+  const CARET =
+    '<svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M5.5 2.75 9.75 7 5.5 11.25" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const clock = (s) => `${Math.floor(s / 60)}:${String(Math.max(0, Math.floor(s % 60))).padStart(2, "0")}`;
+
+  // The send key gets the home page's caret.
+  const send = form.querySelector(".ask-panel-send");
+  if (send) send.innerHTML = CARET;
+
+  // ---------- The level: how loud, 0 to 1, written as --lvl ----------
+  // From the microphone where the page may listen alongside recognition
+  // (not on iPhone or iPad, where two listeners fight over the mic), else
+  // from little kicks: each word heard, each word spoken.
+  const meter = (() => {
+    let v = 0,
+      kick = 0,
+      raf = 0,
+      an = null,
+      buf = null,
+      stream = null,
+      ctx = null,
+      want = false;
+    const els = new Set();
+    const tick = () => {
+      let live = 0;
+      if (an) {
+        an.getByteTimeDomainData(buf);
+        let s = 0;
+        for (let i = 0; i < buf.length; i++) {
+          const d = (buf[i] - 128) / 128;
+          s += d * d;
+        }
+        live = Math.min(1, Math.sqrt(s / buf.length) * 5);
+      }
+      kick *= 0.9;
+      const goal = Math.max(live, kick);
+      v += (goal - v) * (goal > v ? 0.3 : 0.07);
+      els.forEach((el) => el.style.setProperty("--lvl", v.toFixed(3)));
+      raf = requestAnimationFrame(tick);
+    };
+    return {
+      level: () => v,
+      attach(el) {
+        els.add(el);
+        if (!raf) raf = requestAnimationFrame(tick);
+      },
+      detach(el) {
+        els.delete(el);
+        el.style.setProperty("--lvl", "0");
+        if (!els.size) {
+          cancelAnimationFrame(raf);
+          raf = 0;
+          v = kick = 0;
+        }
+      },
+      bump(n = 0.35) {
+        kick = Math.min(1, kick + n);
+      },
+      async on() {
+        want = true;
+        if (an || isIOS || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+        try {
+          const s = await navigator.mediaDevices.getUserMedia({ audio: true });
+          if (!want) return s.getTracks().forEach((t) => t.stop());
+          stream = s;
+          ctx = new (window.AudioContext || window.webkitAudioContext)();
+          an = ctx.createAnalyser();
+          an.fftSize = 512;
+          buf = new Uint8Array(an.fftSize);
+          ctx.createMediaStreamSource(stream).connect(an);
+        } catch (e) {
+          an = null;
+        }
+      },
+      off() {
+        want = false;
+        if (stream) stream.getTracks().forEach((t) => t.stop());
+        if (ctx) ctx.close().catch(() => {});
+        stream = ctx = an = null;
+      },
+    };
+  })();
+
+  // ---------- Recognition: one question at a time (Scribe goes here) ----------
+  const listen = ({ onText, onEnd, onError }) => {
+    const r = new SR();
+    r.lang = lang;
+    r.interimResults = true;
+    r.continuous = false;
+    r.maxAlternatives = 1;
+    let heard = "";
+    r.onresult = (e) => {
+      let fin = "",
+        mid = "";
+      for (let i = 0; i < e.results.length; i++) {
+        const t = e.results[i][0].transcript;
+        if (e.results[i].isFinal) fin += t;
+        else mid += t;
+      }
+      heard = (fin + mid).trim();
+      meter.bump(0.3);
+      if (onText) onText(heard);
+    };
+    r.onerror = (e) => {
+      if (onError && e.error !== "aborted") onError(e.error);
+    };
+    r.onend = () => {
+      if (onEnd) onEnd(heard);
+    };
+    try {
+      r.start();
+    } catch (e) {
+      if (onError) onError("start");
+      return null;
+    }
+    return r;
+  };
+  const ERR = {
+    "not-allowed": "The microphone is blocked. Allow it for this site in your browser, or type instead.",
+    "service-not-allowed": "Voice isn't available in this browser right now. You can type instead.",
+    "audio-capture": "No microphone found. You can type your question instead.",
+    network: "Voice needs an internet connection. You can type instead.",
+    "no-speech": "I didn't hear anything. Tap the mic and try again.",
+  };
+  const errText = (code) => ERR[code] || "Voice stopped working. You can type your question instead.";
+
+  // A short note above the typing box (errors, mostly); read out politely.
+  const note = document.createElement("p");
+  note.className = "ask-note";
+  note.setAttribute("role", "status");
+  note.hidden = true;
+  form.before(note);
+  let noteT = 0;
+  const showNote = (text) => {
+    clearTimeout(noteT);
+    note.textContent = text;
+    note.hidden = false;
+    noteT = setTimeout(() => (note.hidden = true), 6000);
+  };
+
+  const glow = () => form.querySelector(".ask-glow");
+  const submit = () => {
+    if (form.requestSubmit) form.requestSubmit();
+    else form.dispatchEvent(new Event("submit", { cancelable: true }));
+  };
+  const setInput = (text) => {
+    input.value = text;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  };
+
+  // A live waveform on a canvas: the newest level on the right, older ones
+  // sliding left and fading. Calm and reduced motion: the bars stand still
+  // and rise and fall together with the voice.
+  const waveform = (canvas) => {
+    const BAR = 3,
+      GAP = 2.5;
+    let raf = 0,
+      hist = [],
+      last = 0;
+    const draw = (t) => {
+      const dpr = window.devicePixelRatio || 1;
+      const w = canvas.clientWidth,
+        h = canvas.clientHeight;
+      if (canvas.width !== Math.round(w * dpr)) {
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+      }
+      const n = Math.max(1, Math.floor((w + GAP) / (BAR + GAP)));
+      const lv = meter.level();
+      if (still()) hist = Array.from({ length: n }, (_, i) => lv * (0.55 + 0.45 * Math.sin(i * 1.7) ** 2));
+      else if (t - last > 70) {
+        last = t;
+        hist.push(lv * (0.7 + Math.random() * 0.3));
+        if (hist.length > n) hist.splice(0, hist.length - n);
+      }
+      const c = canvas.getContext("2d");
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      c.clearRect(0, 0, w, h);
+      const g = c.createLinearGradient(0, 0, w, 0);
+      g.addColorStop(0, "#3965fa");
+      g.addColorStop(0.45, "#8a62e0");
+      g.addColorStop(0.75, "#c454c4");
+      g.addColorStop(1, "#f2369a");
+      c.fillStyle = g;
+      const off = n - hist.length;
+      for (let i = 0; i < n; i++) {
+        const v = i >= off ? hist[i - off] : 0;
+        const bh = Math.max(2.5, Math.min(h, v * h * 1.6));
+        c.globalAlpha = still() ? 1 : 0.35 + 0.65 * (i / n);
+        const x = i * (BAR + GAP),
+          y = (h - bh) / 2;
+        c.beginPath();
+        if (c.roundRect) c.roundRect(x, y, BAR, bh, BAR / 2);
+        else c.rect(x, y, BAR, bh);
+        c.fill();
+      }
+      raf = requestAnimationFrame(draw);
+    };
+    return {
+      start() {
+        hist = [];
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(draw);
+      },
+      stop() {
+        cancelAnimationFrame(raf);
+      },
+    };
+  };
+
+  // ---------- 1. Dictation ----------
+  const mic = document.createElement("button");
+  mic.type = "button";
+  mic.className = "ask-mic";
+  mic.setAttribute("aria-label", "Dictate your question");
+  mic.innerHTML = ic(IC.mic);
+  form.appendChild(mic);
+  form.classList.add("has-mic");
+  const dbar = document.createElement("div");
+  dbar.className = "ask-dict";
+  dbar.hidden = true;
+  dbar.innerHTML = `
+    <canvas class="ask-dict-wave" aria-hidden="true"></canvas>
+    <span class="ask-dict-time" aria-hidden="true">0:00</span>
+    <button class="ask-dict-x" type="button" aria-label="Cancel dictation">${ic(IC.x)}</button>
+    <button class="ask-dict-ok" type="button" aria-label="Keep what you said">${ic(IC.check)}</button>`;
+  form.appendChild(dbar);
+  const dWave = waveform(dbar.querySelector("canvas"));
+  const dTime = dbar.querySelector(".ask-dict-time");
+  let dict = null,
+    dictT = 0,
+    before = "",
+    cancelled = false;
+  const dictDone = () => {
+    dict = null;
+    clearInterval(dictT);
+    dWave.stop();
+    dbar.hidden = true;
+    form.classList.remove("is-dictating");
+    meter.detach(form);
+    meter.off();
+    const g = glow();
+    if (g) g.classList.remove("is-on");
+    if (cancelled) setInput(before);
+    if (!touch.matches) input.focus({ preventScroll: true });
+    else mic.focus({ preventScroll: true });
+  };
+  const dictate = () => {
+    if (dict) return;
+    before = input.value;
+    cancelled = false;
+    const base = input.value.trim() ? `${input.value.replace(/\s+$/, "")} ` : "";
+    note.hidden = true;
+    form.classList.add("is-dictating");
+    dbar.hidden = false;
+    const g = glow();
+    if (g) g.classList.add("is-on");
+    meter.attach(form);
+    meter.on();
+    dWave.start();
+    const t0 = Date.now();
+    dTime.textContent = "0:00";
+    dictT = setInterval(() => (dTime.textContent = clock((Date.now() - t0) / 1000)), 500);
+    dict = listen({
+      onText: (t) => setInput(base + t),
+      onError: (code) => showNote(errText(code)),
+      onEnd: dictDone,
+    });
+    if (!dict) dictDone();
+    else dbar.querySelector(".ask-dict-ok").focus({ preventScroll: true });
+  };
+  mic.addEventListener("click", dictate);
+  dbar.querySelector(".ask-dict-ok").addEventListener("click", () => dict && dict.stop());
+  dbar.querySelector(".ask-dict-x").addEventListener("click", () => {
+    cancelled = true;
+    if (dict) dict.abort();
+  });
+
+  // ---------- 2. Talk ----------
+  if (!synth) return;
+  const mins = Math.max(1, Math.round(CAP / 60));
+  const talkBtn = document.createElement("button");
+  talkBtn.type = "button";
+  talkBtn.className = "ask-talk";
+  talkBtn.innerHTML = RESTING
+    ? `${ic(IC.moon)}<span>Voice resting</span>`
+    : `<span class="ask-talk-dp" aria-hidden="true"><img src="/assets/images/dp/dp-talk.webp" alt="" width="128" height="128" decoding="async"></span><span>Talk</span>`;
+  talkBtn.setAttribute(
+    "aria-label",
+    RESTING ? "Voice is resting for today" : `Talk to AI Pallav, up to ${mins} minute${mins > 1 ? "s" : ""}`,
+  );
+  if (RESTING) talkBtn.classList.add("is-resting");
+  head.appendChild(talkBtn);
+  head.classList.add("has-talk");
+
+  // The countdown, in the top bar during a call: a ring that empties and
+  // the minutes left.
+  const R = 7,
+    CIRC = 2 * Math.PI * R;
+  const timer = document.createElement("span");
+  timer.className = "vc-timer";
+  timer.hidden = true;
+  timer.innerHTML = `<svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="${R}" class="vc-timer-track"/><circle cx="9" cy="9" r="${R}" class="vc-timer-fill" stroke-dasharray="${CIRC.toFixed(2)}"/></svg><span class="vc-timer-t">${clock(CAP)}</span><span class="sr-only">left</span>`;
+  head.appendChild(timer);
+  const timerT = timer.querySelector(".vc-timer-t");
+  const timerFill = timer.querySelector(".vc-timer-fill");
+
+  const vc = document.createElement("section");
+  vc.className = "vc";
+  vc.hidden = true;
+  vc.setAttribute("aria-label", "Call with AI Pallav");
+  const TRY = ["What have you shipped?", "How do you work?", "Where have you worked?"];
+  vc.innerHTML = `
+    <div class="vc-stage">
+      <button class="vc-orb" type="button" aria-label="Talk">
+        <span class="vc-halo" aria-hidden="true"></span>
+        <span class="vc-ripple" aria-hidden="true"></span>
+        <span class="vc-ripple" aria-hidden="true"></span>
+        <span class="vc-core" aria-hidden="true"><i></i><i></i><i></i><i></i><canvas class="vc-gl"></canvas><b></b></span>
+      </button>
+      <div class="vc-id">
+        <p class="vc-name">AI Pallav</p>
+        <p class="vc-state" aria-live="polite"><span class="vc-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="vc-state-t">Listening</span></p>
+      </div>
+      <div class="vc-cap" aria-hidden="true"><p class="vc-you"></p><p class="vc-say"></p></div>
+      <div class="vc-try" role="group" aria-label="Or ask one of these">${TRY.map((q) => `<button class="wk-chip" type="button">${q}</button>`).join("")}</div>
+      <div class="vc-done" hidden>
+        
+        <div class="vc-done-acts">
+          <button class="btn btn-primary vc-back" type="button">${ic(IC.keys)}Keep chatting</button>
+          <a class="btn btn-secondary vc-mailto" href="${MAILTO}">${ic(IC.mail)}Email Pallav</a>
+        </div>
+      </div>
+    </div>
+    <p class="vc-warn" role="status" hidden>About a minute left. I'll start wrapping up.</p>
+    <div class="vc-dock" role="group" aria-label="Call controls">
+      <button class="vc-btn vc-key" type="button" aria-label="Type instead">${ic(IC.keys)}</button>
+      <button class="vc-btn vc-mic" type="button" aria-pressed="false" aria-label="Mute the microphone">${ic(IC.mic, "i-on")}${ic(IC.micOff, "i-off")}</button>
+      <button class="vc-end" type="button">${ic(IC.hangup)}<span>End</span></button>
+    </div>
+    <p class="vc-fine">An AI version of Pallav.</p>`;
+  inner.appendChild(vc);
+
+  const orb = vc.querySelector(".vc-orb");
+  const stateT = vc.querySelector(".vc-state-t");
+  const cap = vc.querySelector(".vc-cap");
+  const you = vc.querySelector(".vc-you");
+  const sayEl = vc.querySelector(".vc-say");
+  const tryBox = vc.querySelector(".vc-try");
+  const done = vc.querySelector(".vc-done");
+  const warn = vc.querySelector(".vc-warn");
+  const vMic = vc.querySelector(".vc-mic");
+
+  // ---------- The orb: liquid ink in a glass sphere (WebGL) ----------
+  // Domain-warped noise in the Bloom colours, lit like a sphere, with a
+  // fine film grain. It flows a little with the voice, churns while
+  // thinking and slows when idle. Calm and reduced motion: time stands
+  // still; only the brightness follows the voice. Without WebGL the CSS
+  // orb underneath shows instead.
+  const ink = (() => {
+    const cv = vc.querySelector(".vc-gl");
+    const gl = cv.getContext("webgl", { premultipliedAlpha: true, antialias: false, alpha: true });
+    if (!gl) {
+      cv.remove();
+      return { start() {}, stop() {} };
+    }
+    const VS = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+    const FS = `precision mediump float;
+uniform vec2 r;uniform float t,lvl,busy;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);
+return mix(mix(h(i),h(i+vec2(1,0)),u.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),u.x),u.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<3;i++){v+=a*n(p);p=p*2.1+vec2(3.1,1.7);a*=.5;}return v/.875;}
+vec3 bloom(float k){vec3 a=vec3(.22,.40,.98),b=vec3(.54,.38,.88),c=vec3(.77,.33,.77),d=vec3(.95,.21,.60);
+k=clamp(k,0.,1.);return k<.34?mix(a,b,k/.34):k<.68?mix(b,c,(k-.34)/.34):mix(c,d,(k-.68)/.32);}
+vec3 lobe(vec2 uv,vec2 c,float s){vec2 d=uv-c;return vec3(exp(-dot(d,d)/(s*s)));}
+void main(){
+float S=1.55;vec2 uv=(gl_FragCoord.xy*2.-r)/min(r.x,r.y)*S;
+float k=1.+lvl*.7+busy*.25;float sw=1.+lvl*.16;
+vec2 c1=vec2(-.40,.10)+.13*k*vec2(sin(t*1.10),cos(t*.90));
+vec2 c2=vec2(-.12,.36)+.12*k*vec2(cos(t*.80+1.),sin(t*1.30));
+vec2 c3=vec2(.06,-.04)+.10*k*vec2(sin(t*.70+2.),cos(t*1.20+.5));
+vec2 c4=vec2(.38,.06)+.13*k*vec2(cos(t*1.05+3.),sin(t*.60));
+vec2 c5=vec2(.14,-.36)+.12*k*vec2(sin(t*.95+4.),cos(t*.75+1.5));
+float w1=lobe(uv,c1,.48*sw).x,w2=lobe(uv,c2,.40*sw).x,w3=lobe(uv,c3,.40*sw).x,w4=lobe(uv,c4,.46*sw).x,w5=lobe(uv,c5,.36*sw).x;
+vec3 B=vec3(.22,.40,.98),V=vec3(.54,.38,.88),O=vec3(1.,.48,.18),P=vec3(.95,.21,.60),M=vec3(.77,.33,.77);
+float q1=w1*w1,q2=w2*w2,q3=w3*w3*1.15,q4=w4*w4,q5=w5*w5;float Q=q1+q2+q3+q4+q5+1e-5;
+vec3 col=(q1*B+q2*V+q3*O+q4*P+q5*M)/Q;
+float F=w1+w2+w3+w4+w5;
+col*=.92+.12*smoothstep(.6,1.8,F);
+float a=smoothstep(.22,.95,F)*.96;
+col+=(h(gl_FragCoord.xy+fract(t*7.)*97.)-.5)*.05;
+gl_FragColor=vec4(col*a,a);}`;
+    const sh = (type, src) => {
+      const o = gl.createShader(type);
+      gl.shaderSource(o, src);
+      gl.compileShader(o);
+      return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null;
+    };
+    const vs = sh(gl.VERTEX_SHADER, VS),
+      fs = sh(gl.FRAGMENT_SHADER, FS);
+    const prog = gl.createProgram();
+    if (vs && fs) {
+      gl.attachShader(prog, vs);
+      gl.attachShader(prog, fs);
+      gl.linkProgram(prog);
+    }
+    if (!vs || !fs || !gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      cv.remove();
+      return { start() {}, stop() {} };
+    }
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, "p");
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const U = {};
+    ["r", "t", "lvl", "busy"].forEach((k) => (U[k] = gl.getUniformLocation(prog, k)));
+    vc.classList.add("has-gl");
+    let raf = 0,
+      prev = 0,
+      clockT = 7.3,
+      busy = 0;
+    const SPEED = { listening: 0.16, speaking: 0.22, thinking: 0.6, idle: 0.05, paused: 0.03, ended: 0.02 };
+    const frame = (now) => {
+      raf = requestAnimationFrame(frame);
+      const dt = prev ? Math.min(0.05, (now - prev) / 1000) : 0;
+      prev = now;
+      const lv = meter.level();
+      const goal = state === "thinking" ? 1 : 0;
+      busy += (goal - busy) * 0.06;
+      if (!still()) clockT += dt * ((SPEED[state] || 0.12) + lv * 0.5);
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const w = Math.round(cv.clientWidth * dpr),
+        hh = Math.round(cv.clientHeight * dpr);
+      if (!w || !hh) return;
+      if (cv.width !== w || cv.height !== hh) {
+        cv.width = w;
+        cv.height = hh;
+        gl.viewport(0, 0, w, hh);
+      }
+      gl.uniform2f(U.r, w, hh);
+      gl.uniform1f(U.t, clockT);
+      gl.uniform1f(U.lvl, lv);
+      gl.uniform1f(U.busy, busy);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+    return {
+      start() {
+        if (!raf) raf = requestAnimationFrame(frame);
+      },
+      stop() {
+        cancelAnimationFrame(raf);
+        raf = 0;
+        prev = 0;
+      },
+    };
+  })();
+
+  let talk = false,
+    muted = false,
+    rec = null,
+    waiting = false,
+    state = "",
+    turn = 0,
+    hideT = 0,
+    walkT = 0,
+    tickT = 0,
+    t0 = 0,
+    warned = false;
+  const ORB_LABEL = {
+    idle: "Start talking",
+    listening: "Stop and ask",
+    thinking: "Thinking",
+    speaking: "Interrupt and ask something else",
+    paused: "Unmute and talk",
+    ended: "Call ended",
+  };
+  const setState = (s, label) => {
+    state = s;
+    vc.dataset.state = s;
+    stateT.textContent = label;
+    orb.setAttribute("aria-label", ORB_LABEL[s] || "Talk");
+  };
+  const hint = (text) => {
+    cap.scrollTop = 0;
+    cap.classList.remove("is-scrolled");
+    sayEl.className = "vc-say is-hint";
+    sayEl.textContent = text;
+  };
+
+  // The voice: the most natural English voice the device has (until the
+  // cloned voice is connected).
+  let voice = null;
+  const pickVoice = () => {
+    if (voice) return voice;
+    const score = (v) =>
+      (/natural|neural|premium|enhanced/i.test(v.name) ? 4 : 0) +
+      (/google|samantha|daniel|aria|jenny|ava|serena|karen|moira|rishi/i.test(v.name) ? 2 : 0) +
+      (v.lang.replace("_", "-").toLowerCase() === lang.toLowerCase() ? 1 : 0) +
+      (v.localService ? 0.5 : 0);
+    const list = synth.getVoices().filter((v) => /^en([-_]|$)/i.test(v.lang));
+    voice = list.sort((a, b) => score(b) - score(a))[0] || null;
+    return voice;
+  };
+  if (synth.addEventListener) synth.addEventListener("voiceschanged", () => (voice = null));
+
+  const stopRec = () => {
+    if (rec) {
+      const r = rec;
+      rec = null;
+      r.onend = null;
+      try {
+        r.abort();
+      } catch (e) {}
+    }
+  };
+  const stopSpeak = () => {
+    turn++;
+    clearInterval(walkT);
+    synth.cancel();
+  };
+
+  // ---------- The call clock ----------
+  const elapsed = () => (Date.now() - t0) / 1000;
+  const drawClock = () => {
+    const left = Math.max(0, CAP - elapsed());
+    timerT.textContent = clock(Math.ceil(left));
+    timerFill.style.strokeDashoffset = (CIRC * (1 - left / CAP)).toFixed(2);
+    if (left <= 60 && !warned) {
+      warned = true;
+      timer.classList.add("is-low");
+      warn.hidden = false;
+      setTimeout(() => (warn.hidden = true), 7000);
+    }
+    if (left <= 0) finish();
+  };
+
+  const startListen = () => {
+    if (!talk) return;
+    stopSpeak();
+    stopRec();
+    if (muted) {
+      setState("paused", "Mic off");
+      return;
+    }
+    setState("listening", "Listening");
+    if (!sayEl.classList.contains("is-hint")) sayEl.classList.add("is-past");
+    meter.on();
+    rec = listen({
+      onText: (t) => {
+        you.textContent = t;
+        you.classList.add("is-live");
+        tryBox.hidden = true;
+        if (sayEl.classList.contains("is-hint")) hint("");
+      },
+      onError: (code) => {
+        if (code === "no-speech") return;
+        setState("idle", code === "not-allowed" ? "Microphone blocked" : "Voice stopped");
+        hint(errText(code));
+      },
+      onEnd: (text) => {
+        rec = null;
+        if (!talk) return;
+        if (text) ask(text);
+        else if (state === "listening") setState("idle", "Tap the orb to talk");
+      },
+    });
+    if (!rec) setState("idle", "Tap the orb to talk");
+  };
+
+  const ask = (q) => {
+    stopRec();
+    stopSpeak();
+    tryBox.hidden = true;
+    you.textContent = q;
+    you.classList.remove("is-live");
+    hint("");
+    setState("thinking", "Thinking");
+    waiting = true;
+    setInput(q);
+    submit();
+  };
+
+  // Captions: the words, then each one marked as it is spoken.
+  let words = [];
+  const markTo = (n) => {
+    words.forEach((w, i) => w.classList.toggle("is-said", i <= n));
+    const w = words[Math.min(n, words.length - 1)];
+    if (w) {
+      const top = Math.max(0, w.offsetTop - cap.clientHeight * 0.45);
+      cap.scrollTo({ top, behavior: still() ? "auto" : "smooth" });
+      // The top fade only once earlier lines have scrolled up out of view.
+      cap.classList.toggle("is-scrolled", top > 0);
+    }
+  };
+  // Speaking (the cloned voice goes here).
+  const speak = (text) => {
+    stopSpeak();
+    const my = turn;
+    setState("speaking", "Speaking");
+    sayEl.className = "vc-say";
+    sayEl.textContent = "";
+    words = [];
+    text.split(/(\s+)/).forEach((part) => {
+      if (!part) return;
+      if (!part.trim()) return sayEl.append(part);
+      const w = document.createElement("span");
+      w.textContent = part;
+      sayEl.append(w);
+      words.push(w);
+    });
+    cap.scrollTop = 0;
+    cap.classList.remove("is-scrolled");
+    // A sentence ends at . ! or ? before a space, so "2.0" and emails stay whole.
+    const sentences = text.split(/(?<=[.!?]["')\]]*)\s+/);
+    let at = 0;
+    sentences.forEach((s, i) => {
+      const line = s.trim();
+      if (!line) return;
+      const first = at;
+      const count = (line.match(/\S+/g) || []).length;
+      at += count;
+      const u = new SpeechSynthesisUtterance(line);
+      const v = pickVoice();
+      if (v) u.voice = v;
+      u.lang = (v && v.lang) || lang;
+      u.rate = 1.02;
+      let heardBoundary = false;
+      u.onstart = () => {
+        if (my !== turn) return;
+        markTo(first);
+        meter.bump(0.4);
+        // Voices that don't report each word: walk the captions at a
+        // speaking pace instead, until a word is reported.
+        clearInterval(walkT);
+        let k = 0;
+        walkT = setInterval(() => {
+          if (heardBoundary || my !== turn) return clearInterval(walkT);
+          k = Math.min(count - 1, k + 1);
+          markTo(first + k);
+          meter.bump(0.3);
+        }, 330);
+      };
+      u.onboundary = (e) => {
+        if (my !== turn || (e.name && e.name !== "word")) return;
+        heardBoundary = true;
+        const k = (line.slice(0, e.charIndex).match(/\S+/g) || []).length;
+        markTo(first + k);
+        meter.bump(0.45);
+      };
+      const end = () => {
+        if (my !== turn) return;
+        clearInterval(walkT);
+        markTo(first + count - 1);
+        if (i === sentences.length - 1 || at >= words.length) setTimeout(() => my === turn && startListen(), 450);
+      };
+      u.onend = end;
+      u.onerror = (e) => {
+        if (e.error !== "interrupted" && e.error !== "canceled") end();
+      };
+      synth.speak(u);
+    });
+  };
+
+  // A reply aloud: its lead line, then what the chat shows under it as
+  // cards, roles or contact details, since a listener can't see them.
+  const clean = (t) => (t || "").replace(/\s+/g, " ").trim();
+  const joinAnd = (a) => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]);
+  const spoken = (n) => {
+    const p = n.querySelector(".ag-content p");
+    let lead = clean(p && p.textContent);
+    const cards = [...n.querySelectorAll(".ag-card-text > b")].map((b) => clean(b.textContent)).filter(Boolean);
+    const rows = [...n.querySelectorAll(".ag-xp-row")].map((r) =>
+      [...r.children]
+        .map((c) => clean(c.textContent))
+        .filter(Boolean)
+        .join(", ")
+        .replace(/\s*[–-]\s*now$/i, " to now")
+        .replace(/(\d{4})\s*[–-]\s*(\d{4})/, "$1 to $2"),
+    );
+    const info = [...n.querySelectorAll(".ag-info > span")].map((x) =>
+      [...x.children]
+        .map((c) => clean(c.textContent))
+        .filter(Boolean)
+        .join(". "),
+    );
+    const extra = [];
+    if (cards.length) {
+      lead = lead.replace(/\s*Tap [^.]*\.?$/i, "");
+      if (cards.length > 1) extra.push(joinAnd(cards) + ". Their case studies are in the chat.");
+      else extra.push((lead.includes(cards[0]) ? "" : cards[0] + ". ") + "Its case study is in the chat.");
+    }
+    rows.forEach((r) => extra.push(r + "."));
+    info.forEach((r) => extra.push(r + "."));
+    if (!extra.length) return lead;
+    return (lead.replace(/:$/, ".") + " " + extra.join(" ")).trim();
+  };
+
+  // Replies arrive in the chat: read the newest one aloud.
+  new MutationObserver((muts) => {
+    if (!talk || !waiting) return;
+    muts.forEach((m) =>
+      m.addedNodes.forEach((n) => {
+        if (!(n instanceof HTMLElement) || !n.classList.contains("from-agent")) return;
+        if (n.classList.contains("ag-typing")) {
+          const l = n.querySelector(".ag-think-label");
+          if (l) stateT.textContent = l.textContent;
+          return;
+        }
+        waiting = false;
+        const text = spoken(n);
+        if (text) speak(text);
+        else startListen();
+      }),
+    );
+  }).observe(thread, { childList: true });
+
+  const setMuted = (m) => {
+    muted = m;
+    vMic.setAttribute("aria-pressed", String(m));
+    vMic.setAttribute("aria-label", m ? "Unmute the microphone" : "Mute the microphone");
+  };
+  const enter = () => {
+    if (RESTING) {
+      showNote("Voice is resting for today. You can still type, and I'll answer here.");
+      return;
+    }
+    if (talk) return;
+    if (dict) {
+      cancelled = false;
+      dict.abort();
+    }
+    clearTimeout(hideT);
+    talk = true;
+    setMuted(false);
+    // iPhone only speaks after a tap has started speech once: start it now.
+    try {
+      synth.cancel();
+      const u = new SpeechSynthesisUtterance(" ");
+      u.volume = 0;
+      synth.speak(u);
+    } catch (e) {}
+    you.textContent = "";
+    hint("Ask about my work, how I work, or where I've worked.");
+    tryBox.hidden = false;
+    done.hidden = true;
+    warn.hidden = true;
+    warned = false;
+    timer.classList.remove("is-low");
+    vc.hidden = false;
+    panel.classList.add("is-talking");
+    talkBtn.hidden = true;
+    timer.hidden = false;
+    t0 = Date.now();
+    drawClock();
+    tickT = setInterval(drawClock, 1000);
+    meter.attach(vc);
+    ink.start();
+    requestAnimationFrame(() => vc.classList.add("is-in"));
+    vMic.focus({ preventScroll: true });
+    startListen();
+  };
+  // The call ends (End, or the time is up): a short summary that hands
+  // over to the chat or to email.
+  const finish = () => {
+    if (!talk || state === "ended") return;
+    clearInterval(tickT);
+    waiting = false;
+    stopRec();
+    stopSpeak();
+    meter.off();
+    setState("ended", "Call ended");
+    tryBox.hidden = true;
+    warn.hidden = true;
+    done.hidden = false;
+    timer.hidden = true;
+    talkBtn.hidden = false;
+    vc.querySelector(".vc-back").focus({ preventScroll: true });
+  };
+  const leave = (toInput) => {
+    if (!talk) return;
+    talk = false;
+    waiting = false;
+    clearInterval(tickT);
+    stopRec();
+    stopSpeak();
+    meter.detach(vc);
+    ink.stop();
+    meter.off();
+    vc.classList.remove("is-in");
+    panel.classList.remove("is-talking");
+    timer.hidden = true;
+    talkBtn.hidden = false;
+    hideT = setTimeout(() => (vc.hidden = true), 320);
+    if (toInput && !touch.matches) input.focus({ preventScroll: true });
+    else if (!panel.inert) talkBtn.focus({ preventScroll: true });
+  };
+
+  talkBtn.addEventListener("click", () => {
+    if (talk && state === "ended") leave(false);
+    enter();
+  });
+  vc.querySelector(".vc-key").addEventListener("click", () => leave(true));
+  vc.querySelector(".vc-end").addEventListener("click", finish);
+  vc.querySelector(".vc-back").addEventListener("click", () => leave(true));
+  tryBox.addEventListener("click", (e) => {
+    const chip = e.target.closest(".wk-chip");
+    if (chip) ask(chip.textContent);
+  });
+  orb.addEventListener("click", () => {
+    if (state === "ended") return;
+    if (state === "listening" && rec) return rec.stop();
+    if (state === "thinking") return;
+    if (state === "paused") setMuted(false);
+    startListen();
+  });
+  vMic.addEventListener("click", () => {
+    setMuted(!muted);
+    if (muted) {
+      stopRec();
+      meter.off();
+      if (state !== "speaking" && state !== "thinking") setState("paused", "Mic off");
+    } else if (state !== "speaking" && state !== "thinking") startListen();
+  });
+  // Escape stops dictation or leaves the call first; a second Escape
+  // closes the chat.
+  panel.addEventListener(
+    "keydown",
+    (e) => {
+      if (e.key === "Escape" && (talk || dict)) {
+        e.stopPropagation();
+        e.preventDefault();
+        if (dict) {
+          cancelled = true;
+          dict.abort();
+        } else leave(true);
+      }
+    },
+    true,
+  );
+  // Closing the chat (or the page going to the background) ends talking.
+  new MutationObserver(() => {
+    if (panel.hidden || panel.inert || !panel.classList.contains("is-open")) {
+      leave(false);
+      if (dict) dict.abort();
+    }
+  }).observe(panel, { attributes: true, attributeFilter: ["hidden", "inert", "class"] });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) leave(false);
+  });
+})();
