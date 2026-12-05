@@ -33,6 +33,28 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const still = () => reduce.matches || html.dataset.motion === "calm";
   const touch = matchMedia("(hover: none)");
+  // Focus the script moves for you (to the mic as a call starts, to "Go
+  // back to chat" as it ends, back to Talk) keeps keyboard and screen reader
+  // users in place. Its ring shows only after a key press: after a tap or a
+  // click it moves quietly, so no button looks selected (.is-quiet).
+  let byKey = false;
+  const unquiet = () => document.querySelectorAll(".is-quiet").forEach((el) => el.classList.remove("is-quiet"));
+  addEventListener(
+    "keydown",
+    (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      byKey = true;
+      unquiet();
+    },
+    true,
+  );
+  addEventListener("pointerdown", () => (byKey = false), true);
+  addEventListener("focusout", (e) => e.target.classList && e.target.classList.remove("is-quiet"), true);
+  const place = (el) => {
+    if (!el) return;
+    if (!byKey) el.classList.add("is-quiet");
+    el.focus({ preventScroll: true, focusVisible: byKey });
+  };
   const lang = /^en/i.test(navigator.language || "") ? navigator.language : "en-US";
   const isIOS =
     /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -333,7 +355,7 @@
     if (g) g.classList.remove("is-on");
     if (cancelled) setInput(before);
     if (!touch.matches) input.focus({ preventScroll: true });
-    else mic.focus({ preventScroll: true });
+    else place(mic);
   };
   const dictate = () => {
     if (dict) return;
@@ -357,7 +379,7 @@
       onEnd: dictDone,
     });
     if (!dict) dictDone();
-    else dbar.querySelector(".ask-dict-ok").focus({ preventScroll: true });
+    else place(dbar.querySelector(".ask-dict-ok"));
   };
   mic.addEventListener("click", dictate);
   dbar.querySelector(".ask-dict-ok").addEventListener("click", () => dict && dict.stop());
@@ -914,8 +936,10 @@ gl_FragColor=vec4(C,A*(1.-dk*.5));}`;
     meter.attach(vc);
     ink.start();
     requestAnimationFrame(() => vc.classList.add("is-in"));
-    vMic.focus({ preventScroll: true });
     startListen();
+    // After the state has moved on: the controls are hidden while a call
+    // that has ended is on screen, and a hidden button can't take focus.
+    place(vMic);
   };
   // The call ends (End, or the time is up): a short summary that hands
   // over to the chat or to email.
@@ -931,7 +955,7 @@ gl_FragColor=vec4(C,A*(1.-dk*.5));}`;
     done.hidden = false;
     timer.hidden = true;
     talkBtn.hidden = false;
-    vc.querySelector(".vc-back").focus({ preventScroll: true });
+    place(vc.querySelector(".vc-back"));
   };
   const leave = (toInput) => {
     if (!talk) return;
@@ -949,7 +973,7 @@ gl_FragColor=vec4(C,A*(1.-dk*.5));}`;
     talkBtn.hidden = false;
     hideT = setTimeout(() => (vc.hidden = true), 320);
     if (toInput && !touch.matches) input.focus({ preventScroll: true });
-    else if (!panel.inert) talkBtn.focus({ preventScroll: true });
+    else if (!panel.inert) place(talkBtn);
   };
 
   talkBtn.addEventListener("click", () => {

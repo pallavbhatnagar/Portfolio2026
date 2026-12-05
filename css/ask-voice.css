@@ -1099,6 +1099,30 @@
   }
 }
 
+/* Focus the script moved after a tap or a click (.is-quiet, ask-voice.js)
+   shows no ring, so no button looks selected; a key press brings the rings
+   back. Taps: no grey flash on the panel's buttons, and a long press on the
+   controls, the orb or the labels doesn't select their words. (The
+   captions can still be selected.) */
+html .ask-panel .is-quiet:focus-visible {
+  outline: none !important;
+}
+.ask-panel button,
+.ask-panel .btn {
+  -webkit-tap-highlight-color: transparent;
+}
+.vc-dock,
+.vc-orb,
+.vc-name,
+.vc-state,
+.vc-timer,
+.ask-talk,
+.vc-done-acts {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
 /* Calm and reduced motion: the orb holds still and only brightens with
    the voice; no rings; captions mark words without fading. */
 @media (prefers-reduced-motion: reduce) {
