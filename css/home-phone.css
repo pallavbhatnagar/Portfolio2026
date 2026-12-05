@@ -516,13 +516,12 @@
   .hc {
     min-height: 100vh !important;
     min-height: 100svh !important;
-    padding-bottom: 0.25rem !important; /* the figures sit a little lower (was 1rem) */
+    padding-bottom: 1rem !important; /* the strip sits near the foot of the screen, clear of its edge */
     grid-template-rows: auto auto auto auto auto auto minmax(3rem, 1fr) auto !important;
   }
+  /* Phones: no arrow down to the work; the strip takes its place lower down. */
   .hc-down {
-    display: inline-flex !important;
-    align-self: center;
-    margin-top: 0.25rem; /* was 0.75rem */
+    display: none !important;
   }
   .hc-foot {
     gap: 0 !important;

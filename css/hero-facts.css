@@ -162,9 +162,6 @@ html.has-hero-facts .hc-facts-view {
   html:not([data-motion="calm"]) .fl-run {
     animation: fl-tick 32s linear infinite;
   }
-  html:not([data-motion="calm"]) .fl-ticker:hover .fl-run {
-    animation-play-state: paused;
-  }
 }
 @keyframes fl-tick {
   to {
