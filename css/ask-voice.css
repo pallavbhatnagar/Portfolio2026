@@ -744,16 +744,6 @@
   text-wrap: balance;
 }
 
-/* Starting questions: the same chips as the chat's (style.css). */
-.vc-try {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem 0.3125rem;
-  max-width: 300px;
-  margin-top: -4px;
-}
-.vc-try[hidden],
 .vc-done[hidden],
 .vc-warn[hidden] {
   display: none;
@@ -965,9 +955,6 @@
   .vc-say.is-hint {
     font-size: max(var(--min-fs, 0px), 15px);
   }
-  .vc-try .wk-chip {
-    font-size: max(var(--min-fs, 0px), 14px);
-  }
   .vc-dock {
     gap: 4px;
     padding: 4px;
@@ -1031,6 +1018,71 @@
   .vc-timer svg {
     width: 15px;
     height: 15px;
+  }
+}
+/* iPad (touch, wider than a phone): a step up from the side panel's sizes,
+   short of the phone's, so the call reads comfortably at arm's length on a
+   tablet. The controls grow to 40px for a finger. Laptops keep theirs (the
+   desktop panel is zoomed instead). */
+@media (hover: none) and (pointer: coarse) and (min-width: 641px) {
+  .vc-name {
+    font-size: max(var(--min-fs, 0px), 15.5px);
+  }
+  .vc-state {
+    height: 25px;
+    padding: 0 9px 0 8px;
+    font-size: max(var(--min-fs, 0px), 12.5px);
+  }
+  .vc-you {
+    padding: 6px 11px;
+    font-size: max(var(--min-fs, 0px), 13.5px);
+  }
+  .vc-say {
+    font-size: max(var(--min-fs, 0px), 18.5px);
+  }
+  .vc-say.is-hint {
+    font-size: max(var(--min-fs, 0px), 14.5px);
+  }
+  .vc-dock {
+    gap: 3px;
+    padding: 4px;
+    border-radius: 12px;
+  }
+  .vc-btn,
+  .vc-end {
+    height: 40px;
+    border-radius: 9px;
+  }
+  .vc-btn {
+    width: 44px;
+  }
+  .vc-btn .vi {
+    width: 18px;
+    height: 18px;
+  }
+  .vc-end {
+    gap: 6px;
+    padding: 0 14px 0 13px;
+    font-size: max(var(--min-fs, 0px), 13.5px);
+  }
+  .vc-end .vi {
+    width: 16px;
+    height: 16px;
+  }
+  .vc-fine {
+    margin-top: 12px;
+    font-size: max(var(--min-fs, 0px), 12px);
+  }
+}
+/* The bigger orb only where there's height for it (an iPad in Split View
+   can be short; it keeps the short screens' orb). */
+@media (hover: none) and (pointer: coarse) and (min-width: 641px) and (min-height: 701px) {
+  .vc-stage {
+    gap: 18px;
+  }
+  .vc-orb {
+    width: 112px;
+    height: 112px;
   }
 }
 /* Short phones keep a smaller orb, so the captions keep their room. */

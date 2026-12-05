@@ -399,7 +399,6 @@
   vc.className = "vc";
   vc.hidden = true;
   vc.setAttribute("aria-label", "Call with AI Pallav");
-  const TRY = ["What have you shipped?", "How do you work?", "Where have you worked?"];
   vc.innerHTML = `
     <div class="vc-stage">
       <button class="vc-orb" type="button" aria-label="Talk">
@@ -413,7 +412,6 @@
         <p class="vc-state" aria-live="polite"><span class="vc-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="vc-state-t">Listening</span></p>
       </div>
       <div class="vc-cap" aria-hidden="true"><p class="vc-you"></p><p class="vc-say"></p></div>
-      <div class="vc-try" role="group" aria-label="Or ask one of these">${TRY.map((q) => `<button class="wk-chip" type="button">${q}</button>`).join("")}</div>
       <div class="vc-done" hidden>
         
         <div class="vc-done-acts">
@@ -436,7 +434,6 @@
   const cap = vc.querySelector(".vc-cap");
   const you = vc.querySelector(".vc-you");
   const sayEl = vc.querySelector(".vc-say");
-  const tryBox = vc.querySelector(".vc-try");
   const done = vc.querySelector(".vc-done");
   const warn = vc.querySelector(".vc-warn");
   const vMic = vc.querySelector(".vc-mic");
@@ -685,7 +682,6 @@ gl_FragColor=vec4(C,A*(1.-dk*.5));}`;
         onText: (t) => {
           you.textContent = t;
           you.classList.add("is-live");
-          tryBox.hidden = true;
           if (sayEl.classList.contains("is-hint")) hint("");
         },
         onError: (code) => {
@@ -711,7 +707,6 @@ gl_FragColor=vec4(C,A*(1.-dk*.5));}`;
   const ask = (q) => {
     stopRec();
     stopSpeak();
-    tryBox.hidden = true;
     you.textContent = q;
     you.classList.remove("is-live");
     hint("");
@@ -905,7 +900,6 @@ gl_FragColor=vec4(C,A*(1.-dk*.5));}`;
     } catch (e) {}
     you.textContent = "";
     hint("Ask about my work, how I work, or where I've worked.");
-    tryBox.hidden = false;
     done.hidden = true;
     warn.hidden = true;
     warned = false;
@@ -933,7 +927,6 @@ gl_FragColor=vec4(C,A*(1.-dk*.5));}`;
     stopSpeak();
     meter.off();
     setState("ended", "Call ended");
-    tryBox.hidden = true;
     warn.hidden = true;
     done.hidden = false;
     timer.hidden = true;
@@ -966,10 +959,6 @@ gl_FragColor=vec4(C,A*(1.-dk*.5));}`;
   vc.querySelector(".vc-key").addEventListener("click", () => leave(true));
   vc.querySelector(".vc-end").addEventListener("click", finish);
   vc.querySelector(".vc-back").addEventListener("click", () => leave(true));
-  tryBox.addEventListener("click", (e) => {
-    const chip = e.target.closest(".wk-chip");
-    if (chip) ask(chip.textContent);
-  });
   orb.addEventListener("click", () => {
     if (state === "ended") return;
     if (state === "listening" && rec) return rec.stop();

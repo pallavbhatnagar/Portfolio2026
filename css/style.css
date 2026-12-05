@@ -1060,9 +1060,10 @@ html.edge-hover::-webkit-scrollbar-thumb,
   }
 }
 /* Wider screens, cards not stacking: the same space under the heading as
-   when they stack. */
+   when they stack. (Only for the stacked cards: Home's tiles keep the same
+   space in Calm as with motion. Given to every heading, it pushed the page
+   down 10px the moment Calm was switched on.) */
 @media (prefers-reduced-motion: reduce) and (min-width: 1025px) {
-  .proj-head,
   .projects.proj-pinned .proj-head {
     margin-bottom: 3rem;
   }
@@ -4765,16 +4766,14 @@ body.ask-open .shell-scrollbar {
 }
 /* Suggested questions: rounded squares, not pills (the Works filters keep
    their pill shape), on a soft fill with no outline. */
-.ask-panel-suggest .wk-chip,
-.vc-try .wk-chip {
+.ask-panel-suggest .wk-chip {
   border-color: transparent;
   border-radius: 8px;
   background: color-mix(in srgb, var(--ink) 6%, transparent);
 }
 /* On hover the fill deepens a little and the text darkens. */
 @media (hover: hover) and (pointer: fine) {
-  .ask-panel-suggest .wk-chip:not([aria-pressed="true"]):hover,
-  .vc-try .wk-chip:hover {
+  .ask-panel-suggest .wk-chip:not([aria-pressed="true"]):hover {
     border-color: transparent;
     background: color-mix(in srgb, var(--ink) 10%, transparent);
     color: var(--ink);
@@ -11716,8 +11715,7 @@ html.theme-fading .edge-blur {
     --min-fs: calc(12px / 1.1); /* 12px on screen once enlarged */
   }
   /* The starting questions at 13px on screen. */
-  #askPanelSuggest .wk-chip,
-  .vc-try .wk-chip {
+  #askPanelSuggest .wk-chip {
     font-size: calc(13px / 1.1);
   }
 }
