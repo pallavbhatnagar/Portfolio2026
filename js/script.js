@@ -4480,8 +4480,14 @@ window.addEventListener("pageshow", (e) => {
                 css += `row-gap:${cs.rowGap}!important;column-gap:${cs.columnGap}!important;`;
               // (The page's own top-level wrappers keep their margins: the first
               // one places the copy at your scroll position.)
-              if (el.parentElement !== document.body)
-                css += `margin:${cs.marginTop} ${cs.marginRight} ${cs.marginBottom} ${cs.marginLeft}!important;`;
+              // A side margin that reads 0 is left to the page's own rules: a
+              // block centred with auto margins can read 0 while it sits in
+              // the middle, and pinning that slid it to the left in the copy.
+              if (el.parentElement !== document.body) {
+                css += `margin-top:${cs.marginTop}!important;margin-bottom:${cs.marginBottom}!important;`;
+                if (parseFloat(cs.marginLeft)) css += `margin-left:${cs.marginLeft}!important;`;
+                if (parseFloat(cs.marginRight)) css += `margin-right:${cs.marginRight}!important;`;
+              }
             }
             pins.push({ el, css });
           }
@@ -4730,22 +4736,49 @@ window.addEventListener("pageshow", (e) => {
             // The new page colour, for the layer's reach under the bars.
             job.bg = getComputedStyle(d.body).backgroundColor;
             layer.style.background = job.bg;
-            // Running animations at the same moment.
-            const since = performance.now() - t0;
-            (d.getAnimations ? d.getAnimations() : []).forEach((a) => {
-              const t = a.effect && a.effect.target;
-              const id = t && t.getAttribute && t.getAttribute("data-tc");
-              if (id == null || !a.animationName) return;
-              const rec = animIds.find(
-                (r) => r.id === id && r.name === a.animationName && r.pseudo === (a.effect.pseudoElement || ""),
-              );
-              if (!rec) return;
-              if (rec.state === "finished") a.finish();
-              else if (rec.state === "paused") {
-                a.pause();
-                if (rec.time != null) a.currentTime = rec.time;
-              } else if (rec.time != null) a.currentTime = rec.time + since;
-            });
+            // Running animations at the same moment as on the page. The copy
+            // can start some a little later (as its styles settle, or when the
+            // page moves on to its next step), so this runs again every frame
+            // for any it has not seen yet, matched to the page's own one as it
+            // is right now. One the page no longer has has already played there
+            // (an entrance whose end isn't kept, like a card's text rising in):
+            // it ends at once in the copy too, or the text would sit a few
+            // pixels off and settle back when the circle lands.
+            const realOf = new Map();
+            ids.forEach((id, el) => realOf.set(id, el));
+            const seen = new WeakSet();
+            job.sync = () => {
+              (d.getAnimations ? d.getAnimations() : []).forEach((a) => {
+                if (seen.has(a)) return;
+                seen.add(a);
+                const t = a.effect && a.effect.target;
+                if (!t || !a.animationName) return;
+                const id = t.getAttribute && t.getAttribute("data-tc");
+                const el = id != null ? realOf.get(id) : null;
+                const pseudo = a.effect.pseudoElement || "";
+                const live =
+                  el &&
+                  el
+                    .getAnimations({ subtree: true })
+                    .find(
+                      (r) =>
+                        r.effect &&
+                        r.effect.target === el &&
+                        r.animationName === a.animationName &&
+                        (r.effect.pseudoElement || "") === pseudo,
+                    );
+                try {
+                  if (!live || live.playState === "finished") a.finish();
+                  else if (live.playState === "paused") {
+                    a.pause();
+                    a.currentTime = live.currentTime;
+                  } else if (live.currentTime != null) a.currentTime = live.currentTime;
+                } catch (err) {
+                  /* an endless one the page doesn't show keeps running */
+                }
+              });
+            };
+            job.sync();
             // Videos keep playing: a canvas over each one in the copy, drawn
             // from the live video every frame (mirror).
             const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -4840,6 +4873,12 @@ window.addEventListener("pageshow", (e) => {
       } else g.drawImage(v, 0, 0, W, H);
     };
     const mirror = (job) => {
+      if (job.sync)
+        try {
+          job.sync();
+        } catch (err) {
+          /* the copy's animations stay as they are */
+        }
       job.videos.forEach((o) => {
         try {
           paintVideo(o);
@@ -5836,12 +5875,17 @@ window.addEventListener("pageshow", (e) => {
     const next = open ? "panel" : max > 0 && (y > max || (y >= 0 && y > max / 2)) ? "foot" : "page";
     if (next === mode && !force) return;
     mode = next;
-    root.style.backgroundColor =
+    const colour =
       mode === "panel"
         ? getComputedStyle(frame).backgroundColor
         : mode === "foot"
           ? getComputedStyle(foot).backgroundColor
           : "";
+    // The body too: iPad and iPhone Safari can take the bounce's colour
+    // from it rather than the root. The page itself never shows it (the
+    // whole site sits in .app-row, which has its own background).
+    root.style.backgroundColor = colour;
+    document.body.style.backgroundColor = colour;
   };
   addEventListener("scroll", () => paint(false), { passive: true });
   addEventListener("resize", () => paint(true), { passive: true });

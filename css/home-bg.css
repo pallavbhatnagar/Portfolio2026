@@ -46,3 +46,57 @@ html[data-plain] #next-title {
 #next-title {
   padding-left: 0;
 }
+
+/* ---------- The AI colours sweeping through the closing line ----------
+   "Right now, I'm designing..." rests in plain ink; every 7.5 seconds a band
+   of the AI colours (blue, violet, pink) passes through its words, taking
+   about 2.9s. The first sweep starts a second after the section comes into view;
+   off screen it holds still (script.js marks .next-ch .is-away). None with
+   reduced motion, Calm, Plain or More contrast. Dark theme: lighter tints
+   of the same three, so the band reads on the dark page. */
+#next-title {
+  --nx-1: #3965fa;
+  --nx-2: #9b62e0;
+  --nx-3: #f2369a;
+}
+:root[data-theme="dark"] #next-title {
+  --nx-1: #7d9bff;
+  --nx-2: #b98cf2;
+  --nx-3: #ff6fb7;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="calm"]):not([data-plain]):not([data-contrast]) #next-title {
+    background: linear-gradient(
+        100deg,
+        var(--ink) 38%,
+        var(--nx-1) 45%,
+        var(--nx-2) 50%,
+        var(--nx-3) 55%,
+        var(--ink) 62%
+      )
+      100% 0 / 300% 100% no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: nx-sweep 7.5s linear 1s infinite backwards;
+  }
+  html:not([data-motion="calm"]):not([data-plain]):not([data-contrast]) .next-ch.is-away #next-title {
+    animation-play-state: paused;
+  }
+}
+@keyframes nx-sweep {
+  0% {
+    background-position: 100% 0;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  39%,
+  100% {
+    background-position: 0 0;
+  }
+}
+@media (forced-colors: active) {
+  #next-title {
+    background: none !important;
+    color: CanvasText !important;
+  }
+}
