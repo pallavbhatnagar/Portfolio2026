@@ -5813,3 +5813,34 @@ window.addEventListener("pageshow", (e) => {
     io.observe(el);
   });
 })();
+
+/* The bounce past the page's ends (pulling past the top or bottom on a Mac
+   trackpad or an iPhone) shows the root's background colour. Near the
+   bottom it takes the footer's colour (black by day, blue at night), so
+   stretching past the footer shows more footer; near the top it stays the
+   page colour. The footer's own computed colour is used, so the theme and
+   contrast settings carry over. Pages too short to scroll keep the page
+   colour, as their top is always in view. */
+(() => {
+  const foot = document.querySelector(".site-footer");
+  if (!foot) return;
+  const root = document.documentElement;
+  let low = null;
+  const paint = (force) => {
+    const max = root.scrollHeight - innerHeight;
+    const y = scrollY;
+    // Safari reports the bounce itself (below 0 or past the end).
+    const next = max > 0 && (y > max || (y >= 0 && y > max / 2));
+    if (next === low && !force) return;
+    low = next;
+    root.style.backgroundColor = low ? getComputedStyle(foot).backgroundColor : "";
+  };
+  addEventListener("scroll", () => paint(false), { passive: true });
+  addEventListener("resize", () => paint(true), { passive: true });
+  // A theme or contrast change repaints with the footer's new colour.
+  new MutationObserver(() => paint(true)).observe(root, {
+    attributes: true,
+    attributeFilter: ["data-theme", "data-contrast"],
+  });
+  paint(true);
+})();
