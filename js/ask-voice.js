@@ -674,26 +674,38 @@ gl_FragColor=vec4(C,A*(1.-dk*.5));}`;
     setState("listening", "Listening");
     if (!sayEl.classList.contains("is-hint")) sayEl.classList.add("is-past");
     meter.on();
-    rec = listen({
-      onText: (t) => {
-        you.textContent = t;
-        you.classList.add("is-live");
-        tryBox.hidden = true;
-        if (sayEl.classList.contains("is-hint")) hint("");
-      },
-      onError: (code) => {
-        if (code === "no-speech") return;
-        setState("idle", code === "not-allowed" ? "Microphone blocked" : "Voice stopped");
-        hint(errText(code));
-      },
-      onEnd: (text) => {
-        rec = null;
-        if (!talk) return;
-        if (text) ask(text);
-        else if (state === "listening") setState("idle", "Tap the orb to talk");
-      },
-    });
-    if (!rec) setState("idle", "Tap the orb to talk");
+    // The browser stops listening by itself after a few quiet seconds. In a
+    // call that's only a pause (thinking, or after an answer), so listening
+    // quietly starts again and the call stays on "Listening". If it keeps
+    // stopping at once (a mic or service fault), it rests instead of looping.
+    let quick = 0;
+    const go = () => {
+      const began = performance.now();
+      rec = listen({
+        onText: (t) => {
+          you.textContent = t;
+          you.classList.add("is-live");
+          tryBox.hidden = true;
+          if (sayEl.classList.contains("is-hint")) hint("");
+        },
+        onError: (code) => {
+          if (code === "no-speech") return;
+          setState("idle", code === "not-allowed" ? "Microphone blocked" : "Voice stopped");
+          hint(errText(code));
+        },
+        onEnd: (text) => {
+          rec = null;
+          if (!talk) return;
+          if (text) return ask(text);
+          if (state !== "listening" || muted) return;
+          quick = performance.now() - began < 1500 ? quick + 1 : 0;
+          if (quick >= 3) return setState("idle", "Tap the orb to talk");
+          setTimeout(() => talk && state === "listening" && !rec && !muted && go(), 120);
+        },
+      });
+      if (!rec) setState("idle", "Tap the orb to talk");
+    };
+    go();
   };
 
   const ask = (q) => {
