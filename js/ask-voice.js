@@ -416,10 +416,13 @@
   // (the ask box's ring and the AI sparkle): a pastel shell running blue to
   // lilac to pink, a brand-blue lobe deepening to violet with fine silky
   // streaks, an orchid blush and a glowing pink core.
-  // Liquid flows inside each one (domain-warped noise) and their edges
-  // ripple. The voice swells them, pushes them apart, raises the ripples
-  // and brightens the core; thinking turns them faster; idle slows them. Calm and reduced motion: time stands
-  // still; only the brightness follows the voice. Without WebGL the CSS
+  // Liquid flows inside each one (domain-warped noise). The shape never
+  // settles: the whole bloom breathes and slowly turns, each lobe drifts
+  // and pulses on its own rhythm, and their outlines keep morphing. The
+  // voice swells the bloom, pushes the lobes apart, spikes the ripples round
+  // their edges, speeds the flow and brightens the core; thinking stirs it
+  // faster. Calm and reduced motion: time stands still and nothing swells;
+  // only the brightness follows the voice. Without WebGL the CSS
   // orb underneath shows instead.
   const ink = (() => {
     const cv = vc.querySelector(".vc-gl");
@@ -434,7 +437,7 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-uniform vec2 r;uniform float t,lvl,busy,dk;
+uniform vec2 r;uniform float t,lvl,busy,dk,mo;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);
 return mix(mix(h(i),h(i+vec2(1,0)),u.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),u.x),u.y);}
@@ -443,31 +446,32 @@ vec3 C;float A;
 void over(vec3 c,float a){C=c*a+C*(1.-a);A=a+A*(1.-a);}
 float lobe(vec2 p,vec2 c,float rad,float ph,float wv){vec2 d=p-c;float L=length(d);vec2 u=d/max(L,1e-4);
 float an=atan(d.y,d.x);
-float R=rad*(1.+(n(u*1.5+vec2(ph,t*.32))-.5)*.3+wv*(sin(an*5.+t*2.6+ph)+sin(an*3.-t*1.9+ph*2.))*.5);
+float R=rad*(1.+(n(u*1.4+vec2(ph,t*.55))-.5)*.42+(n(u*2.8+vec2(t*.4,ph))-.5)*.16+wv*(sin(an*5.+t*2.6+ph)+sin(an*3.-t*1.9+ph*2.)+.6*sin(an*7.+t*3.7+ph*3.))*.45);
 return L/R;}
 float body(float e,float soft,float rim){return (1.-smoothstep(1.-soft,1.+soft*.25,e))+rim*exp(-pow((e-.96)/.06,2.));}
 void main(){
-float S=1.6;float m0=min(r.x,r.y);vec2 p=(gl_FragCoord.xy*2.-r)/m0*S;
-float k=1.+lvl*.8+busy*.3;float sw=1.+lvl*.1;float wv=.012+lvl*.07;
-float ro=busy*sin(t*.5)*.5;p=mat2(cos(ro),sin(ro),-sin(ro),cos(ro))*p;
+float S=1.9;float m0=min(r.x,r.y);vec2 p=(gl_FragCoord.xy*2.-r)/m0*S;
+float br=1.+mo*(.08*sin(t*.9)+.05*sin(t*1.63+1.3)+lvl*.2);p/=br;
+float k=1.+mo*lvl*1.3+busy*.4;float sw=1.+mo*lvl*.08;float wv=.02+mo*lvl*.13;
+float ro=t*.14+busy*sin(t*.5)*.6;p=mat2(cos(ro),sin(ro),-sin(ro),cos(ro))*p;
 vec2 w=vec2(fbm(p*1.6+vec2(t*.22,-t*.17)),fbm(p*1.6+vec2(-t*.19,t*.21)+4.7));
 float liq=fbm(p*2.2+w*2.+vec2(t*.08,-t*.05));
 vec2 fl=p*2.4+w*1.5;float str=pow(.5+.5*sin(fl.x*5.+fl.y*2.2+liq*6.-t*.9),3.);
 float dA=1.+dk*.18;
-vec2 c1=vec2(.24,.16)+.05*k*vec2(sin(t*.5),cos(t*.43));
-float e1=lobe(p,c1,1.*sw,.3,wv);
+vec2 c1=vec2(.22,.14)+.12*k*vec2(sin(t*.5),cos(t*.43));
+float e1=lobe(p,c1,.96*sw*(1.+.07*sin(t*.8)),.3,wv);
 float gs=clamp(dot(p-c1,vec2(.71,-.71))*.6+.5,0.,1.);vec3 k1=gs<.5?mix(vec3(.8,.85,1.),vec3(.93,.83,.98),gs*2.):mix(vec3(.93,.83,.98),vec3(.98,.82,.89),gs*2.-1.);k1=mix(k1,k1*vec3(.84,.8,.96),smoothstep(.55,1.,e1));k1=mix(k1,vec3(.97,.96,1.),(liq-.5)*.7);
 C=vec3(0.);A=0.;over(k1,clamp(body(e1,.14,.6)*.62*dA,0.,1.));
-vec2 c4=vec2(.12,-.02)+.06*k*vec2(cos(t*.55+3.),sin(t*.75+1.5));
-vec2 c2=vec2(-.4,-.08)+.08*k*vec2(cos(t*.6+1.),sin(t*.7));
-float e2=lobe(p,c2,.7*sw,1.7,wv*1.2);
+vec2 c4=vec2(.1,-.02)+.15*k*vec2(cos(t*.55+3.),sin(t*.75+1.5));
+vec2 c2=vec2(-.38,-.06)+.18*k*vec2(cos(t*.6+1.),sin(t*.7));
+float e2=lobe(p,c2,.68*sw*(1.+.14*sin(t*1.1+1.)),1.7,wv*1.2);
 float g2=clamp(dot(p-c2,normalize(c4-c2))/(.7*sw)*.5+.5,0.,1.);
 vec3 k2=mix(vec3(.16,.32,.96),vec3(.54,.38,.88),g2);k2=mix(k2,vec3(.3,.45,1.),(liq-.45)*.6);k2+=vec3(.12,.13,.14)*str*(1.-g2*.6);
 over(k2,clamp(body(e2,.4,.12)*(.78-.2*g2)*dA,0.,1.));
-vec2 c3=vec2(-.06,-.04)+.07*k*vec2(sin(t*.8+2.),cos(t*.65+.5));
-float e3=lobe(p,c3,.46*sw,3.1,wv);
+vec2 c3=vec2(-.06,-.04)+.2*k*vec2(sin(t*.8+2.),cos(t*.65+.5));
+float e3=lobe(p,c3,.46*sw*(1.+.18*sin(t*1.3+2.)),3.1,wv);
 over(vec3(.77,.33,.77),clamp(body(e3,.6,0.)*.42*dA,0.,1.));
-float e4=lobe(p,c4,.66*(1.+lvl*.14),4.4,wv*.8);
+float e4=lobe(p,c4,.62*(1.+mo*lvl*.22+.12*sin(t*1.25+4.)),4.4,wv*.8);
 vec3 k4=mix(vec3(.97,.17,.56),vec3(.96,.52,.76),smoothstep(.05,1.,e4));k4=mix(k4,vec3(1.,.34,.66),(liq-.5)*.9);
 k4+=vec3(.06,.1,.08)*lvl*(1.-e4);
 over(k4,clamp((1.-smoothstep(.15,1.05,e4))*(.93+lvl*.07),0.,1.));
@@ -498,21 +502,28 @@ gl_FragColor=vec4(C,A*(1.-dk*.5));}`;
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const U = {};
-    ["r", "t", "lvl", "busy", "dk"].forEach((k) => (U[k] = gl.getUniformLocation(prog, k)));
+    ["r", "t", "lvl", "busy", "dk", "mo"].forEach((k) => (U[k] = gl.getUniformLocation(prog, k)));
     vc.classList.add("has-gl");
     let raf = 0,
       prev = 0,
       clockT = 7.3,
       busy = 0;
-    const SPEED = { listening: 0.16, speaking: 0.22, thinking: 0.6, idle: 0.05, paused: 0.03, ended: 0.02 };
+    // Always moving a little; quicker while listening and speaking, quickest
+    // while thinking.
+    const SPEED = { listening: 0.34, speaking: 0.4, thinking: 0.75, idle: 0.16, paused: 0.1, ended: 0.06 };
+    // The level, smoothed: it rises fast with the voice and falls back slowly,
+    // so the bloom swells with each phrase and settles between them.
+    let lvS = 0;
     const frame = (now) => {
       raf = requestAnimationFrame(frame);
       const dt = prev ? Math.min(0.05, (now - prev) / 1000) : 0;
       prev = now;
-      const lv = meter.level();
+      const raw = meter.level();
+      lvS += (raw - lvS) * (raw > lvS ? 0.35 : 0.07);
+      const lv = lvS;
       const goal = state === "thinking" ? 1 : 0;
       busy += (goal - busy) * 0.06;
-      if (!still()) clockT += dt * ((SPEED[state] || 0.12) + lv * 0.5);
+      if (!still()) clockT += dt * ((SPEED[state] || 0.16) + lv * 1.1);
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       const w = Math.round(cv.clientWidth * dpr),
         hh = Math.round(cv.clientHeight * dpr);
@@ -525,6 +536,8 @@ gl_FragColor=vec4(C,A*(1.-dk*.5));}`;
       gl.uniform2f(U.r, w, hh);
       gl.uniform1f(U.t, clockT);
       gl.uniform1f(U.lvl, lv);
+      // Calm and reduced motion: no swelling or ripples, only brightness.
+      gl.uniform1f(U.mo, still() ? 0 : 1);
       gl.uniform1f(U.busy, busy);
       gl.uniform1f(U.dk, document.documentElement.getAttribute("data-theme") === "dark" ? 1 : 0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);

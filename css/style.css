@@ -4702,6 +4702,7 @@ body.ask-open .shell-scrollbar {
 .ask-panel-head {
   flex-shrink: 0;
   margin-left: 4px;
+  padding-bottom: 12px; /* messages scrolled up stop clear of the top bar */
 }
 .ask-panel-close {
   display: grid;
@@ -4739,7 +4740,7 @@ body.ask-open .shell-scrollbar {
   /* Reach past the panel's right padding so the scrollbar sits in the
      panel's far-right edge; the padding keeps the text where it was. */
   margin-right: -19px;
-  padding: 18px 19px 32px 0; /* a little air between the top bar and the intro */
+  padding: 8px 19px 32px 0; /* with the top bar's own 12px, the intro sits 20px under it */
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
   mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
 }

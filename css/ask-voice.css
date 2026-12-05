@@ -434,9 +434,9 @@
    canvas is larger and nothing clips it. */
 .vc-gl {
   position: absolute;
-  inset: -30%;
-  width: 160%;
-  height: 160%;
+  inset: -45%;
+  width: 190%;
+  height: 190%;
 }
 .vc.has-gl .vc-core {
   overflow: visible;
