@@ -786,3 +786,45 @@ html .next-ch {
     margin-bottom: 7.75rem !important; /* more room above the footer (was 5.75rem) */
   }
 }
+
+/* iPad and desktop: the hero centred too, as on phones. */
+@media (min-width: 641px) {
+  .hc {
+    justify-items: center !important;
+    text-align: center !important;
+  }
+  .hc > .hc-hi,
+  .hc > .hc-title,
+  .hc > .hc-lede,
+  .hc > .hc-resume,
+  .hc > .hc-ask {
+    justify-self: center !important;
+    margin-inline: auto !important;
+  }
+  .hc > .hc-hi,
+  .hc > .hc-title,
+  .hc > .hc-lede,
+  .hc > .hc-resume {
+    text-align: center !important;
+  }
+  .hc-big .hc-line {
+    margin-inline: auto !important;
+  }
+  .hc .hc-lede {
+    text-wrap: balance;
+  }
+  .hc-ask .hc-q,
+  .hc-ask .hc-q span {
+    text-align: left;
+  }
+}
+/* The hero's column spans the full grid, so every line centres on the page. */
+@media (min-width: 641px) {
+  .hc > .hc-hi,
+  .hc > .hc-title,
+  .hc > .hc-lede,
+  .hc > .hc-ask,
+  .hc > .hc-resume {
+    grid-column: 1 / -1 !important;
+  }
+}

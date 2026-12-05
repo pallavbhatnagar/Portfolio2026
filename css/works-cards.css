@@ -81,7 +81,7 @@
   padding: 1rem 1rem 1.25rem;
 }
 .wk-list.is-grid .wk-name {
-  font-size: max(var(--min-fs, 0px), 1.375rem);
+  font-size: max(var(--min-fs, 0px), 1.4375rem); /* a touch larger (was 1.375rem) */
 }
 .wk-list.is-grid .wk-what {
   max-width: none;
@@ -493,4 +493,9 @@
 /* The reader's sentence a weight lighter (was 600). */
 .rd-line {
   font-weight: 500 !important;
+}
+
+/* The project cards' titles a little heavier (was 500). */
+.wk-list .wk-name {
+  font-weight: 600;
 }

@@ -596,3 +596,73 @@ html[data-motion="calm"] .fl-cx .fl-txt {
     color: CanvasText !important;
   }
 }
+
+/* ---------- The facts as a still row (tile, fact, line) ---------- */
+.fl-ix .fl-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem 3.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fl-ix .fl-row > li {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  text-align: left;
+}
+.fl-ix .fl-stk.is-tile {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  rotate: 0deg;
+  box-shadow: none;
+}
+.fl-ix .fl-stk.is-tile svg {
+  width: 50%;
+  height: 50%;
+}
+.fl-ix .fl-txt b {
+  font-size: max(var(--min-fs, 0px), 1rem);
+  font-weight: 600;
+}
+.fl-ix .fl-txt span {
+  font-size: max(var(--min-fs, 0px), 0.9375rem);
+}
+.fl-ix .fl-ticker {
+  display: none;
+}
+@media (max-width: 640px) {
+  .fl-ix .fl-row {
+    display: none;
+  }
+  .fl-ix .fl-ticker {
+    display: flex;
+  }
+}
+/* The new row and the ticker show their coloured tiles. */
+.fl-ix .fl-stk {
+  display: grid !important;
+}
+/* iPad: the row a little tighter, so the three sit on one line. */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .fl-ix .fl-row {
+    gap: 1rem 1.75rem;
+  }
+  .fl-ix .fl-row > li {
+    gap: 0.625rem;
+  }
+  .fl-ix .fl-stk.is-tile {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.6875rem;
+  }
+  .fl-ix .fl-txt b {
+    font-size: max(var(--min-fs, 0px), 0.9375rem);
+  }
+  .fl-ix .fl-txt span {
+    font-size: max(var(--min-fs, 0px), 0.8125rem);
+  }
+}
