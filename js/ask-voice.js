@@ -58,6 +58,11 @@
   const lang = /^en/i.test(navigator.language || "") ? navigator.language : "en-US";
   const isIOS =
     /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  // Phones let only one listener have the microphone: on iPhone and
+  // Android a second one (for the orb to follow your voice) left the
+  // browser's own recognition hearing nothing, so there the orb follows
+  // what is heard instead.
+  const oneMic = isIOS || /Android/i.test(navigator.userAgent);
   const qs = new URLSearchParams(location.search);
   const CAP = qs.get("voice") === "short" ? 75 : 8 * 60; // seconds in a call
   const RESTING = qs.get("voice") === "resting";
@@ -170,7 +175,7 @@
       },
       async on() {
         want = true;
-        if (an || isIOS || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+        if (an || oneMic || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
         try {
           const s = await navigator.mediaDevices.getUserMedia({ audio: true });
           if (!want) return s.getTracks().forEach((t) => t.stop());

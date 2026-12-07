@@ -4602,14 +4602,18 @@ window.addEventListener("pageshow", (e) => {
         });
         const flowTop = flowAt >= 0 ? parseFloat(getComputedStyle(kids[flowAt]).marginTop) || 0 : 0;
         // What is glued to the screen (sticky or fixed: the footer, the nav,
-        // the back-to-top button), and one block on screen in the page flow.
+        // the back-to-top button), and the blocks on screen in the page flow.
         // Once the copy is laid out, each is moved to where it sits on the
         // page: on phones the browser's sliding bars can make the copy's
         // screen bottom differ from the page's, and the sticky footer at the
         // end of a page then sat a few pixels off and jumped when the circle
         // landed.
         const glued = [];
-        let flowRef = null;
+        // The blocks in the page flow that sit whole on screen. The copy is
+        // lined up by the shift most of them agree on: one alone can be
+        // moving on its own (a sliding row, a playing card) and on an iPhone
+        // that once threw the whole copy 181px down.
+        let flowRefs = [];
         const gluedUp = (el) => {
           for (let n = el.parentElement; n && n !== document.body; n = n.parentElement)
             if (/^(sticky|fixed)$/.test(cs1(n).position)) return true;
@@ -4621,8 +4625,12 @@ window.addEventListener("pageshow", (e) => {
           const pos = cs1(el).position;
           if (/^(sticky|fixed)$/.test(pos)) {
             if (!gluedUp(el)) glued.push(el);
-          } else if (!flowRef && b.top >= 0 && b.bottom <= H && b.height > 16 && !gluedUp(el)) flowRef = el;
+          } else if (b.top >= 0 && b.bottom <= H && b.height > 16 && !gluedUp(el)) flowRefs.push(el);
         });
+        if (flowRefs.length > 40) {
+          const step = flowRefs.length / 40;
+          flowRefs = Array.from({ length: 40 }, (_, i) => flowRefs[Math.floor(i * step)]);
+        }
 
         // 2) Mark what the copy has to find (data-tc).
         const ids = new Map();
@@ -4654,7 +4662,7 @@ window.addEventListener("pageshow", (e) => {
         });
         const drivenIds = driven.map((el) => ({ id: mark(el), el }));
         const gluedIds = glued.map((el) => ({ id: mark(el), el }));
-        const flowRefId = flowRef ? mark(flowRef) : null;
+        const flowRefIds = flowRefs.map((el) => ({ id: mark(el), el }));
         const flowId = flowAt >= 0 ? mark(kids[flowAt]) : null;
         const awayIds = away.map((o) => ({ id: mark(o.el), h: o.h }));
         const hollowIds = hollow.map((o) => ({ id: mark(o.el), w: o.w, h: o.h }));
@@ -4800,17 +4808,22 @@ window.addEventListener("pageshow", (e) => {
             job.bg = getComputedStyle(d.body).backgroundColor;
             layer.style.background = job.bg;
             // Line the copy up with the page as it is on screen right now:
-            // first the page flow (by one block on screen), then each thing
+            // first the page flow (by the blocks on screen), then each thing
             // glued to the screen. The fixes go in the kept styles too, so the
             // page's own updates never undo them.
             const inCopyDoc = (id) => (id == null ? null : d.querySelector(`[data-tc="${id}"]`));
             const shift = (real, c) => real.getBoundingClientRect().top - c.getBoundingClientRect().top;
             const moved = new Map();
             job.align = () => {
-              const ref = inCopyDoc(flowRefId),
-                flowC = inCopyDoc(flowId);
-              if (ref && flowC) {
-                const dy = shift(flowRef, ref);
+              const flowC = inCopyDoc(flowId);
+              const dys = [];
+              flowRefIds.forEach((r) => {
+                const c = inCopyDoc(r.id);
+                if (c) dys.push(shift(r.el, c));
+              });
+              if (flowC && dys.length) {
+                dys.sort((a, b) => a - b);
+                const dy = dys[Math.floor(dys.length / 2)];
                 if (Math.abs(dy) > 0.5) {
                   const m = (parseFloat(d.defaultView.getComputedStyle(flowC).marginTop) || 0) + dy;
                   flowC.style.setProperty("margin-top", m + "px", "important");
