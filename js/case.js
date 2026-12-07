@@ -266,12 +266,15 @@
   // the corner button pauses or plays them by hand either way.
   root.querySelectorAll("video[data-ambient]").forEach((v) => {
     const btn = (v.closest("figure") || v.parentElement).querySelector(".wv-reel-btn");
-    let held = reduce.matches; // paused by the visitor, or by reduced motion
+    const calm = () => document.documentElement.getAttribute("data-motion") === "calm";
+    const still = () => reduce.matches || calm();
+    let held = still(); // paused by the visitor, or by reduced motion / Calm
     let seen = false;
     const sync = () => {
       if (btn) {
         btn.setAttribute("aria-pressed", String(held));
-        btn.setAttribute("aria-label", held ? "Play the screens video" : "Pause the screens video");
+        const what = v.dataset.label || "screens video";
+        btn.setAttribute("aria-label", (held ? "Play the " : "Pause the ") + what);
       }
       if (seen && !held) {
         if (v.preload === "none") v.preload = "auto";
@@ -283,9 +286,14 @@
         held = !held;
         sync();
       });
-    reduce.addEventListener("change", () => {
-      held = reduce.matches;
+    const restill = () => {
+      held = still();
       sync();
+    };
+    reduce.addEventListener("change", restill);
+    new MutationObserver(restill).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-motion"],
     });
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(

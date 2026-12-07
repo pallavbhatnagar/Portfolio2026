@@ -12,26 +12,27 @@
 <meta name="msapplication-config" content="/assets/favicon/browserconfig.xml" />
 <meta name="theme-color" content="#ffffff" />
 <title>Barefoot Nomads | Pallav Bhatnagar</title>
-<meta name="description" content="Barefoot Nomads: Travel that's less about where you go, and more about who you meet." />
+<meta name="description" content="Barefoot Nomads: turning a DM-run travel community into a self-serve booking platform." />
 <link rel="canonical" href="https://pallavbhatnagar.in/works/barefootnomads" />
 <!-- Link previews (LinkedIn, Slack, WhatsApp, X) -->
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="Pallav Bhatnagar" />
 <meta property="og:title" content="Barefoot Nomads | Pallav Bhatnagar" />
-<meta property="og:description" content="Travel that's less about where you go, and more about who you meet." />
+<meta property="og:description" content="Turning a DM-run travel community into a self-serve booking platform." />
 <meta property="og:url" content="https://pallavbhatnagar.in/works/barefootnomads" />
 <meta property="og:image" content="https://pallavbhatnagar.in/assets/projects/barefootnomads/images/cover.jpg" />
-<meta property="og:image:alt" content="Barefoot Nomads concept: group trip cards with seats left and travellers going" />
+<meta property="og:image:alt" content="Barefoot Nomads — landing page" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="preload" href="/assets/fonts/Manrope-Variable.woff2" as="font" type="font/woff2" crossorigin />
 <script>/* Display settings ("Make it comfortable" in the nav): applied before anything paints. Calm motion also answers every reduced-motion question the scripts ask. */(function(){var d=document.documentElement,s={};try{s=JSON.parse(localStorage.getItem("display")||"{}")||{};}catch(e){}var T=s.text!=null?Math.max(-1,Math.min(1,+s.text||0)):0;try{if(sessionStorage.getItem("nav-seen"))d.classList.add("nav-seen");sessionStorage.setItem("nav-seen","1");}catch(e){}if(T>0)d.setAttribute("data-text","1");if(T<0)d.setAttribute("data-text-small","");["read","contrast","links","focus","plain","saber"].forEach(function(k){if(s[k])d.setAttribute("data-"+k,"");});if(s.motion)d.setAttribute("data-motion",s.motion);var mm=window.matchMedia.bind(window),hooks=[];window.__motionHooks=hooks;window.matchMedia=function(q){var real=mm(q);if(!/prefers-reduced-motion/.test(q))return real;var wantReduce=/reduce/.test(q),fns=[];var o={media:q,onchange:null,get matches(){var m=d.getAttribute("data-motion");if(m==="calm")return wantReduce;if(m==="lively")return !wantReduce;return real.matches;},addEventListener:function(t,f){fns.push(f);},removeEventListener:function(t,f){var i=fns.indexOf(f);if(i>-1)fns.splice(i,1);},addListener:function(f){fns.push(f);},removeListener:function(f){var i=fns.indexOf(f);if(i>-1)fns.splice(i,1);},dispatchEvent:function(){return true;}};var fire=function(){var e={matches:o.matches,media:q};fns.forEach(function(f){try{f(e);}catch(x){}});if(o.onchange)try{o.onchange(e);}catch(x){}};hooks.push(fire);try{real.addEventListener("change",fire);}catch(x){}return o;};})();</script>
 <script>(function(){var d=document.documentElement;d.classList.add("js");try{if(!sessionStorage.getItem("preloaded"))d.classList.add("is-preloading");}catch(e){}try{var s=localStorage.getItem("theme");var dark=s?s==="dark":matchMedia("(prefers-color-scheme: dark)").matches;if(dark){d.setAttribute("data-theme","dark");var tc=document.querySelector("meta[name=theme-color]");if(tc)tc.setAttribute("content","#141414");}}catch(e){}})();</script>
 <style>/* First paint, before the stylesheets load: the page colour for the theme, and the hello screen colour while it shows, so nothing flashes white. */html{background:#fff}html[data-theme="dark"]{background:#141414}html.is-preloading{background:#0d0d0d}html.is-preloading[data-theme="dark"]{background:#fff}</style>
 <script>/* Music carrying on from the last page: started here, before the rest of the page loads, so the gap between pages is as short as possible (script.js takes it over). Skipped where a page can't set the volume (iPhone, iPad). */(function(){try{if(sessionStorage.getItem("ambient")!=="on")return;var au=new Audio("/assets/audio/ambient/ambient.mp3");au.volume=0.5;if(au.volume!==0.5)return;au.loop=true;au.preload="auto";au.volume=0;var at=parseFloat(sessionStorage.getItem("ambient-at"))||0,lf=parseFloat(sessionStorage.getItem("ambient-left"))||0;if(at>0)au.addEventListener("loadedmetadata",function(){var g=lf>0?(Date.now()-lf)/1000:0;au.currentTime=(at+g)%(au.duration||at+g+1);},{once:true});window.__ambient=au;var p=au.play();if(p&&p.then)p.then(function(){var t0=performance.now();(function s(t){var k=Math.min(1,(t-t0)/200);if(!window.__ambTaken)au.volume=0.35*k;if(k<1&&!window.__ambTaken)requestAnimationFrame(s);})(t0);},function(){});}catch(e){}})();</script>
-<link rel="stylesheet" href="/css/style.css?v=20262316" />
-<link rel="stylesheet" href="/css/ask-voice.css?v=20262316" />
-<link rel="stylesheet" href="/css/tags.css?v=20262316" />
-<script src="/js/motion-css.js?v=20262316"></script>
+<link rel="stylesheet" href="/css/style.css?v=20262330" />
+<link rel="stylesheet" href="/css/ask-voice.css?v=20262330" />
+<link rel="stylesheet" href="/css/tags.css?v=20262330" />
+<link rel="stylesheet" href="/css/barefoot.css?v=20262330" />
+<script src="/js/motion-css.js?v=20262330"></script>
 </head>
 <body>
 
@@ -63,13 +64,15 @@
 
 <div class="page">
 
-<!-- ============ CASE STUDY: Barefoot Nomads. ============ -->
-<main class="cs" id="case" data-slug="barefootnomads" style="--tint: var(--sky-bg); --tint-panel: var(--sky-panel); --tint-ink: var(--ink)">
+<!-- ============ CASE STUDY: Barefoot Nomads. Text from barefoot-nomads-case-study.md, kept as written;
+     page-only pieces in css/barefoot.css and js/barefoot.js. Screens in assets/projects/barefootnomads/images/screens/
+     (name.webp full length, name-top.webp the first fold, name-thumb.webp the gallery thumbnail). ============ -->
+<main class="cs bn" id="case" data-slug="barefootnomads" style="--tint: var(--sky-bg); --tint-panel: var(--sky-panel); --tint-ink: var(--ink)">
     <nav class="cs-side" aria-label="Case study">
       <a class="cs-rail-back" href="/works/" data-back="history" aria-label="Back to Work" title="Back"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"></path><path d="M20 20v-7a4 4 0 0 0-4-4H4"></path></svg></a>
       <p class="cs-rail-name" aria-hidden="true">On this page</p>
       <ol class="cs-toc">
-        <li><a href="#overview">Overview</a></li><li><a href="#problem">Problem</a></li><li><a href="#focus">Focus</a></li><li><a href="#process">Process</a></li><li><a href="#solution">Solution</a></li><li><a href="#reflection">Looking back</a></li>
+        <li><a href="#overview">Overview</a></li><li><a href="#role">My role</a></li><li><a href="#problem">Problem</a></li><li><a href="#research">Research</a></li><li><a href="#reframe">Reframing</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#design">Design</a></li><li><a href="#validation">Validation</a></li><li><a href="#visual">Visual language</a></li><li><a href="#results">Impact</a></li><li><a href="#reflection">Reflection</a></li><li><a href="#gallery">Gallery</a></li>
       </ol>
     </nav>
 
@@ -78,7 +81,8 @@
         <div class="cs-hero-text">
           <nav class="cs-crumbs cs-in" style="--d:0" aria-label="Breadcrumb"><ol class="cs-bc"><li><a href="/works/" data-back="history">Work</a></li><li aria-current="page">Barefoot Nomads</li></ol></nav>
           <h1 class="cs-title cs-in" style="--d:1">Barefoot Nomads</h1>
-          <p class="cs-headline cs-in" style="--d:2">Travel that's less about where you go, and more about who you meet.</p>
+          <p class="cs-headline cs-in" style="--d:2">Turning a DM-run travel community into a self-serve booking platform</p>
+          <p class="bn-read cs-in" style="--d:3">8 min read</p>
         </div>
         <div class="cs-in" style="--d:2"><button class="cs-ask" type="button" data-ask-trigger="" data-ask="Tell me about Barefoot Nomads." aria-haspopup="dialog" aria-controls="askPanel" aria-label="Ask AI about Barefoot Nomads"><span class="cs-ask-ic"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 1.6c.7 0 1.2.5 1.4 1.2 1.1 4.4 3.6 6.9 8 8 .7.2 1.2.7 1.2 1.2s-.5 1-1.2 1.2c-4.4 1.1-6.9 3.6-8 8-.2.7-.7 1.2-1.4 1.2s-1.2-.5-1.4-1.2c-1.1-4.4-3.6-6.9-8-8C1.9 13 1.4 12.5 1.4 12s.5-1 1.2-1.2c4.4-1.1 6.9-3.6 8-8 .2-.7.7-1.2 1.4-1.2z"></path></svg></span>Ask AI about this project</button></div>
       </div>
@@ -93,68 +97,639 @@
 
     <div class="cs-locked-content">
       <figure class="cs-cover">
-        <span class="cs-cover-tags"><span class="cs-cover-tag cs-cover-dom">Travel tech</span><span class="cs-cover-tag">Concept</span></span>
-        <div class="cs-cover-media"><img src="/assets/projects/barefootnomads/images/cover.jpg" alt="Barefoot Nomads concept: group trip cards with seats left and travellers going" fetchpriority="high"></div>
+        <span class="cs-cover-tags"><span class="cs-cover-tag cs-cover-dom">Travel tech</span><span class="cs-cover-tag">Case study</span></span>
+        <div class="cs-cover-media bn-cover"><video data-ambient data-label="trip video" muted loop playsinline preload="metadata" poster="/assets/projects/barefootnomads/images/cover-poster.webp" width="1280" height="960" aria-label="Travellers on horseback, riding through a snowy pine forest"><source src="/assets/videos/projects/barefootnomads.mp4" type="video/mp4"></video></div>
+        <button class="wv-reel-btn" type="button" aria-label="Pause the trip video" aria-pressed="false"><svg class="i-pause" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-play" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg></button>
       </figure>
 
       <section class="cs-context ab-r" aria-label="Team, role and tools">
         <div class="cs-ctx-col">
           <div class="cs-ctx-block">
-            <h2 class="cs-ctx-h">The project</h2>
-            <p>A self-initiated concept, designed solo.</p>
+            <h2 class="cs-ctx-h">The team</h2>
+            <ul class="bn-team"><li><strong>Bhumi</strong> Founder &amp; Lead Trip Captain</li><li><strong>Suvik</strong> Co-founder, Operations</li><li><strong>1 freelance</strong> full-stack developer</li></ul>
           </div>
-          <div class="cs-ctx-block"><h2 class="cs-ctx-h">Tools used</h2><ul class="cs-tools"><li><span class="cs-tool-ic" aria-hidden="true"><img src="/assets/projects/barefootnomads/tools/figma.png" alt="" width="26" height="26" loading="lazy"></span>Figma</li><li><span class="cs-tool-ic" aria-hidden="true"><img src="/assets/projects/barefootnomads/tools/figjam.png" alt="" width="26" height="26" loading="lazy"></span>FigJam</li><li><span class="cs-tool-ic" aria-hidden="true"><img src="/assets/projects/barefootnomads/tools/framer.png" alt="" width="26" height="26" loading="lazy"></span>Framer</li></ul></div>
+          <div class="cs-ctx-block"><h2 class="cs-ctx-h">Tools used</h2><ul class="cs-tools"><li><span class="cs-tool-ic" aria-hidden="true"><img src="/assets/projects/barefootnomads/tools/figma.png" alt="" width="26" height="26" loading="lazy"></span>Figma</li><li><span class="cs-tool-ic" aria-hidden="true"><img src="/assets/projects/barefootnomads/tools/figjam.png" alt="" width="26" height="26" loading="lazy"></span>FigJam</li><li><span class="cs-tool-ic" aria-hidden="true"><img src="/assets/projects/barefootnomads/tools/google-sheets.png" alt="" width="26" height="26" loading="lazy"></span>Google Sheets</li></ul></div>
+          <div class="cs-ctx-block">
+            <h2 class="cs-ctx-h">Methods</h2>
+            <ul class="cs-focus"><li>Contextual inquiry</li><li>Enquiry thread audit</li><li>Traveller interviews</li><li>Envisioning workshops</li><li>Journey mapping</li><li>Affinity mapping</li><li>Usability testing</li></ul>
+          </div>
         </div>
         <div class="cs-ctx-col">
           <div class="cs-ctx-block">
             <h2 class="cs-ctx-h">My role</h2>
-            <p>I designed the concept end to end: trip discovery, traveller profiles, group trip pages, booking and the personal dashboard.</p>
-            <ul class="cs-focus"><li>Trip discovery</li><li>Traveller profiles</li><li>Group booking</li><li>Itineraries</li><li>Trust and reviews</li></ul>
+            <p>Lead Product Designer — sole designer, research through handoff</p>
+            <ul class="cs-focus"><li>UX Research</li><li>Product Design</li><li>0→1</li><li>Marketplace</li><li>Admin tooling</li><li>Responsive web</li></ul>
           </div>
           <div class="cs-ctx-block">
             <h2 class="cs-ctx-h">Timeline and platform</h2>
-            <p><strong>2025</strong> on Web and mobile</p>
+            <p><strong>Nov 2024 – Mar 2025</strong> on responsive web (desktop + mobile) and an internal admin console</p>
+            <ul class="bn-when" aria-label="Timeline"><li><strong>16</strong> weeks</li><li><strong>3</strong> design drops</li></ul>
           </div>
         </div>
       </section>
 
       <div class="cs-body">
         <div class="cs-content">
-          <!-- TODO (Barefoot Nomads): Add: the primary audience, how someone discovers and evaluates a trip, the booking flow, when community interaction happens, and the main design trade-off. Placeholder copy from the project notes; check every line before publishing. -->
+
+          <!-- ===== TL;DR and impact at a glance ===== -->
           <section class="cs-ch" id="overview">
-            <h2 class="ab-r">Overview</h2>
-            <p class="cs-lead ab-r">A concept for a community travel platform: curated group trips, the people going on them, and booking, all in one place.</p>
-          </section>
+            <h2 class="ab-r">TL;DR</h2>
+            <div class="bn-tldr ab-r">
+              <div class="bn-tldr-col"><h3>The problem</h3><p>A 3-year-old travel community running 90+ trips entirely through Instagram DMs, WhatsApp and one Google Sheet. Every booking took 7 manual steps, and the two founders were the bottleneck for everything.</p></div>
+              <div class="bn-tldr-col"><h3>What I did</h3><p>I led research and design end to end. I reframed a "make us a website" brief into <strong>two connected products</strong>, a traveller storefront and an internal admin console, and designed 40+ screens across desktop, mobile and admin.</p></div>
+              <div class="bn-tldr-col is-impact"><h3>The impact</h3><p>Every top enquiry question is now answered before a traveller has to ask. A booking takes <strong>1 step instead of 7</strong>. <strong>6 routine operational tasks</strong> moved from the founders to the wider team. Validated with travellers before handoff.</p></div>
+            </div>
 
-          <section class="cs-ch" id="problem">
-            <h2 class="ab-r">The problem</h2>
-            <p class="ab-r">Planning a trip is spread across many apps. People find places on social media, coordinate with strangers in group chats, compare itineraries on other sites and book somewhere else again.</p>
-            <p class="ab-r">For solo travellers, finding people to travel with can be as hard as planning the trip. The opportunity was to bring discovery, community and booking together.</p>
-          </section>
-
-          <section class="cs-ch" id="focus">
-            <h2 class="ab-r">What mattered most</h2>
-            <div class="cs-insights">
-              <article class="cs-insight ab-r" style="--i:0"><h3>See who's going</h3><p>Traveller profiles show interests and travel style, so you can choose a trip by its people, not only its place.</p></article><article class="cs-insight ab-r" style="--i:1"><h3>Everything about the trip on one page</h3><p>Itinerary, what's included, price and seats left, before you commit.</p></article><article class="cs-insight ab-r" style="--i:2"><h3>Booking without surprises</h3><p>A short booking flow with the full price up front.</p></article>
+            <h3 class="cs-sub ab-r">Impact at a glance</h3>
+            <div class="bn-glance">
+              <div class="cs-stat bn-stat is-hero ab-r" style="--i:0">
+                <p class="cs-stat-num bn-big"><span>7</span><span class="bn-to"><span class="sr-only">→</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span>1</span></p>
+                <p class="cs-out-label">Manual touchpoints per booking</p>
+                <span class="bn-collapse" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              </div>
+              <div class="cs-stat bn-stat ab-r" style="--i:1">
+                <p class="cs-stat-num bn-big">5 / 5</p>
+                <p class="cs-out-label">Top-5 enquiry questions answered on the trip page</p>
+                <span class="bn-units is-dots" data-n="5" data-on="5" aria-hidden="true"></span>
+              </div>
+              <div class="cs-stat bn-stat ab-r" style="--i:2">
+                <p class="cs-stat-num bn-big" data-value="6">6</p>
+                <p class="cs-out-label">Founder-only tasks made delegable</p>
+                <span class="bn-units is-squares" data-n="6" data-on="6" aria-hidden="true"></span>
+              </div>
+              <div class="cs-stat bn-stat ab-r" style="--i:3">
+                <p class="cs-stat-num bn-big">5 / 5</p>
+                <p class="cs-out-label">Testers who found the full price before checkout (final prototype), up from 2 / 5</p>
+                <span class="bn-before-after" aria-hidden="true"><span class="bn-units is-dots is-was" data-n="5" data-on="2" aria-hidden="true"></span><span class="bn-units is-dots" data-n="5" data-on="5" aria-hidden="true"></span></span>
+              </div>
+              <div class="cs-stat bn-stat ab-r" style="--i:4">
+                <p class="cs-stat-num bn-big" data-value="40+">40+</p>
+                <p class="cs-out-label">Screens designed and handed off</p>
+                <span class="bn-units is-grid" data-n="40" data-on="40" aria-hidden="true"></span>
+              </div>
             </div>
           </section>
 
-          <section class="cs-ch" id="process">
-            <h2 class="ab-r">Process</h2>
-            <ol class="cs-steps">
-              <li class="cs-step ab-r" style="--i:0"><span class="cs-step-n">01</span><div><h3>Discover</h3><p>Designed a home for curated trips, destinations and experiences.</p></div></li><li class="cs-step ab-r" style="--i:1"><span class="cs-step-n">02</span><div><h3>Connect</h3><p>Added traveller profiles built around shared interests and travel style.</p></div></li><li class="cs-step ab-r" style="--i:2"><span class="cs-step-n">03</span><div><h3>Decide</h3><p>Designed group trip pages with itinerary, inclusions, pricing and seats left.</p></div></li><li class="cs-step ab-r" style="--i:3"><span class="cs-step-n">04</span><div><h3>Book</h3><p>A short booking journey with clear pricing and reservation details.</p></div></li><li class="cs-step ab-r" style="--i:4"><span class="cs-step-n">05</span><div><h3>Return</h3><p>A personal dashboard for upcoming trips, bookings and conversations.</p></div></li>
+          <!-- ===== My role ===== -->
+          <section class="cs-ch" id="role">
+            <h2 class="ab-r">My role</h2>
+            <p class="cs-lead ab-r">I was the <strong>only designer</strong> on the project and worked directly with both founders and a freelance developer.</p>
+            <ul class="bn-roles">
+              <li class="ab-r" style="--i:0"><h3>Research</h3><p>planned and ran the contextual inquiry, enquiry audit, traveller interviews and usability tests</p></li>
+              <li class="ab-r" style="--i:1"><h3>Strategy</h3><p>facilitated the envisioning and prioritisation workshops; reframed the scope from one website to two products</p></li>
+              <li class="ab-r" style="--i:2"><h3>Design</h3><p>information architecture, data model input (Trip vs Batch), interaction design, visual design, component library</p></li>
+              <li class="ab-r" style="--i:3"><h3>Delivery</h3><p>three iterative design drops, developer handoff, edge cases and a status tracker</p></li>
+            </ul>
+          </section>
+
+          <!-- ===== 1. The problem ===== -->
+          <section class="cs-ch" id="problem">
+            <h2 class="ab-r"><span class="bn-n">1</span>The problem</h2>
+            <p class="ab-r">Barefoot Nomads started the way a lot of Indian travel communities do. Bhumi had been leading friends on treks since college; she started posting trips on Instagram, people messaged, paid over UPI, and a WhatsApp group was made for every batch. Three years and 90+ adventures later, with co-founder Suvik running operations and a small group of trip captains, <strong>the community had grown but the system hadn't.</strong></p>
+            <div class="bn-brief ab-r">
+              <p class="bn-brief-label">The brief I was given was one line:</p>
+              <p class="bn-bubble"><em>"We need a proper website."</em></p>
+            </div>
+            <p class="ab-r">The obvious response was a good-looking brochure site with an enquiry form. Before agreeing to that, I asked for two weeks to understand how the business actually ran. A brochure site would have made Barefoot Nomads <em>look</em> more established without taking any work off the founders, and the founders' time was what limited growth.</p>
+            <h3 class="cs-sub ab-r">Why this was worth solving:</h3>
+            <div class="bn-two">
+              <div class="bn-card ab-r" style="--i:0"><h4>For travellers</h4><p>answering basic questions (price, dates, room type) took 3–4 rounds of messages, and some people simply stopped replying.</p></div>
+              <div class="bn-card ab-r" style="--i:1"><h4>For the business</h4><p>every enquiry, booking and seat update went through one of two people, so the business could only grow as fast as they could reply.</p></div>
+            </div>
+          </section>
+
+          <!-- ===== 2. Research ===== -->
+          <section class="cs-ch" id="research">
+            <h2 class="ab-r"><span class="bn-n">2</span>Research</h2>
+            <h3 class="cs-sub ab-r">What I needed to learn</h3>
+            <ol class="bn-qs">
+              <li class="ab-r" style="--i:0"><span>How does a booking actually happen today, step by step, and where does it break?</span></li>
+              <li class="ab-r" style="--i:1"><span>What do travellers need to know before they commit?</span></li>
+              <li class="ab-r" style="--i:2"><span>Which parts of running a trip <em>have</em> to involve a founder, and which only do out of habit?</span></li>
             </ol>
+
+            <h3 class="cs-sub ab-r">Methods</h3>
+            <div class="bn-methods">
+              <article class="bn-method ab-r" style="--i:0">
+                <p class="bn-method-n" aria-hidden="true">3</p>
+                <h4><strong>Contextual inquiry</strong> (3 sessions)</h4>
+                <p class="bn-with">Bhumi and Suvik, on real working days</p>
+                <p>People are bad at describing their own routines. I wanted to <em>watch</em> enquiries, bookings and batch planning happen.</p>
+              </article>
+              <article class="bn-method ab-r" style="--i:1">
+                <p class="bn-method-n" aria-hidden="true">~140</p>
+                <h4><strong>Enquiry thread audit</strong></h4>
+                <p class="bn-with">~140 Instagram and WhatsApp threads from two seasons</p>
+                <p>To size the problem with real conversations, not memory</p>
+              </article>
+              <article class="bn-method ab-r" style="--i:2">
+                <p class="bn-method-n" aria-hidden="true">7</p>
+                <h4><strong>Traveller interviews</strong> (7)</h4>
+                <p class="bn-with">4 repeat Nomads, 3 people who enquired but never booked</p>
+                <span class="bn-people" aria-hidden="true"><span class="bn-units is-people" data-n="7" data-on="4" aria-hidden="true"></span><span class="bn-key"><i class="is-on"></i>Repeat Nomads<i></i>Never booked</span></span>
+                <p>To balance the founders' view and understand why people dropped off</p>
+              </article>
+              <article class="bn-method ab-r" style="--i:3">
+                <p class="bn-method-n is-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg></p>
+                <h4><strong>Instagram profile audit</strong></h4>
+                <p class="bn-with">The brand's main acquisition channel</p>
+                <p>Most traffic would arrive from Instagram, so the first impression started there</p>
+              </article>
+            </div>
+
+            <h3 class="cs-sub ab-r">What a booking looked like before</h3>
+            <p class="ab-r">Watching the founders work, I mapped the real process:</p>
+            <ol class="bn-before ab-r">
+              <li style="--i:0"><span class="bn-ch" data-ch="ig" aria-hidden="true"></span><p>Traveller DMs on Instagram: <em>"Price for Kashmir?"</em></p></li>
+              <li style="--i:1"><span class="bn-ch" data-ch="pdf" aria-hidden="true"></span><p>Bhumi replies with an itinerary PDF and asks for dates and group size</p></li>
+              <li style="--i:2"><span class="bn-ch" data-ch="chat" aria-hidden="true"></span><p>3–4 rounds of back-and-forth: dates, room sharing, pickup point</p></li>
+              <li style="--i:3"><span class="bn-ch" data-ch="wa" aria-hidden="true"></span><p>The conversation moves to WhatsApp "to discuss details"</p></li>
+              <li style="--i:4"><span class="bn-ch" data-ch="upi" aria-hidden="true"></span><p>Payment by UPI; a screenshot is sent as proof</p></li>
+              <li style="--i:5"><span class="bn-ch" data-ch="sheet" aria-hidden="true"></span><p>Suvik adds the traveller to the Google Sheet for that batch</p></li>
+              <li style="--i:6"><span class="bn-ch" data-ch="hand" aria-hidden="true"></span><p>Rooms and co-traveller lists are sorted out by hand a week before departure</p></li>
+            </ol>
+            <blockquote class="cs-quote bn-quote ab-r"><p>“Half my day is answering ‘is there a seat left?’ The answer is in the sheet. They just can't see the sheet.”</p><cite>Suvik, co-founder</cite></blockquote>
+
+            <h3 class="cs-sub ab-r">From raw data to insights</h3>
+            <p class="ab-r">I didn't want the insights to be a list of things people said, so I synthesised in three passes:</p>
+            <figure class="bn-synth ab-r" data-synth>
+              <div class="bn-synth-plot" aria-hidden="true"><svg class="bn-synth-svg" viewBox="0 0 600 260" preserveAspectRatio="xMidYMid meet"></svg></div>
+              <ol class="bn-synth-steps" role="list">
+                <li><button type="button" data-stage="0" aria-pressed="false"><span class="bn-synth-big">~220</span><span>notes</span></button><p><strong>Tagging:</strong> every enquiry thread was tagged by question type and the stage where the conversation ended.</p></li>
+                <li><button type="button" data-stage="1" aria-pressed="false"><span class="bn-synth-big">19</span><span>themes</span></button><p><strong>Affinity mapping:</strong> ~220 notes from the inquiry sessions, audit and interviews were clustered in FigJam into <strong>19 themes</strong>.</p></li>
+                <li><button type="button" data-stage="2" aria-pressed="false"><span class="bn-synth-big">5</span><span>insights</span></button><p><strong>Triangulation:</strong> a theme only became an insight if it showed up in at least two sources (for example, the audit <em>and</em> the interviews).</p></li>
+              </ol>
+            </figure>
+            <p class="ab-r">That left five insights. Each one changed the design in a specific way.</p>
+
+            <div class="bn-insights">
+              <article class="cs-insight bn-ins ab-r" id="insight-1">
+                <div class="bn-ins-text">
+                  <h3>Travellers ask the same five questions, every time.</h3>
+                  <span class="bn-ins-k">Insight 1</span>
+                  <p>About 70% of first messages were some mix of <em>price, dates, what's included, room type, and who else is going</em>. None of these were hard to answer; the answers just weren't written down anywhere public.</p>
+                </div>
+                <div class="bn-ins-side">
+                  <div class="bn-ins-viz" aria-hidden="true">
+                    <span class="bn-waffle" data-n="100" data-on="70"></span>
+                    <p class="bn-viz-cap"><strong>~70%</strong> of first messages</p>
+                  </div>
+                  <p class="bn-impl"><span class="bn-impl-k"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Design implication</span>the trip page has to answer all five before the traveller needs to message.</p>
+                </div>
+              </article>
+
+              <article class="cs-insight bn-ins ab-r" id="insight-2">
+                <div class="bn-ins-text">
+                  <h3>"Who else is going?" is the real decision, especially for solo women.</h3>
+                  <span class="bn-ins-k">Insight 2</span>
+                  <p>5 of the 7 travellers said the group mattered as much as the destination. Several had asked if there'd be a female trip captain.</p>
+                  <blockquote class="bn-inq"><p>“I'm fine going alone. I'm not fine not knowing who I'm going with.”</p><cite>past traveller, solo, 26</cite></blockquote>
+                </div>
+                <div class="bn-ins-side">
+                  <div class="bn-ins-viz" aria-hidden="true">
+                    <span class="bn-units is-people is-lg" data-n="7" data-on="5" aria-hidden="true"></span>
+                    <p class="bn-viz-cap"><strong>5 of 7</strong> travellers</p>
+                  </div>
+                  <p class="bn-impl"><span class="bn-impl-k"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Design implication</span>co-traveller information and the female-captain policy become selling points, not footnotes.</p>
+                </div>
+              </article>
+
+              <article class="cs-insight bn-ins ab-r" id="insight-3">
+                <div class="bn-ins-text">
+                  <h3>Two different travellers were stuck in one funnel.</h3>
+                  <span class="bn-ins-k">Insight 3</span>
+                  <p>Some wanted a fixed-date group trip. Others wanted a private trip planned for family or friends. Both landed in the same DM inbox and were handled the same way, which slowed both down.</p>
+                </div>
+                <div class="bn-ins-side">
+                  <div class="bn-ins-viz" aria-hidden="true">
+                    <svg class="bn-merge" viewBox="0 0 300 112" fill="none"><text x="0" y="14">Group trip</text><text x="0" y="108">Private trip</text><path d="M4 30 C 110 30, 120 56, 176 56"/><path d="M4 82 C 110 82, 120 56, 176 56"/><circle cx="4" cy="30" r="4"/><circle cx="4" cy="82" r="4"/><rect x="176" y="42" width="120" height="28" rx="14"/><text class="bn-merge-in" x="236" y="61" text-anchor="middle">One DM inbox</text></svg>
+                  </div>
+                  <p class="bn-impl"><span class="bn-impl-k"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Design implication</span>split the enquiry into two tracks from the first click.</p>
+                </div>
+              </article>
+
+              <article class="cs-insight bn-ins ab-r" id="insight-4">
+                <div class="bn-ins-text">
+                  <h3>The price felt like bait-and-switch, even though it wasn't.</h3>
+                  <span class="bn-ins-k">Insight 4</span>
+                  <p>The "starting from" price assumed triple sharing. Travellers learned a double or single room cost more halfway through the chat. This was the most common reason non-bookers gave for going quiet.</p>
+                </div>
+                <div class="bn-ins-side">
+                  <blockquote class="bn-inq is-big"><p>“It said ₹7,400 and then it was suddenly more. I just felt like I'd be surprised again later.”</p><cite>enquired, didn't book</cite></blockquote>
+                  <p class="bn-impl"><span class="bn-impl-k"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Design implication</span>every price variable is visible and selectable <em>before</em> payment.</p>
+                </div>
+              </article>
+
+              <article class="cs-insight bn-ins ab-r" id="insight-5">
+                <div class="bn-ins-text">
+                  <h3>The founders were the bottleneck, not demand.</h3>
+                  <span class="bn-ins-k">Insight 5</span>
+                  <p>Suvik estimated 2–3 hours a day just on sheet updates and seat questions. Any new trip, price change or batch needed one of the two founders.</p>
+                </div>
+                <div class="bn-ins-side">
+                  <div class="bn-ins-viz bn-neck" aria-hidden="true">
+                    <span class="bn-neck-in"><i>New trip</i><i>Price change</i><i>Batch</i><i>Seat question</i></span>
+                    <span class="bn-neck-mid"></span>
+                    <span class="bn-neck-out"><b>B</b><b>S</b></span>
+                  </div>
+                  <p class="bn-impl"><span class="bn-impl-k"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Design implication</span>the website alone won't fix this; the business needs an admin tool the wider team can use.</p>
+                </div>
+              </article>
+            </div>
+
+            <h3 class="cs-sub ab-r">Brand audit, in brief</h3>
+            <div class="bn-audit ab-r">
+              <p>The Instagram profile described a "travel company" rather than a community, the highlights didn't share a visual style, and posts had no clear next step. This shaped the voice of the site ("Nomads", "tribe", "adventurers") and the rule that <strong>every page gets exactly one obvious call to action.</strong></p>
+              <span class="bn-pages" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></span>
+            </div>
           </section>
 
-          <section class="cs-ch" id="solution">
-            <h2 class="ab-r">The solution</h2>
-            <p class="cs-lead ab-r">One place to find a trip, meet the people going and book a seat, instead of jumping between disconnected apps.</p>
+          <!-- ===== 3. Reframing ===== -->
+          <section class="cs-ch" id="reframe">
+            <h2 class="ab-r"><span class="bn-n">3</span>Reframing the problem</h2>
+            <h3 class="cs-sub ab-r">Envisioning workshops</h3>
+            <p class="ab-r">I ran two workshops with Bhumi and Suvik in FigJam.</p>
+            <div class="bn-two">
+              <div class="bn-card ab-r" style="--i:0"><h4>Workshop 1, "A day in 2026"</h4><p>each founder described a perfect working day a year out. Bhumi's had no DMs asking for prices. Suvik's had no Google Sheet.</p></div>
+              <div class="bn-card ab-r" style="--i:1"><h4>Workshop 2, dual journey map</h4><p>I mapped the traveller journey (<em>discover → evaluate → decide → book → prepare → travel → return</em>) against the internal one (<em>create trip → open batch → handle enquiry → confirm → allocate → run → follow up</em>). Nearly every traveller pain point traced back to a <strong>missing internal tool</strong>.</p></div>
+            </div>
+            <figure class="bn-journey ab-r" aria-label="The dual journey map: the traveller journey above the internal one, seven stages each">
+              <div class="bn-lane is-trav"><p class="bn-lane-name">Traveller journey</p><ol><li>discover</li><li>evaluate</li><li>decide</li><li>book</li><li>prepare</li><li>travel</li><li>return</li></ol></div>
+              <div class="bn-lane is-team"><p class="bn-lane-name">Internal journey</p><ol><li>create trip</li><li>open batch</li><li>handle enquiry</li><li>confirm</li><li>allocate</li><li>run</li><li>follow up</li></ol></div>
+            </figure>
+
+            <p class="ab-r">That changed the project:</p>
+            <figure class="bn-reframe ab-r">
+              <blockquote><p><strong>We weren't designing a website. We were designing two products on one shared database:</strong> a storefront that answers questions before they're asked, and an admin console that lets the team run the business without the founders in every loop.</p></blockquote>
+              <div class="bn-stack" aria-hidden="true">
+                <span class="bn-prod">Storefront</span><span class="bn-prod">Admin console</span>
+                <span class="bn-db"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></svg>One shared database</span>
+              </div>
+            </figure>
+
+            <h3 class="cs-sub ab-r">How might we…</h3>
+            <ul class="bn-hmw">
+              <li class="ab-r" style="--i:0">…answer a traveller's questions before they need to message us?</li>
+              <li class="ab-r" style="--i:1">…make the final price predictable from the first look?</li>
+              <li class="ab-r" style="--i:2">…let a team member publish a new batch without a founder?</li>
+            </ul>
+
+            <h3 class="cs-sub ab-r">Design principles</h3>
+            <ol class="bn-principles">
+              <li class="ab-r" style="--i:0"><h4>Answer before they ask.</h4><p>If a question shows up in more than 1 in 10 enquiries, the answer belongs on the page.</p></li>
+              <li class="ab-r" style="--i:1"><h4>No surprise prices.</h4><p>Every variable that affects price is visible at the moment of choice.</p></li>
+              <li class="ab-r" style="--i:2"><h4>Community, not catalogue.</h4><p>People are choosing <em>who</em> they travel with, not just where.</p></li>
+              <li class="ab-r" style="--i:3"><h4>No founder needed for routine work.</h4><p>If it happens every week, a team member can do it.</p></li>
+            </ol>
+
+            <h3 class="cs-sub ab-r">What we chose not to build, and why</h3>
+            <p class="ab-r">In a prioritisation session we put every idea on an impact/effort grid. Saying no was as important as saying yes:</p>
+            <ul class="bn-deferred">
+              <li class="ab-r" style="--i:0"><p class="bn-tag">Deferred</p><h4>In-app group chat</h4><p>WhatsApp groups already worked well <em>after</em> booking; the pain was before booking</p></li>
+              <li class="ab-r" style="--i:1"><p class="bn-tag">Deferred</p><h4>Public reviews with moderation</h4><p>Too much ongoing moderation for a two-person team at launch</p></li>
+              <li class="ab-r" style="--i:2"><p class="bn-tag">Deferred</p><h4>Loyalty points</h4><p>Repeat Nomads already came back; trust was the bigger lever for new travellers</p></li>
+            </ul>
           </section>
 
+          <!-- ===== 4. Information architecture ===== -->
+          <section class="cs-ch" id="architecture">
+            <h2 class="ab-r"><span class="bn-n">4</span>Information architecture</h2>
+            <div class="bn-ia ab-r">
+              <div class="bn-tree">
+                <p class="bn-tree-h">Traveller storefront</p>
+                <ul>
+                  <li>Home</li>
+                  <li>Adventures <span>browse + filters</span>
+                    <ul><li>Trip detail<ul><li>Booking</li></ul></li></ul>
+                  </li>
+                  <li>Enquire <span>pre-made | tailor-made</span></li>
+                  <li>About</li>
+                  <li>Account <span>sign up / login</span></li>
+                </ul>
+              </div>
+              <div class="bn-tree is-admin">
+                <p class="bn-tree-h">Admin console</p>
+                <ul>
+                  <li>Trips <span class="bn-chips"><i>create</i><i>edit</i><i>photos</i><i>itinerary</i></span></li>
+                  <li>Batches <span class="bn-chips"><i>dates</i><i>seats</i><i>room pricing</i><i>tax</i></span></li>
+                  <li>Users <span class="bn-chips"><i>roles</i><i>assigned trips</i></span></li>
+                  <li>Leads <span>every enquiry, in one place</span></li>
+                  <li>Coupons <span class="bn-chips"><i>code</i><i>validity</i><i>% off</i></span></li>
+                  <li>Banners <span>homepage promotions</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <h3 class="cs-sub ab-r">The decision that simplified everything: separating Trip from Batch</h3>
+            <figure class="bn-tb ab-r" aria-label="One Trip, many Batches: Kashmir Valley Adventure, 4D/3N, and its departure Jan 12–16, 2025">
+              <div class="bn-trip"><p class="bn-tb-k">Trip</p><p class="bn-trip-name">Kashmir Valley Adventure, 4D/3N</p><p class="bn-tb-sub">the product</p></div>
+              <svg class="bn-tb-lines" viewBox="0 0 80 180" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90 C 40 90, 40 30, 80 30"/><path d="M0 90 H 80"/><path d="M0 90 C 40 90, 40 150, 80 150"/></svg>
+              <div class="bn-batches">
+                <div class="bn-batch"><p class="bn-tb-k">Batch</p><p class="bn-batch-date">Jan 12–16, 2025</p><p class="bn-tb-sub">one dated departure, with its own seats and room prices</p></div>
+                <div class="bn-batch is-ghost" aria-hidden="true"><i></i><i></i></div>
+                <div class="bn-batch is-ghost" aria-hidden="true"><i></i><i></i></div>
+              </div>
+            </figure>
+            <dl class="bn-why ab-r">
+              <div><dt>Decision</dt><dd>A <strong>Trip</strong> is the product ("Kashmir Valley Adventure, 4D/3N"). A <strong>Batch</strong> is one dated departure of it, with its own seats and room prices ("Jan 12–16, 2025").</dd></div>
+              <div><dt>Why</dt><dd>In the Google Sheet these were mixed together, so every new departure meant copying a whole trip and editing it by hand. Separating them meant the storefront could show live seat status, booking could price by batch, and the team could open a new departure in under a minute.</dd></div>
+              <div class="is-not"><dt>What I didn't do</dt><dd>Model every departure as its own trip, which would have been simpler to build. It would have copied the spreadsheet's problem into the new system.</dd></div>
+            </dl>
+          </section>
+
+          <!-- ===== 5. Design ===== -->
+          <section class="cs-ch" id="design">
+            <h2 class="ab-r"><span class="bn-n">5</span>Design, decision by decision</h2>
+            <p class="ab-r">I shipped the work in three <strong>drops</strong> so the founders could react to real screens early and the developer could start building while design continued.</p>
+            <ol class="bn-drops ab-r">
+              <li style="--i:0"><p class="bn-drop-k">Drop 1</p><p class="bn-drop-scope">Home, About, Enquiry, Sign up / Login</p><p class="bn-drop-change"><span>What changed after review</span>"It looks premium, but it still doesn't answer the price question." → prices moved onto every trip card</p></li>
+              <li style="--i:1"><p class="bn-drop-k">Drop 2</p><p class="bn-drop-scope">Adventures, Trip detail, Booking</p><p class="bn-drop-change"><span>What changed after review</span>Usability testing (see <a href="#validation">§6</a>) → room pricing as deltas, a sticky price summary, scroll over tabs</p></li>
+              <li style="--i:2"><p class="bn-drop-k">Drop 3</p><p class="bn-drop-scope">Admin console, account flows, legal</p><p class="bn-drop-change"><span>What changed after review</span>Role permissions tightened: team users can add and edit, not delete or see revenue</p></li>
+            </ol>
+
+            <!-- 5.1 -->
+            <article class="bn-sec" id="design-home">
+              <h3 class="bn-h3 ab-r"><span class="bn-n">5.1</span>Home: earning trust in one scroll</h3>
+              <p class="ab-r"><strong>Problem:</strong> most visitors arrive from an Instagram story, on mobile, half-interested. They need to know within seconds that the trips are real, the people are legit, and what it costs.</p>
+              
+          <div class="bn-table-wrap ab-r"><table class="bn-table is-decide">
+            <caption class="sr-only">Home decisions</caption>
+            <thead><tr><th scope="col">Decision</th><th scope="col">Why</th><th scope="col">What I didn't do</th></tr></thead>
+            <tbody><tr><th scope="row" data-label="Decision">Trust strip: 90+ adventures, 3+ years, certified trip captains</th><td data-label="Why">These were the exact credibility questions from the audit</td><td class="is-not" data-label="What I didn't do"><span class="bn-not"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>A generic "Why choose us" paragraph nobody reads</td></tr><tr><th scope="row" data-label="Decision">Prices on every trip card ("Starting from ₹2,400")</th><td data-label="Why">Insight 1: price was the #1 first question</td><td class="is-not" data-label="What I didn't do"><span class="bn-not"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>Hide price behind "Enquire now" to force a lead</td></tr><tr><th scope="row" data-label="Decision">Trips grouped by season (Jan–Mar, Mar–Apr…)</th><td data-label="Why">Travellers think "where can I go in March?", not by destination</td><td class="is-not" data-label="What I didn't do"><span class="bn-not"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>A plain destination A–Z list</td></tr><tr><th scope="row" data-label="Decision">Tailor-made trips introduced on the homepage</th><td data-label="Why">Insight 3: private-trip seekers need their own path</td><td class="is-not" data-label="What I didn't do"><span class="bn-not"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>Leave them to find the enquiry form</td></tr></tbody>
+          </table></div>
+              <div class="bn-pair is-dm ab-r"><figure class="bn-fig is-d"><button class="bn-shot is-d" type="button" data-full="/assets/projects/barefootnomads/images/screens/landing-desktop.webp" data-fw="1440" data-fh="3681" data-group="story" data-cap="Home — desktop" aria-label="Open full screen: Home — desktop"><img src="/assets/projects/barefootnomads/images/screens/landing-desktop-top.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"><span class="bn-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><figcaption>Home — desktop</figcaption></figure><figure class="bn-fig is-m"><button class="bn-shot is-m" type="button" data-full="/assets/projects/barefootnomads/images/screens/landing-mobile.webp" data-fw="720" data-fh="10962" data-group="story" data-cap="Home — mobile" aria-label="Open full screen: Home — mobile"><img src="/assets/projects/barefootnomads/images/screens/landing-mobile-top.webp" alt="" width="720" height="1480" loading="lazy" decoding="async"><span class="bn-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><figcaption>Home — mobile</figcaption></figure></div>
+            </article>
+
+            <!-- 5.2 -->
+            <article class="bn-sec" id="design-about">
+              <h3 class="bn-h3 ab-r"><span class="bn-n">5.2</span>About: putting a face on the community</h3>
+              <p class="ab-r">Several travellers said they booked because they'd "seen Bhumi's stories." So the About page introduces <strong>Bhumi as a person</strong> (black-tea enthusiast, rom-com lover, local-food specialist) before the business, then explains what the community offers: customised packages, thematic journeys, community engagement and ongoing support.</p>
+            </article>
+
+            <!-- 5.3 -->
+            <article class="bn-sec" id="design-adventures">
+              <h3 class="bn-h3 ab-r"><span class="bn-n">5.3</span>Adventures: browse by <em>when</em>, filter by <em>budget</em></h3>
+              <p class="ab-r">The listing opens with four promises, each tied to a research insight:</p>
+              <ul class="bn-promises">
+                <li class="ab-r" style="--i:0"><h4>No Third-Party Mess</h4><p>trips run in-house, not resold</p><p class="bn-from"><span class="bn-from-k">Comes from</span><span class="bn-from-v">Trust questions in the audit</span></p></li>
+                <li class="ab-r" style="--i:1"><h4>Transparency &amp; Security</h4><p>all prices upfront</p><p class="bn-from"><span class="bn-from-k">Comes from</span><a href="#insight-4">Insight 4</a></p></li>
+                <li class="ab-r" style="--i:2"><h4>Co-Traveller Filtering</h4><p>know who you're travelling with</p><p class="bn-from"><span class="bn-from-k">Comes from</span><a href="#insight-2">Insight 2</a></p></li>
+                <li class="ab-r" style="--i:3"><h4>One-Stop Experience</h4><p>transport, stays, permits, captain</p><p class="bn-from"><span class="bn-from-k">Comes from</span><a href="#insight-1">Insight 1</a>, "what's included"</p></li>
+              </ul>
+              <p class="ab-r">Filters cover <strong>location, travel window and budget</strong>, the three things people put in their first message. On mobile, filters open in a full-screen sheet with one <strong>Apply</strong> button, so results don't jump with every tap.</p>
+              <div class="bn-pair is-dm ab-r"><figure class="bn-fig is-d"><button class="bn-shot is-d" type="button" data-full="/assets/projects/barefootnomads/images/screens/adventures-desktop.webp" data-fw="1440" data-fh="2617" data-group="story" data-cap="Adventures — grouped by season, prices on every card" aria-label="Open full screen: Adventures — grouped by season, prices on every card"><img src="/assets/projects/barefootnomads/images/screens/adventures-desktop-top.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"><span class="bn-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><figcaption>Adventures — grouped by season, prices on every card</figcaption></figure><figure class="bn-fig is-m"><button class="bn-shot is-m" type="button" data-full="/assets/projects/barefootnomads/images/screens/adventures-filters-mobile.webp" data-fw="720" data-fh="1142" data-group="story" data-cap="Mobile filter sheet — one Apply, no jumping results" aria-label="Open full screen: Mobile filter sheet — one Apply, no jumping results"><img src="/assets/projects/barefootnomads/images/screens/adventures-filters-mobile-top.webp" alt="" width="720" height="1142" loading="lazy" decoding="async"><span class="bn-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><figcaption>Mobile filter sheet — one Apply, no jumping results</figcaption></figure></div>
+            </article>
+
+            <!-- 5.4 -->
+            <article class="bn-sec" id="design-trip">
+              <h3 class="bn-h3 ab-r"><span class="bn-n">5.4</span>Trip detail: the page that replaces the DM thread</h3>
+              <p class="ab-r">This was the most important page in the product. I took every frequent question from the enquiry audit and made sure the page answered it:</p>
+              <div class="bn-dmpage">
+                <div class="bn-qa-wrap">
+                  <p class="bn-qa-head" aria-hidden="true"><span>Question travellers asked in DMs</span><span>Where the page answers it</span></p>
+                  <ul class="bn-qa" aria-label="Questions travellers asked in DMs, and where the page answers them">
+                    <li class="ab-r" style="--i:0"><p class="bn-dm"><span class="sr-only">Question: </span>"How much?"</p><p class="bn-ans"><span class="sr-only">Answer: </span>Sticky price card with <strong>Book Now</strong>, always visible</p></li>
+                    <li class="ab-r" style="--i:1"><p class="bn-dm"><span class="sr-only">Question: </span>"Which dates? Any seats left?"</p><div class="bn-ans"><p><span class="sr-only">Answer: </span>Batch status:</p><ul class="bn-status"><li class="is-ok"><em>Available</em></li><li class="is-warn"><em>Filling fast</em></li><li class="is-full"><em>Full</em></li></ul></div></li>
+                    <li class="ab-r" style="--i:2"><p class="bn-dm"><span class="sr-only">Question: </span>"What's the route?"</p><div class="bn-ans"><p><span class="sr-only">Answer: </span>Route line:</p><ol class="bn-route"><li>Delhi</li><li>Srinagar</li><li>Gulmarg</li><li>Pahalgam</li><li>Betaab Valley</li><li>Dal Lake</li></ol></div></li>
+                    <li class="ab-r" style="--i:3"><p class="bn-dm"><span class="sr-only">Question: </span>"Is this trip for me?"</p><p class="bn-ans"><span class="sr-only">Answer: </span>Travel style, service level, physical rating (2 – Light), group size (max 20, avg 12)</p></li>
+                    <li class="ab-r" style="--i:4"><p class="bn-dm"><span class="sr-only">Question: </span>"What's included?"</p><p class="bn-ans"><span class="sr-only">Answer: </span>Inclusions/exclusions, including the <strong>female trip captain at all times</strong>, permits and first aid</p></li>
+                    <li class="ab-r" style="--i:5"><p class="bn-dm"><span class="sr-only">Question: </span>"Can I trust you?"</p><p class="bn-ans"><span class="sr-only">Answer: </span>Flexible cancellation, 24/7 support, secure payment, "+10 already visited"</p></li>
+                  </ul>
+                </div>
+                <figure class="bn-tall ab-r">
+                  <div class="bn-tall-phone"><div class="bn-tall-scroll" tabindex="0" role="region" aria-label="Trip detail on mobile, the full page. Scroll inside it."><img src="/assets/projects/barefootnomads/images/screens/trip-detail-mobile.webp" alt="" width="720" height="9772" loading="lazy" decoding="async"></div></div>
+                  <figcaption>Trip detail on mobile — every top DM question answered on one page <button class="bn-open" type="button" data-full="/assets/projects/barefootnomads/images/screens/trip-detail-mobile.webp" data-fw="720" data-fh="9772" data-group="story" data-cap="Trip detail on mobile — every top DM question answered on one page">Open full screen</button></figcaption>
+                </figure>
+              </div>
+
+              <div class="bn-tabs ab-r">
+                <div class="bn-tabs-text">
+                  <p><strong>Tabs vs scroll.</strong> I designed two versions: a <strong>tabbed</strong> page (Overview / Itinerary / Reviews / Inclusions) and a <strong>single scrolling</strong> page. In testing, 4 of 5 participants scrolled straight past the tabs looking for the itinerary. <strong>Final decision:</strong> one scrolling page with the tabs kept as <strong>sticky anchor links</strong>, so people who scan and people who scroll both get what they need.</p>
+                </div>
+                <div class="bn-tabs-viz" aria-hidden="true"><span class="bn-units is-people is-lg is-warn" data-n="5" data-on="4" aria-hidden="true"></span><p class="bn-viz-cap"><strong>4 of 5</strong> scrolled past the tabs</p></div>
+              </div>
+              <div class="bn-pair is-dd ab-r"><figure class="bn-fig is-d"><button class="bn-shot is-d" type="button" data-full="/assets/projects/barefootnomads/images/screens/trip-detail-tabs-desktop.webp" data-fw="1440" data-fh="4622" data-group="story" data-cap="Before: tabbed exploration — 4 of 5 testers scrolled past the tabs" aria-label="Open full screen: Before: tabbed exploration — 4 of 5 testers scrolled past the tabs"><img src="/assets/projects/barefootnomads/images/screens/trip-detail-tabs-desktop-top.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"><span class="bn-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><figcaption>Before: tabbed exploration — 4 of 5 testers scrolled past the tabs</figcaption></figure><figure class="bn-fig is-d"><button class="bn-shot is-d" type="button" data-full="/assets/projects/barefootnomads/images/screens/trip-detail-scroll-desktop.webp" data-fw="1440" data-fh="4622" data-group="story" data-cap="After: one scrolling page with sticky anchor tabs" aria-label="Open full screen: After: one scrolling page with sticky anchor tabs"><img src="/assets/projects/barefootnomads/images/screens/trip-detail-scroll-desktop-top.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"><span class="bn-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><figcaption>After: one scrolling page with sticky anchor tabs</figcaption></figure></div>
+            </article>
+
+            <!-- 5.5 -->
+            <article class="bn-sec" id="design-booking">
+              <h3 class="bn-h3 ab-r"><span class="bn-n">5.5</span>Booking: no surprise prices</h3>
+              <p class="ab-r">This flow comes straight from <a href="#insight-4">Insight 4</a>. Nothing about the pricing changed; what changed is <em>when</em> the traveller sees each part of it.</p>
+              <div class="bn-price ab-r" aria-hidden="true">
+                <fieldset class="bn-rooms">
+                  <legend>Room type</legend>
+                  <label><input type="radio" name="bn-room" value="0" checked tabindex="-1"><span class="bn-room-name">Triple</span><span class="bn-room-d">included</span><span class="bn-room-bar" style="--v:0"></span></label>
+                  <label><input type="radio" name="bn-room" value="300" tabindex="-1"><span class="bn-room-name">Double</span><span class="bn-room-d">+₹300</span><span class="bn-room-bar" style="--v:0.5"></span></label>
+                  <label><input type="radio" name="bn-room" value="600" tabindex="-1"><span class="bn-room-name">Single</span><span class="bn-room-d">+₹600</span><span class="bn-room-bar" style="--v:1"></span></label>
+                </fieldset>
+                <div class="bn-sum">
+                  <p class="bn-sum-k">Live summary</p>
+                  <p class="bn-eq"><span>base</span><b>+</b><span class="is-room">room</span><b>+</b><span>5% GST</span><b>+</b><span>coupon</span><b>=</b><span class="is-total">amount to pay</span></p>
+                </div>
+                <div class="bn-footer-mock"><span class="bn-fm-total">₹7,400</span><span class="bn-fm-link">View details</span></div>
+              </div>
+              
+          <div class="bn-table-wrap ab-r"><table class="bn-table is-decide">
+            <caption class="sr-only">Booking decisions</caption>
+            <thead><tr><th scope="col">Decision</th><th scope="col">Why</th><th scope="col">What I didn't do</th></tr></thead>
+            <tbody><tr><th scope="row" data-label="Decision">Room type shown as a <strong>delta</strong>: triple (included), double <strong>+₹300</strong>, single <strong>+₹600</strong></th><td data-label="Why">People compare differences, not totals; a delta makes the trade-off obvious</td><td class="is-not" data-label="What I didn't do"><span class="bn-not"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>Show three full prices and leave people to do the maths</td></tr><tr><th scope="row" data-label="Decision"><strong>Live summary</strong>: base + room + 5% GST + coupon = amount to pay</th><td data-label="Why">The total updates as they choose, so the final number is never a surprise</td><td class="is-not" data-label="What I didn't do"><span class="bn-not"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>Reveal taxes on a final review screen</td></tr><tr><th scope="row" data-label="Decision">Batch picker with <strong>seat status</strong>, filtered by month</th><td data-label="Why">Answers "is there a seat?" without asking Suvik</td><td class="is-not" data-label="What I didn't do"><span class="bn-not"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>A plain date dropdown</td></tr><tr><th scope="row" data-label="Decision"><strong>Emergency/guardian contact</strong> in the form</th><td data-label="Why">Trip captains needed this and were collecting it over WhatsApp</td><td class="is-not" data-label="What I didn't do"><span class="bn-not"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>Collect it after booking, by message</td></tr><tr><th scope="row" data-label="Decision">On mobile, the summary collapses into a <strong>sticky footer</strong> ("₹7,400", "View details")</th><td data-label="Why">The form gets the screen; the total stays visible</td><td class="is-not" data-label="What I didn't do"><span class="bn-not"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>A long summary block that pushes the form down</td></tr></tbody>
+          </table></div>
+              <p class="ab-r">For group bookings the form expands to collect each traveller's name, and a later iteration added a choice of <strong>Volvo bus or tempo traveller</strong> seating, a frequent audit question. A <strong>"Gift an Adventure"</strong> promo at the end came from Bhumi in the second workshop, for the festive season.</p>
+              <div class="bn-pair is-dm ab-r"><figure class="bn-fig is-d"><button class="bn-shot is-d" type="button" data-full="/assets/projects/barefootnomads/images/screens/booking-desktop.webp" data-fw="1440" data-fh="2411" data-group="story" data-cap="Booking — room prices as deltas, live price summary" aria-label="Open full screen: Booking — room prices as deltas, live price summary"><img src="/assets/projects/barefootnomads/images/screens/booking-desktop-top.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"><span class="bn-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><figcaption>Booking — room prices as deltas, live price summary</figcaption></figure><figure class="bn-fig is-m"><button class="bn-shot is-m" type="button" data-full="/assets/projects/barefootnomads/images/screens/booking-mobile-collapsed-summary.webp" data-fw="720" data-fh="1800" data-group="story" data-cap="Mobile — total stays visible in a sticky footer" aria-label="Open full screen: Mobile — total stays visible in a sticky footer"><img src="/assets/projects/barefootnomads/images/screens/booking-mobile-collapsed-summary-top.webp" alt="" width="720" height="1480" loading="lazy" decoding="async"><span class="bn-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><figcaption>Mobile — total stays visible in a sticky footer</figcaption></figure></div>
+            </article>
+
+            <!-- 5.6 -->
+            <article class="bn-sec" id="design-enquiry">
+              <h3 class="bn-h3 ab-r"><span class="bn-n">5.6</span>Enquiry: two tracks, one form</h3>
+              <p class="ab-r">From <a href="#insight-3">Insight 3</a>. The form opens with one choice, <strong>"Your enquiry is for: Pre-made adventure package / Custom tailor-made adventure"</strong>, and the fields change to match:</p>
+              <div class="bn-enq ab-r">
+                <div class="bn-enq-toggle" role="radiogroup" aria-label="Your enquiry is for">
+                  <label><input type="radio" name="bn-enq" value="pre" checked><span>Pre-made adventure package</span></label>
+                  <label><input type="radio" name="bn-enq" value="custom"><span>Custom tailor-made adventure</span></label>
+                </div>
+                <div class="bn-enq-tracks">
+                  <div class="bn-track is-pre"><p><strong>Pre-made:</strong> package, group size, days. A quick question about an existing trip.</p><span class="bn-fields" aria-hidden="true"><i>package</i><i>group size</i><i>days</i></span></div>
+                  <div class="bn-track is-custom"><p><strong>Tailor-made:</strong> location, group size, days and <strong>approximate budget</strong>, enough for Bhumi to send a real quote in her <em>first</em> reply instead of starting a 4-message back-and-forth.</p><span class="bn-fields" aria-hidden="true"><i>location</i><i>group size</i><i>days</i><i class="is-key">approximate budget</i></span></div>
+                </div>
+                <p class="bn-enq-leads">Both go straight into <strong>Leads</strong> in the admin console, not a DM inbox.</p>
+              </div>
+              <p class="bn-note ab-r"><strong>What I didn't do:</strong> an earlier exploration, "Design your own journey: get a fresh quotation," gave custom trips their own page. Travellers weren't sure which page applied to them, so I merged them behind the toggle.</p>
+              <div class="bn-pair is-dd ab-r"><figure class="bn-fig is-d"><button class="bn-shot is-d" type="button" data-full="/assets/projects/barefootnomads/images/screens/enquiry-package-desktop.webp" data-fw="1440" data-fh="1598" data-group="story" data-cap="Pre-made track — pick a package" aria-label="Open full screen: Pre-made track — pick a package"><img src="/assets/projects/barefootnomads/images/screens/enquiry-package-desktop-top.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"><span class="bn-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><figcaption>Pre-made track — pick a package</figcaption></figure><figure class="bn-fig is-d"><button class="bn-shot is-d" type="button" data-full="/assets/projects/barefootnomads/images/screens/enquiry-custom-desktop.webp" data-fw="1440" data-fh="1603" data-group="story" data-cap="Tailor-made track — location, group size and budget for a first-reply quote" aria-label="Open full screen: Tailor-made track — location, group size and budget for a first-reply quote"><img src="/assets/projects/barefootnomads/images/screens/enquiry-custom-desktop-top.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"><span class="bn-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><figcaption>Tailor-made track — location, group size and budget for a first-reply quote</figcaption></figure></div>
+            </article>
+
+            <!-- 5.7 -->
+            <article class="bn-sec" id="design-accounts">
+              <h3 class="bn-h3 ab-r"><span class="bn-n">5.7</span>Accounts: a reason to sign up</h3>
+              <p class="ab-r">Nobody makes an account for its own sake. The sign-up page explains what you get: bookings, invoices, itineraries and upcoming trips in one place, which replaces <em>"can you resend the PDF?"</em> on WhatsApp. Login accepts <strong>email or phone number</strong>, because most of the community knew the team by phone, not email.</p>
+              <div class="bn-full ab-r"><figure class="bn-fig is-d"><button class="bn-shot is-d" type="button" data-full="/assets/projects/barefootnomads/images/screens/signup-desktop.webp" data-fw="1440" data-fh="1427" data-group="story" data-cap="Sign up — tells you what you get before asking for anything" aria-label="Open full screen: Sign up — tells you what you get before asking for anything"><img src="/assets/projects/barefootnomads/images/screens/signup-desktop-top.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"><span class="bn-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><figcaption>Sign up — tells you what you get before asking for anything</figcaption></figure></div>
+            </article>
+
+            <!-- 5.8 -->
+            <article class="bn-sec" id="design-admin">
+              <h3 class="bn-h3 ab-r"><span class="bn-n">5.8</span>Admin console: taking the founders out of the loop</h3>
+              <p class="ab-r">From <a href="#insight-5">Insight 5</a>. The test for every admin screen came from the workshops:</p>
+              <figure class="cs-belief bn-test ab-r"><blockquote><p>Can a new team member do this on day one without calling Bhumi?</p></blockquote></figure>
+
+              <h4 class="bn-h4 ab-r">Roles (Drop 3)</h4>
+              <ul class="bn-rolecards">
+                <li class="ab-r" style="--i:0"><h5>Superuser</h5><p class="bn-who">founders</p><p>everything, including deletes and revenue</p></li>
+                <li class="ab-r" style="--i:1"><h5>Team user</h5><p class="bn-who">trip captains, ops help</p><p>add and edit trips, batches and leads; no deletes, no financials</p></li>
+                <li class="ab-r" style="--i:2"><h5>Customer</h5><p class="bn-who">&nbsp;</p><p>their own bookings only</p></li>
+              </ul>
+
+              <h4 class="bn-h4 ab-r">Two patterns, used everywhere.</h4>
+              <div class="bn-patterns ab-r">
+                <p>Every section uses the same <strong>list view</strong> (search, bulk actions, configurable columns) and the same <strong>create/edit form</strong> (single column, required fields marked, Cancel/Save in the same place). Learn one section and you know all six.</p>
+                <div class="bn-pgrid" aria-hidden="true">
+                  <span class="bn-pg-h"></span><span class="bn-pg-h">List view</span><span class="bn-pg-h">Form</span>
+                  <span class="bn-pg-s">Trips</span><span class="bn-pg-list"><i></i><i></i><i></i></span><span class="bn-pg-form"><i></i><i></i><b></b></span><span class="bn-pg-s">Batches</span><span class="bn-pg-list"><i></i><i></i><i></i></span><span class="bn-pg-form"><i></i><i></i><b></b></span><span class="bn-pg-s">Users</span><span class="bn-pg-list"><i></i><i></i><i></i></span><span class="bn-pg-form"><i></i><i></i><b></b></span><span class="bn-pg-s">Leads</span><span class="bn-pg-list"><i></i><i></i><i></i></span><span class="bn-pg-form"><i></i><i></i><b></b></span><span class="bn-pg-s">Coupons</span><span class="bn-pg-list"><i></i><i></i><i></i></span><span class="bn-pg-form"><i></i><i></i><b></b></span><span class="bn-pg-s">Banners</span><span class="bn-pg-list"><i></i><i></i><i></i></span><span class="bn-pg-form"><i></i><i></i><b></b></span>
+                </div>
+              </div>
+
+              <div class="bn-table-wrap ab-r"><table class="bn-table is-replaced">
+                <caption class="sr-only">What each admin section replaced</caption>
+                <thead><tr><th scope="col">Section</th><th scope="col">What it replaced</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row" data-label="Section"><strong>Trips</strong>: name, description, up to 8 photos, itinerary PDF, day-by-day itinerary builder</th><td data-label="What it replaced">Bhumi emailing PDFs and photos to whoever updated Instagram</td></tr>
+                  <tr><th scope="row" data-label="Section"><strong>Batches</strong>: trip, dates, tax %, base price, single/double/triple prices</th><td data-label="What it replaced">Copying a whole trip row in the Google Sheet for every departure</td></tr>
+                  <tr><th scope="row" data-label="Section"><strong>Users</strong>: role, plus one or more assigned trips (e.g. <code>kashmir_winter</code>, <code>tawang_summer</code>)</th><td data-label="What it replaced">Founders being the only ones who knew who was running what</td></tr>
+                  <tr><th scope="row" data-label="Section"><strong>Leads</strong>: every web enquiry with full context; phone leads can be added manually</th><td data-label="What it replaced">Enquiries scattered across DMs, WhatsApp and calls</td></tr>
+                  <tr><th scope="row" data-label="Section"><strong>Coupons</strong>: code, validity, % off</th><td data-label="What it replaced">Discounts agreed one by one in chat</td></tr>
+                  <tr><th scope="row" data-label="Section"><strong>Banners</strong>: homepage promotions</th><td data-label="What it replaced">Asking the developer to change the homepage</td></tr>
+                </tbody>
+              </table></div>
+              <div class="bn-pair is-aa ab-r"><figure class="bn-fig is-a"><button class="bn-shot is-a" type="button" data-full="/assets/projects/barefootnomads/images/screens/admin-trips-list.webp" data-fw="1440" data-fh="813" data-group="story" data-cap="The shared list pattern — search, bulk actions, columns" aria-label="Open full screen: The shared list pattern — search, bulk actions, columns"><img src="/assets/projects/barefootnomads/images/screens/admin-trips-list.webp" alt="" width="1440" height="813" loading="lazy" decoding="async"><span class="bn-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><figcaption>The shared list pattern — search, bulk actions, columns</figcaption></figure><figure class="bn-fig is-a"><button class="bn-shot is-a" type="button" data-full="/assets/projects/barefootnomads/images/screens/admin-trip-create-filled.webp" data-fw="1440" data-fh="823" data-group="story" data-cap="Trip form — photos, itinerary PDF, day-by-day builder" aria-label="Open full screen: Trip form — photos, itinerary PDF, day-by-day builder"><img src="/assets/projects/barefootnomads/images/screens/admin-trip-create-filled.webp" alt="" width="1440" height="823" loading="lazy" decoding="async"><span class="bn-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><figcaption>Trip form — photos, itinerary PDF, day-by-day builder</figcaption></figure></div>
+              <div class="bn-pair is-aa ab-r"><figure class="bn-fig is-a"><button class="bn-shot is-a" type="button" data-full="/assets/projects/barefootnomads/images/screens/admin-batch-create-filled.webp" data-fw="1440" data-fh="822" data-group="story" data-cap="Batch form — the Trip/Batch split in practice: dates and room pricing per departure" aria-label="Open full screen: Batch form — the Trip/Batch split in practice: dates and room pricing per departure"><img src="/assets/projects/barefootnomads/images/screens/admin-batch-create-filled.webp" alt="" width="1440" height="822" loading="lazy" decoding="async"><span class="bn-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><figcaption>Batch form — the Trip/Batch split in practice: dates and room pricing per departure</figcaption></figure><figure class="bn-fig is-a"><button class="bn-shot is-a" type="button" data-full="/assets/projects/barefootnomads/images/screens/admin-user-create-filled.webp" data-fw="1440" data-fh="822" data-group="story" data-cap="User form — roles and trip assignments" aria-label="Open full screen: User form — roles and trip assignments"><img src="/assets/projects/barefootnomads/images/screens/admin-user-create-filled.webp" alt="" width="1440" height="822" loading="lazy" decoding="async"><span class="bn-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><figcaption>User form — roles and trip assignments</figcaption></figure></div>
+            </article>
+          </section>
+
+          <!-- ===== 6. Validation ===== -->
+          <section class="cs-ch" id="validation">
+            <h2 class="ab-r"><span class="bn-n">6</span>Validation</h2>
+            <p class="ab-r">Before Drop 2 went to development, I ran <strong>moderated usability tests with 5 participants</strong> (2 repeat Nomads, 3 first-time visitors) on a clickable prototype of the trip page and booking flow.</p>
+            <div class="bn-test-setup">
+              <div class="bn-panel ab-r" aria-hidden="true"><span class="bn-units is-people is-lg" data-n="5" data-on="2" aria-hidden="true"></span><p class="bn-key"><i class="is-on"></i>Repeat Nomads<i></i>First-time visitors</p></div>
+              <div class="ab-r">
+                <h3 class="bn-h4">Tasks</h3>
+                <ol class="bn-tasks">
+                  <li>Find a trip you could take in March for under ₹8,000</li>
+                  <li>Work out what you'd pay for a double room on the Kashmir trip</li>
+                  <li>Book one seat on the January batch</li>
+                </ol>
+              </div>
+            </div>
+
+            <h3 class="cs-sub ab-r">What we found and changed</h3>
+            <div class="bn-findings">
+              <div class="bn-find-head" aria-hidden="true"><span>Finding (first prototype)</span><span>Change</span><span>Result (final prototype)</span></div>
+              <article class="bn-find ab-r" style="--i:0">
+                <div class="bn-find-a"><span class="bn-find-dots" aria-hidden="true"><span class="bn-units is-dots is-lg" data-n="5" data-on="2" aria-hidden="true"></span></span><p>Only <strong>2 / 5</strong> worked out the double-room total before reaching checkout</p></div>
+                <p class="bn-find-c"><span class="sr-only">Change: </span>Room prices as deltas plus a live, sticky summary</p>
+                <div class="bn-find-b"><span class="bn-find-dots" aria-hidden="true"><span class="bn-units is-dots is-lg is-good" data-n="5" data-on="5" aria-hidden="true"></span></span><p><span class="sr-only">Result: </span><strong>5 / 5</strong></p></div>
+              </article>
+              <article class="bn-find ab-r" style="--i:1">
+                <div class="bn-find-a"><span class="bn-find-dots" aria-hidden="true"><span class="bn-units is-dots is-lg is-warn" data-n="5" data-on="4" aria-hidden="true"></span></span><p><strong>4 / 5</strong> scrolled past the tabs to look for the itinerary</p></div>
+                <p class="bn-find-c"><span class="sr-only">Change: </span>Single scrolling page with sticky anchor tabs</p>
+                <div class="bn-find-b"><span class="bn-find-dots" aria-hidden="true"><span class="bn-units is-dots is-lg is-good" data-n="5" data-on="5" aria-hidden="true"></span></span><p><span class="sr-only">Result: </span>Everyone found the itinerary without help</p></div>
+              </article>
+              <article class="bn-find ab-r" style="--i:2">
+                <div class="bn-find-a"><span class="bn-find-dots" aria-hidden="true"><span class="bn-units is-dots is-lg is-warn" data-n="5" data-on="3" aria-hidden="true"></span></span><p><strong>3 / 5</strong> missed the batch dropdown and booked the wrong dates</p></div>
+                <p class="bn-find-c"><span class="sr-only">Change: </span>Batch picker as visible cards with seat status</p>
+                <div class="bn-find-b"><span class="bn-find-dots" aria-hidden="true"><span class="bn-units is-dots is-lg is-good" data-n="5" data-on="5" aria-hidden="true"></span></span><p><span class="sr-only">Result: </span><strong>5 / 5</strong> chose the intended batch</p></div>
+              </article>
+            </div>
+            <blockquote class="cs-quote bn-quote ab-r"><p>“I didn't have to message anyone. I knew exactly what I was paying.”</p><cite>participant, first-time visitor</cite></blockquote>
+          </section>
+
+          <!-- ===== 7. Visual language ===== -->
+          <section class="cs-ch" id="visual">
+            <h2 class="ab-r"><span class="bn-n">7</span>Visual language</h2>
+            <p class="cs-lead ab-r">The brand had to feel like <strong>friends on the road</strong>, not a corporate tour operator.</p>
+            <div class="bn-vl">
+              <div class="bn-vl-item ab-r" style="--i:0">
+                <span class="bn-photo" aria-hidden="true"><img src="/assets/projects/barefootnomads/images/cover.webp" alt="" width="1800" height="900" loading="lazy" decoding="async"></span>
+                <p><strong>Photography first:</strong> the community's own trip photos, edge to edge</p>
+              </div>
+              <div class="bn-vl-item ab-r" style="--i:1">
+                <span class="bn-swatches" aria-hidden="true"><i style="--c:#121212"></i><i style="--c:#fbfcf8"></i><i class="is-accent" style="--c:#f2af29"><b>Book Now</b></i></span>
+                <p><strong>Warm, earthy palette</strong> taken from the mountains and valleys on the itineraries, with one strong accent reserved for actions (Book Now, Pay Now, Submit)</p>
+              </div>
+              <div class="bn-vl-item ab-r" style="--i:2">
+                <span class="bn-voice" aria-hidden="true"><s>Log in</s><span>Welcome back, Adventurer!</span></span>
+                <p><strong>Voice:</strong> "Nomads", "adventurers", "tribe"; <em>"Welcome back, Adventurer!"</em> rather than <em>"Log in"</em></p>
+              </div>
+              <div class="bn-vl-item ab-r" style="--i:3">
+                <span class="bn-kit" aria-hidden="true"><i class="bn-kit-card"><b></b><u></u><u></u></i><span class="bn-status is-mini"><em class="is-ok">Available</em><em class="is-warn">Filling fast</em></span><i class="bn-kit-sum"><u></u><u></u><b></b></i></span>
+                <p><strong>Component library:</strong> cards, batch status chips, dropdowns and the price summary were built once and reused across storefront, mobile and admin, which kept handoff fast and the experience consistent</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===== 8. Impact ===== -->
+          <section class="cs-ch" id="results">
+            <h2 class="ab-r"><span class="bn-n">8</span>Impact</h2>
+            <figure class="bn-seven ab-r" aria-label="Booking: 7 manual touchpoints, then 1">
+              <div class="bn-seven-row"><p class="bn-seven-k">Before</p><ol aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol><p class="bn-seven-n">7</p></div>
+              <div class="bn-seven-row is-after"><p class="bn-seven-k">After</p><ol aria-hidden="true"><li></li></ol><p class="bn-seven-n">1</p></div>
+              <figcaption>Manual touchpoints per booking</figcaption>
+            </figure>
+            <div class="bn-impact3">
+              <div class="bn-col ab-r" style="--i:0">
+                <h3>For travellers</h3>
+                <ul class="cs-bullets">
+                  <li><strong>5 of the top 5</strong> enquiry questions are answered on the trip page, so travellers no longer have to message to find out the basics</li>
+                  <li><strong>Full price visible before checkout</strong>, the #1 reason non-bookers gave for dropping off (validated 5/5 in testing)</li>
+                  <li>Solo travellers can see <strong>who they're travelling with and the safety commitments</strong> before deciding</li>
+                </ul>
+              </div>
+              <div class="bn-col ab-r" style="--i:1">
+                <h3>For the business</h3>
+                <ul class="cs-bullets">
+                  <li><strong>Booking: 7 manual touchpoints → 1</strong> (the traveller books and pays; the batch updates itself)</li>
+                  <li><strong>6 routine tasks moved off the founders:</strong> creating trips, opening batches, setting room prices, logging leads, running coupons, updating banners</li>
+                  <li><strong>Leads in one place</strong> instead of spread across Instagram, WhatsApp and calls</li>
+                  <li><strong>Tailor-made enquiries arrive with a budget and group size</strong>, so the first reply can be a real quote</li>
+                </ul>
+              </div>
+              <div class="bn-col ab-r" style="--i:2">
+                <h3>For the project</h3>
+                <ul class="cs-bullets">
+                  <li>Reframing the brief early <strong>avoided building a brochure site</strong> that would have left the operational bottleneck in place</li>
+                  <li>The <strong>Trip/Batch data model</strong> I proposed became the backbone of the build</li>
+                  <li><strong>40+ screens</strong> handed off across three drops, with components, edge cases (edit states, batch status off, warnings, transactional emailer) and a shared status tracker</li>
+                </ul>
+              </div>
+            </div>
+            <figure class="cs-belief bn-final ab-r">
+              <blockquote><p>“For the first time, I can go on a trip myself and the business doesn't stop.”</p></blockquote>
+              <figcaption>Bhumi, founder</figcaption>
+            </figure>
+            <div class="bn-next"><h3 class="cs-sub ab-r">What's next</h3>
+            <p class="ab-r">A traveller profile with <strong>My Trips, invoice and itinerary downloads and self-serve cancellation</strong>; co-traveller previews before booking; and post-trip reviews feeding back into each trip page.</p></div>
+          </section>
+
+          <!-- ===== 9. Reflection ===== -->
           <section class="cs-ch" id="reflection">
-            <h2 class="ab-r">Looking back</h2>
-            <!-- TODO: what worked, what you'd change, and any verified results. -->
-            <p class="ab-r">As a concept, the next step would be to put the key flows in front of real people and see where they hesitate.</p>
+            <h2 class="ab-r"><span class="bn-n">9</span>Reflection</h2>
+            <div class="bn-reflect">
+              <article class="bn-ref is-lead ab-r" style="--i:0"><h3>The best design decision came before any screens.</h3><p>Two weeks of watching the business run turned "make a website" into two connected products. That reframing is the part of this project I'm proudest of.</p></article>
+              <article class="bn-ref ab-r" style="--i:1"><h3>Data modelling is design work.</h3><p>Travellers never see the Trip/Batch split, but it simplified every screen on both sides.</p></article>
+              <article class="bn-ref ab-r" style="--i:2"><h3>Transparency is mostly about timing.</h3><p>The prices didn't change; showing each one at the moment of choice removed the "hidden cost" feeling.</p></article>
+              <article class="bn-ref ab-r" style="--i:3"><h3>Designing for a two-person company</h3><p>means every admin screen has to work for someone who isn't technical and may be using it on a phone between treks.</p></article>
+              <article class="bn-ref is-diff ab-r" style="--i:4"><h3>What I'd do differently:</h3><p>set up analytics and baseline numbers (enquiries per week, time to quote) <em>before</em> launch, so the impact could be measured rather than estimated.</p></article>
+            </div>
+          </section>
+
+          <!-- ===== Full screen gallery ===== -->
+          <section class="cs-ch" id="gallery">
+            <h2 class="ab-r">Full screen gallery</h2>
+            <p class="ab-r"><em>Every screen from the final designs, for anyone who wants to go deeper. Includes the screens featured above.</em></p>
+            <details class="bn-gallery ab-r">
+              <summary><span class="bn-g-sum">Show all 40 screens</span><span class="bn-g-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+              <div class="bn-g-group"><h3 class="bn-h4">Storefront — desktop</h3><ul class="bn-g-grid is-d"><li><button class="bn-g-item" type="button" data-full="/assets/projects/barefootnomads/images/screens/landing-desktop.webp" data-fw="1440" data-fh="3681" data-group="gallery-0" data-cap="Landing desktop" aria-label="Open full screen: Landing desktop"><span class="bn-g-img"><img src="/assets/projects/barefootnomads/images/screens/landing-desktop-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="bn-g-cap">Landing desktop</span></button></li><li><button class="bn-g-item" type="button" data-full="/assets/projects/barefootnomads/images/screens/about-desktop.webp" data-fw="1440" data-fh="2464" data-group="gallery-0" data-cap="About desktop" aria-label="Open full screen: About desktop"><span class="bn-g-img"><img src="/assets/projects/barefootnomads/images/screens/about-desktop-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="bn-g-cap">About desktop</span></button></li><li><button class="bn-g-item" type="button" data-full="/assets/projects/barefootnomads/images/screens/adventures-desktop.webp" data-fw="1440" data-fh="2617" data-group="gallery-0" data-cap="Adventures desktop" aria-label="Open full screen: Adventures desktop"><span class="bn-g-img"><img src="/assets/projects/barefootnomads/images/screens/adventures-desktop-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="bn-g-cap">Adventures desktop</span></button></li><li><button class="bn-g-item" type="button" data-full="/assets/projects/barefootnomads/images/screens/adventures-filters-desktop.webp" data-fw="1440" data-fh="2612" data-group="gallery-0" data-cap="Adventures filters desktop" aria-label="Open full screen: Adventures filters desktop"><span class="bn-g-img"><img src="/assets/projects/barefootnomads/images/screens/adventures-filters-desktop-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="bn-g-cap">Adventures filters desktop</span></button></li><li><button class="bn-g-item" type="button" data-full="/assets/projects/barefootnomads/images/screens/trip-detail-tabs-desktop.webp" data-fw="1440" data-fh="4622" data-group="gallery-0" data-cap="Trip detail tabs desktop" aria-label="Open full screen: Trip detail tabs desktop"><span class="bn-g-img"><img src="/assets/projects/barefootnomads/images/screens/trip-detail-tabs-desktop-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="bn-g-cap">Trip detail tabs desktop</span></button></li><li><button class="bn-g-item" type="button" data-full="/assets/projects/barefootnomads/images/screens/trip-detail-scroll-desktop.webp" data-fw="1440" data-fh="4622" data-group="gallery-0" data-cap="Trip detail scroll desktop" aria-label="Open full screen: Trip detail scroll desktop"><span class="bn-g-img"><img src="/assets/projects/barefootnomads/images/screens/trip-detail-scroll-desktop-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="bn-g-cap">Trip detail scroll desktop</span></button></li><li><button class="bn-g-item" type="button" data-full="/assets/projects/barefootnomads/images/screens/booking-desktop.webp" data-fw="1440" data-fh="2411" data-group="gallery-0" data-cap="Booking desktop" aria-label="Open full screen: Booking desktop"><span class="bn-g-img"><img src="/assets/projects/barefootnomads/images/screens/booking-desktop-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="bn-g-cap">Booking desktop</span></button></li><li><button class="bn-g-item" type="button" data-full="/assets/projects/barefootnomads/images/screens/enquiry-package-desktop.webp" data-fw="1440" data-fh="1598" data-group="gallery-0" data-cap="Enquiry package desktop" aria-label="Open full screen: Enquiry package desktop"><span class="bn-g-img"><img src="/assets/projects/barefootnomads/images/screens/enquiry-package-desktop-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="bn-g-cap">Enquiry package desktop</span></button></li><li><button class="bn-g-item" type="button" data-full="/assets/projects/barefootnomads/images/screens/enquiry-custom-desktop.webp" data-fw="1440" data-fh="1603" data-group="gallery-0" data-cap="Enquiry custom desktop" aria-label="Open full screen: Enquiry custom desktop"><span class="bn-g-img"><img src="/assets/projects/barefootnomads/images/screens/enquiry-custom-desktop-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="bn-g-cap">Enquiry custom desktop</span></button></li><li><button class="bn-g-item" type="button" data-full="/assets/projects/barefootnomads/images/screens/enquiry-quote-desktop.webp" data-fw="1440" data-fh="1576" data-group="gallery-0" data-cap="Enquiry quote desktop" aria-label="Open full screen: Enquiry quote desktop"><span class="bn-g-img"><img src="/assets/projects/barefootnomads/images/screens/enquiry-quote-desktop-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="bn-g-cap">Enquiry quote desktop</span></button></li><li><button class="bn-g-item" type="button" data-full="/assets/projects/barefootnomads/images/screens/signup-desktop.webp" data-fw="1440" data-fh="1427" data-group="gallery-0" data-cap="Signup desktop" aria-label="Open full screen: Signup desktop"><span class="bn-g-img"><img src="/assets/projects/barefootnomads/images/screens/signup-desktop-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="bn-g-cap">Signup desktop</span></button></li><li><button class="bn-g-item" type="button" data-full="/assets/projects/barefootnomads/images/screens/login-desktop.webp" data-fw="1440" data-fh="1265" data-group="gallery-0" data-cap="Login desktop" aria-label="Open full screen: Login desktop"><span class="bn-g-img"><img src="/assets/projects/barefootnomads/images/screens/login-desktop-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="bn-g-cap">Login desktop</span></button></li></ul></div>
+              <div class="bn-g-group"><h3 class="bn-h4">Storefront — mobile</h3><ul class="bn-g-grid is-m"><li><button class="bn-g-item" type="button" data-full="/assets/projects/barefootnomads/images/screens/landing-mobile.webp" data-fw="720" data-fh="10962" data-group="gallery-1" data-cap="Landing mobile" aria-label="Open full screen: Landing mobile"><span class="bn-g-img"><img src="/assets/projects/barefootnomads/images/screens/landing-mobile-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="bn-g-cap">Landing mobile</span></button></li><li><button class="bn-g-item" type="button" data-full="/assets/projects/barefootnomads/images/screens/about-mobile.webp" data-fw="720" data-fh="7044" data-group="gallery-1" data-cap="About mobile" aria-label="Open full screen: About mobile"><span class="bn-g-img"><img src="/assets/projects/barefootnomads/images/screens/about-mobile-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="bn-g-cap">About mobile</span></button></li><li><button class="bn-g-item" type="button" data-full="/assets/projects/barefootnomads/images/screens/adventures-mobile.webp" data-fw="720" data-fh="8012" data-group="gallery-1" data-cap="Adventures mobile" aria-label="Open full screen: Adventures mobile"><span class="bn-g-img"><img src="/assets/projects/barefootnomads/images/screens/adventures-mobile-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="bn-g-cap">Adventures mobile</span></button></li><li><button class="bn-g-item" type="button" data-full="/assets/projects/barefootnomads/images/screens/adventures-filters-mobile.webp" data-fw="720" data-fh="1142" data-group="gallery-1" data-cap="Adventures filters mobile" aria-label="Open full screen: Adventures filters mobile"><span class="bn-g-img"><img src="/assets/projects/barefootnomads/images/screens/adventures-filters-mobile-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="bn-g-cap">Adventures filters mobile</span></button></li><li><button class="bn-g-item" type="button" data-full="/assets/projects/barefootnomads/images/screens/trip-detail-mobile.webp" data-fw="720" data-fh="9772" data-group="gallery-1" data-cap="Trip detail mobile" aria-label="Open full screen: Trip detail mobile"><span class="bn-g-img"><img src="/assets/projects/barefootnomads/images/screens/trip-detail-mobile-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="bn-g-cap">Trip detail mobile</span></button></li><li><button class="bn-g-item" type="button" data-full="/assets/projects/barefootnomads/images/screens/trip-batch-details-mobile.webp" data-fw="720" data-fh="1800" data-group="gallery-1" data-cap="Trip batch details mobile" aria-label="Open full screen: Trip batch details mobile"><span class="bn-g-img"><img src="/assets/projects/barefootnomads/images/screens/trip-batch-details-mobile-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="bn-g-cap">Trip batch details mobile</span></button></li><li><button class="bn-g-item" type="button" data-full="/assets/projects/barefootnomads/images/screens/trip-batch-details-mobile-2.webp" data-fw="720" data-fh="1800" data-group="gallery-1" data-cap="Trip batch details mobile 2" aria-label="Open full screen: Trip batch details mobile 2"><span class="bn-g-img"><img src="/assets/projects/barefootnomads/images/screens/trip-batch-details-mobile-2-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="bn-g-cap">Trip batch details mobile 2</span></button></li><li><button class="bn-g-item" type="button" data-full="/assets/projects/barefootnomads/images/screens/booking-mobile.webp" data-fw="720" data-fh="4802" data-group="gallery-1" data-cap="Booking mobile" aria-label="Open full screen: Booking mobile"><span class="bn-g-img"><img src="/assets/projects/barefootnomads/images/screens/booking-mobile-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="bn-g-cap">Booking mobile</span></button></li><li><button class="bn-g-item" type="button" data-full="/assets/projects/barefootnomads/images/screens/booking-mobile-travellers.webp" data-fw="720" data-fh="1800" data-group="gallery-1" data-cap="Booking mobile travellers" aria-label="Open full screen: Booking mobile travellers"><span class="bn-g-img"><img src="/assets/projects/barefootnomads/images/screens/booking-mobile-travellers-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="bn-g-cap">Booking mobile travellers</span></button></li><li><button class="bn-g-item" type="button" data-full="/assets/projects/barefootnomads/images/screens/booking-mobile-collapsed-summary.webp" data-fw="720" data-fh="1800" data-group="gallery-1" data-cap="Booking mobile collapsed summary" aria-label="Open full screen: Booking mobile collapsed summary"><span class="bn-g-img"><img src="/assets/projects/barefootnomads/images/screens/booking-mobile-collapsed-summary-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="bn-g-cap">Booking mobile collapsed summary</span></button></li><li><button class="bn-g-item" type="button" data-full="/assets/projects/barefootnomads/images/screens/enquiry-package-mobile.webp" data-fw="720" data-fh="3574" data-group="gallery-1" data-cap="Enquiry package mobile" aria-label="Open full screen: Enquiry package mobile"><span class="bn-g-img"><img src="/assets/projects/barefootnomads/images/screens/enquiry-package-mobile-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="bn-g-cap">Enquiry package mobile</span></button></li><li><button class="bn-g-item" type="button" data-full="/assets/projects/barefootnomads/images/screens/enquiry-custom-mobile.webp" data-fw="720" data-fh="3698" data-group="gallery-1" data-cap="Enquiry custom mobile" aria-label="Open full screen: Enquiry custom mobile"><span class="bn-g-img"><img src="/assets/projects/barefootnomads/images/screens/enquiry-custom-mobile-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="bn-g-cap">Enquiry custom mobile</span></button></li><li><button class="bn-g-item" type="button" data-full="/assets/projects/barefootnomads/images/screens/signup-mobile.webp" data-fw="720" data-fh="2932" data-group="gallery-1" data-cap="Signup mobile" aria-label="Open full screen: Signup mobile"><span class="bn-g-img"><img src="/assets/projects/barefootnomads/images/screens/signup-mobile-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="bn-g-cap">Signup mobile</span></button></li><li><button class="bn-g-item" type="button" data-full="/assets/projects/barefootnomads/images/screens/login-mobile.webp" data-fw="720" data-fh="2596" data-group="gallery-1" data-cap="Login mobile" aria-label="Open full screen: Login mobile"><span class="bn-g-img"><img src="/assets/projects/barefootnomads/images/screens/login-mobile-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="bn-g-cap">Login mobile</span></button></li></ul></div>
+              <div class="bn-g-group"><h3 class="bn-h4">Admin console</h3><ul class="bn-g-grid is-a"><li><button class="bn-g-item" type="button" data-full="/assets/projects/barefootnomads/images/screens/admin-trips-list.webp" data-fw="1440" data-fh="813" data-group="gallery-2" data-cap="Admin trips list" aria-label="Open full screen: Admin trips list"><span class="bn-g-img"><img src="/assets/projects/barefootnomads/images/screens/admin-trips-list-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="bn-g-cap">Admin trips list</span></button></li><li><button class="bn-g-item" type="button" data-full="/assets/projects/barefootnomads/images/screens/admin-trip-create.webp" data-fw="1440" data-fh="822" data-group="gallery-2" data-cap="Admin trip create" aria-label="Open full screen: Admin trip create"><span class="bn-g-img"><img src="/assets/projects/barefootnomads/images/screens/admin-trip-create-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="bn-g-cap">Admin trip create</span></button></li><li><button class="bn-g-item" type="button" data-full="/assets/projects/barefootnomads/images/screens/admin-trip-create-filled.webp" data-fw="1440" data-fh="823" data-group="gallery-2" data-cap="Admin trip create filled" aria-label="Open full screen: Admin trip create filled"><span class="bn-g-img"><img src="/assets/projects/barefootnomads/images/screens/admin-trip-create-filled-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="bn-g-cap">Admin trip create filled</span></button></li><li><button class="bn-g-item" type="button" data-full="/assets/projects/barefootnomads/images/screens/admin-batches-list.webp" data-fw="1440" data-fh="446" data-group="gallery-2" data-cap="Admin batches list" aria-label="Open full screen: Admin batches list"><span class="bn-g-img"><img src="/assets/projects/barefootnomads/images/screens/admin-batches-list-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="bn-g-cap">Admin batches list</span></button></li><li><button class="bn-g-item" type="button" data-full="/assets/projects/barefootnomads/images/screens/admin-batch-create.webp" data-fw="1440" data-fh="822" data-group="gallery-2" data-cap="Admin batch create" aria-label="Open full screen: Admin batch create"><span class="bn-g-img"><img src="/assets/projects/barefootnomads/images/screens/admin-batch-create-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="bn-g-cap">Admin batch create</span></button></li><li><button class="bn-g-item" type="button" data-full="/assets/projects/barefootnomads/images/screens/admin-batch-create-filled.webp" data-fw="1440" data-fh="822" data-group="gallery-2" data-cap="Admin batch create filled" aria-label="Open full screen: Admin batch create filled"><span class="bn-g-img"><img src="/assets/projects/barefootnomads/images/screens/admin-batch-create-filled-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="bn-g-cap">Admin batch create filled</span></button></li><li><button class="bn-g-item" type="button" data-full="/assets/projects/barefootnomads/images/screens/admin-users-list.webp" data-fw="1440" data-fh="812" data-group="gallery-2" data-cap="Admin users list" aria-label="Open full screen: Admin users list"><span class="bn-g-img"><img src="/assets/projects/barefootnomads/images/screens/admin-users-list-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="bn-g-cap">Admin users list</span></button></li><li><button class="bn-g-item" type="button" data-full="/assets/projects/barefootnomads/images/screens/admin-user-create.webp" data-fw="1440" data-fh="822" data-group="gallery-2" data-cap="Admin user create" aria-label="Open full screen: Admin user create"><span class="bn-g-img"><img src="/assets/projects/barefootnomads/images/screens/admin-user-create-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="bn-g-cap">Admin user create</span></button></li><li><button class="bn-g-item" type="button" data-full="/assets/projects/barefootnomads/images/screens/admin-user-create-filled.webp" data-fw="1440" data-fh="822" data-group="gallery-2" data-cap="Admin user create filled" aria-label="Open full screen: Admin user create filled"><span class="bn-g-img"><img src="/assets/projects/barefootnomads/images/screens/admin-user-create-filled-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="bn-g-cap">Admin user create filled</span></button></li><li><button class="bn-g-item" type="button" data-full="/assets/projects/barefootnomads/images/screens/admin-leads-list.webp" data-fw="1440" data-fh="701" data-group="gallery-2" data-cap="Admin leads list" aria-label="Open full screen: Admin leads list"><span class="bn-g-img"><img src="/assets/projects/barefootnomads/images/screens/admin-leads-list-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="bn-g-cap">Admin leads list</span></button></li><li><button class="bn-g-item" type="button" data-full="/assets/projects/barefootnomads/images/screens/admin-lead-create.webp" data-fw="1440" data-fh="822" data-group="gallery-2" data-cap="Admin lead create" aria-label="Open full screen: Admin lead create"><span class="bn-g-img"><img src="/assets/projects/barefootnomads/images/screens/admin-lead-create-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="bn-g-cap">Admin lead create</span></button></li><li><button class="bn-g-item" type="button" data-full="/assets/projects/barefootnomads/images/screens/admin-coupons-list.webp" data-fw="1440" data-fh="813" data-group="gallery-2" data-cap="Admin coupons list" aria-label="Open full screen: Admin coupons list"><span class="bn-g-img"><img src="/assets/projects/barefootnomads/images/screens/admin-coupons-list-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="bn-g-cap">Admin coupons list</span></button></li><li><button class="bn-g-item" type="button" data-full="/assets/projects/barefootnomads/images/screens/admin-coupon-create.webp" data-fw="1440" data-fh="822" data-group="gallery-2" data-cap="Admin coupon create" aria-label="Open full screen: Admin coupon create"><span class="bn-g-img"><img src="/assets/projects/barefootnomads/images/screens/admin-coupon-create-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="bn-g-cap">Admin coupon create</span></button></li><li><button class="bn-g-item" type="button" data-full="/assets/projects/barefootnomads/images/screens/admin-banners.webp" data-fw="1440" data-fh="854" data-group="gallery-2" data-cap="Admin banners" aria-label="Open full screen: Admin banners"><span class="bn-g-img"><img src="/assets/projects/barefootnomads/images/screens/admin-banners-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="bn-g-cap">Admin banners</span></button></li></ul></div>
+            </details>
           </section>
         </div>
       </div>
@@ -164,7 +739,20 @@
       <span class="cs-next-label">Next project</span>
       <span class="cs-next-name">Zacks Insight</span>
       <span class="cs-next-arrow"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8.5 7H17v8.5"></path></svg></span>
-    </a></main>
+    </a>
+
+    <!-- Screen viewer: any screen above opens here at full length (barefoot.js). -->
+    <dialog class="bn-lb" id="bnViewer" aria-label="Screen viewer">
+      <div class="bn-lb-bar">
+        <p class="bn-lb-cap" id="bnViewerCap"></p>
+        <p class="bn-lb-count" id="bnViewerCount" aria-live="polite"></p>
+        <button class="bn-lb-btn" type="button" data-lb="-1" aria-label="Previous screen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button class="bn-lb-btn" type="button" data-lb="1" aria-label="Next screen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+        <button class="bn-lb-btn" type="button" data-lb="close" aria-label="Close viewer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="bn-lb-scroll" id="bnViewerScroll" tabindex="-1"><img class="bn-lb-img" id="bnViewerImg" alt=""></div>
+    </dialog>
+</main>
 <span class="page-end" aria-hidden="true"></span>
 </div>
 <footer class="site-footer" id="contact">
@@ -241,13 +829,14 @@
 </dialog>
 
 <!-- Content: your details (js/content.js) and the project cards (js/projects.js). -->
-<script src="/js/content.js?v=20262316" defer fetchpriority="high"></script>
-<script src="/js/projects.js?v=20262316" defer fetchpriority="high"></script>
-<script src="/js/case.js?v=20262316" defer fetchpriority="high"></script>
-<script src="/js/render.js?v=20262316" defer fetchpriority="high"></script>
-<script src="/js/script.js?v=20262316" defer fetchpriority="high"></script>
-<script src="/js/ask-voice.js?v=20262316" defer></script>
-<script src="/js/lumos.js?v=20262316" defer></script>
-<script src="/js/drift.js?v=20262316" defer></script>
+<script src="/js/content.js?v=20262330" defer fetchpriority="high"></script>
+<script src="/js/projects.js?v=20262330" defer fetchpriority="high"></script>
+<script src="/js/case.js?v=20262330" defer fetchpriority="high"></script>
+<script src="/js/barefoot.js?v=20262330" defer></script>
+<script src="/js/render.js?v=20262330" defer fetchpriority="high"></script>
+<script src="/js/script.js?v=20262330" defer fetchpriority="high"></script>
+<script src="/js/ask-voice.js?v=20262330" defer></script>
+<script src="/js/lumos.js?v=20262330" defer></script>
+<script src="/js/drift.js?v=20262330" defer></script>
 </body>
 </html>

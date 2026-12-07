@@ -3456,6 +3456,7 @@ window.addEventListener("pageshow", (e) => {
     atlasdesignsystem: ["design system", "tokens", "components", "library"],
     supplychainmap: ["supply chain", "supplier", "risk", "map", "resilinc"],
     askresilinc: ["ask resilinc", "ai assistant", "chatbot", "conversation", "humanize", "llm", "ux research"],
+    dotadrafter: ["dota", "dota 2", "game", "gaming", "counter", "items", "pwa", "side project"],
     barefootnomads: ["travel", "trip", "booking", "community"],
     zacksinsight: ["ai", "investing", "portfolio insights", "zacks"],
   };
@@ -3700,7 +3701,7 @@ window.addEventListener("pageshow", (e) => {
       [/contact|email|hire|available|reach|call|rate|salary/i, "Finding the best way to reach me"],
       [/music|film|book|comic|hobby|travel|life|outside/i, "Looking outside the brief"],
       [
-        /case stud|project|work|portfolio|ship|built|wave|wealth|atlas|supply chain|ask resilinc|chatbot|barefoot|zacks/i,
+        /case stud|project|work|portfolio|ship|built|wave|wealth|atlas|supply chain|ask resilinc|chatbot|barefoot|dota|zacks/i,
         "Opening the case studies",
       ],
     ];

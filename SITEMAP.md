@@ -4,7 +4,7 @@ A static portfolio website (plain HTML, CSS and JavaScript, no framework, no
 build step) for Pallav Bhatnagar, a product designer. It is hosted on GitHub
 Pages and uses clean addresses (no `.html` in links).
 
-The site has three main pages plus one page per case study (six). Each case
+The site has three main pages plus one page per case study (eight). Each case
 study's content is written in its own HTML file. The project cards on Home and
 Works are built by JavaScript from one data file, js/projects.js.
 
@@ -20,7 +20,8 @@ Works are built by JavaScript from one data file, js/projects.js.
     ├── /works/atlasdesignsystem  Atlas Design System          Design systems, 2024   case study, password protected
     ├── /works/supplychainmap   Supply Chain Visibility Map  Enterprise SaaS, 2025  case study, password protected
     ├── /works/askresilinc       Ask Resilinc                 AI research, 2026      case study
-    ├── /works/barefootnomads    Barefoot Nomads              Travel tech, 2025      concept
+    ├── /works/dotadrafter       Dota Drafter                 Gaming, 2026           case study (personal project: engine replay, threat and item charts from the app's rules file)
+    ├── /works/barefootnomads    Barefoot Nomads              Travel tech, 2025      case study
     ├── /works/wave             Wave 2.0         Fintech · 2021         case study · detailed (12 chapters, a looping screens video and the launch film)
     └── /works/zacksinsight      Zacks Insight                Fintech, 2025          concept
 ```
@@ -56,7 +57,7 @@ In order, top to bottom:
 
 1. **Heading.** "Selected work", with a short intro.
 2. **Filter.** All work / Case studies / Explorations, with counts.
-3. **Project list.** All six projects as large cards, newest first: category,
+3. **Project list.** All eight projects as large cards, newest first: category,
    year, name, a four-line description, role and team size, a "Case study" or
    "Exploration" badge, and a screenshot. Each links to its case study.
 4. **Footer.**
@@ -95,7 +96,7 @@ he sits still above the last section.
 ## Case study: `/works/<slug>`
 
 Each project has its own page, `works/<slug>.html`, with its own title,
-description and link-preview image. All six share the same layout.
+description and link-preview image. All eight share the same layout.
 
 **Top of every case study:** back button, category, project name, one-line
 headline, an "Ask AI about this project" button, then **The team** (avatars
@@ -145,14 +146,14 @@ both projects.
 ```text
 /
 ├── index.html · works/index.html · about.html · 404.html
-├── works/                    wave, wealthbasket, atlasdesignsystem, supplychainmap, askresilinc, barefootnomads, zacksinsight (.html)
+├── works/                    wave, wealthbasket, atlasdesignsystem, supplychainmap, askresilinc, dotadrafter, barefootnomads, zacksinsight (.html)
 ├── README.md                 How to edit and publish the site
 ├── SITEMAP.md                This file
 ├── .github/workflows/deploy-pages.yml   Publishes to GitHub Pages on every push
 ├── css/style.css             All styles
 ├── js/
 │   ├── content.js            Email, social links, resume path
-│   ├── projects.js           All six projects' cards: text, metrics, thumbnail
+│   ├── projects.js           All eight projects' cards: text, metrics, thumbnail
 │   ├── render.js             Builds the Home and Works project cards and footer icons
 │   ├── case.js               Case study behaviour: chapter list, count-ups, gate, chat answers
 │   └── script.js             Motion, chat panel, password locks, theme toggle

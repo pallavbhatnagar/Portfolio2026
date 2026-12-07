@@ -1,0 +1,3155 @@
+/* =========================================================
+   Dota Drafter (works/dotadrafter.html) only.
+   The shared case-study chapters (.cs-*) carry the page. The game's world
+   comes in as "arena" panels: the app's own navy glass, Dota red marks and
+   bronze HUD corners. They stay dark in both site themes, like a game
+   screen set into the page. Everything else follows the site theme.
+   - .dd-score      impact at a glance, as a scoreboard (dial, pips, ticks)
+   - .dd-hp         survey numbers as health bars
+   - .dd-flow       the rule engine in six steps
+   - .dd-threats    12 threats across 127 heroes (rules file)
+   - .dd-matrix     34 items x 12 threats, rated 0-3 (rules file)
+   - .dd-engine     one real draft through the engine (dotadrafter.js)
+   - .dd-log        the test suite, as it prints
+   - .dd-shot       phone screens in a bezel, and the viewer (.dd-lb)
+   Numbers use Geist Mono, the app's own face for numbers.
+   ========================================================= */
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../assets/fonts/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+.dd {
+  --dd-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  /* arena: the app's surfaces */
+  --dd-navy: #0b0f1a;
+  --dd-navy-2: #070a12;
+  --dd-ink: #f1f5f9;
+  --dd-ink-2: #cbd5e1;
+  --dd-muted: #94a3b8;
+  --dd-hair: rgba(255, 255, 255, 0.09);
+  --dd-track: rgba(255, 255, 255, 0.09);
+  --dd-bronze: #c9a469;
+  --dd-corner: rgba(201, 164, 105, 0.6);
+  /* marks on the arena (validated: red, green, amber on #0b0f1a) */
+  --dd-mark: #e5523f;
+  --dd-mark-2: #b22e22;
+  --dd-pass: #2fb383;
+  --dd-key: #c99316;
+  --dd-red-text: #ff7a6b;
+  --dd-pass-text: #6ee7b7;
+  --dd-key-text: #fcd34d;
+  --dd-gold: #e8c26e;
+  /* on the page itself */
+  --dd-accent: #b42f22; /* 5.9:1 on white */
+  --dd-panel: var(--tint);
+  --dd-r: 0.75rem;
+}
+:root[data-theme="dark"] .dd {
+  --dd-accent: #ff8a7c;
+}
+
+/* ---------- Arena panel ---------- */
+.dd-arena {
+  position: relative;
+  margin: 1.5rem 0 0;
+  padding: 1.375rem 1.5rem;
+  border-radius: var(--dd-r);
+  color: var(--dd-ink);
+  background:
+    linear-gradient(var(--dd-corner), var(--dd-corner)) left 0.5rem top 0.5rem / 0.875rem 1px no-repeat,
+    linear-gradient(var(--dd-corner), var(--dd-corner)) left 0.5rem top 0.5rem / 1px 0.875rem no-repeat,
+    linear-gradient(var(--dd-corner), var(--dd-corner)) right 0.5rem top 0.5rem / 0.875rem 1px no-repeat,
+    linear-gradient(var(--dd-corner), var(--dd-corner)) right 0.5rem top 0.5rem / 1px 0.875rem no-repeat,
+    linear-gradient(var(--dd-corner), var(--dd-corner)) left 0.5rem bottom 0.5rem / 0.875rem 1px no-repeat,
+    linear-gradient(var(--dd-corner), var(--dd-corner)) left 0.5rem bottom 0.5rem / 1px 0.875rem no-repeat,
+    linear-gradient(var(--dd-corner), var(--dd-corner)) right 0.5rem bottom 0.5rem / 0.875rem 1px no-repeat,
+    linear-gradient(var(--dd-corner), var(--dd-corner)) right 0.5rem bottom 0.5rem / 1px 0.875rem no-repeat,
+    radial-gradient(120% 120% at 0% 0%, rgba(210, 59, 45, 0.14), transparent 55%),
+    linear-gradient(180deg, #0f1424, var(--dd-navy-2));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+:root[data-theme="dark"] .dd-arena {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+}
+.dd-arena strong,
+.dd-arena b {
+  color: #fff;
+}
+.dd-arena-cap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin-bottom: 1rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  font-weight: 600;
+  color: var(--dd-ink);
+}
+.dd-arena-src {
+  font-family: var(--dd-mono);
+  font-size: max(var(--min-fs, 0px), 0.75rem);
+  font-weight: 400;
+  color: var(--dd-muted);
+}
+.dd figure {
+  margin-left: 0;
+  margin-right: 0;
+}
+.dd h4,
+.dd h5 {
+  margin: 0;
+}
+.dd .cs-content a:not([class]) {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 0.18em;
+}
+
+/* ---------- Small shared parts ---------- */
+.dd-read {
+  margin-top: 0.625rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  color: var(--ink-soft);
+}
+.dd-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.125rem;
+}
+.dd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    transform 0.16s var(--ease-out);
+}
+.dd-btn.is-live {
+  background: #d23b2d;
+  box-shadow: 0 8px 22px -10px rgba(210, 59, 45, 0.8);
+  color: #fff;
+}
+.dd-btn:active {
+  transform: scale(0.97);
+}
+.dd-btn:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dd-btn:hover {
+    background: var(--surface);
+  }
+  .dd-btn.is-live:hover {
+    background: #e04a3b;
+  }
+}
+.dd .cs-ch h2 .dd-n,
+.dd-h3 .dd-n {
+  display: inline-block;
+  min-width: 1.75em;
+  margin-right: 0.375rem;
+  font-family: var(--dd-mono);
+  font-weight: 500;
+  font-size: 0.85em;
+  color: var(--dd-accent);
+}
+.dd-h3 .dd-n {
+  min-width: 2.4em;
+}
+.dd-h3 {
+  margin-top: 3rem;
+  font-size: max(var(--min-fs, 0px), 1.25rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+.dd-h4 {
+  font-size: max(var(--min-fs, 0px), 1rem);
+  font-weight: 600;
+}
+.dd-goal {
+  margin-top: 0.625rem;
+}
+.dd-mono {
+  font-family: var(--dd-mono);
+  font-size: 0.92em;
+}
+.dd .cs-ch > p {
+  max-width: none;
+}
+.dd-not {
+  display: inline-grid;
+  place-items: center;
+  width: 1rem;
+  height: 1rem;
+  margin-right: 0.375rem;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink-soft);
+  vertical-align: -0.1875rem;
+}
+.dd-when {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.dd-when li {
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  color: var(--ink-soft);
+}
+.dd-when strong {
+  font-family: var(--dd-mono);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* Inventory slot and hero face: the app's two small tokens, drawn as text. */
+.dd-slot {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.4375rem;
+  background: linear-gradient(160deg, #1d2538, #0e1320);
+  box-shadow:
+    inset 0 0 0 1px rgba(201, 164, 105, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  font-family: var(--dd-mono);
+  font-size: max(var(--min-fs, 0px), 0.6875rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--dd-gold);
+}
+.dd-slot.is-s {
+  width: 2.125rem;
+  height: 2.125rem;
+  font-size: max(var(--min-fs, 0px), 0.625rem);
+}
+/* Item art: the game's own 88 x 64 inventory icon, in a bronze-rimmed slot */
+.dd-slot.has-img {
+  position: relative;
+  width: 2.75rem;
+  height: 2rem;
+  overflow: hidden;
+  border-radius: 0.3125rem;
+}
+.dd-slot.has-img.is-s {
+  width: 2.375rem;
+  height: 1.75rem;
+}
+.dd-slot.has-img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px rgba(201, 164, 105, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.dd-slot img,
+.dd-face img,
+.dd-ask-slots img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.dd-face {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  position: relative;
+  width: 2.25rem;
+  height: 2.25rem;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #2a3248, #111726);
+  font-family: var(--dd-mono);
+  font-size: max(var(--min-fs, 0px), 0.5625rem);
+  font-weight: 600;
+  color: var(--dd-ink-2);
+}
+.dd-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+.dd-face.is-s {
+  width: 1.75rem;
+  height: 1.75rem;
+  font-size: max(var(--min-fs, 0px), 0.5rem);
+}
+.dd-tag {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.125rem;
+  height: 1.125rem;
+  padding: 0 0.25rem;
+  border-radius: 0.25rem;
+  font-family: var(--dd-mono);
+  font-size: max(var(--min-fs, 0px), 0.6875rem);
+  font-weight: 600;
+  line-height: 1;
+  vertical-align: 0.0625rem;
+}
+.dd-tag.is-p {
+  background: rgba(52, 211, 153, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(110, 231, 183, 0.3);
+  color: var(--dd-pass-text);
+}
+.dd-tag.is-k {
+  background: rgba(251, 191, 36, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(252, 211, 77, 0.3);
+  color: var(--dd-key-text);
+}
+
+/* Pips and ticks: small counts, drawn (dotadrafter.js fills the [data-n] ones). */
+.dd-pips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.dd-pips i {
+  width: 0.875rem;
+  height: 0.375rem;
+  border-radius: 0.125rem;
+  background: var(--dd-track);
+}
+.dd-pips i.is-on {
+  background: var(--dd-mark);
+}
+.dd-pips.is-was i.is-on {
+  background: #64748b;
+}
+.dd-pips.is-sq i {
+  width: 0.5rem;
+  height: 0.5rem;
+}
+.dd-pips.is-dia i {
+  width: 0.5625rem;
+  height: 0.5625rem;
+  margin: 0.125rem;
+  border-radius: 0.0625rem;
+  transform: rotate(45deg);
+  background: var(--dd-bronze);
+}
+.dd-vsrow {
+  display: grid;
+  gap: 0.375rem;
+  margin-top: 0.875rem;
+}
+.dd-vsrow.is-big .dd-pips i {
+  width: 1.375rem;
+  height: 0.5rem;
+}
+.dd-ticks {
+  display: grid;
+  grid-template-columns: repeat(76, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 0.875rem;
+}
+.dd-ticks i {
+  height: 0.875rem;
+  border-radius: 1px;
+  background: var(--dd-mark);
+  opacity: calc(0.35 + var(--t, 0) * 0.65);
+}
+.dd-roster {
+  display: grid;
+  grid-template-columns: repeat(32, minmax(0, 1fr));
+  gap: 2px;
+  margin-top: 0.875rem;
+}
+.dd-roster i {
+  aspect-ratio: 1;
+  border-radius: 1px;
+  background: color-mix(in srgb, var(--dd-mark) 70%, transparent);
+}
+.dd-checks {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0.1875rem;
+  margin-top: 0.875rem;
+}
+.dd-checks i {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  max-width: 1.25rem;
+  border-radius: 0.1875rem;
+  background: rgba(52, 211, 153, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(110, 231, 183, 0.3);
+  color: var(--dd-pass-text);
+}
+.dd-checks svg {
+  width: 70%;
+  height: 70%;
+}
+
+/* ---------- Cover: the desktop app as a screen in the arena ---------- */
+.dd-cover {
+  background: radial-gradient(70% 90% at 50% 105%, rgba(210, 59, 45, 0.35), transparent 70%),
+    linear-gradient(180deg, #111729, var(--dd-navy-2));
+}
+.dd-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0.625rem;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--dd-corner), var(--dd-corner)) left top / 1.125rem 1px no-repeat,
+    linear-gradient(var(--dd-corner), var(--dd-corner)) left top / 1px 1.125rem no-repeat,
+    linear-gradient(var(--dd-corner), var(--dd-corner)) right top / 1.125rem 1px no-repeat,
+    linear-gradient(var(--dd-corner), var(--dd-corner)) right top / 1px 1.125rem no-repeat,
+    linear-gradient(var(--dd-corner), var(--dd-corner)) left bottom / 1.125rem 1px no-repeat,
+    linear-gradient(var(--dd-corner), var(--dd-corner)) left bottom / 1px 1.125rem no-repeat,
+    linear-gradient(var(--dd-corner), var(--dd-corner)) right bottom / 1.125rem 1px no-repeat,
+    linear-gradient(var(--dd-corner), var(--dd-corner)) right bottom / 1px 1.125rem no-repeat;
+  z-index: 2;
+}
+.dd-cover-shot {
+  position: absolute;
+  top: 12%;
+  left: 7%;
+  right: 7%;
+  bottom: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0.625rem 0.625rem 0 0;
+  overflow: hidden;
+  background: var(--dd-navy-2);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 -1.5rem 4rem -1rem rgba(210, 59, 45, 0.45);
+  cursor: zoom-in;
+}
+.dd-cover .dd-cover-shot img {
+  object-position: 50% 0;
+}
+.dd-cover-shot:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ---------- TL;DR ---------- */
+.dd-tldr {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+.dd-tldr-col {
+  padding-top: 0.875rem;
+  border-top: 2px solid var(--ink);
+}
+.dd-tldr-col.is-impact {
+  border-top-color: #d23b2d;
+}
+.dd-tldr-col h3 {
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  font-weight: 600;
+}
+.dd-tldr-col p {
+  margin-top: 0.5rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--ink) 78%, transparent);
+}
+.dd-tldr-col strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---------- Scoreboard ---------- */
+.dd-score {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin-top: 1rem;
+  padding: 0.5rem;
+}
+.dd-stat {
+  position: relative;
+  padding: 1.125rem 1.125rem 1.25rem;
+}
+.dd-stat + .dd-stat::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.125rem;
+  bottom: 1.125rem;
+  width: 1px;
+  background: var(--dd-hair);
+}
+.dd-stat:nth-child(4)::before {
+  display: none;
+}
+.dd-stat:nth-child(n + 4)::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 1.125rem;
+  right: 1.125rem;
+  height: 1px;
+  background: var(--dd-hair);
+}
+.dd-stat-num {
+  display: flex;
+  align-items: baseline;
+  gap: 0.375rem;
+  font-family: var(--dd-mono);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.dd-num {
+  font-size: max(var(--min-fs, 0px), 2.25rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+.dd-unit {
+  font-size: max(var(--min-fs, 0px), 0.875rem);
+  color: var(--dd-muted);
+}
+.dd-stat-label {
+  margin-top: 0.5rem;
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
+  line-height: 1.45;
+  color: var(--dd-ink-2);
+}
+.dd-stat.is-hero {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  align-items: center;
+  column-gap: 1rem;
+}
+.dd-stat.is-hero .dd-dial {
+  grid-row: 1 / span 2;
+}
+.dd-stat.is-hero .dd-num {
+  font-size: max(var(--min-fs, 0px), 2.75rem);
+  color: var(--dd-red-text);
+}
+.dd-dial {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.dd-dial-ticks line {
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 1;
+}
+.dd-dial-ticks line.is-major {
+  stroke: rgba(255, 255, 255, 0.5);
+}
+.dd-dial-track,
+.dd-dial-arc {
+  fill: none;
+  stroke-width: 6;
+  transform: rotate(-90deg);
+  transform-origin: 60px 60px;
+}
+.dd-dial-track {
+  stroke: var(--dd-track);
+}
+.dd-dial-arc {
+  stroke: var(--dd-mark);
+  stroke-linecap: round;
+  stroke-dasharray: var(--s) 60;
+  filter: drop-shadow(0 0 4px rgba(229, 82, 63, 0.55));
+}
+
+/* ---------- My role ---------- */
+.dd-roles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.625rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.dd-roles li {
+  padding: 1rem 1.125rem 1.125rem;
+  border-radius: var(--dd-r);
+  background: var(--surface);
+}
+.dd-roles li.is-ai {
+  grid-column: span 2;
+  background: var(--fill);
+  color: var(--fill-ink);
+}
+.dd-roles h3 {
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  font-weight: 600;
+}
+.dd-roles p {
+  margin-top: 0.375rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.dd-roles .is-ai p {
+  color: color-mix(in srgb, var(--fill-ink) 78%, transparent);
+}
+
+/* ---------- 1. Problem ---------- */
+.dd-matchups {
+  display: grid;
+  gap: 0.5rem;
+  list-style: none;
+}
+.dd-matchups li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) auto 1.5rem minmax(0, 1.2fr);
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.375rem 0;
+}
+.dd-matchups li + li {
+  border-top: 1px solid var(--dd-hair);
+  padding-top: 0.75rem;
+}
+.dd-mu-foe {
+  font-weight: 600;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+}
+.dd-mu-t,
+.dd-foe-t span {
+  justify-self: start;
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgba(201, 164, 105, 0.5);
+  font-family: var(--dd-mono);
+  font-size: max(var(--min-fs, 0px), 0.6875rem);
+  color: var(--dd-gold);
+  white-space: nowrap;
+}
+.dd-mu-arrow {
+  display: grid;
+  color: var(--dd-red-text);
+}
+.dd-mu-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  font-weight: 600;
+}
+.dd-ask {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 0.625rem;
+  margin-top: 1.25rem;
+}
+.dd-ask-col {
+  padding: 1rem 1.125rem;
+  border-radius: var(--dd-r);
+  background: var(--dd-navy);
+  color: var(--dd-ink);
+}
+.dd-ask-col.is-old {
+  background: var(--surface);
+  color: var(--ink-soft);
+}
+.dd-ask-q {
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  font-weight: 600;
+}
+.dd-ask-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-top: 0.75rem;
+}
+.dd-ask-slots i {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 2.75rem;
+  height: 2.75rem;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #111726;
+}
+.dd-ask-slots i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 2px var(--dd-mark);
+}
+.is-old .dd-ask-slots i::after {
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.is-old .dd-ask-slots img {
+  filter: grayscale(1);
+  opacity: 0.75;
+}
+
+/* ---------- 2. Research ---------- */
+.dd-qs,
+.dd-hmw {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: q;
+}
+.dd-qs li,
+.dd-hmw li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 0.5rem;
+  padding: 0.875rem 1rem;
+  border-radius: var(--dd-r);
+  background: var(--surface);
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  line-height: 1.5;
+  counter-increment: q;
+}
+.dd-qs li::before {
+  content: counter(q, decimal-leading-zero);
+  font-family: var(--dd-mono);
+  font-size: 0.875em;
+  color: var(--dd-accent);
+  padding-top: 0.1em;
+}
+.dd-hmw li::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  margin: 0.5em 0 0 0.25rem;
+  transform: rotate(45deg);
+  background: var(--dd-accent);
+}
+.dd-methods {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.625rem;
+  margin-top: 1rem;
+}
+.dd-method {
+  padding: 1rem 1.125rem 1.125rem;
+  border-radius: var(--dd-r);
+  background: var(--surface);
+}
+.dd-method-n {
+  font-family: var(--dd-mono);
+  font-size: max(var(--min-fs, 0px), 2rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--dd-accent);
+}
+.dd-method h4 {
+  margin-top: 0.75rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  font-weight: 500;
+}
+.dd-with {
+  margin-top: 0.25rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  font-weight: 500;
+  color: var(--ink);
+}
+.dd-method p:last-child {
+  margin-top: 0.375rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* Survey numbers as health bars */
+.dd-hp {
+  display: grid;
+  gap: 1.125rem;
+  list-style: none;
+}
+.dd-hp li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4.25rem;
+  gap: 0.5rem 1rem;
+  align-items: center;
+}
+.dd-hp-label {
+  grid-column: 1 / -1;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.5;
+  color: var(--dd-ink-2);
+}
+.dd-hp-bar {
+  position: relative;
+  height: 0.75rem;
+  border-radius: 0.1875rem;
+  background: var(--dd-track);
+  overflow: hidden;
+}
+.dd-hp-bar i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--v) * 100%);
+  border-radius: 0 0.25rem 0.25rem 0;
+  background: linear-gradient(90deg, var(--dd-mark-2), var(--dd-mark));
+  transform-origin: left;
+}
+.dd-hp-bar::after {
+  /* the segments of a health bar */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 2px), var(--dd-navy-2) calc(10% - 2px) 10%);
+}
+.dd-hp-n {
+  font-family: var(--dd-mono);
+  font-size: max(var(--min-fs, 0px), 1rem);
+  font-weight: 500;
+  text-align: right;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.dd-observe {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.625rem;
+  margin-top: 1.25rem;
+}
+.dd-ob {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  padding: 0.875rem 1rem 1rem;
+  border-radius: var(--dd-r);
+  background: var(--surface);
+}
+.dd-ob-n {
+  font-family: var(--dd-mono);
+  font-size: max(var(--min-fs, 0px), 1.75rem);
+  font-weight: 500;
+  line-height: 1;
+}
+.dd-ob-l {
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
+  color: var(--ink-soft);
+}
+.dd-ob .dd-pips {
+  margin-top: 0.5rem;
+}
+.dd-ob .dd-pips i {
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+}
+.dd-ob .dd-pips i.is-on {
+  background: #d23b2d;
+}
+.dd-quote {
+  margin-top: 1.75rem;
+}
+
+.dd-funnel {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) 1.25rem minmax(0, 1fr) 1.25rem minmax(0, 0.8fr);
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding: 1.125rem;
+  border-radius: var(--dd-r);
+  background: var(--surface);
+}
+.dd-fn {
+  display: grid;
+  gap: 0.125rem;
+}
+.dd-fn-n {
+  font-family: var(--dd-mono);
+  font-size: max(var(--min-fs, 0px), 1.5rem);
+  font-weight: 500;
+  line-height: 1;
+}
+.dd-fn-l {
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
+  color: var(--ink-soft);
+}
+.dd-fn .dd-pips,
+.dd-fn-dots {
+  margin-top: 0.5rem;
+}
+.dd-fn-dots {
+  display: grid;
+  grid-template-columns: repeat(34, minmax(0, 1fr));
+  gap: 2px;
+}
+.dd-fn-dots i {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ink) 30%, transparent);
+}
+.dd-fn .dd-pips i {
+  background: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+.dd-fn.is-out .dd-pips i {
+  background: #d23b2d;
+}
+.dd-fn-arrow {
+  display: grid;
+  color: var(--ink-soft);
+}
+
+.dd-insights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.625rem;
+  margin-top: 1.25rem;
+}
+.dd-ins {
+  display: flex;
+  flex-direction: column;
+  padding: 1.125rem 1.25rem 1.25rem;
+  border-radius: var(--dd-r);
+  background: var(--surface);
+}
+.dd-ins.is-wide {
+  grid-column: 1 / -1;
+  background: var(--dd-navy);
+  color: var(--dd-ink);
+}
+.dd-ins-n {
+  order: -1;
+  margin-bottom: 0.625rem;
+  font-family: var(--dd-mono);
+  font-size: max(var(--min-fs, 0px), 0.75rem);
+  color: var(--dd-accent);
+}
+.dd-ins.is-wide .dd-ins-n {
+  color: var(--dd-red-text);
+}
+.dd-ins h4 {
+  font-size: max(var(--min-fs, 0px), 1.0625rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+.dd-ins > p {
+  margin-top: 0.5rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.dd-ins.is-wide > p {
+  color: var(--dd-ink-2);
+}
+.dd-ins-q {
+  margin: 0.875rem 0 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.05);
+}
+.dd-ins-q p {
+  font-size: max(var(--min-fs, 0px), 1.0625rem);
+  font-weight: 500;
+  color: #fff;
+}
+.dd-ins-q footer {
+  margin-top: 0.25rem;
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
+  color: var(--dd-muted);
+}
+.dd-ins .dd-impl {
+  margin-top: auto;
+  padding-top: 0.875rem;
+  color: var(--ink);
+}
+.dd-ins .dd-impl::before {
+  content: "";
+  display: block;
+  height: 1px;
+  margin-bottom: 0.75rem;
+  background: var(--hairline);
+}
+.dd-ins.is-wide .dd-impl {
+  color: #fff;
+}
+.dd-ins.is-wide .dd-impl::before {
+  background: var(--dd-hair);
+}
+.dd-impl span {
+  display: block;
+  margin-bottom: 0.125rem;
+  font-size: max(var(--min-fs, 0px), 0.75rem);
+  font-weight: 600;
+  color: var(--dd-accent);
+}
+.dd-ins.is-wide .dd-impl span {
+  color: var(--dd-red-text);
+}
+
+.dd-audit,
+.dd-reject,
+.dd-shows {
+  display: grid;
+  gap: 0.625rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.dd-audit {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.dd-reject {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.dd-shows {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.dd-audit li,
+.dd-reject li,
+.dd-shows li {
+  margin: 0;
+  padding: 1rem 1.125rem 1.125rem;
+  border-radius: var(--dd-r);
+}
+.dd-audit li:not(.dd-arena),
+.dd-reject li:not(.dd-arena),
+.dd-shows li:not(.dd-arena) {
+  background: var(--surface);
+}
+.dd-audit h4,
+.dd-reject h4,
+.dd-shows h4 {
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  font-weight: 600;
+  line-height: 1.35;
+}
+.dd-audit p,
+.dd-reject p,
+.dd-shows p {
+  margin-top: 0.375rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.dd-audit li.is-gap p {
+  color: var(--dd-ink-2);
+}
+.dd-audit li.is-gap h4 {
+  color: var(--dd-red-text);
+}
+
+/* ---------- 3. Defining ---------- */
+.dd-principles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.625rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: pr;
+}
+.dd-principles li {
+  padding: 1rem 1.125rem 1.125rem;
+  border-radius: var(--dd-r);
+  background: var(--surface);
+  counter-increment: pr;
+}
+.dd-principles li::before {
+  content: counter(pr);
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-bottom: 0.75rem;
+  border-radius: 0.375rem;
+  background: var(--dd-navy);
+  box-shadow: inset 0 0 0 1px rgba(201, 164, 105, 0.55);
+  font-family: var(--dd-mono);
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
+  color: var(--dd-gold);
+}
+.dd-principles h4 {
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  font-weight: 600;
+}
+.dd-principles p {
+  margin-top: 0.375rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.dd-cut {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.625rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.dd-cut li {
+  padding: 1rem 1.125rem;
+  border-radius: var(--dd-r);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.dd-cut h4 {
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  font-weight: 600;
+}
+.dd-cut s {
+  text-decoration-color: color-mix(in srgb, var(--dd-accent) 70%, transparent);
+  text-decoration-thickness: 2px;
+}
+.dd-cut p {
+  margin-top: 0.375rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* ---------- 4. The engine ---------- */
+.dd-flow ol {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.5rem 0;
+  list-style: none;
+}
+.dd-flow li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem 0.625rem;
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.045);
+  box-shadow: inset 0 0 0 1px var(--dd-hair);
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
+  font-weight: 600;
+  line-height: 1.35;
+}
+.dd-flow li + li::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -0.75rem;
+  width: 0.75rem;
+  height: 1px;
+  background: var(--dd-bronze);
+}
+.dd-flow li small {
+  font-size: max(var(--min-fs, 0px), 0.75rem);
+  font-weight: 400;
+  color: var(--dd-muted);
+}
+.dd-flow li.is-out {
+  background: linear-gradient(180deg, rgba(210, 59, 45, 0.3), rgba(210, 59, 45, 0.12));
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 122, 107, 0.45),
+    0 0 1.5rem -0.5rem rgba(210, 59, 45, 0.8);
+}
+.dd-flow li.is-out small {
+  color: #ffd0ca;
+}
+.dd-how {
+  margin-top: 1rem;
+}
+
+/* 12 threats */
+.dd-tbars {
+  display: grid;
+  gap: 0.125rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dd-tbars li {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr) 2rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.25rem 0.375rem;
+  border-radius: 0.25rem;
+}
+.dd-tb-name {
+  display: block;
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
+  color: var(--dd-ink-2);
+}
+.dd-tb-name::first-letter {
+  text-transform: uppercase;
+}
+.dd-tb-bar {
+  height: 0.625rem;
+}
+.dd-tb-bar i {
+  display: block;
+  width: calc(var(--v) * 100%);
+  height: 100%;
+  border-radius: 0 0.25rem 0.25rem 0;
+  background: var(--dd-mark);
+  transform-origin: left;
+}
+.dd-tb-n {
+  font-family: var(--dd-mono);
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
+  text-align: right;
+  color: #fff;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dd-tbars li:hover {
+    background: rgba(255, 255, 255, 0.05);
+  }
+}
+
+/* 34 items x 12 threats */
+.dd-mx-scroll {
+  overflow-x: auto;
+  margin: 0 -0.5rem;
+  padding: 0 0.5rem 0.25rem;
+  outline: none;
+}
+.dd-mx-scroll:focus-visible {
+  box-shadow: 0 0 0 2px #fff;
+  border-radius: 0.25rem;
+}
+.dd-mx {
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 0 auto;
+}
+.dd-mx thead th {
+  height: 7.5rem;
+  padding: 0 0 0.5rem;
+  vertical-align: bottom;
+  font-weight: 400;
+}
+.dd-mx thead th span {
+  display: inline-block;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: max(var(--min-fs, 0px), 0.75rem);
+  color: var(--dd-muted);
+  white-space: nowrap;
+}
+.dd-mx thead th.is-col span {
+  color: #fff;
+}
+.dd-mx-corner {
+  width: 10rem;
+}
+.dd-mx tbody th {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  padding: 0 0.75rem 0 0;
+  background: #0b0f1b;
+  font-weight: 400;
+  text-align: left;
+  white-space: nowrap;
+}
+.dd-mx-item {
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
+  color: var(--dd-ink-2);
+}
+.dd-mx tbody th .dd-tag {
+  margin-left: 0.375rem;
+}
+.dd-mx td {
+  width: 1.75rem;
+  height: 1.5rem;
+  padding: 0;
+  text-align: center;
+}
+.dd-mx td i {
+  display: inline-block;
+  width: 0.1875rem;
+  height: 0.1875rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  vertical-align: middle;
+}
+.dd-mx td[data-r="1"] i,
+.dd-legend i[data-r="1"] {
+  width: 0.4375rem;
+  height: 0.4375rem;
+  background: color-mix(in srgb, var(--dd-mark) 55%, transparent);
+}
+.dd-mx td[data-r="2"] i,
+.dd-legend i[data-r="2"] {
+  width: 0.6875rem;
+  height: 0.6875rem;
+  background: color-mix(in srgb, var(--dd-mark) 80%, transparent);
+}
+.dd-mx td[data-r="3"] i,
+.dd-legend i[data-r="3"] {
+  width: 0.9375rem;
+  height: 0.9375rem;
+  background: var(--dd-mark);
+  box-shadow: 0 0 0.5rem rgba(229, 82, 63, 0.6);
+}
+.dd-mx tr:hover th,
+.dd-mx tr:hover td,
+.dd-mx td.is-col {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+.dd-mx tr:hover .dd-mx-item {
+  color: #fff;
+}
+.dd-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.125rem;
+  margin-top: 1rem;
+  font-size: max(var(--min-fs, 0px), 0.75rem);
+  color: var(--dd-muted);
+}
+.dd-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+}
+.dd-legend i {
+  display: inline-block;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+}
+
+/* The engine replay */
+.dd-engine {
+  margin-top: 2rem;
+}
+.dd-eng-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 0.625rem;
+  background: rgba(255, 255, 255, 0.045);
+  box-shadow: inset 0 0 0 1px var(--dd-hair);
+}
+.dd-eng-steps button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0.375rem 0.625rem;
+  border: 0;
+  border-radius: 0.4375rem;
+  background: transparent;
+  font: inherit;
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--dd-muted);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.16s var(--ease-out);
+}
+.dd-eng-steps button b {
+  font-family: var(--dd-mono);
+  font-weight: 500;
+  color: inherit;
+}
+.dd-eng-steps button[aria-pressed="true"] {
+  background: #d23b2d;
+  color: #fff;
+}
+.dd-eng-steps button:active {
+  transform: scale(0.97);
+}
+.dd-eng-steps button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dd-eng-steps button[aria-pressed="false"]:hover {
+    color: #fff;
+  }
+}
+.dd-eng-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) 2.5rem minmax(0, 1.6fr);
+  align-items: start;
+  margin-top: 1.25rem;
+}
+.dd-eng-foes,
+.dd-eng-items {
+  display: grid;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dd-eng-foes {
+  grid-column: 1;
+  position: sticky;
+  top: 6rem;
+}
+.dd-eng-items {
+  grid-column: 3;
+}
+.dd-eng-foes li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0 0 1px var(--dd-hair);
+  transition:
+    opacity 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.dd-foe-txt {
+  display: grid;
+  gap: 0.3125rem;
+  min-width: 0;
+  padding-top: 0.125rem;
+}
+.dd-foe-name {
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
+  font-weight: 600;
+}
+.dd-foe-t {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.dd-foe-t span {
+  padding: 0.0625rem 0.4375rem;
+  font-size: max(var(--min-fs, 0px), 0.625rem);
+  transition:
+    opacity 0.3s ease,
+    transform 0.35s var(--ease-out);
+}
+.dd-eng-items li {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  background: linear-gradient(180deg, rgba(210, 59, 45, 0.1), rgba(210, 59, 45, 0.035));
+  box-shadow: inset 0 0 0 1px rgba(255, 122, 107, 0.2);
+  outline: none;
+  transition:
+    opacity 0.3s ease,
+    transform 0.4s var(--ease-out),
+    box-shadow 0.2s ease;
+}
+.dd-eng-items li:focus-visible {
+  box-shadow: inset 0 0 0 2px #fff;
+}
+.dd-it-txt {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+.dd-it-name {
+  font-size: max(var(--min-fs, 0px), 0.875rem);
+  font-weight: 600;
+  color: #fff;
+}
+.dd-it-name .dd-tag {
+  margin-left: 0.25rem;
+}
+.dd-it-why {
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
+  line-height: 1.45;
+  color: var(--dd-ink-2);
+}
+.dd-it-alt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125rem;
+  font-size: max(var(--min-fs, 0px), 0.75rem);
+  color: var(--dd-muted);
+}
+.dd-it-alt.is-warn {
+  color: var(--dd-red-text);
+}
+.dd-it-side {
+  display: grid;
+  justify-items: end;
+  gap: 0.375rem;
+}
+.dd-gold {
+  font-family: var(--dd-mono);
+  font-size: max(var(--min-fs, 0px), 0.75rem);
+  color: var(--dd-gold);
+}
+.dd-vs {
+  display: flex;
+  justify-content: flex-end;
+}
+.dd-vs .dd-face {
+  width: 1.625rem;
+  height: 1.625rem;
+  box-shadow: 0 0 0 2px #1a1420;
+}
+.dd-vs .dd-face + .dd-face {
+  margin-left: -0.375rem;
+}
+.dd-eng-wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.dd-eng-wires path {
+  fill: none;
+  stroke: var(--dd-mark);
+  stroke-width: 1.25;
+  opacity: 0.35;
+  transition:
+    opacity 0.25s ease,
+    stroke-width 0.25s ease;
+}
+.dd-eng-wires path.is-hot {
+  opacity: 1;
+  stroke-width: 2;
+}
+.dd-eng-wires path.is-dim {
+  opacity: 0.08;
+}
+.dd-eng-foes li.is-hot {
+  box-shadow: inset 0 0 0 1.5px var(--dd-mark);
+}
+.dd-eng-foes li.is-dim,
+.dd-eng-items li.is-dim {
+  opacity: 0.35;
+}
+.dd-eng-items li.is-hot {
+  box-shadow: inset 0 0 0 1.5px rgba(255, 122, 107, 0.7);
+}
+/* Steps: 0 the draft only, 1 plus threats, 2 plus counters and wires */
+.dd-engine[data-stage="0"] .dd-foe-t span {
+  opacity: 0;
+  transform: translateY(0.25rem);
+}
+.dd-engine:not([data-stage="2"]) .dd-eng-items li {
+  opacity: 0;
+  transform: translateX(0.5rem);
+  pointer-events: none;
+}
+.dd-engine:not([data-stage="2"]) .dd-eng-wires {
+  opacity: 0;
+}
+.dd-eng-wires {
+  transition: opacity 0.4s ease 0.3s;
+}
+
+/* The rule sheet: a recreated Excel window (light in both themes, like a screenshot) */
+.dd-sheet {
+  margin: 1.5rem 0 0;
+}
+.dd-xl {
+  overflow: hidden;
+  border-radius: var(--dd-r);
+  background: #fff;
+  color: #1f1f1f;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.12),
+    0 1.25rem 2.5rem -1.5rem rgba(7, 10, 18, 0.35);
+  font-family: Aptos, Calibri, "Segoe UI", system-ui, sans-serif;
+}
+html[data-theme="dark"] .dd-xl {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 1.25rem 2.5rem -1.5rem rgba(0, 0, 0, 0.6);
+}
+.dd-xl-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.875rem;
+  background: #217346;
+  color: #fff;
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
+  font-weight: 600;
+}
+.dd-xl-logo {
+  display: inline-grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 0.25rem;
+  background: #fff;
+  color: #217346;
+  font-size: max(var(--min-fs, 0px), 0.75rem);
+  font-weight: 700;
+}
+.dd-xl-fx {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.375rem 0.625rem;
+  border-bottom: 1px solid #d6d6d6;
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
+}
+.dd-xl-ref {
+  min-width: 3.25rem;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid #d6d6d6;
+  border-radius: 0.25rem;
+  text-align: center;
+}
+.dd-xl-fxi {
+  padding-right: 0.625rem;
+  border-right: 1px solid #d6d6d6;
+  color: #6b6b6b;
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+.dd-xl-scroll {
+  overflow-x: auto;
+}
+.dd-xl-scroll:focus-visible {
+  outline: 2px solid #217346;
+  outline-offset: -2px;
+}
+.dd-xl-grid {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
+  line-height: 1.3;
+}
+.dd-xl-grid td,
+.dd-xl-grid th {
+  height: 1.75rem;
+  padding: 0.3125rem 0.5rem;
+  border: 1px solid #e1e1e1;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dd-xl-cols td {
+  height: 1.375rem;
+  padding: 0.125rem;
+  background: #f3f3f3;
+  color: #5c5c5c;
+  font-size: max(var(--min-fs, 0px), 0.75rem);
+  text-align: center;
+}
+.dd-xl-cols td:nth-child(1) {
+  width: 2rem;
+}
+.dd-xl-cols td:nth-child(2) {
+  width: 18%;
+}
+.dd-xl-cols td:nth-child(3),
+.dd-xl-cols td:nth-child(5) {
+  width: 19%;
+}
+.dd-xl-cols td:nth-child(4) {
+  width: 16%;
+}
+.dd-xl-cols td:nth-child(6) {
+  width: 13%;
+}
+.dd-xl-cols td.is-sel,
+.dd-xl-n.is-sel {
+  background: #d3f0e0;
+  color: #185c37;
+  font-weight: 700;
+}
+.dd-xl-cols td.is-sel {
+  border-bottom: 2px solid #217346;
+}
+.dd-xl-grid .dd-xl-n {
+  padding: 0.125rem;
+  background: #f3f3f3;
+  color: #5c5c5c;
+  font-size: max(var(--min-fs, 0px), 0.75rem);
+  text-align: center;
+}
+.dd-xl-grid .dd-xl-n.is-sel {
+  border-right: 2px solid #217346;
+}
+.dd-xl-head th {
+  font-weight: 700;
+}
+.dd-xl-grid tr.is-hero td {
+  border-top-color: #c4c4c4;
+}
+.dd-xl-grid tr.is-hero td:nth-child(2) {
+  font-weight: 600;
+}
+.dd-xl-grid td.is-cell {
+  position: relative;
+  overflow: visible;
+  outline: 2px solid #217346;
+  outline-offset: -2px;
+}
+.dd-xl-grid td.is-cell::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  border-width: 0 0.4375rem 0.4375rem 0;
+  border-style: solid;
+  border-color: transparent #c42b1c transparent transparent;
+}
+.dd-xl-grid td.is-cell::after {
+  content: "";
+  position: absolute;
+  right: -0.25rem;
+  bottom: -0.25rem;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border: 1px solid #fff;
+  background: #217346;
+}
+.dd-xl-note {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + 0.375rem);
+  left: 1.5rem;
+  width: 13.5rem;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid #b8b8a0;
+  background: #ffffe1;
+  box-shadow: 0.1875rem 0.1875rem 0.375rem rgba(0, 0, 0, 0.18);
+  color: #1f1f1f;
+  font-size: max(var(--min-fs, 0px), 0.75rem);
+  line-height: 1.4;
+  white-space: normal;
+}
+.dd-xl-note b {
+  display: block;
+  margin-bottom: 0.125rem;
+}
+.dd-xl-type {
+  display: block;
+  margin: -0.3125rem -0.5rem;
+  padding: 0.3125rem 0.5rem;
+}
+.dd-xl-type.is-p {
+  background: #c6efce;
+  color: #006100;
+}
+.dd-xl-type.is-k {
+  background: #ffeb9c;
+  color: #9c5700;
+}
+.dd-xl-rate {
+  display: block;
+  margin: -0.125rem 0;
+  padding: 0.125rem 0.375rem;
+  background: linear-gradient(90deg, rgba(248, 105, 107, 0.9), rgba(248, 105, 107, 0.3)) no-repeat left /
+    calc(var(--r) * 100%) 100%;
+}
+.dd-xl-more td {
+  color: #8a8a8a;
+  font-style: italic;
+}
+.dd-xl-tabs {
+  display: flex;
+  padding: 0 0.5rem;
+  border-top: 1px solid #d6d6d6;
+  background: #f3f3f3;
+  color: #444;
+  font-size: max(var(--min-fs, 0px), 0.75rem);
+}
+.dd-xl-tabs span {
+  padding: 0.375rem 0.875rem;
+  white-space: nowrap;
+}
+.dd-xl-tabs .is-on {
+  border-bottom: 2px solid #217346;
+  background: #fff;
+  color: #217346;
+  font-weight: 600;
+}
+.dd-xl-tabs .dd-xl-add {
+  color: #777;
+}
+.dd-sheet figcaption {
+  margin-top: 0.75rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* ---------- 5. Design ---------- */
+.dd-table-wrap {
+  margin-top: 1.25rem;
+}
+.dd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.55;
+}
+.dd-table thead th {
+  padding: 0 0.875rem 0.5rem 0;
+  border-bottom: 1px solid var(--ink);
+  font-weight: 600;
+  text-align: left;
+  color: var(--ink);
+}
+.dd-table tbody th,
+.dd-table td {
+  padding: 0.75rem 0.875rem 0.75rem 0;
+  border-bottom: 1px solid var(--hairline);
+  vertical-align: top;
+  text-align: left;
+}
+.dd-table tbody th {
+  width: 40%;
+  font-weight: 400;
+  color: var(--ink);
+}
+.dd-table td {
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
+}
+.dd-table strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+.dd-table .is-not {
+  color: var(--ink-soft);
+}
+
+/* Screens: phones in a bezel, on the project tint */
+.dd-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  padding: 1.75rem 1.5rem 1.25rem;
+  border-radius: var(--dd-r);
+  background: var(--dd-panel);
+}
+.dd-fig {
+  margin: 0;
+}
+.dd-fig.is-m {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+}
+.dd-fig figcaption {
+  margin-top: 0.75rem;
+  max-width: 18rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.45;
+  text-align: center;
+  color: var(--ink-soft);
+}
+.dd-fig.is-solo {
+  grid-template-columns: minmax(0, 16rem) minmax(0, 17rem);
+  justify-content: center;
+  justify-items: start;
+  align-items: center;
+  gap: 2.5rem;
+  margin-top: 1.5rem;
+  padding: 1.75rem 1.5rem;
+  border-radius: var(--dd-r);
+  background: var(--dd-panel);
+}
+.dd-fig.is-solo figcaption {
+  margin: 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--dd-accent);
+  font-size: max(var(--min-fs, 0px), 1.0625rem);
+  line-height: 1.45;
+  text-align: left;
+  color: var(--ink);
+}
+.dd-shot {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.dd-shot.is-m {
+  max-width: 16rem;
+  padding: 0.4375rem;
+  border-radius: 2.125rem;
+  background: linear-gradient(160deg, #20242e, #07080c);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 1.5rem 3rem -1.5rem rgba(7, 10, 18, 0.55);
+}
+.dd-screen {
+  display: block;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  background: var(--dd-navy-2);
+}
+.dd-screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.4s var(--ease-out);
+}
+.dd-zoom {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: rgba(18, 18, 18, 0.72);
+  color: #fff;
+  opacity: 0;
+  transform: scale(0.92);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s var(--ease-out);
+}
+.dd-shot:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.dd-shot:focus-visible .dd-zoom {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dd-shot:hover .dd-zoom {
+    opacity: 1;
+    transform: none;
+  }
+  .dd-shot:hover .dd-screen img {
+    transform: scale(1.015);
+  }
+}
+.dd-shot.is-ph {
+  cursor: default;
+}
+.dd-ph {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.75rem;
+  aspect-ratio: 390 / 844;
+  background: radial-gradient(80% 50% at 50% 40%, rgba(210, 59, 45, 0.22), transparent 70%),
+    linear-gradient(180deg, #0f1424, var(--dd-navy-2));
+}
+.dd-ph img {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 1.125rem;
+  box-shadow: 0 0.75rem 2rem -0.5rem rgba(210, 59, 45, 0.6);
+}
+.dd-ph-name {
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
+  font-weight: 600;
+  color: var(--dd-ink);
+}
+
+/* Enemy intel, closed: one line of the app */
+.dd-uiline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  padding: 0.125rem 0.375rem 0.125rem 0.625rem;
+  border-radius: 999px;
+  background: var(--dd-navy);
+  font-size: 0.875em;
+  color: var(--dd-ink-2);
+  vertical-align: 0.0625rem;
+  white-space: nowrap;
+}
+.dd-uiline b {
+  color: #fb923c;
+}
+.dd-uifaces {
+  display: inline-flex;
+}
+.dd-uifaces i {
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #3a4560, #151b2b);
+  box-shadow: 0 0 0 1.5px var(--dd-navy);
+}
+.dd-uifaces i + i {
+  margin-left: -0.3125rem;
+}
+
+/* Match clock */
+.dd-clock {
+  padding: 1.25rem 1.5rem 1.375rem;
+}
+.dd-clock-bar {
+  position: relative;
+  display: flex;
+  gap: 0.25rem;
+}
+.dd-clock-bar > span {
+  display: grid;
+  gap: 0.125rem;
+  flex: var(--w) 1 0;
+  padding: 0.5rem 0.625rem;
+  border-radius: 0.375rem;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 2px 0 var(--dd-hair);
+  font-family: var(--dd-mono);
+  font-size: max(var(--min-fs, 0px), 0.75rem);
+  color: var(--dd-muted);
+}
+.dd-clock-bar b {
+  font-family: var(--font, inherit);
+  font-size: max(var(--min-fs, 0px), 0.875rem);
+  color: #fff;
+}
+.dd-clock-bar .is-early {
+  box-shadow: inset 0 2px 0 var(--dd-mark);
+}
+.dd-clock-hand {
+  position: absolute;
+  top: -0.375rem;
+  bottom: -0.375rem;
+  left: 18%;
+  width: 2px;
+  border-radius: 1px;
+  background: #fff;
+  box-shadow: 0 0 0.5rem rgba(255, 255, 255, 0.7);
+}
+
+/* ---------- 6. Visual design ---------- */
+.dd-swatches {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.75rem;
+  list-style: none;
+}
+.dd-swatches li {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+  font-size: max(var(--min-fs, 0px), 0.75rem);
+  color: var(--dd-ink-2);
+}
+.dd-swatches i {
+  width: 100%;
+  height: 3rem;
+  border-radius: 0.5rem;
+  background: var(--c);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+.dd-voice {
+  display: grid;
+  gap: 0.625rem;
+  margin-top: 1rem;
+}
+.dd-voice > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+}
+.dd-voice-h {
+  width: 6.5rem;
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.dd-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3125rem 0.75rem;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  font-weight: 500;
+}
+.dd-chip.is-lore {
+  background: var(--dd-navy);
+  box-shadow: inset 0 0 0 1px rgba(201, 164, 105, 0.55);
+  color: #ead7b4;
+}
+.dd-chip.is-on {
+  background: #d23b2d;
+  box-shadow: none;
+  color: #fff;
+}
+.dd-chip.is-gone {
+  color: var(--ink-soft);
+  border-style: dashed;
+  box-shadow: none;
+  outline: 1px dashed var(--line);
+  outline-offset: -1px;
+}
+.dd-chip s {
+  text-decoration-color: var(--dd-accent);
+  text-decoration-thickness: 2px;
+}
+.dd-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  color: var(--ink-soft);
+}
+.dd-taps {
+  padding: 1.25rem 1.5rem 1rem;
+}
+.dd-taps-row {
+  display: grid;
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+.dd-taps-row i {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 0.25rem;
+  background: rgba(52, 211, 153, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(110, 231, 183, 0.3);
+  color: var(--dd-pass-text);
+}
+.dd-taps-row svg {
+  width: 65%;
+  height: 65%;
+}
+.dd-taps-scale,
+.dd-rel-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.625rem;
+  font-family: var(--dd-mono);
+  font-size: max(var(--min-fs, 0px), 0.6875rem);
+  color: var(--dd-muted);
+}
+
+/* ---------- 7. Building with AI ---------- */
+/* Made in order: my Figma design, my Excel rules, then AI code (outlined: it only wrote code) */
+.dd-made {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.dd-made li {
+  position: relative;
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 1rem 1.125rem;
+  border-radius: var(--dd-r);
+  background: var(--surface);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.dd-made li + li::before {
+  content: "";
+  position: absolute;
+  top: 1.875rem;
+  left: -0.75rem;
+  width: 0.75rem;
+  height: 2px;
+  background: var(--dd-accent);
+}
+.dd-made li.is-ai {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.dd-made strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.dd-made-ic {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  overflow: hidden;
+  border-radius: 0.4375rem;
+  color: #fff;
+  font-size: max(var(--min-fs, 0px), 0.875rem);
+  font-weight: 700;
+}
+.dd-made-ic img {
+  width: 100%;
+  height: 100%;
+}
+.dd-made-ic.is-x {
+  background: #217346;
+}
+.dd-made-ic.is-c {
+  background: #d97757;
+}
+.dd-split {
+  display: grid;
+  gap: 0.375rem;
+  margin-top: 1rem;
+}
+.dd-split-head,
+.dd-split-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.375rem;
+}
+.dd-split-head span {
+  padding: 0 1rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  font-weight: 600;
+}
+.dd-split-head span + span {
+  color: var(--dd-accent);
+}
+.dd-split-row span {
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.5;
+  background: var(--surface);
+}
+.dd-split-row span + span {
+  background: var(--dd-navy);
+  color: var(--dd-ink-2);
+}
+.dd-rules {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.625rem;
+  margin-top: 1rem;
+}
+.dd-rules article {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.125rem 1.125rem;
+  border-radius: var(--dd-r);
+  background: var(--surface);
+}
+.dd-rules h4 {
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  font-weight: 400;
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--ink) 78%, transparent);
+}
+.dd-rules h4 strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.dd-rules p {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.55;
+  color: var(--ink);
+}
+.dd-rules p::before {
+  content: "";
+  display: block;
+  width: 1.5rem;
+  height: 2px;
+  margin-bottom: 0.625rem;
+  background: #d23b2d;
+}
+.dd-bugs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.625rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: bug;
+}
+.dd-bugs li {
+  padding: 1rem 1.125rem 1.125rem;
+  border-radius: var(--dd-r);
+  box-shadow: inset 0 0 0 1px var(--line);
+  counter-increment: bug;
+}
+.dd-bugs li::before {
+  content: counter(bug, decimal-leading-zero);
+  display: block;
+  margin-bottom: 0.5rem;
+  font-family: var(--dd-mono);
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
+  color: var(--dd-accent);
+}
+.dd-bugs h4 {
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  font-weight: 600;
+}
+.dd-bugs p {
+  margin-top: 0.375rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.dd-lesson p {
+  font-size: max(var(--min-fs, 0px), 1.0625rem);
+  line-height: 1.55;
+  color: var(--dd-ink-2);
+}
+
+/* ---------- 8. Validation ---------- */
+.dd-results {
+  display: grid;
+  gap: 0.625rem;
+  margin-top: 1rem;
+}
+.dd-res {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.375rem 1.5rem;
+  align-items: center;
+  padding: 1rem 1.125rem;
+  border-radius: var(--dd-r);
+  background: var(--surface);
+}
+.dd-res-task {
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.dd-res-val {
+  grid-row: 2;
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+}
+.dd-res-val strong {
+  font-family: var(--dd-mono);
+  font-weight: 500;
+}
+.dd-res > :last-child {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  margin: 0;
+}
+.dd-res .dd-pips i {
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+}
+.dd-res .dd-pips i.is-on {
+  background: #d23b2d;
+}
+.dd-res .dd-pips.is-was i.is-on {
+  background: color-mix(in srgb, var(--ink) 45%, transparent);
+}
+.dd-race-track {
+  position: relative;
+  display: block;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+}
+.dd-race-track i {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--x) * 100%);
+  width: 0.875rem;
+  height: 0.875rem;
+  margin: -0.4375rem 0 0 -0.4375rem;
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ink) 50%, transparent);
+}
+.dd-race-track i.dd-race-med {
+  background: #d23b2d;
+  box-shadow: 0 0 0 3px color-mix(in srgb, #d23b2d 25%, transparent);
+}
+.dd-race-track::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 80%;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, #d23b2d 20%, transparent),
+    color-mix(in srgb, #d23b2d 60%, transparent)
+  );
+  transform-origin: left;
+}
+.dd-race-scale {
+  position: relative;
+  display: block;
+  height: 1rem;
+  margin-top: 0.5rem;
+  font-family: var(--dd-mono);
+  font-size: max(var(--min-fs, 0px), 0.6875rem);
+  color: var(--ink-soft);
+}
+.dd-race-scale span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+.dd-race-scale span:nth-child(1) {
+  left: 0;
+  transform: none;
+}
+.dd-race-scale span:nth-child(2) {
+  left: 50%;
+}
+.dd-race-scale span:nth-child(3) {
+  left: 80%;
+  color: var(--ink);
+}
+.dd-race-scale span:nth-child(4) {
+  right: 0;
+  transform: none;
+}
+.dd-changed {
+  display: grid;
+  gap: 0.375rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.dd-changed li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1.25rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--surface);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.5;
+}
+.dd-changed s {
+  color: var(--ink-soft);
+  text-decoration-color: color-mix(in srgb, var(--dd-accent) 70%, transparent);
+}
+.dd-changed svg {
+  color: var(--dd-accent);
+}
+.dd-log ol {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--dd-mono);
+  font-size: max(var(--min-fs, 0px), 0.75rem);
+  line-height: 1.5;
+  color: var(--dd-ink-2);
+}
+.dd-log li {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 0.5rem;
+}
+.dd-log li:last-child {
+  margin-top: 0.375rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--dd-hair);
+}
+.dd-pass {
+  color: var(--dd-pass-text);
+}
+.dd-roster.is-big {
+  grid-template-columns: repeat(32, minmax(0, 1fr));
+  gap: 3px;
+  margin-top: 0;
+}
+.dd-roster.is-big i,
+.dd-audit-grid .dd-legend i {
+  background: rgba(255, 255, 255, 0.1);
+}
+.dd-roster i.is-fixed,
+.dd-audit-grid .dd-legend i.is-fixed {
+  background: var(--dd-mark);
+}
+.dd-roster i.is-kept,
+.dd-audit-grid .dd-legend i.is-kept {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--dd-key-text);
+}
+.dd-audit-grid .dd-legend i {
+  border-radius: 1px;
+}
+.dd-releases .dd-ticks.is-big {
+  margin-top: 0;
+}
+.dd-releases .dd-ticks.is-big i {
+  height: 2.25rem;
+}
+
+/* ---------- 9. Impact ---------- */
+.dd-impact {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+.dd-imp {
+  padding-top: 0.875rem;
+  border-top: 2px solid var(--ink);
+}
+.dd-imp h3 {
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  font-weight: 600;
+}
+.dd-imp .cs-bullets {
+  margin-top: 0.5rem;
+}
+.dd-imp .cs-bullets li {
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+}
+.dd-quests {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.dd-quests li {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  gap: 0.625rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  line-height: 1.55;
+}
+.dd-quests li::before {
+  content: "";
+  width: 0.625rem;
+  height: 0.625rem;
+  margin: 0.45em 0 0 0.25rem;
+  transform: rotate(45deg);
+  box-shadow: inset 0 0 0 1.5px var(--dd-accent);
+}
+
+/* ---------- 10. Reflection ---------- */
+.dd-reflect {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.625rem;
+  margin-top: 1rem;
+}
+.dd-ref {
+  padding: 1.125rem 1.25rem 1.25rem;
+  border-radius: var(--dd-r);
+  background: var(--surface);
+}
+.dd-ref h3 {
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  font-weight: 600;
+}
+.dd-ref p {
+  margin-top: 0.375rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.dd-ref.is-lead {
+  grid-column: 1 / -1;
+  padding: 1.375rem 1.375rem 1.5rem;
+  background: var(--fill);
+  color: var(--fill-ink);
+}
+.dd-ref.is-lead h3 {
+  font-size: max(var(--min-fs, 0px), clamp(1.25rem, 2.4vw, 1.5rem));
+  letter-spacing: -0.02em;
+}
+.dd-ref.is-lead p {
+  color: color-mix(in srgb, var(--fill-ink) 80%, transparent);
+}
+.dd-ref.is-diff {
+  grid-column: 1 / -1;
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+
+/* ---------- Gallery ---------- */
+.dd-gallery {
+  margin-top: 1rem;
+  border-radius: var(--dd-r);
+  background: var(--dd-panel);
+}
+.dd-gallery summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--dd-r);
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.dd-gallery summary::-webkit-details-marker {
+  display: none;
+}
+.dd-gallery summary:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.dd-g-ic {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--bg);
+  transition: transform 0.25s var(--ease-out);
+}
+.dd-gallery[open] .dd-g-ic {
+  transform: rotate(180deg);
+}
+.dd-g-group {
+  padding: 0 1.25rem 1.25rem;
+}
+.dd-g-group .dd-h4 {
+  margin: 0.5rem 0 0.75rem;
+}
+.dd-g-grid {
+  display: grid;
+  gap: 0.75rem 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dd-g-grid.is-m {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.dd-g-grid.is-d {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.dd-g-item {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: var(--ink);
+  cursor: zoom-in;
+}
+.dd-g-img {
+  display: block;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: var(--dd-navy-2);
+  box-shadow: 0 0 0 1px var(--hairline);
+}
+.dd-g-img img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: 50% 0;
+  transition: transform 0.4s var(--ease-out);
+}
+.is-m .dd-g-img img {
+  aspect-ratio: 390 / 844;
+}
+.dd-g-cap {
+  display: block;
+  margin-top: 0.3125rem;
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+.dd-g-item:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 0.5rem;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dd-g-item:hover .dd-g-img img {
+    transform: scale(1.03);
+  }
+  .dd-g-item:hover .dd-g-cap {
+    color: var(--ink);
+  }
+}
+
+/* ---------- Viewer ---------- */
+.dd-lb {
+  width: min(72rem, 100vw - 2rem);
+  max-width: none;
+  height: calc(100dvh - 2rem);
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0.875rem;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+.dd-lb[open] {
+  display: flex;
+  flex-direction: column;
+}
+.dd-lb::backdrop {
+  background: rgba(7, 10, 18, 0.78);
+}
+.dd-lb-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.625rem 0.625rem 0.625rem 1.125rem;
+  border-bottom: 1px solid var(--hairline);
+}
+.dd-lb-cap {
+  flex: 1;
+  min-width: 0;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  font-weight: 500;
+  line-height: 1.4;
+}
+.dd-lb-count {
+  margin-right: 0.375rem;
+  font-family: var(--dd-mono);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  color: var(--ink-soft);
+}
+.dd-lb-btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+}
+.dd-lb-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.dd-lb-btn:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dd-lb-btn:not(:disabled):hover {
+    background: var(--surface);
+  }
+}
+.dd-lb-scroll {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 1.25rem;
+  background: var(--dd-navy-2);
+  outline: none;
+}
+.dd-lb-img {
+  display: block;
+  width: 100%;
+  max-width: 64rem;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 0.375rem;
+}
+.dd-lb.is-m .dd-lb-img {
+  max-width: 24.375rem;
+  border-radius: 1.5rem;
+}
+
+/* Tooltip for chart marks (dotadrafter.js) */
+.dd-tip {
+  position: fixed;
+  z-index: 60;
+  max-width: 16rem;
+  padding: 0.375rem 0.625rem;
+  border-radius: 0.375rem;
+  background: #f1f5f9;
+  box-shadow: 0 0.5rem 1.5rem rgba(7, 10, 18, 0.45);
+  font-size: max(var(--min-fs, 0px), 0.75rem);
+  font-weight: 500;
+  line-height: 1.35;
+  color: #0b0f1a;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(0.25rem);
+  transition:
+    opacity 0.12s ease,
+    transform 0.15s var(--ease-out);
+}
+.dd-tip.is-on {
+  opacity: 1;
+  transform: none;
+}
+.dd-tip::first-letter {
+  text-transform: uppercase;
+}
+
+/* ---------- Motion (Calm and reduced motion get none of it) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .dd-hp li .dd-hp-bar i,
+  .dd-tbars .dd-tb-bar i,
+  .dd-race-track::before {
+    transform: scaleX(0);
+    transition: transform 1s var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 50ms + 150ms);
+  }
+  .dd-hp li.is-in .dd-hp-bar i,
+  .dd-threats.is-in .dd-tb-bar i,
+  .dd-res.is-in .dd-race-track::before {
+    transform: none;
+  }
+  .dd-dial-arc {
+    stroke-dashoffset: var(--s);
+    transition: stroke-dashoffset 1.6s var(--ease-out) 0.3s;
+  }
+  .dd-score.is-in .dd-dial-arc {
+    stroke-dashoffset: 0;
+  }
+  .dd-taps-row i,
+  .dd-log li {
+    opacity: 0;
+    transform: scale(0.9);
+    transition:
+      opacity 0.2s ease,
+      transform 0.25s var(--ease-out);
+  }
+  .dd-taps-row i {
+    transition-delay: calc(var(--i) * 40ms + 200ms);
+  }
+  .dd-log li {
+    transform: translateY(0.25rem);
+    transition-delay: calc(var(--i) * 70ms + 150ms);
+  }
+  .dd-taps.is-in .dd-taps-row i,
+  .dd-log.is-in li {
+    opacity: 1;
+    transform: none;
+  }
+  .dd-clock-hand {
+    left: 0;
+    transition: left 3.2s cubic-bezier(0.45, 0, 0.55, 1) 0.4s;
+  }
+  .dd-clock.is-in .dd-clock-hand {
+    left: 60%;
+  }
+  .dd-eng-items li {
+    transition-delay: calc(var(--i) * 70ms);
+  }
+  .dd-foe-t span {
+    transition-delay: calc(var(--i, 0) * 60ms);
+  }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1024px) {
+  .dd-flow ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 1rem;
+  }
+  .dd-flow li:nth-child(4)::before {
+    display: none;
+  }
+  .dd-principles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dd-rules {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dd-swatches {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .dd-g-grid.is-m {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 720px) {
+  .dd-xl-grid {
+    min-width: 47rem;
+  }
+  .dd-made {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dd-made li + li::before {
+    top: -0.75rem;
+    left: 1.9375rem;
+    width: 2px;
+    height: 0.75rem;
+  }
+  .dd-tldr,
+  .dd-impact {
+    grid-template-columns: 1fr;
+  }
+  .dd-score {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dd-stat.is-hero {
+    grid-column: 1 / -1;
+  }
+  .dd-stat::before,
+  .dd-stat::after {
+    display: none;
+  }
+  .dd-stat + .dd-stat {
+    border-top: 1px solid var(--dd-hair);
+  }
+  .dd-stat:nth-child(odd):not(.is-hero) {
+    border-left: 1px solid var(--dd-hair);
+  }
+  .dd-roles,
+  .dd-methods,
+  .dd-insights,
+  .dd-audit,
+  .dd-reject,
+  .dd-shows,
+  .dd-cut,
+  .dd-bugs,
+  .dd-reflect,
+  .dd-rules {
+    grid-template-columns: 1fr;
+  }
+  .dd-roles li.is-ai {
+    grid-column: auto;
+  }
+  .dd-observe {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dd-ask {
+    grid-template-columns: 1fr;
+  }
+  .dd-funnel {
+    grid-template-columns: 1fr;
+  }
+  .dd-fn-arrow {
+    transform: rotate(90deg);
+    justify-self: start;
+  }
+  .dd-matchups li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 0.5rem;
+  }
+  .dd-mu-arrow {
+    display: none;
+  }
+  .dd-mu-item {
+    grid-column: 1 / -1;
+  }
+  .dd-flow ol {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .dd-flow li + li::before {
+    display: block !important;
+    top: -0.5rem;
+    left: 1.25rem;
+    width: 1px;
+    height: 0.5rem;
+  }
+  .dd-tbars li {
+    grid-template-columns: 7.5rem minmax(0, 1fr) 1.75rem;
+    gap: 0.5rem;
+  }
+  .dd-arena {
+    padding: 1.25rem 1rem;
+  }
+  .dd-eng-board {
+    grid-template-columns: 1fr;
+  }
+  .dd-eng-foes,
+  .dd-eng-items {
+    grid-column: 1;
+    position: static;
+  }
+  .dd-eng-items {
+    margin-top: 0.75rem;
+  }
+  .dd-eng-wires {
+    display: none;
+  }
+  .dd-eng-steps button {
+    flex-direction: column;
+    gap: 0.125rem;
+    font-size: max(var(--min-fs, 0px), 0.75rem);
+  }
+  .dd-eng-items li {
+    grid-template-columns: 2.375rem minmax(0, 1fr);
+  }
+  .dd-eng-items .dd-slot {
+    width: 2.375rem;
+    height: 1.75rem;
+  }
+  .dd-it-side {
+    grid-column: 2;
+    grid-auto-flow: column;
+    justify-content: start;
+    align-items: center;
+    gap: 0.625rem;
+  }
+  .dd-table thead {
+    display: none;
+  }
+  .dd-table,
+  .dd-table tbody,
+  .dd-table tr,
+  .dd-table tbody th,
+  .dd-table td {
+    display: block;
+    width: auto;
+  }
+  .dd-table tr {
+    padding: 0.875rem 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .dd-table tbody th,
+  .dd-table td {
+    padding: 0;
+    border: 0;
+  }
+  .dd-table td {
+    margin-top: 0.375rem;
+  }
+  .dd-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: max(var(--min-fs, 0px), 0.75rem);
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .dd-pair {
+    gap: 0.875rem;
+    padding: 1.25rem 0.875rem 1rem;
+  }
+  .dd-shot.is-m {
+    padding: 0.3125rem;
+    border-radius: 1.5rem;
+  }
+  .dd-screen {
+    border-radius: 1.25rem;
+  }
+  .dd-fig.is-solo {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 0.75rem;
+    padding: 1.25rem 1rem;
+  }
+  .dd-fig.is-solo .dd-shot {
+    max-width: 15rem;
+  }
+  .dd-fig.is-solo figcaption {
+    margin: 0;
+    padding-left: 0;
+    border-left: 0;
+    font-size: max(var(--min-fs, 0px), var(--fs-small));
+    text-align: center;
+    color: var(--ink-soft);
+  }
+  .dd-swatches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dd-voice-h {
+    width: 100%;
+  }
+  .dd-taps-row {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+  .dd-split-head,
+  .dd-split-row {
+    gap: 0.25rem;
+  }
+  .dd-split-row span {
+    padding: 0.625rem 0.75rem;
+  }
+  .dd-res {
+    grid-template-columns: 1fr;
+  }
+  .dd-res > :last-child {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 0.5rem;
+  }
+  .dd-changed li {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .dd-changed svg {
+    transform: rotate(90deg);
+  }
+  .dd-roster {
+    grid-template-columns: repeat(24, minmax(0, 1fr));
+  }
+  .dd-roster.is-big {
+    grid-template-columns: repeat(16, minmax(0, 1fr));
+  }
+  .dd-ticks {
+    grid-template-columns: repeat(38, minmax(0, 1fr));
+    row-gap: 3px;
+  }
+  .dd-g-grid.is-m {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .dd-g-grid.is-d {
+    grid-template-columns: 1fr;
+  }
+  .dd-uiline {
+    white-space: normal;
+  }
+}
+
+/* ---------- Forced colours ---------- */
+@media (forced-colors: active) {
+  .dd-arena,
+  .dd-ins,
+  .dd-roles li,
+  .dd-method {
+    border: 1px solid CanvasText;
+  }
+  .dd-hp-bar i,
+  .dd-tb-bar i,
+  .dd-ticks i,
+  .dd-roster i,
+  .dd-pips i.is-on,
+  .dd-mx td i,
+  .dd-dial-arc {
+    background: Highlight;
+    stroke: Highlight;
+    forced-color-adjust: none;
+  }
+}

@@ -7162,7 +7162,7 @@ html[data-motion="calm"] .lumos-hint {
 
 /* Preloader: on the first page of a visit, a full-screen panel says hello in
    a few languages, then lifts away with a curved bottom edge that flattens as
-   it goes. Ink panel, page-colour text (so it flips with the theme). The
+   it goes. Its colours follow the theme, with a low blue glow at the foot. The
    head script sets html.is-preloading (first page of the visit, motion
    allowed); until script.js builds the panel, ::before covers the page so
    nothing flashes, and it clears itself after 7s if the script never runs. */
@@ -7174,7 +7174,7 @@ html.is-preloading::before {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: var(--pl-bg);
+  background: var(--pl-wash), var(--pl-bg);
   animation: pl-safety 0.01s linear 10s forwards;
 }
 html.is-preloading.pl-ready::before {
@@ -7185,15 +7185,59 @@ html.is-preloading.pl-ready::before {
     visibility: hidden;
   }
 }
-/* Light theme: an ink panel with white type; dark theme: a white panel with
-   ink type, so it always stands apart from the page beneath. */
+/* The panel matches the theme: a white panel with ink type in the light theme,
+   an ink panel with white type in the dark theme. */
+/* A low glow rises from the bottom edge, in the lowest quarter only: on the
+   ink panel the footer blue (#0067ff), on the white panel a pale tint of the
+   brand blue (#3965fa), the site's one strong colour. The fade follows an
+   eased curve over many stops, and a faint grain (.preloader::before) breaks
+   up any banding. --pl-edge is the glow's bottom colour, so the curve below
+   the panel matches. */
 :root {
-  --pl-bg: #0d0d0d;
-  --pl-ink: #ffffff;
-}
-:root[data-theme="dark"] {
   --pl-bg: #ffffff;
   --pl-ink: #0d0d0d;
+  --pl-wash: linear-gradient(
+    to top,
+    rgba(57, 101, 250, 0.12) 0%,
+    rgba(57, 101, 250, 0.1167) 2.2%,
+    rgba(57, 101, 250, 0.1074) 4.3%,
+    rgba(57, 101, 250, 0.0931) 6.5%,
+    rgba(57, 101, 250, 0.0757) 8.7%,
+    rgba(57, 101, 250, 0.0572) 10.8%,
+    rgba(57, 101, 250, 0.0396) 13%,
+    rgba(57, 101, 250, 0.0245) 15.2%,
+    rgba(57, 101, 250, 0.0131) 17.3%,
+    rgba(57, 101, 250, 0.0055) 19.5%,
+    rgba(57, 101, 250, 0.0016) 21.7%,
+    rgba(57, 101, 250, 0.0002) 23.8%,
+    rgba(57, 101, 250, 0) 26%
+  );
+  --pl-edge: #e7edfe;
+  --pl-grain: 0.035;
+  --pl-grain-blend: normal;
+}
+:root[data-theme="dark"] {
+  --pl-bg: #0d0d0d;
+  --pl-ink: #ffffff;
+  --pl-wash: linear-gradient(
+    to top,
+    rgba(0, 103, 255, 0.3) 0%,
+    rgba(0, 103, 255, 0.2919) 2.2%,
+    rgba(0, 103, 255, 0.2685) 4.3%,
+    rgba(0, 103, 255, 0.2329) 6.5%,
+    rgba(0, 103, 255, 0.1893) 8.7%,
+    rgba(0, 103, 255, 0.143) 10.8%,
+    rgba(0, 103, 255, 0.099) 13%,
+    rgba(0, 103, 255, 0.0613) 15.2%,
+    rgba(0, 103, 255, 0.0326) 17.3%,
+    rgba(0, 103, 255, 0.0139) 19.5%,
+    rgba(0, 103, 255, 0.004) 21.7%,
+    rgba(0, 103, 255, 0.0004) 23.8%,
+    rgba(0, 103, 255, 0) 26%
+  );
+  --pl-edge: #092856;
+  --pl-grain: 0.14;
+  --pl-grain-blend: overlay;
 }
 .preloader {
   position: fixed;
@@ -7201,10 +7245,23 @@ html.is-preloading.pl-ready::before {
   z-index: 201;
   display: grid;
   place-items: center;
-  background: var(--pl-bg);
+  background: var(--pl-wash), var(--pl-bg);
   color: var(--pl-ink);
   cursor: pointer;
   transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.preloader::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 30%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")
+    0 0 / 160px 160px;
+  opacity: var(--pl-grain);
+  mix-blend-mode: var(--pl-grain-blend);
+  -webkit-mask-image: linear-gradient(to top, #000, transparent 65%);
+  mask-image: linear-gradient(to top, #000, transparent 65%);
+  pointer-events: none;
 }
 .preloader.is-leaving {
   transform: translateY(-100%);
@@ -7218,7 +7275,7 @@ html.is-preloading.pl-ready::before {
   width: 120%;
   height: 22vh;
   border-radius: 0 0 50% 50% / 0 0 100% 100%;
-  background: var(--pl-bg);
+  background: var(--pl-edge, var(--pl-bg));
   transform-origin: top;
   transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1);
 }
@@ -7253,21 +7310,21 @@ html.is-preloading.pl-ready::before {
   opacity: 0;
   transition: opacity 0.2s var(--ease-out);
 }
-/* On the black panel (light theme) the hello glows softly: a faint white
-   halo and a violet bloom from the AI colours. The white panel (dark theme)
+/* On the black panel (dark theme) the hello glows softly: a faint white
+   halo and a violet bloom from the AI colours. The white panel (light theme)
    keeps plain ink type. */
-.pl-word {
+:root[data-theme="dark"] .pl-word {
   text-shadow:
     0 0 4px rgba(255, 255, 255, 0.3),
     0 0 18px rgba(255, 255, 255, 0.12),
     0 0 44px rgba(150, 120, 255, 0.2);
 }
-:root[data-theme="dark"] .pl-word {
-  text-shadow: none;
-}
 @media (forced-colors: active) {
   .pl-word {
     text-shadow: none !important;
+  }
+  .preloader::before {
+    display: none;
   }
 }
 .pl-word.is-on {

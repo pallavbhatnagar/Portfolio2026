@@ -163,20 +163,35 @@ window.CASE_STUDIES = [
     },
   },
   {
-    // Case study: works/barefootnomads.html
-    // PLACEHOLDER content from the project notes: check every line.
+    // Case study: works/dotadrafter.html (page-only styles in css/dotadrafter.css, js/dotadrafter.js)
+    slug: "dotadrafter",
+    name: "Dota Drafter",
+    kind: "Case study",
+    category: "Gaming",
+    year: "2026",
+    tint: "rose",
+    locked: false,
+    thumbnail: "/assets/projects/dotadrafter/images/thumbnail.jpg",
+    thumbAlt: "Dota Drafter on mobile: Juggernaut's counters against the enemy draft, each with a reason",
+    works: {
+      text: "A free, installable Dota 2 app that tells you which items counter the five enemies in front of you, and why, in the 30 seconds before the horn. Researched, designed and built solo, with AI as my engineer.",
+      meta: ["Product Designer & Builder", "Personal project, installable web app"],
+    },
+  },
+  {
+    // Case study: works/barefootnomads.html (page-only styles in css/barefoot.css, js/barefoot.js)
     slug: "barefootnomads",
     name: "Barefoot Nomads",
-    kind: "Exploration",
+    kind: "Case study",
     category: "Travel tech",
     year: "2025",
     tint: "sky",
     locked: false,
     thumbnail: "/assets/projects/barefootnomads/images/thumbnail.jpg",
-    thumbAlt: "Barefoot Nomads concept: group trip cards with seats left and travellers going",
+    thumbAlt: "Barefoot Nomads on mobile: Explore handpicked adventures for an unforgettable travel experience",
     works: {
-      text: "A concept for a community travel platform: curated group trips, the people going on them and booking, in one place instead of five apps.",
-      meta: ["Product designer", "Self-initiated concept, solo"],
+      text: "Turning a DM-run travel community into a self-serve booking platform: a traveller storefront and an internal admin console on one shared database.",
+      meta: ["Lead Product Designer", "Travel community, responsive web and admin console"],
     },
   },
   {
