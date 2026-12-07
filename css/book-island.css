@@ -964,3 +964,94 @@ html[data-motion="calm"] :is(.bi-view, .bi-times).is-in {
     border: 1px solid ButtonText;
   }
 }
+
+/* Phones: an action sheet (js/book-island.js sets is-sheet). Full width on
+   the bottom edge, rounded only on top, clear of the home indicator. It
+   rises out of the bottom edge and sinks back; its height still follows
+   what is inside. A grab line sits over the top bar: drag either down to
+   dismiss it, and let go early to spring back. */
+.bi-grab {
+  display: none;
+}
+.bi.is-sheet .bi-island {
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow:
+    0 -0.75rem 2.5rem -1rem rgba(0, 0, 0, 0.35),
+    0 0 0 1px var(--bi-edge);
+  transition:
+    top 0.4s cubic-bezier(0.32, 0.72, 0, 1),
+    height 0.4s cubic-bezier(0.32, 0.72, 0, 1),
+    transform 0.42s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.bi.is-sheet .bi-island.is-dragging {
+  transition:
+    top 0.4s cubic-bezier(0.32, 0.72, 0, 1),
+    height 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.bi.is-sheet .bi-island.is-settling {
+  transition:
+    top 0.4s cubic-bezier(0.32, 0.72, 0, 1),
+    height 0.4s cubic-bezier(0.32, 0.72, 0, 1),
+    transform 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+}
+/* The contents are there from the start: the whole sheet moves as one. */
+.bi.is-sheet.is-open :is(.bi-bar, .bi-body) {
+  transition-delay: 0.08s;
+}
+.bi.is-sheet.is-closing .bi-island {
+  opacity: 1;
+  transition: transform 0.36s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.bi.is-sheet.is-closing :is(.bi-bar, .bi-body) {
+  opacity: 1;
+}
+.bi.is-sheet .bi-grab {
+  position: absolute;
+  z-index: 1;
+  top: 0.5rem;
+  left: 50%;
+  display: block;
+  width: 2.25rem;
+  height: 0.3125rem;
+  margin-left: -1.125rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bi-frame-ink) 22%, transparent);
+  touch-action: none;
+}
+.bi.is-sheet .bi-grab::before {
+  content: "";
+  position: absolute;
+  inset: -0.875rem -2.5rem;
+} /* a bigger target to hold */
+.bi.is-sheet .bi-bar {
+  height: 3.75rem;
+  padding-top: 0.625rem;
+  touch-action: none;
+}
+.bi.is-sheet .bi-rail {
+  top: calc(3.75rem + 1rem);
+  bottom: calc(0.5rem + 1rem + env(safe-area-inset-bottom));
+}
+.bi.is-sheet .bi-island::after {
+  bottom: calc(0.5rem + env(safe-area-inset-bottom));
+}
+@media (prefers-reduced-motion: reduce) {
+  .bi.is-sheet .bi-island {
+    transition: opacity 0.2s ease !important;
+  }
+}
+html[data-motion="calm"] .bi.is-sheet .bi-island {
+  transition: opacity 0.2s ease !important;
+}
+
+/* Phones: the meeting steps leave out the photo and name; the sheet's
+   title already says whose calendar it is. */
+@media (max-width: 640px) {
+  .bi-hostline,
+  .bi-side .bi-host {
+    display: none;
+  }
+  .bi-summary .bi-h {
+    margin-top: 0;
+  }
+}

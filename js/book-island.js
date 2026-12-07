@@ -9,7 +9,10 @@
    The island grows out of the button and shrinks back into it. Esc, the
    close button or the backdrop close it; focus moves in and back.
    Cmd/Ctrl-click still opens Cal.com in a new tab, and every step keeps an
-   "Open in Cal.com" way out. Reduced motion or Calm: it fades in place. */
+   "Open in Cal.com" way out. Reduced motion or Calm: it fades in place.
+   Phones: an action sheet instead. It runs the width of the screen, sits on
+   the bottom edge (rounded only on top), rises out of it and sinks back,
+   and its grab line or top bar can be dragged down to dismiss it. */
 (() => {
   const links = Array.from(document.querySelectorAll('a.btn[href^="https://cal.com/"]'));
   if (!links.length) return;
@@ -28,6 +31,22 @@
     }[tz] || tz;
   const tzName = tzId.replace(/_/g, " ");
   const HOST = { name: "Pallav Bhatnagar", photo: "/assets/images/dp/dp-nav.webp" };
+  // Calls only between 9 AM and 5 PM in Pallav's time zone: a slot shows
+  // only if it starts at 9 or later and ends by 5. (Set the same hours on
+  // Cal.com, so its own booking page matches.)
+  const HOURS = { tz: "Asia/Kolkata", from: 9 * 60, to: 17 * 60 };
+  const hostClock = new Intl.DateTimeFormat("en-GB", {
+    timeZone: HOURS.tz,
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  });
+  const inHours = (iso, len) => {
+    const parts = hostClock.formatToParts(new Date(iso));
+    const get = (t) => +(parts.find((x) => x.type === t) || { value: 0 }).value;
+    const start = get("hour") * 60 + get("minute");
+    return start >= HOURS.from && start + len <= HOURS.to;
+  };
   const hm = (d) => d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
   const longDay = (d) =>
     d.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
@@ -77,6 +96,7 @@
   wrap.innerHTML = `
     <div class="bi-backdrop" data-close></div>
     <div class="bi-island" role="dialog" aria-modal="true" aria-labelledby="bi-title">
+      <span class="bi-grab" aria-hidden="true"></span>
       <div class="bi-bar">
         <button class="bi-back" type="button" aria-label="Back" hidden>${icon.back}</button>
         <span class="bi-dot" aria-hidden="true"></span>
@@ -93,8 +113,13 @@
     view = wrap.querySelector(".bi-view"),
     rail = wrap.querySelector(".bi-rail"),
     thumb = rail.firstChild,
-    backBtn = wrap.querySelector(".bi-back");
+    backBtn = wrap.querySelector(".bi-back"),
+    bar = wrap.querySelector(".bi-bar");
   let from = null;
+  // Phones get the action sheet; the radius rounds only its top corners.
+  const sheetMq = matchMedia("(max-width: 640px)");
+  const isSheet = () => sheetMq.matches;
+  const radius = () => (isSheet() ? "1.75rem 1.75rem 0 0" : "1.75rem");
 
   // A scroll bar that is always there when the sheet scrolls (phones and
   // touch screens hide their own until you scroll), and a soft fade at the
@@ -162,7 +187,7 @@
     ).then((j) => {
       const out = {};
       Object.entries(j.data || {}).forEach(([d, list]) => {
-        out[d] = list.map((s) => s.start);
+        out[d] = list.map((s) => s.start).filter((s) => inHours(s, state.type.lengthInMinutes));
       });
       return out;
     });
@@ -181,7 +206,7 @@
       void view.offsetWidth;
       view.classList.add("is-in");
     }
-    if (wrap.classList.contains("is-open")) place(target(), "1.75rem");
+    if (wrap.classList.contains("is-open")) place(target(), radius());
   };
   const fail = (msg) =>
     show(
@@ -363,7 +388,7 @@
         void box.offsetWidth;
         box.classList.add("is-in");
       }
-      place(target(), "1.75rem");
+      place(target(), radius());
       railSoon();
       requestAnimationFrame(timesMore);
       return;
@@ -374,7 +399,7 @@
       more.setAttribute("aria-expanded", String(all));
       more.firstChild.textContent = all ? "Show fewer times" : `Show all ${more.dataset.n} times`;
       view.querySelector(".bi-time-list").classList.toggle("is-all", all);
-      place(target(), "1.75rem");
+      place(target(), radius());
       railSoon();
       // Open: bring the day's times up to the top of the sheet. Closed: back
       // to the calendar, which is where the short list sits.
@@ -477,8 +502,15 @@
     // screen less a margin: no empty band under a short step, and the
     // calendar and its times fit when they can.
     view.style.minHeight = "0px"; // its own height, not the sheet's
-    const need = 52 + view.offsetHeight + 8;
+    const foot = parseFloat(getComputedStyle(island).paddingBottom) || 0;
+    const need = bar.offsetHeight + view.offsetHeight + 8 + foot;
     view.style.minHeight = "";
+    // The action sheet: full width, on the bottom edge, leaving a strip of
+    // the page above it.
+    if (isSheet()) {
+      const sh = Math.min(innerHeight - 40, Math.max(240, need));
+      return { x: 0, y: innerHeight - sh, w: innerWidth, h: sh };
+    }
     const h = Math.min(innerHeight - (innerWidth <= 640 ? 32 : 48), Math.max(240, need));
     return { x: (innerWidth - w) / 2, y: (innerHeight - h) / 2, w, h };
   };
@@ -496,13 +528,35 @@
     const b = btn.getBoundingClientRect();
     wrap.hidden = false;
     wrap.classList.remove("is-open", "is-closing");
+    wrap.classList.toggle("is-sheet", isSheet());
+    if (isSheet()) {
+      // The sheet starts just below the screen at its first size and rises.
+      island.classList.remove("is-dragging", "is-settling");
+      island.classList.add("no-anim");
+      state.type = null;
+      viewTypes();
+      place(target(), radius());
+      island.style.transform = still() ? "" : "translateY(100%)";
+      void island.offsetWidth;
+      island.classList.remove("no-anim");
+      requestAnimationFrame(() => {
+        wrap.classList.add("is-open");
+        // Sized again now: meeting types already loaded draw after the
+        // first measure, and the sheet must grow to show all of them.
+        place(target(), radius());
+        island.style.transform = "";
+      });
+      root.classList.add("bi-locked");
+      setTimeout(() => wrap.querySelector(".bi-close").focus({ preventScroll: true }), still() ? 0 : 420);
+      return;
+    }
     island.classList.add("no-anim");
     place({ x: b.left, y: b.top, w: b.width, h: b.height }, `${b.height / 2}px`);
     void island.offsetWidth;
     island.classList.remove("no-anim");
     requestAnimationFrame(() => {
       wrap.classList.add("is-open");
-      place(target(), "1.75rem");
+      place(target(), radius());
     });
     state.type = null;
     viewTypes();
@@ -510,20 +564,69 @@
     setTimeout(() => wrap.querySelector(".bi-close").focus({ preventScroll: true }), still() ? 0 : 450);
   };
   const close = () => {
-    if (wrap.hidden) return;
+    if (wrap.hidden || wrap.classList.contains("is-closing")) return;
+    const sheet = wrap.classList.contains("is-sheet");
     wrap.classList.remove("is-open");
     wrap.classList.add("is-closing");
     const b = from && from.getBoundingClientRect();
-    if (b && b.width && !still()) place({ x: b.left, y: b.top, w: b.width, h: b.height }, `${b.height / 2}px`);
+    if (sheet) {
+      // The sheet sinks back out of the bottom edge.
+      island.classList.remove("is-dragging");
+      if (!still()) island.style.transform = "translateY(100%)";
+    } else if (b && b.width && !still()) place({ x: b.left, y: b.top, w: b.width, h: b.height }, `${b.height / 2}px`);
     const done = () => {
       wrap.hidden = true;
       wrap.classList.remove("is-closing");
+      island.classList.remove("is-settling");
+      island.style.transform = "";
       root.classList.remove("bi-locked");
       if (from) from.focus({ preventScroll: true });
     };
     if (still()) done();
-    else setTimeout(done, 440);
+    else setTimeout(done, sheet ? 380 : 440);
   };
+
+  // The sheet follows a finger on its grab line or top bar. Down past a
+  // third of its height, or a quick flick, closes it; otherwise it springs
+  // back. Upward it only gives a little.
+  let drag = null;
+  island.addEventListener("pointerdown", (e) => {
+    if (!wrap.classList.contains("is-sheet") || !wrap.classList.contains("is-open")) return;
+    if (!e.target.closest(".bi-grab, .bi-bar") || e.target.closest("button, a")) return;
+    const now = performance.now();
+    drag = { y: e.clientY, dy: 0, id: e.pointerId, lastY: e.clientY, lastT: now, v: 0 };
+    island.classList.remove("is-settling");
+    island.classList.add("is-dragging");
+    try {
+      island.setPointerCapture(e.pointerId);
+    } catch (err) {
+      /* not capturable */
+    }
+  });
+  island.addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const now = performance.now();
+    drag.v = (e.clientY - drag.lastY) / Math.max(1, now - drag.lastT);
+    drag.lastY = e.clientY;
+    drag.lastT = now;
+    const raw = e.clientY - drag.y;
+    drag.dy = raw > 0 ? raw : -Math.sqrt(-raw) * 2.2;
+    island.style.transform = `translateY(${drag.dy.toFixed(1)}px)`;
+  });
+  const endDrag = (e) => {
+    if (!drag || (e && e.pointerId !== drag.id)) return;
+    const { dy, v } = drag;
+    drag = null;
+    island.classList.remove("is-dragging");
+    island.classList.add("is-settling");
+    if (dy > island.offsetHeight / 3 || (v > 0.5 && dy > 24)) close();
+    else {
+      island.style.transform = "";
+      setTimeout(() => island.classList.remove("is-settling"), 300);
+    }
+  };
+  island.addEventListener("pointerup", endDrag);
+  island.addEventListener("pointercancel", endDrag);
   links.forEach((a) =>
     a.addEventListener("click", (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
@@ -556,7 +659,10 @@
     }
   });
   addEventListener("resize", () => {
-    if (!wrap.hidden && wrap.classList.contains("is-open")) place(target(), "1.75rem");
+    if (!wrap.hidden && wrap.classList.contains("is-open")) {
+      wrap.classList.toggle("is-sheet", isSheet());
+      place(target(), radius());
+    }
     railSoon();
   });
 })();
