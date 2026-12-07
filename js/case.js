@@ -39,9 +39,21 @@
   // were. Only when there is no previous page (the case study opened in a
   // new tab) does the link open /works instead. Opening it in a new tab
   // (Ctrl/Cmd-click, middle click) is left to the browser.
+  // The "Work" breadcrumb always leads to Work: it steps back only when the
+  // page before was Work itself (so its scroll and filter are kept), and
+  // from Home or anywhere else it opens /works.
+  const fromWorks = () => {
+    try {
+      const r = new URL(document.referrer);
+      return r.origin === location.origin && /^\/works\/?(index\.html)?$/.test(r.pathname);
+    } catch (err) {
+      return false;
+    }
+  };
   const smartBack = (link) =>
     link.addEventListener("click", (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      if (link.closest(".cs-bc") && !fromWorks()) return;
       if (history.length > 1) {
         e.preventDefault();
         history.back();

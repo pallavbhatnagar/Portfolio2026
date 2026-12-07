@@ -9938,9 +9938,10 @@ html.dsp-moving * {
     background: CanvasText;
   }
 }
-/* Phones: an action sheet. It lines up with the nav bar's edges, sits
-   flush on the bottom of the screen (rounded only on top, clear of the
-   home indicator), and rises out of the bottom edge. */
+/* Phones: an action sheet, the same as the Book a call sheet
+   (css/book-island.css): the full width of the screen, flush on the bottom
+   edge (rounded only on top, clear of the home indicator), the same shadow,
+   grab line and slide, and rising out of the bottom edge. */
 @media (max-width: 640px) {
   .dsp,
   :root[data-theme="dark"] .dsp {
@@ -9950,16 +9951,25 @@ html.dsp-moving * {
     background: #1c1c1e;
   }
   .dsp {
-    left: var(--pad) !important;
-    right: var(--pad) !important;
+    left: 0 !important;
+    right: 0 !important;
     top: auto !important;
     bottom: 0;
     width: auto;
-    max-height: min(88vh, 40rem);
-    padding: 1rem 1rem max(1.25rem, calc(env(safe-area-inset-bottom) + 0.75rem));
-    border-bottom: 0;
-    border-radius: 0.875rem 0.875rem 0 0;
+    max-height: calc(100vh - 40px);
+    max-height: calc(100dvh - 40px);
+    padding: 0.5rem 1.5rem max(1.5rem, calc(env(safe-area-inset-bottom) + 0.75rem));
+    border: 0;
+    border-radius: 1.75rem 1.75rem 0 0;
+    box-shadow:
+      0 -0.75rem 2.5rem -1rem rgba(0, 0, 0, 0.35),
+      0 0 0 1px rgba(13, 13, 13, 0.08);
     transform-origin: bottom center;
+  }
+  :root[data-theme="dark"] .dsp {
+    box-shadow:
+      0 -0.75rem 2.5rem -1rem rgba(0, 0, 0, 0.6),
+      0 0 0 1px rgba(255, 255, 255, 0.06);
   }
   @keyframes dsp-in {
     from {
@@ -9967,7 +9977,7 @@ html.dsp-moving * {
     }
   }
   .dsp.is-opening {
-    animation-duration: 0.3s;
+    animation-duration: 0.42s;
     animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
   }
   /* The grab line: hold it (or the sheet's heading) and drag the sheet
@@ -9977,7 +9987,7 @@ html.dsp-moving * {
     display: block;
     width: 2.25rem;
     height: 0.3125rem;
-    margin: -0.25rem auto 0.75rem;
+    margin: 0 auto 1.25rem;
     border-radius: 999px;
     background: color-mix(in srgb, var(--ink) 22%, transparent);
     touch-action: none;
@@ -9996,6 +10006,17 @@ html.dsp-moving * {
   }
   .dsp-head {
     touch-action: none;
+  }
+  /* Close: the same round grey button as the Book a call sheet. */
+  .dsp-close {
+    width: 2.125rem;
+    height: 2.125rem;
+    margin: -0.25rem -0.375rem 0 0;
+    background: rgba(13, 13, 13, 0.07);
+    color: var(--ink);
+  }
+  :root[data-theme="dark"] .dsp-close {
+    background: rgba(255, 255, 255, 0.1);
   }
 }
 

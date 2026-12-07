@@ -4572,6 +4572,28 @@ window.addEventListener("pageshow", (e) => {
           return (p === "static" || p === "relative") && el.getBoundingClientRect().height > 0;
         });
         const flowTop = flowAt >= 0 ? parseFloat(getComputedStyle(kids[flowAt]).marginTop) || 0 : 0;
+        // What is glued to the screen (sticky or fixed: the footer, the nav,
+        // the back-to-top button), and one block on screen in the page flow.
+        // Once the copy is laid out, each is moved to where it sits on the
+        // page: on phones the browser's sliding bars can make the copy's
+        // screen bottom differ from the page's, and the sticky footer at the
+        // end of a page then sat a few pixels off and jumped when the circle
+        // landed.
+        const glued = [];
+        let flowRef = null;
+        const gluedUp = (el) => {
+          for (let n = el.parentElement; n && n !== document.body; n = n.parentElement)
+            if (/^(sticky|fixed)$/.test(cs1(n).position)) return true;
+          return false;
+        };
+        pins.forEach(({ el }) => {
+          const b = el.getBoundingClientRect();
+          if (!inView(b) || el.parentElement === document.body) return;
+          const pos = cs1(el).position;
+          if (/^(sticky|fixed)$/.test(pos)) {
+            if (!gluedUp(el)) glued.push(el);
+          } else if (!flowRef && b.top >= 0 && b.bottom <= H && b.height > 16 && !gluedUp(el)) flowRef = el;
+        });
 
         // 2) Mark what the copy has to find (data-tc).
         const ids = new Map();
@@ -4602,6 +4624,9 @@ window.addEventListener("pageshow", (e) => {
           lineIds.push(rec.cuts.map((c) => ({ pid: mark(c.par), i: c.i, at: c.at })));
         });
         const drivenIds = driven.map((el) => ({ id: mark(el), el }));
+        const gluedIds = glued.map((el) => ({ id: mark(el), el }));
+        const flowRefId = flowRef ? mark(flowRef) : null;
+        const flowId = flowAt >= 0 ? mark(kids[flowAt]) : null;
         const awayIds = away.map((o) => ({ id: mark(o.el), h: o.h }));
         const hollowIds = hollow.map((o) => ({ id: mark(o.el), w: o.w, h: o.h }));
         const fits = vids.map((v) => getComputedStyle(v).objectFit || "fill");
@@ -4737,6 +4762,38 @@ window.addEventListener("pageshow", (e) => {
             // The new page colour, for the layer's reach under the bars.
             job.bg = getComputedStyle(d.body).backgroundColor;
             layer.style.background = job.bg;
+            // Line the copy up with the page as it is on screen right now:
+            // first the page flow (by one block on screen), then each thing
+            // glued to the screen. The fixes go in the kept styles too, so the
+            // page's own updates never undo them.
+            const inCopyDoc = (id) => (id == null ? null : d.querySelector(`[data-tc="${id}"]`));
+            const shift = (real, c) => real.getBoundingClientRect().top - c.getBoundingClientRect().top;
+            const moved = new Map();
+            job.align = () => {
+              const ref = inCopyDoc(flowRefId),
+                flowC = inCopyDoc(flowId);
+              if (ref && flowC) {
+                const dy = shift(flowRef, ref);
+                if (Math.abs(dy) > 0.5) {
+                  const m = (parseFloat(d.defaultView.getComputedStyle(flowC).marginTop) || 0) + dy;
+                  flowC.style.setProperty("margin-top", m + "px", "important");
+                  pinCss.set(flowId, (pinCss.get(flowId) || "") + `;margin-top:${m}px!important;`);
+                }
+              }
+              gluedIds.forEach((g) => {
+                const c = inCopyDoc(g.id);
+                if (!c) return;
+                const was = moved.get(g.id);
+                if (was === undefined && d.defaultView.getComputedStyle(c).translate !== "none") return;
+                const dy = shift(g.el, c);
+                if (Math.abs(dy) <= 0.5) return;
+                const to = (was || 0) + dy;
+                moved.set(g.id, to);
+                c.style.setProperty("translate", `0 ${to}px`, "important");
+                pinCss.set(g.id, (pinCss.get(g.id) || "") + `;translate:0 ${to}px!important;`);
+              });
+            };
+            job.align();
             // Running animations at the same moment as on the page. The copy
             // can start some a little later (as its styles settle, or when the
             // page moves on to its next step), so this runs again every frame
@@ -4829,6 +4886,12 @@ window.addEventListener("pageshow", (e) => {
           const fonts = d.fonts && d.fonts.status !== "loaded" ? d.fonts.ready : null;
           const pics = Promise.all([fonts].concat(imgs.map((im) => (im.decode ? im.decode().catch(() => {}) : null))));
           Promise.race([pics, new Promise((res) => setTimeout(res, 350))]).then(() => {
+            // Once more, now fonts and pictures are in.
+            try {
+              if (job.align) job.align();
+            } catch (err) {
+              /* the copy stays where it is */
+            }
             job.ready = true;
             if (job.onReady) job.onReady();
           });
