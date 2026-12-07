@@ -3610,9 +3610,6 @@ body.ask-open .to-top {
   gap: 1rem;
   padding: 0.875rem 0;
 }
-.now-list > div + div {
-  border-top: 1px solid var(--hairline);
-}
 .now-list dt {
   padding-top: 0.125rem;
   font-size: max(var(--min-fs, 0px), var(--fs-small));
@@ -9550,14 +9547,9 @@ html[data-plain] :is(.hs, .im-doodle, .pxdog, .scroll-line, .sb-spill) {
 
 /* The three choices: a label on the left, a small segmented control on the
    right. The chosen option is a raised white pill. */
-/* The lines between rows: fainter than the site's hairline. */
+/* The rows sit on their own, with no lines between them. */
 .dsp-lines {
-  --dsp-line: rgba(13, 13, 13, 0.06);
   margin-top: 0.875rem;
-  border-top: 1px solid var(--dsp-line);
-}
-:root[data-theme="dark"] .dsp-lines {
-  --dsp-line: rgba(255, 255, 255, 0.08);
 }
 .dsp-line {
   display: flex;
@@ -9565,7 +9557,6 @@ html[data-plain] :is(.hs, .im-doodle, .pxdog, .scroll-line, .sb-spill) {
   justify-content: space-between;
   gap: 0.75rem;
   min-height: 3rem;
-  border-bottom: 1px solid var(--dsp-line);
 }
 .dsp-line-label {
   font-size: max(var(--min-fs, 0px), 0.875rem);
