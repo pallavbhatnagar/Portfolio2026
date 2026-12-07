@@ -501,10 +501,16 @@
     // As tall as what is inside (bar, sheet, the frame's foot), up to the
     // screen less a margin: no empty band under a short step, and the
     // calendar and its times fit when they can.
+    // Measured at the width it is about to have, less the sheet's side
+    // margins (0.5rem each): mid-grow from the button the island is still
+    // narrow, and text wrapped at that width would make it far too tall.
+    const sheetW = (isSheet() ? innerWidth : w) - 16;
     view.style.minHeight = "0px"; // its own height, not the sheet's
+    view.style.width = `${sheetW}px`;
     const foot = parseFloat(getComputedStyle(island).paddingBottom) || 0;
     const need = bar.offsetHeight + view.offsetHeight + 8 + foot;
     view.style.minHeight = "";
+    view.style.width = "";
     // The action sheet: full width, on the bottom edge, leaving a strip of
     // the page above it.
     if (isSheet()) {
