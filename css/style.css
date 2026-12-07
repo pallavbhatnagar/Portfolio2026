@@ -9547,22 +9547,17 @@ html[data-plain] :is(.hs, .im-doodle, .pxdog, .scroll-line, .sb-spill) {
 
 /* The three choices: a label on the left, a small segmented control on the
    right. The chosen option is a raised white pill. */
-/* The rows sit on their own, with no lines between them, except in the
-   phone action sheet, where faint lines mark the rows like a list. */
+/* Very faint lines mark the rows like a list. */
 .dsp-lines {
+  --dsp-line: rgba(13, 13, 13, 0.045);
   margin-top: 0.875rem;
+  border-top: 1px solid var(--dsp-line);
 }
-@media (max-width: 640px) {
-  .dsp-lines {
-    --dsp-line: rgba(13, 13, 13, 0.06);
-    border-top: 1px solid var(--dsp-line);
-  }
-  :root[data-theme="dark"] .dsp-lines {
-    --dsp-line: rgba(255, 255, 255, 0.08);
-  }
-  .dsp-line {
-    border-bottom: 1px solid var(--dsp-line);
-  }
+:root[data-theme="dark"] .dsp-lines {
+  --dsp-line: rgba(255, 255, 255, 0.06);
+}
+.dsp-line {
+  border-bottom: 1px solid var(--dsp-line);
 }
 .dsp-line {
   display: flex;
