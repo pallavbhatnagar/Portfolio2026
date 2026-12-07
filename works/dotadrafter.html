@@ -29,11 +29,11 @@
 <script>(function(){var d=document.documentElement;d.classList.add("js");try{if(!sessionStorage.getItem("preloaded"))d.classList.add("is-preloading");}catch(e){}try{var s=localStorage.getItem("theme");var dark=s?s==="dark":matchMedia("(prefers-color-scheme: dark)").matches;if(dark){d.setAttribute("data-theme","dark");var tc=document.querySelector("meta[name=theme-color]");if(tc)tc.setAttribute("content","#141414");}}catch(e){}})();</script>
 <style>/* First paint, before the stylesheets load: the page colour for the theme, and the hello screen colour while it shows, so nothing flashes white. */html{background:#fff}html[data-theme="dark"]{background:#141414}html.is-preloading{background:#0d0d0d}html.is-preloading[data-theme="dark"]{background:#fff}</style>
 <script>/* Music carrying on from the last page: started here, before the rest of the page loads, so the gap between pages is as short as possible (script.js takes it over). Skipped where a page can't set the volume (iPhone, iPad). */(function(){try{if(sessionStorage.getItem("ambient")!=="on")return;var au=new Audio("/assets/audio/ambient/ambient.mp3");au.volume=0.5;if(au.volume!==0.5)return;au.loop=true;au.preload="auto";au.volume=0;var at=parseFloat(sessionStorage.getItem("ambient-at"))||0,lf=parseFloat(sessionStorage.getItem("ambient-left"))||0;if(at>0)au.addEventListener("loadedmetadata",function(){var g=lf>0?(Date.now()-lf)/1000:0;au.currentTime=(at+g)%(au.duration||at+g+1);},{once:true});window.__ambient=au;var p=au.play();if(p&&p.then)p.then(function(){var t0=performance.now();(function s(t){var k=Math.min(1,(t-t0)/200);if(!window.__ambTaken)au.volume=0.35*k;if(k<1&&!window.__ambTaken)requestAnimationFrame(s);})(t0);},function(){});}catch(e){}})();</script>
-<link rel="stylesheet" href="/css/style.css?v=20262359" />
-<link rel="stylesheet" href="/css/ask-voice.css?v=20262359" />
-<link rel="stylesheet" href="/css/tags.css?v=20262359" />
-<link rel="stylesheet" href="/css/dotadrafter.css?v=20262359" />
-<script src="/js/motion-css.js?v=20262359"></script>
+<link rel="stylesheet" href="/css/style.css?v=20262360" />
+<link rel="stylesheet" href="/css/ask-voice.css?v=20262360" />
+<link rel="stylesheet" href="/css/tags.css?v=20262360" />
+<link rel="stylesheet" href="/css/dotadrafter.css?v=20262360" />
+<script src="/js/motion-css.js?v=20262360"></script>
 </head>
 <body>
 
@@ -178,7 +178,7 @@
 
           <!-- ===== 1. The problem ===== -->
           <section class="cs-ch" id="problem" data-tone="rose">
-            <h2 class="ab-r"><span class="dd-n">1</span>The problem</h2>
+            <h2 class="ab-r">The problem</h2>
             <p class="ab-r">Dota 2 has 127 heroes and over 150 items, and no two matches look the same. Experienced players adapt their items to the enemy: a Monkey King Bar against an evasive Phantom Assassin, a Gem against an invisible Riki, a Black King Bar against a lineup full of magic. Most players don't. They buy the same six items every game and lose to a hero they had a perfect answer for.</p>
             <ul class="dd-arena dd-matchups ab-r" aria-label="Three counters from the paragraph above">
               <li><span class="dd-mu-foe">Phantom Assassin</span><span class="dd-mu-t">evasion</span><span class="dd-mu-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="dd-mu-item"><span class="dd-slot has-img is-s" aria-hidden="true"><img src="/assets/projects/dotadrafter/items/monkey_king_bar.webp" alt="" width="88" height="64" loading="lazy" decoding="async"></span>Monkey King Bar</span></li>
@@ -195,7 +195,7 @@
 
           <!-- ===== 2. Research ===== -->
           <section class="cs-ch" id="research" data-tone="sky">
-            <h2 class="ab-r"><span class="dd-n">2</span>Research</h2>
+            <h2 class="ab-r">Research</h2>
             <h3 class="cs-sub ab-r">What I wanted to learn</h3>
             <ol class="dd-qs">
               <li class="ab-r" style="--i:0"><span>How do players decide what to buy today, and where does it go wrong?</span></li>
@@ -263,7 +263,7 @@
 
           <!-- ===== 3. Defining the product ===== -->
           <section class="cs-ch" id="defining" data-tone="butter">
-            <h2 class="ab-r"><span class="dd-n">3</span>Defining the product</h2>
+            <h2 class="ab-r">Defining the product</h2>
             <h3 class="cs-sub ab-r">How might we…</h3>
             <ul class="dd-hmw">
               <li class="ab-r" style="--i:0">…give a player a counter plan they understand in under 30 seconds?</li>
@@ -288,7 +288,7 @@
 
           <!-- ===== 4. The key decision ===== -->
           <section class="cs-ch" id="decision" data-tone="butter">
-            <h2 class="ab-r"><span class="dd-n">4</span>The key decision: explainable rules over raw statistics</h2>
+            <h2 class="ab-r">The key decision: explainable rules over raw statistics</h2>
             <p class="ab-r">The obvious approach was to recommend whatever items win the most against each enemy hero. I tested that idea against the data and rejected it:</p>
             <ul class="dd-reject">
               <li class="ab-r" style="--i:0"><h4>Popular isn't the same as effective.</h4><p>The most-bought items against a hero are mostly that player's normal build.</p></li>
@@ -393,9 +393,9 @@
 
           <!-- ===== 5. Design, decision by decision ===== -->
           <section class="cs-ch" id="design" data-tone="aqua">
-            <h2 class="ab-r"><span class="dd-n">5</span>Design, decision by decision</h2>
+            <h2 class="ab-r">Design, decision by decision</h2>
 
-            <h3 class="dd-h3 ab-r"><span class="dd-n">5.1</span>The draft: built for a phone and a ticking clock</h3>
+            <h3 class="dd-h3 ab-r">The draft: built for a phone and a ticking clock</h3>
             <p class="dd-goal ab-r"><strong>Goal:</strong> from opening the app to a full draft in seconds, even with the draft half revealed.</p>
             
             <div class="dd-table-wrap ab-r"><table class="dd-table">
@@ -405,7 +405,7 @@
             </table></div>
             <div class="dd-pair ab-r"><figure class="dd-fig is-m"><button class="dd-shot is-m" type="button" data-full="/assets/projects/dotadrafter/images/dd-mobile-champion-dropdown.webp" data-fw="780" data-fh="1688" data-group="story" data-cap="Hero search with &quot;Strong picks against your foes&quot;" aria-label="Open full screen: Hero search with &quot;Strong picks against your foes&quot;"><span class="dd-screen"><img src="/assets/projects/dotadrafter/images/dd-mobile-champion-dropdown.webp" alt="" width="780" height="1688" loading="lazy" decoding="async"></span><span class="dd-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><figcaption>Hero search with &quot;Strong picks against your foes&quot;</figcaption></figure><figure class="dd-fig is-m"><button class="dd-shot is-m" type="button" data-full="/assets/projects/dotadrafter/images/dd-mobile-draft-filled.webp" data-fw="780" data-fh="1688" data-group="story" data-cap="A full draft: hero card, lane with the best-fit star, five foes" aria-label="Open full screen: A full draft: hero card, lane with the best-fit star, five foes"><span class="dd-screen"><img src="/assets/projects/dotadrafter/images/dd-mobile-draft-filled.webp" alt="" width="780" height="1688" loading="lazy" decoding="async"></span><span class="dd-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><figcaption>A full draft: hero card, lane with the best-fit star, five foes</figcaption></figure></div>
 
-            <h3 class="dd-h3 ab-r"><span class="dd-n">5.2</span>The Counters: the heart of the product</h3>
+            <h3 class="dd-h3 ab-r">The Counters: the heart of the product</h3>
             <p class="dd-goal ab-r"><strong>Goal:</strong> a counter plan the player understands and trusts at a glance.</p>
             
             <div class="dd-table-wrap ab-r"><table class="dd-table">
@@ -417,11 +417,11 @@
             <p class="ab-r"><strong>Tap any item</strong> to see who it counters and how, in a bottom sheet you can drag away.</p>
             <figure class="dd-fig is-m is-solo ab-r"><button class="dd-shot is-m" type="button" data-full="/assets/projects/dotadrafter/images/dd-mobile-item-sheet.webp" data-fw="780" data-fh="1688" data-group="story" data-cap="Item sheet: each enemy it counters, with a sentence on how" aria-label="Open full screen: Item sheet: each enemy it counters, with a sentence on how"><span class="dd-screen"><img src="/assets/projects/dotadrafter/images/dd-mobile-item-sheet.webp" alt="" width="780" height="1688" loading="lazy" decoding="async"></span><span class="dd-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><figcaption>Item sheet: each enemy it counters, with a sentence on how</figcaption></figure>
 
-            <h3 class="dd-h3 ab-r"><span class="dd-n">5.3</span>Enemy intel: what you're up against, in one line</h3>
+            <h3 class="dd-h3 ab-r">Enemy intel: what you're up against, in one line</h3>
             <p class="ab-r">Closed, it's one line: <span class="dd-uiline"><b>Physical 62%</b><span>You'll face</span><span class="dd-uifaces" aria-label="enemy faces"><i></i><i></i><i></i></span></span>. Open, it shows the damage split with the heroes behind each type, and <strong>which enemies you'll meet in your lane</strong>. The lane prediction only appears once you choose a lane, so the app never guesses for you.</p>
             <figure class="dd-fig is-m is-solo ab-r"><button class="dd-shot is-m" type="button" data-full="/assets/projects/dotadrafter/images/dd-mobile-enemy-intel.webp" data-fw="780" data-fh="1688" data-group="story" data-cap="Enemy intel: damage split and lane rivals" aria-label="Open full screen: Enemy intel: damage split and lane rivals"><span class="dd-screen"><img src="/assets/projects/dotadrafter/images/dd-mobile-enemy-intel.webp" alt="" width="780" height="1688" loading="lazy" decoding="async"></span><span class="dd-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><figcaption>Enemy intel: damage split and lane rivals</figcaption></figure>
 
-            <h3 class="dd-h3 ab-r"><span class="dd-n">5.4</span>The Full Build, with a match clock</h3>
+            <h3 class="dd-h3 ab-r">The Full Build, with a match clock</h3>
             <p class="ab-r">The full build (Early / Mid / Late) comes from what players of your hero buy this patch, reshaped for your build type, with your counters placed into the phase they fit.</p>
             <ul class="cs-bullets">
               <li class="ab-r"><strong>Turbo isn't in the data.</strong> I checked: the free API returns identical item data for Turbo and Normal. So I designed <strong>Turbo rules</strong> instead: lane-only items dropped, the core item moved earlier, one late luxury item added, and faster timings (0–8 / 8–18 / 18+ minutes).</li>
@@ -432,17 +432,17 @@
             </div>
             <figure class="dd-fig is-m is-solo ab-r"><button class="dd-shot is-m" type="button" data-full="/assets/projects/dotadrafter/images/dd-mobile-full-build.webp" data-fw="780" data-fh="1688" data-group="story" data-cap="Full Build with the match clock running" aria-label="Open full screen: Full Build with the match clock running"><span class="dd-screen"><img src="/assets/projects/dotadrafter/images/dd-mobile-full-build.webp" alt="" width="780" height="1688" loading="lazy" decoding="async"></span><span class="dd-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><figcaption>Full Build with the match clock running</figcaption></figure>
 
-            <h3 class="dd-h3 ab-r"><span class="dd-n">5.5</span>Desktop: draft and answer side by side</h3>
+            <h3 class="dd-h3 ab-r">Desktop: draft and answer side by side</h3>
             <p class="ab-r">On a wide screen there's no "Forge my build" step. The results update live beside the draft, so every pick immediately changes the advice.</p>
 
-            <h3 class="dd-h3 ab-r"><span class="dd-n">5.6</span>Staying current with every patch</h3>
+            <h3 class="dd-h3 ab-r">Staying current with every patch</h3>
             <p class="ab-r">Dota changes every few weeks. Hero and item data refresh automatically from live game data, and a <strong>bell</strong> shows a red dot when a new patch lands. Its patch notes start with <strong>changes to your hero, your foes and your counter items</strong>, then the rest.</p>
             <figure class="dd-fig is-m is-solo ab-r"><button class="dd-shot is-m" type="button" data-full="/assets/projects/dotadrafter/images/dd-mobile-patch-notes.webp" data-fw="780" data-fh="1688" data-group="story" data-cap="Patch notes with your draft's changes first" aria-label="Open full screen: Patch notes with your draft's changes first"><span class="dd-screen"><img src="/assets/projects/dotadrafter/images/dd-mobile-patch-notes.webp" alt="" width="780" height="1688" loading="lazy" decoding="async"></span><span class="dd-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><figcaption>Patch notes with your draft's changes first</figcaption></figure>
           </section>
 
           <!-- ===== 6. Visual design ===== -->
           <section class="cs-ch" id="visual" data-tone="aqua">
-            <h2 class="ab-r"><span class="dd-n">6</span>Visual design: gamified, but never in the way</h2>
+            <h2 class="ab-r">Visual design: gamified, but never in the way</h2>
             <p class="ab-r"><strong>Direction:</strong> "dark glass", a dark navy canvas with frosted glass cards and a single Dota red accent, plus subtle bronze filigree and forged-steel texture taken from the game's own UI language. It feels like part of the game without copying it.</p>
             <ul class="dd-arena dd-swatches ab-r" aria-label="The app's colours">
               <li style="--c:#070A12"><i></i>Navy canvas</li>
@@ -477,7 +477,7 @@
 
           <!-- ===== 7. Building with AI ===== -->
           <section class="cs-ch" id="ai" data-tone="lilac">
-            <h2 class="ab-r"><span class="dd-n">7</span>Building with AI: how I kept quality in my hands</h2>
+            <h2 class="ab-r">Building with AI: how I kept quality in my hands</h2>
             <p class="ab-r">I'm a designer, not an engineer. I built Dota Drafter by <strong>directing an AI coding assistant (Claude) as my engineer</strong>. That made a solo, three-week build possible, and it also meant the real risk wasn't writing code, it was <strong>trusting code I didn't write</strong>. These are the decisions I made to manage that.</p>
             <ol class="dd-made ab-r" aria-label="How the app was made, in order">
               <li><span class="dd-made-ic" aria-hidden="true"><img src="/assets/projects/dotadrafter/tools/figma.png" alt="" width="26" height="26" loading="lazy"></span><span><strong>Designed by me, in Figma first</strong>Every screen, state and interaction, before any code</span></li>
@@ -520,7 +520,7 @@
 
           <!-- ===== 8. Validation and iteration ===== -->
           <section class="cs-ch" id="validation" data-tone="mint">
-            <h2 class="ab-r"><span class="dd-n">8</span>Validation and iteration</h2>
+            <h2 class="ab-r">Validation and iteration</h2>
             <h3 class="cs-sub ab-r">Playtesting</h3>
             <p class="ab-r">I ran moderated playtests with <strong>6 players</strong> (Herald to Legend) using real drafts from their recent matches.</p>
             <div class="dd-results">
@@ -573,7 +573,7 @@
 
           <!-- ===== 9. Impact ===== -->
           <section class="cs-ch" id="results" data-tone="mint">
-            <h2 class="ab-r"><span class="dd-n">9</span>Impact</h2>
+            <h2 class="ab-r">Impact</h2>
             <h3 class="cs-sub ab-r">At a glance</h3>
             <div class="dd-arena dd-score ab-r" role="list">
               <div class="dd-stat is-hero" role="listitem">
@@ -643,7 +643,7 @@
 
           <!-- ===== 10. Reflection ===== -->
           <section class="cs-ch" id="reflection" data-tone="sand">
-            <h2 class="ab-r"><span class="dd-n">10</span>Reflection</h2>
+            <h2 class="ab-r">Reflection</h2>
             <div class="dd-reflect">
               <article class="dd-ref is-lead ab-r" style="--i:0"><h3>The best feature is a sentence.</h3><p>The line explaining what each item answers did more for trust than anything visual.</p></article>
               <article class="dd-ref ab-r" style="--i:1"><h3>Choosing rules over statistics</h3><p>was the defining product decision, and I'd make it again: it made the advice explainable, testable and fixable.</p></article>
@@ -762,14 +762,14 @@
 </dialog>
 
 <!-- Content: your details (js/content.js) and the project cards (js/projects.js). -->
-<script src="/js/content.js?v=20262359" defer fetchpriority="high"></script>
-<script src="/js/projects.js?v=20262359" defer fetchpriority="high"></script>
-<script src="/js/case.js?v=20262359" defer fetchpriority="high"></script>
-<script src="/js/dotadrafter.js?v=20262359" defer></script>
-<script src="/js/render.js?v=20262359" defer fetchpriority="high"></script>
-<script src="/js/script.js?v=20262359" defer fetchpriority="high"></script>
-<script src="/js/ask-voice.js?v=20262359" defer></script>
-<script src="/js/lumos.js?v=20262359" defer></script>
-<script src="/js/drift.js?v=20262359" defer></script>
+<script src="/js/content.js?v=20262360" defer fetchpriority="high"></script>
+<script src="/js/projects.js?v=20262360" defer fetchpriority="high"></script>
+<script src="/js/case.js?v=20262360" defer fetchpriority="high"></script>
+<script src="/js/dotadrafter.js?v=20262360" defer></script>
+<script src="/js/render.js?v=20262360" defer fetchpriority="high"></script>
+<script src="/js/script.js?v=20262360" defer fetchpriority="high"></script>
+<script src="/js/ask-voice.js?v=20262360" defer></script>
+<script src="/js/lumos.js?v=20262360" defer></script>
+<script src="/js/drift.js?v=20262360" defer></script>
 </body>
 </html>

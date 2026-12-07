@@ -162,19 +162,6 @@
     background: #e04a3b;
   }
 }
-.dd .cs-ch h2 .dd-n,
-.dd-h3 .dd-n {
-  display: inline-block;
-  min-width: 1.75em;
-  margin-right: 0.375rem;
-  font-family: var(--dd-mono);
-  font-weight: 500;
-  font-size: 0.85em;
-  color: var(--dd-accent);
-}
-.dd-h3 .dd-n {
-  min-width: 2.4em;
-}
 .dd-h3 {
   margin-top: 3rem;
   font-size: max(var(--min-fs, 0px), 1.25rem);

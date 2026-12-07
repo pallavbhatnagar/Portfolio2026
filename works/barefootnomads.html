@@ -28,11 +28,11 @@
 <script>(function(){var d=document.documentElement;d.classList.add("js");try{if(!sessionStorage.getItem("preloaded"))d.classList.add("is-preloading");}catch(e){}try{var s=localStorage.getItem("theme");var dark=s?s==="dark":matchMedia("(prefers-color-scheme: dark)").matches;if(dark){d.setAttribute("data-theme","dark");var tc=document.querySelector("meta[name=theme-color]");if(tc)tc.setAttribute("content","#141414");}}catch(e){}})();</script>
 <style>/* First paint, before the stylesheets load: the page colour for the theme, and the hello screen colour while it shows, so nothing flashes white. */html{background:#fff}html[data-theme="dark"]{background:#141414}html.is-preloading{background:#0d0d0d}html.is-preloading[data-theme="dark"]{background:#fff}</style>
 <script>/* Music carrying on from the last page: started here, before the rest of the page loads, so the gap between pages is as short as possible (script.js takes it over). Skipped where a page can't set the volume (iPhone, iPad). */(function(){try{if(sessionStorage.getItem("ambient")!=="on")return;var au=new Audio("/assets/audio/ambient/ambient.mp3");au.volume=0.5;if(au.volume!==0.5)return;au.loop=true;au.preload="auto";au.volume=0;var at=parseFloat(sessionStorage.getItem("ambient-at"))||0,lf=parseFloat(sessionStorage.getItem("ambient-left"))||0;if(at>0)au.addEventListener("loadedmetadata",function(){var g=lf>0?(Date.now()-lf)/1000:0;au.currentTime=(at+g)%(au.duration||at+g+1);},{once:true});window.__ambient=au;var p=au.play();if(p&&p.then)p.then(function(){var t0=performance.now();(function s(t){var k=Math.min(1,(t-t0)/200);if(!window.__ambTaken)au.volume=0.35*k;if(k<1&&!window.__ambTaken)requestAnimationFrame(s);})(t0);},function(){});}catch(e){}})();</script>
-<link rel="stylesheet" href="/css/style.css?v=20262359" />
-<link rel="stylesheet" href="/css/ask-voice.css?v=20262359" />
-<link rel="stylesheet" href="/css/tags.css?v=20262359" />
-<link rel="stylesheet" href="/css/barefoot.css?v=20262359" />
-<script src="/js/motion-css.js?v=20262359"></script>
+<link rel="stylesheet" href="/css/style.css?v=20262360" />
+<link rel="stylesheet" href="/css/ask-voice.css?v=20262360" />
+<link rel="stylesheet" href="/css/tags.css?v=20262360" />
+<link rel="stylesheet" href="/css/barefoot.css?v=20262360" />
+<script src="/js/motion-css.js?v=20262360"></script>
 </head>
 <body>
 
@@ -174,7 +174,7 @@
 
           <!-- ===== 1. The problem ===== -->
           <section class="cs-ch" id="problem" data-tone="rose">
-            <h2 class="ab-r"><span class="bn-n">1</span>The problem</h2>
+            <h2 class="ab-r">The problem</h2>
             <p class="ab-r">Barefoot Nomads started the way a lot of Indian travel communities do. Bhumi had been leading friends on treks since college; she started posting trips on Instagram, people messaged, paid over UPI, and a WhatsApp group was made for every batch. Three years and 90+ adventures later, with co-founder Suvik running operations and a small group of trip captains, <strong>the community had grown but the system hadn't.</strong></p>
             <div class="bn-brief ab-r">
               <p class="bn-brief-label">The brief I was given was one line:</p>
@@ -190,7 +190,7 @@
 
           <!-- ===== 2. Research ===== -->
           <section class="cs-ch" id="research" data-tone="sky">
-            <h2 class="ab-r"><span class="bn-n">2</span>Research</h2>
+            <h2 class="ab-r">Research</h2>
             <h3 class="cs-sub ab-r">What I needed to learn</h3>
             <ol class="bn-qs">
               <li class="ab-r" style="--i:0"><span>How does a booking actually happen today, step by step, and where does it break?</span></li>
@@ -336,7 +336,7 @@
 
           <!-- ===== 3. Reframing ===== -->
           <section class="cs-ch" id="reframe" data-tone="butter">
-            <h2 class="ab-r"><span class="bn-n">3</span>Reframing the problem</h2>
+            <h2 class="ab-r">Reframing the problem</h2>
             <h3 class="cs-sub ab-r">Envisioning workshops</h3>
             <p class="ab-r">I ran two workshops with Bhumi and Suvik in FigJam.</p>
             <div class="bn-two">
@@ -383,7 +383,7 @@
 
           <!-- ===== 4. Information architecture ===== -->
           <section class="cs-ch" id="architecture" data-tone="aqua">
-            <h2 class="ab-r"><span class="bn-n">4</span>Information architecture</h2>
+            <h2 class="ab-r">Information architecture</h2>
             <div class="bn-ia ab-r">
               <div class="bn-tree">
                 <p class="bn-tree-h">Traveller storefront</p>
@@ -429,7 +429,7 @@
 
           <!-- ===== 5. Design ===== -->
           <section class="cs-ch" id="design" data-tone="aqua">
-            <h2 class="ab-r"><span class="bn-n">5</span>Design, decision by decision</h2>
+            <h2 class="ab-r">Design, decision by decision</h2>
             <p class="ab-r">I shipped the work in three <strong>drops</strong> so the founders could react to real screens early and the developer could start building while design continued.</p>
             <ol class="bn-drops ab-r">
               <li style="--i:0"><p class="bn-drop-k">Drop 1</p><p class="bn-drop-scope">Home, About, Enquiry, Sign up / Login</p><p class="bn-drop-change"><span>What changed after review</span>"It looks premium, but it still doesn't answer the price question." → prices moved onto every trip card</p></li>
@@ -439,7 +439,7 @@
 
             <!-- 5.1 -->
             <article class="bn-sec" id="design-home">
-              <h3 class="bn-h3 ab-r"><span class="bn-n">5.1</span>Home: earning trust in one scroll</h3>
+              <h3 class="bn-h3 ab-r">Home: earning trust in one scroll</h3>
               <p class="ab-r"><strong>Problem:</strong> most visitors arrive from an Instagram story, on mobile, half-interested. They need to know within seconds that the trips are real, the people are legit, and what it costs.</p>
               
           <div class="bn-table-wrap ab-r"><table class="bn-table is-decide">
@@ -452,13 +452,13 @@
 
             <!-- 5.2 -->
             <article class="bn-sec" id="design-about">
-              <h3 class="bn-h3 ab-r"><span class="bn-n">5.2</span>About: putting a face on the community</h3>
+              <h3 class="bn-h3 ab-r">About: putting a face on the community</h3>
               <p class="ab-r">Several travellers said they booked because they'd "seen Bhumi's stories." So the About page introduces <strong>Bhumi as a person</strong> (black-tea enthusiast, rom-com lover, local-food specialist) before the business, then explains what the community offers: customised packages, thematic journeys, community engagement and ongoing support.</p>
             </article>
 
             <!-- 5.3 -->
             <article class="bn-sec" id="design-adventures">
-              <h3 class="bn-h3 ab-r"><span class="bn-n">5.3</span>Adventures: browse by <em>when</em>, filter by <em>budget</em></h3>
+              <h3 class="bn-h3 ab-r">Adventures: browse by <em>when</em>, filter by <em>budget</em></h3>
               <p class="ab-r">The listing opens with four promises, each tied to a research insight:</p>
               <ul class="bn-promises">
                 <li class="ab-r" style="--i:0"><h4>No Third-Party Mess</h4><p>trips run in-house, not resold</p><p class="bn-from"><span class="bn-from-k">Comes from</span><span class="bn-from-v">Trust questions in the audit</span></p></li>
@@ -472,7 +472,7 @@
 
             <!-- 5.4 -->
             <article class="bn-sec" id="design-trip">
-              <h3 class="bn-h3 ab-r"><span class="bn-n">5.4</span>Trip detail: the page that replaces the DM thread</h3>
+              <h3 class="bn-h3 ab-r">Trip detail: the page that replaces the DM thread</h3>
               <p class="ab-r">This was the most important page in the product. I took every frequent question from the enquiry audit and made sure the page answered it:</p>
               <div class="bn-dmpage">
                 <div class="bn-qa-wrap">
@@ -503,7 +503,7 @@
 
             <!-- 5.5 -->
             <article class="bn-sec" id="design-booking">
-              <h3 class="bn-h3 ab-r"><span class="bn-n">5.5</span>Booking: no surprise prices</h3>
+              <h3 class="bn-h3 ab-r">Booking: no surprise prices</h3>
               <p class="ab-r">This flow comes straight from <a href="#insight-4">Insight 4</a>. Nothing about the pricing changed; what changed is <em>when</em> the traveller sees each part of it.</p>
               <div class="bn-price ab-r" aria-hidden="true">
                 <fieldset class="bn-rooms">
@@ -530,7 +530,7 @@
 
             <!-- 5.6 -->
             <article class="bn-sec" id="design-enquiry">
-              <h3 class="bn-h3 ab-r"><span class="bn-n">5.6</span>Enquiry: two tracks, one form</h3>
+              <h3 class="bn-h3 ab-r">Enquiry: two tracks, one form</h3>
               <p class="ab-r">From <a href="#insight-3">Insight 3</a>. The form opens with one choice, <strong>"Your enquiry is for: Pre-made adventure package / Custom tailor-made adventure"</strong>, and the fields change to match:</p>
               <div class="bn-enq ab-r">
                 <div class="bn-enq-toggle" role="radiogroup" aria-label="Your enquiry is for">
@@ -549,14 +549,14 @@
 
             <!-- 5.7 -->
             <article class="bn-sec" id="design-accounts">
-              <h3 class="bn-h3 ab-r"><span class="bn-n">5.7</span>Accounts: a reason to sign up</h3>
+              <h3 class="bn-h3 ab-r">Accounts: a reason to sign up</h3>
               <p class="ab-r">Nobody makes an account for its own sake. The sign-up page explains what you get: bookings, invoices, itineraries and upcoming trips in one place, which replaces <em>"can you resend the PDF?"</em> on WhatsApp. Login accepts <strong>email or phone number</strong>, because most of the community knew the team by phone, not email.</p>
               <div class="bn-full ab-r"><figure class="bn-fig is-d"><button class="bn-shot is-d" type="button" data-full="/assets/projects/barefootnomads/images/screens/signup-desktop.webp" data-fw="1440" data-fh="1427" data-group="story" data-cap="Sign up — tells you what you get before asking for anything" aria-label="Open full screen: Sign up — tells you what you get before asking for anything"><img src="/assets/projects/barefootnomads/images/screens/signup-desktop-top.webp" alt="" width="1440" height="900" loading="lazy" decoding="async"><span class="bn-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><figcaption>Sign up — tells you what you get before asking for anything</figcaption></figure></div>
             </article>
 
             <!-- 5.8 -->
             <article class="bn-sec" id="design-admin">
-              <h3 class="bn-h3 ab-r"><span class="bn-n">5.8</span>Admin console: taking the founders out of the loop</h3>
+              <h3 class="bn-h3 ab-r">Admin console: taking the founders out of the loop</h3>
               <p class="ab-r">From <a href="#insight-5">Insight 5</a>. The test for every admin screen came from the workshops:</p>
               <figure class="cs-belief bn-test ab-r"><blockquote><p>Can a new team member do this on day one without calling Bhumi?</p></blockquote></figure>
 
@@ -595,7 +595,7 @@
 
           <!-- ===== 6. Validation ===== -->
           <section class="cs-ch" id="validation" data-tone="mint">
-            <h2 class="ab-r"><span class="bn-n">6</span>Validation</h2>
+            <h2 class="ab-r">Validation</h2>
             <p class="ab-r">Before Drop 2 went to development, I ran <strong>moderated usability tests with 5 participants</strong> (2 repeat Nomads, 3 first-time visitors) on a clickable prototype of the trip page and booking flow.</p>
             <div class="bn-test-setup">
               <div class="bn-panel ab-r" aria-hidden="true"><span class="bn-units is-people is-lg" data-n="5" data-on="2" aria-hidden="true"></span><p class="bn-key"><i class="is-on"></i>Repeat Nomads<i></i>First-time visitors</p></div>
@@ -633,7 +633,7 @@
 
           <!-- ===== 7. Visual language ===== -->
           <section class="cs-ch" id="visual" data-tone="aqua">
-            <h2 class="ab-r"><span class="bn-n">7</span>Visual language</h2>
+            <h2 class="ab-r">Visual language</h2>
             <p class="cs-lead ab-r">The brand had to feel like <strong>friends on the road</strong>, not a corporate tour operator.</p>
             <div class="bn-vl">
               <div class="bn-vl-item ab-r" style="--i:0">
@@ -657,7 +657,7 @@
 
           <!-- ===== 8. Impact ===== -->
           <section class="cs-ch" id="results" data-tone="mint">
-            <h2 class="ab-r"><span class="bn-n">8</span>Impact</h2>
+            <h2 class="ab-r">Impact</h2>
             <h3 class="cs-sub ab-r">At a glance</h3>
             <div class="bn-glance">
               <div class="cs-stat bn-stat is-hero ab-r" style="--i:0">
@@ -723,7 +723,7 @@
 
           <!-- ===== 9. Reflection ===== -->
           <section class="cs-ch" id="reflection" data-tone="sand">
-            <h2 class="ab-r"><span class="bn-n">9</span>Reflection</h2>
+            <h2 class="ab-r">Reflection</h2>
             <div class="bn-reflect">
               <article class="bn-ref is-lead ab-r" style="--i:0"><h3>The best design decision came before any screens.</h3><p>Two weeks of watching the business run turned "make a website" into two connected products. That reframing is the part of this project I'm proudest of.</p></article>
               <article class="bn-ref ab-r" style="--i:1"><h3>Data modelling is design work.</h3><p>Travellers never see the Trip/Batch split, but it simplified every screen on both sides.</p></article>
@@ -842,14 +842,14 @@
 </dialog>
 
 <!-- Content: your details (js/content.js) and the project cards (js/projects.js). -->
-<script src="/js/content.js?v=20262359" defer fetchpriority="high"></script>
-<script src="/js/projects.js?v=20262359" defer fetchpriority="high"></script>
-<script src="/js/case.js?v=20262359" defer fetchpriority="high"></script>
-<script src="/js/barefoot.js?v=20262359" defer></script>
-<script src="/js/render.js?v=20262359" defer fetchpriority="high"></script>
-<script src="/js/script.js?v=20262359" defer fetchpriority="high"></script>
-<script src="/js/ask-voice.js?v=20262359" defer></script>
-<script src="/js/lumos.js?v=20262359" defer></script>
-<script src="/js/drift.js?v=20262359" defer></script>
+<script src="/js/content.js?v=20262360" defer fetchpriority="high"></script>
+<script src="/js/projects.js?v=20262360" defer fetchpriority="high"></script>
+<script src="/js/case.js?v=20262360" defer fetchpriority="high"></script>
+<script src="/js/barefoot.js?v=20262360" defer></script>
+<script src="/js/render.js?v=20262360" defer fetchpriority="high"></script>
+<script src="/js/script.js?v=20262360" defer fetchpriority="high"></script>
+<script src="/js/ask-voice.js?v=20262360" defer></script>
+<script src="/js/lumos.js?v=20262360" defer></script>
+<script src="/js/drift.js?v=20262360" defer></script>
 </body>
 </html>

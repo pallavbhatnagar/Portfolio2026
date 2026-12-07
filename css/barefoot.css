@@ -107,18 +107,6 @@
 .bn .wv-reel-btn[aria-pressed="true"] .i-play {
   display: block;
 }
-.bn .cs-ch h2 .bn-n,
-.bn-h3 .bn-n {
-  display: inline-block;
-  min-width: 1.75em;
-  margin-right: 0.375rem;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink-dim);
-}
-.bn-h3 .bn-n {
-  min-width: 2.25em;
-}
 .bn-sec {
   margin-top: 3.25rem;
   scroll-margin-top: 5.25rem;
