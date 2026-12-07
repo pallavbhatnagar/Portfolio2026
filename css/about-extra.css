@@ -1344,6 +1344,19 @@ html[data-motion="calm"] .ab-sig .ab-sig-dp::before {
     color: GrayText;
   }
 }
+/* The played part has a faint texture: a hairline, a shade lighter, every
+   4px through the filled shape, like the bars of a waveform. The part
+   still to play stays smooth. */
+.vn-wave .vw-played {
+  -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 3px, rgba(0, 0, 0, 0.9) 3px 4px);
+  mask-image: repeating-linear-gradient(90deg, #000 0 3px, rgba(0, 0, 0, 0.9) 3px 4px);
+}
+@media (forced-colors: active) {
+  .vn-wave .vw-played {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
 /* The playhead only once there is a position (playing or paused mid-way). */
 .vn-wave .vw-head {
   opacity: 0 !important;
