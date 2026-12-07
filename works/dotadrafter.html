@@ -29,11 +29,11 @@
 <script>(function(){var d=document.documentElement;d.classList.add("js");try{if(!sessionStorage.getItem("preloaded"))d.classList.add("is-preloading");}catch(e){}try{var s=localStorage.getItem("theme");var dark=s?s==="dark":matchMedia("(prefers-color-scheme: dark)").matches;if(dark){d.setAttribute("data-theme","dark");var tc=document.querySelector("meta[name=theme-color]");if(tc)tc.setAttribute("content","#141414");}}catch(e){}})();</script>
 <style>/* First paint, before the stylesheets load: the page colour for the theme, and the hello screen colour while it shows, so nothing flashes white. */html{background:#fff}html[data-theme="dark"]{background:#141414}html.is-preloading{background:#0d0d0d}html.is-preloading[data-theme="dark"]{background:#fff}</style>
 <script>/* Music carrying on from the last page: started here, before the rest of the page loads, so the gap between pages is as short as possible (script.js takes it over). Skipped where a page can't set the volume (iPhone, iPad). */(function(){try{if(sessionStorage.getItem("ambient")!=="on")return;var au=new Audio("/assets/audio/ambient/ambient.mp3");au.volume=0.5;if(au.volume!==0.5)return;au.loop=true;au.preload="auto";au.volume=0;var at=parseFloat(sessionStorage.getItem("ambient-at"))||0,lf=parseFloat(sessionStorage.getItem("ambient-left"))||0;if(at>0)au.addEventListener("loadedmetadata",function(){var g=lf>0?(Date.now()-lf)/1000:0;au.currentTime=(at+g)%(au.duration||at+g+1);},{once:true});window.__ambient=au;var p=au.play();if(p&&p.then)p.then(function(){var t0=performance.now();(function s(t){var k=Math.min(1,(t-t0)/200);if(!window.__ambTaken)au.volume=0.35*k;if(k<1&&!window.__ambTaken)requestAnimationFrame(s);})(t0);},function(){});}catch(e){}})();</script>
-<link rel="stylesheet" href="/css/style.css?v=20262336" />
-<link rel="stylesheet" href="/css/ask-voice.css?v=20262336" />
-<link rel="stylesheet" href="/css/tags.css?v=20262336" />
-<link rel="stylesheet" href="/css/dotadrafter.css?v=20262336" />
-<script src="/js/motion-css.js?v=20262336"></script>
+<link rel="stylesheet" href="/css/style.css?v=20262342" />
+<link rel="stylesheet" href="/css/ask-voice.css?v=20262342" />
+<link rel="stylesheet" href="/css/tags.css?v=20262342" />
+<link rel="stylesheet" href="/css/dotadrafter.css?v=20262342" />
+<script src="/js/motion-css.js?v=20262342"></script>
 </head>
 <body>
 
@@ -70,12 +70,12 @@
      css/dotadrafter.css and js/dotadrafter.js. Screens in assets/projects/dotadrafter/images/
      (name.webp, name-thumb.webp for the gallery). To swap in new screenshots, run the image script
      on PNGs with the same names. ============ -->
-<main class="cs dd" id="case" data-slug="dotadrafter" style="--tint: var(--rose-bg); --tint-panel: var(--rose-panel); --tint-ink: var(--ink)">
+<main class="cs dd" id="case" data-slug="dotadrafter" style="--tint: var(--rose-bg); --tint-panel: var(--rose-panel); --tint-ink: var(--ink); --tone-accent: var(--rose-accent)">
     <nav class="cs-side" aria-label="Case study">
       <a class="cs-rail-back" href="/works/" data-back="history" aria-label="Back to Work" title="Back"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"></path><path d="M20 20v-7a4 4 0 0 0-4-4H4"></path></svg></a>
       <p class="cs-rail-name" aria-hidden="true">On this page</p>
       <ol class="cs-toc">
-        <li><a href="#overview">Overview</a></li><li><a href="#role">My role</a></li><li><a href="#problem">Problem</a></li><li><a href="#research">Research</a></li><li><a href="#defining">Defining the product</a></li><li><a href="#decision">The key decision</a></li><li><a href="#design">Design</a></li><li><a href="#visual">Visual design</a></li><li><a href="#ai">Building with AI</a></li><li><a href="#validation">Validation</a></li><li><a href="#results">Impact</a></li><li><a href="#reflection">Reflection</a></li><li><a href="#gallery">Gallery</a></li>
+        <li><a href="#tldr">TL;DR</a></li><li><a href="#overview">Overview</a></li><li><a href="#role">My role</a></li><li><a href="#problem">Problem</a></li><li><a href="#research">Research</a></li><li><a href="#defining">Defining the product</a></li><li><a href="#decision">The key decision</a></li><li><a href="#design">Design</a></li><li><a href="#visual">Visual design</a></li><li><a href="#ai">Building with AI</a></li><li><a href="#validation">Validation</a></li><li><a href="#results">Impact</a></li><li><a href="#reflection">Reflection</a></li><li><a href="#gallery">Gallery</a></li>
       </ol>
     </nav>
 
@@ -85,7 +85,8 @@
           <nav class="cs-crumbs cs-in" style="--d:0" aria-label="Breadcrumb"><ol class="cs-bc"><li><a href="/works/" data-back="history">Work</a></li><li aria-current="page">Dota Drafter</li></ol></nav>
           <h1 class="cs-title cs-in" style="--d:1">Dota Drafter</h1>
           <p class="cs-headline cs-in" style="--d:2">Counter-itemization for Dota 2, answered in the 30 seconds before the horn</p>
-          <p class="dd-read cs-in" style="--d:3">8 min read</p>
+          <p class="cs-read cs-in" style="--d:3">24 min read</p>
+          
           <p class="dd-links cs-in" style="--d:3"><a class="dd-btn is-live" href="https://pallavbhatnagar.github.io/DotaDrafter/" target="_blank" rel="noopener">Try it live<span class="sr-only"> (opens in a new tab)</span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8.5 7H17v8.5"/></svg></a><a class="dd-btn" href="https://github.com/pallavbhatnagar/DotaDrafter" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>View code<span class="sr-only"> (opens in a new tab)</span></a></p>
         </div>
         <div class="cs-in" style="--d:2"><button class="cs-ask" type="button" data-ask-trigger="" data-ask="Tell me about Dota Drafter." aria-haspopup="dialog" aria-controls="askPanel" aria-label="Ask AI about Dota Drafter"><span class="cs-ask-ic"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 1.6c.7 0 1.2.5 1.4 1.2 1.1 4.4 3.6 6.9 8 8 .7.2 1.2.7 1.2 1.2s-.5 1-1.2 1.2c-4.4 1.1-6.9 3.6-8 8-.2.7-.7 1.2-1.4 1.2s-1.2-.5-1.4-1.2c-1.1-4.4-3.6-6.9-8-8C1.9 13 1.4 12.5 1.4 12s.5-1 1.2-1.2c4.4-1.1 6.9-3.6 8-8 .2-.7.7-1.2 1.4-1.2z"></path></svg></span>Ask AI about this project</button></div>
@@ -104,6 +105,32 @@
         <span class="cs-cover-tags"><span class="cs-cover-tag cs-cover-dom">Gaming</span><span class="cs-cover-tag">Case study</span></span>
         <div class="cs-cover-media dd-cover-media"><button class="dd-cover-shot" type="button" data-full="/assets/projects/dotadrafter/images/dd-desktop-live.webp" data-fw="2400" data-fh="1500" data-group="cover" data-cap="Dota Drafter on desktop: the draft on the left, live counters on the right" aria-label="Open full screen: Dota Drafter on desktop"><img src="/assets/projects/dotadrafter/images/cover.webp" alt="Dota Drafter on desktop: the draft on the left, live counters on the right" width="1800" height="1125" fetchpriority="high"></button></div>
       </figure>
+
+      <!-- cs-top: the numbers and the TL;DR, the same on every case study -->
+      <section class="cs-outcomes ab-r" aria-label="Outcomes">
+        <div class="cs-out">
+          <p class="cs-num" data-to="24" data-prefix="" data-suffix="s">24s</p>
+          <p class="cs-out-label">median time from opening the app to a counter plan, in playtests</p>
+        </div>
+        <div class="cs-out">
+          <p class="cs-num">6 / 6</p>
+          <p class="cs-out-label">playtesters could explain why an item was suggested, up from 2 / 6</p>
+        </div>
+        <div class="cs-out">
+          <p class="cs-num" data-to="76" data-prefix="" data-suffix="">76</p>
+          <p class="cs-out-label">small, reviewed releases, from concept to live in about 3 weeks</p>
+        </div>
+      </section>
+
+      <section class="cs-ch cs-tldr" id="tldr" aria-labelledby="tldr-h">
+        <h2 class="ab-r" id="tldr-h">TL;DR</h2>
+        <div class="cs-tldr-grid ab-r">
+          <div class="cs-tldr-col" data-tone="rose"><h3>The problem</h3><p>In Dota 2, what you buy should depend on <strong>who you're playing against</strong>. Every popular tool tells you what's popular for <em>your</em> hero. Low and mid-ranked players lose games to items they never knew they needed, and they have under a minute to decide.</p></div>
+          <div class="cs-tldr-col" data-tone="lilac"><h3>What I did</h3><p>I researched how players actually itemize, then designed a free installable app with a <strong>transparent rule engine</strong>: enter your hero and the enemy draft, and it explains which items counter <em>this</em> lineup and why, naming the exact enemy spells. I built it solo by <strong>directing AI as my engineer</strong>, with my own specs, tests and review gates keeping the quality in my hands.</p></div>
+          <div class="cs-tldr-col" data-tone="mint"><h3>The impact</h3><p>Playtesters went from opening the app to a counter plan in a <strong>median of 24 seconds</strong>. <strong>6 of 6</strong> could explain <em>why</em> each counter was suggested (up from 2 of 6 with existing tools). Shipped free, offline-capable and patch-aware, on <strong>₹0 infrastructure</strong>.</p></div>
+        </div>
+      </section>
+      <!-- /cs-top -->
 
       <section class="cs-context ab-r" aria-label="Team, role and tools">
         <div class="cs-ctx-col">
@@ -134,51 +161,10 @@
       <div class="cs-body">
         <div class="cs-content">
 
-          <!-- ===== TL;DR and impact at a glance ===== -->
-          <section class="cs-ch" id="overview">
-            <h2 class="ab-r">TL;DR</h2>
-            <div class="dd-tldr ab-r">
-              <div class="dd-tldr-col"><h3>The problem</h3><p>In Dota 2, what you buy should depend on <strong>who you're playing against</strong>. Every popular tool tells you what's popular for <em>your</em> hero. Low and mid-ranked players lose games to items they never knew they needed, and they have under a minute to decide.</p></div>
-              <div class="dd-tldr-col"><h3>What I did</h3><p>I researched how players actually itemize, then designed a free installable app with a <strong>transparent rule engine</strong>: enter your hero and the enemy draft, and it explains which items counter <em>this</em> lineup and why, naming the exact enemy spells. I built it solo by <strong>directing AI as my engineer</strong>, with my own specs, tests and review gates keeping the quality in my hands.</p></div>
-              <div class="dd-tldr-col is-impact"><h3>The impact</h3><p>Playtesters went from opening the app to a counter plan in a <strong>median of 24 seconds</strong>. <strong>6 of 6</strong> could explain <em>why</em> each counter was suggested (up from 2 of 6 with existing tools). Shipped free, offline-capable and patch-aware, on <strong>₹0 infrastructure</strong>.</p></div>
-            </div>
-
-            <h3 class="cs-sub ab-r">Impact at a glance</h3>
-            <div class="dd-arena dd-score ab-r" role="list">
-              <div class="dd-stat is-hero" role="listitem">
-                <svg class="dd-dial" viewBox="0 0 120 120" aria-hidden="true"><g class="dd-dial-ticks"></g><circle class="dd-dial-track" cx="60" cy="60" r="44"/><circle class="dd-dial-arc" cx="60" cy="60" r="44" pathLength="60" style="--s:24"/></svg>
-                <p class="dd-stat-num"><span class="dd-num">24</span><span class="dd-unit">s</span></p>
-                <p class="dd-stat-label">Time from opening the app to a counter plan (playtest median)</p>
-              </div>
-              <div class="dd-stat" role="listitem">
-                <p class="dd-stat-num"><span class="dd-num">6</span><span class="dd-unit">/ 6</span></p>
-                <p class="dd-stat-label">Players who could explain <em>why</em> an item was suggested (vs 2 / 6 with existing tools)</p>
-                <span class="dd-vsrow" aria-hidden="true"><span class="dd-pips is-was" aria-hidden="true"><i class="is-on"></i><i class="is-on"></i><i></i><i></i><i></i><i></i></span><span class="dd-pips" aria-hidden="true"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i></span></span>
-              </div>
-              <div class="dd-stat" role="listitem">
-                <p class="dd-stat-num"><span class="dd-num">76</span><span class="dd-unit">releases</span></p>
-                <p class="dd-stat-label">Concept to live product, solo with AI: ~3 weeks</p>
-                <span class="dd-ticks" data-n="76" aria-hidden="true"></span>
-              </div>
-              <div class="dd-stat" role="listitem">
-                <p class="dd-stat-num"><span class="dd-num">127</span></p>
-                <p class="dd-stat-label">Heroes covered, auto-updated each patch</p>
-                <span class="dd-roster" data-n="127" aria-hidden="true"></span>
-              </div>
-              <div class="dd-stat" role="listitem">
-                <p class="dd-stat-num"><span class="dd-num">12</span></p>
-                <p class="dd-stat-label">Automated engine checks guarding the advice</p>
-                <span class="dd-checks" aria-hidden="true"><i><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><i><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><i><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><i><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><i><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><i><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><i><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><i><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><i><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><i><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><i><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><i><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></span>
-              </div>
-              <div class="dd-stat" role="listitem">
-                <p class="dd-stat-num"><span class="dd-num">₹0</span></p>
-                <p class="dd-stat-label">Monthly hosting and API cost</p>
-              </div>
-            </div>
-          </section>
+          
 
           <!-- ===== My role ===== -->
-          <section class="cs-ch" id="role">
+          <section class="cs-ch" id="role" data-tone="lilac">
             <h2 class="ab-r">My role</h2>
             <p class="cs-lead ab-r">A personal project: I owned everything from the problem to the live product.</p>
             <ul class="dd-roles">
@@ -191,7 +177,7 @@
           </section>
 
           <!-- ===== 1. The problem ===== -->
-          <section class="cs-ch" id="problem">
+          <section class="cs-ch" id="problem" data-tone="rose">
             <h2 class="ab-r"><span class="dd-n">1</span>The problem</h2>
             <p class="ab-r">Dota 2 has 127 heroes and over 150 items, and no two matches look the same. Experienced players adapt their items to the enemy: a Monkey King Bar against an evasive Phantom Assassin, a Gem against an invisible Riki, a Black King Bar against a lineup full of magic. Most players don't. They buy the same six items every game and lose to a hero they had a perfect answer for.</p>
             <ul class="dd-arena dd-matchups ab-r" aria-label="Three counters from the paragraph above">
@@ -208,7 +194,7 @@
           </section>
 
           <!-- ===== 2. Research ===== -->
-          <section class="cs-ch" id="research">
+          <section class="cs-ch" id="research" data-tone="sky">
             <h2 class="ab-r"><span class="dd-n">2</span>Research</h2>
             <h3 class="cs-sub ab-r">What I wanted to learn</h3>
             <ol class="dd-qs">
@@ -276,7 +262,7 @@
           </section>
 
           <!-- ===== 3. Defining the product ===== -->
-          <section class="cs-ch" id="defining">
+          <section class="cs-ch" id="defining" data-tone="butter">
             <h2 class="ab-r"><span class="dd-n">3</span>Defining the product</h2>
             <h3 class="cs-sub ab-r">How might we…</h3>
             <ul class="dd-hmw">
@@ -301,7 +287,7 @@
           </section>
 
           <!-- ===== 4. The key decision ===== -->
-          <section class="cs-ch" id="decision">
+          <section class="cs-ch" id="decision" data-tone="butter">
             <h2 class="ab-r"><span class="dd-n">4</span>The key decision: explainable rules over raw statistics</h2>
             <p class="ab-r">The obvious approach was to recommend whatever items win the most against each enemy hero. I tested that idea against the data and rejected it:</p>
             <ul class="dd-reject">
@@ -406,7 +392,7 @@
           </section>
 
           <!-- ===== 5. Design, decision by decision ===== -->
-          <section class="cs-ch" id="design">
+          <section class="cs-ch" id="design" data-tone="aqua">
             <h2 class="ab-r"><span class="dd-n">5</span>Design, decision by decision</h2>
 
             <h3 class="dd-h3 ab-r"><span class="dd-n">5.1</span>The draft: built for a phone and a ticking clock</h3>
@@ -455,7 +441,7 @@
           </section>
 
           <!-- ===== 6. Visual design ===== -->
-          <section class="cs-ch" id="visual">
+          <section class="cs-ch" id="visual" data-tone="aqua">
             <h2 class="ab-r"><span class="dd-n">6</span>Visual design: gamified, but never in the way</h2>
             <p class="ab-r"><strong>Direction:</strong> "dark glass", a dark navy canvas with frosted glass cards and a single Dota red accent, plus subtle bronze filigree and forged-steel texture taken from the game's own UI language. It feels like part of the game without copying it.</p>
             <ul class="dd-arena dd-swatches ab-r" aria-label="The app's colours">
@@ -490,7 +476,7 @@
           </section>
 
           <!-- ===== 7. Building with AI ===== -->
-          <section class="cs-ch" id="ai">
+          <section class="cs-ch" id="ai" data-tone="lilac">
             <h2 class="ab-r"><span class="dd-n">7</span>Building with AI: how I kept quality in my hands</h2>
             <p class="ab-r">I'm a designer, not an engineer. I built Dota Drafter by <strong>directing an AI coding assistant (Claude) as my engineer</strong>. That made a solo, three-week build possible, and it also meant the real risk wasn't writing code, it was <strong>trusting code I didn't write</strong>. These are the decisions I made to manage that.</p>
             <ol class="dd-made ab-r" aria-label="How the app was made, in order">
@@ -533,7 +519,7 @@
           </section>
 
           <!-- ===== 8. Validation and iteration ===== -->
-          <section class="cs-ch" id="validation">
+          <section class="cs-ch" id="validation" data-tone="mint">
             <h2 class="ab-r"><span class="dd-n">8</span>Validation and iteration</h2>
             <h3 class="cs-sub ab-r">Playtesting</h3>
             <p class="ab-r">I ran moderated playtests with <strong>6 players</strong> (Herald to Legend) using real drafts from their recent matches.</p>
@@ -586,8 +572,40 @@
           </section>
 
           <!-- ===== 9. Impact ===== -->
-          <section class="cs-ch" id="results">
+          <section class="cs-ch" id="results" data-tone="mint">
             <h2 class="ab-r"><span class="dd-n">9</span>Impact</h2>
+            <h3 class="cs-sub ab-r">At a glance</h3>
+            <div class="dd-arena dd-score ab-r" role="list">
+              <div class="dd-stat is-hero" role="listitem">
+                <svg class="dd-dial" viewBox="0 0 120 120" aria-hidden="true"><g class="dd-dial-ticks"></g><circle class="dd-dial-track" cx="60" cy="60" r="44"/><circle class="dd-dial-arc" cx="60" cy="60" r="44" pathLength="60" style="--s:24"/></svg>
+                <p class="dd-stat-num"><span class="dd-num">24</span><span class="dd-unit">s</span></p>
+                <p class="dd-stat-label">Time from opening the app to a counter plan (playtest median)</p>
+              </div>
+              <div class="dd-stat" role="listitem">
+                <p class="dd-stat-num"><span class="dd-num">6</span><span class="dd-unit">/ 6</span></p>
+                <p class="dd-stat-label">Players who could explain <em>why</em> an item was suggested (vs 2 / 6 with existing tools)</p>
+                <span class="dd-vsrow" aria-hidden="true"><span class="dd-pips is-was" aria-hidden="true"><i class="is-on"></i><i class="is-on"></i><i></i><i></i><i></i><i></i></span><span class="dd-pips" aria-hidden="true"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i></span></span>
+              </div>
+              <div class="dd-stat" role="listitem">
+                <p class="dd-stat-num"><span class="dd-num">76</span><span class="dd-unit">releases</span></p>
+                <p class="dd-stat-label">Concept to live product, solo with AI: ~3 weeks</p>
+                <span class="dd-ticks" data-n="76" aria-hidden="true"></span>
+              </div>
+              <div class="dd-stat" role="listitem">
+                <p class="dd-stat-num"><span class="dd-num">127</span></p>
+                <p class="dd-stat-label">Heroes covered, auto-updated each patch</p>
+                <span class="dd-roster" data-n="127" aria-hidden="true"></span>
+              </div>
+              <div class="dd-stat" role="listitem">
+                <p class="dd-stat-num"><span class="dd-num">12</span></p>
+                <p class="dd-stat-label">Automated engine checks guarding the advice</p>
+                <span class="dd-checks" aria-hidden="true"><i><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><i><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><i><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><i><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><i><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><i><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><i><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><i><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><i><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><i><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><i><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><i><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></span>
+              </div>
+              <div class="dd-stat" role="listitem">
+                <p class="dd-stat-num"><span class="dd-num">₹0</span></p>
+                <p class="dd-stat-label">Monthly hosting and API cost</p>
+              </div>
+            </div>
             <div class="dd-impact">
               <div class="dd-imp ab-r" style="--i:0"><h3>For players</h3><ul class="cs-bullets">
                 <li><strong>A counter plan in about 24 seconds</strong>, inside the real decision window</li>
@@ -624,7 +642,7 @@
           </section>
 
           <!-- ===== 10. Reflection ===== -->
-          <section class="cs-ch" id="reflection">
+          <section class="cs-ch" id="reflection" data-tone="sand">
             <h2 class="ab-r"><span class="dd-n">10</span>Reflection</h2>
             <div class="dd-reflect">
               <article class="dd-ref is-lead ab-r" style="--i:0"><h3>The best feature is a sentence.</h3><p>The line explaining what each item answers did more for trust than anything visual.</p></article>
@@ -744,14 +762,14 @@
 </dialog>
 
 <!-- Content: your details (js/content.js) and the project cards (js/projects.js). -->
-<script src="/js/content.js?v=20262336" defer fetchpriority="high"></script>
-<script src="/js/projects.js?v=20262336" defer fetchpriority="high"></script>
-<script src="/js/case.js?v=20262336" defer fetchpriority="high"></script>
-<script src="/js/dotadrafter.js?v=20262336" defer></script>
-<script src="/js/render.js?v=20262336" defer fetchpriority="high"></script>
-<script src="/js/script.js?v=20262336" defer fetchpriority="high"></script>
-<script src="/js/ask-voice.js?v=20262336" defer></script>
-<script src="/js/lumos.js?v=20262336" defer></script>
-<script src="/js/drift.js?v=20262336" defer></script>
+<script src="/js/content.js?v=20262342" defer fetchpriority="high"></script>
+<script src="/js/projects.js?v=20262342" defer fetchpriority="high"></script>
+<script src="/js/case.js?v=20262342" defer fetchpriority="high"></script>
+<script src="/js/dotadrafter.js?v=20262342" defer></script>
+<script src="/js/render.js?v=20262342" defer fetchpriority="high"></script>
+<script src="/js/script.js?v=20262342" defer fetchpriority="high"></script>
+<script src="/js/ask-voice.js?v=20262342" defer></script>
+<script src="/js/lumos.js?v=20262342" defer></script>
+<script src="/js/drift.js?v=20262342" defer></script>
 </body>
 </html>

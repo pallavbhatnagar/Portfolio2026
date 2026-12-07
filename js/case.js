@@ -99,7 +99,8 @@
     el.dataset.to = m[2];
     el.dataset.suffix = m[3];
   });
-  const nums = Array.from(root.querySelectorAll(".cs-num, .cs-stat-num[data-to]"));
+  // Only numbers count up; a value like "7 → 1" has no data-to and stays as written.
+  const nums = Array.from(root.querySelectorAll(".cs-num[data-to], .cs-stat-num[data-to]"));
   if ("IntersectionObserver" in window) {
     const numIo = new IntersectionObserver(
       (entries) => {
@@ -167,7 +168,12 @@
       (o) =>
         `<strong>${esc(text(o.querySelector(".cs-num, .cs-stat-num")))}</strong> ${esc(text(o.querySelector(".cs-out-label")))}`,
     );
-  const chapterText = (id) => text(root.querySelector(`#${id} .cs-lead`) || root.querySelector(`#${id} > p`));
+  const chapterText = (id) =>
+    text(
+      root.querySelector(`#${id} .cs-lead`) ||
+        root.querySelector(`#${id} > p`) ||
+        (id === "overview" ? root.querySelector(".cs-tldr-col p") : null),
+    );
   const contextBlock = (heading) => {
     const h = Array.from(root.querySelectorAll(".cs-ctx-h")).find((x) => text(x) === heading);
     return h ? text(h.parentElement.querySelector("p")) : "";

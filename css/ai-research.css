@@ -8,10 +8,15 @@
    - .air-audit   ten recurring problems, coloured by who fixes them
    - .air-ladder  the order rules win in when they conflict
    ========================================================= */
+/* --air-ink, --air-soft and --air-panel follow the chapter's colour
+   (data-tone, the case-study rule in style.css). */
+.cs[data-slug="askresilinc"],
+.cs[data-slug="askresilinc"] [data-tone] {
+  --air-ink: var(--tint-ink);
+  --air-soft: var(--tint);
+  --air-panel: var(--tint-panel);
+}
 .cs[data-slug="askresilinc"] {
-  --air-ink: var(--lilac-ink);
-  --air-soft: var(--lilac-bg);
-  --air-panel: var(--lilac-panel);
   --air-strike: #c0395b;
 }
 :root[data-theme="dark"] .cs[data-slug="askresilinc"] {

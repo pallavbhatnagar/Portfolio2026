@@ -5124,7 +5124,7 @@ window.addEventListener("pageshow", (e) => {
       [
         "plain",
         "Hide extras",
-        "Hides the stickers, doodles, the dog and the reading line along the top. Just the words and the work.",
+        "Hides stickers, doodles, the dog and the reading line. Just the words and the work.",
         ic(
           '<path d="M14.5 3.5H6A2.5 2.5 0 0 0 3.5 6v12A2.5 2.5 0 0 0 6 20.5h12a2.5 2.5 0 0 0 2.5-2.5V9.5z"/><path d="M14.5 3.5v4a2 2 0 0 0 2 2h4M4 4l16 16"/>',
         ),

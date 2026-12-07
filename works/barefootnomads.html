@@ -28,11 +28,11 @@
 <script>(function(){var d=document.documentElement;d.classList.add("js");try{if(!sessionStorage.getItem("preloaded"))d.classList.add("is-preloading");}catch(e){}try{var s=localStorage.getItem("theme");var dark=s?s==="dark":matchMedia("(prefers-color-scheme: dark)").matches;if(dark){d.setAttribute("data-theme","dark");var tc=document.querySelector("meta[name=theme-color]");if(tc)tc.setAttribute("content","#141414");}}catch(e){}})();</script>
 <style>/* First paint, before the stylesheets load: the page colour for the theme, and the hello screen colour while it shows, so nothing flashes white. */html{background:#fff}html[data-theme="dark"]{background:#141414}html.is-preloading{background:#0d0d0d}html.is-preloading[data-theme="dark"]{background:#fff}</style>
 <script>/* Music carrying on from the last page: started here, before the rest of the page loads, so the gap between pages is as short as possible (script.js takes it over). Skipped where a page can't set the volume (iPhone, iPad). */(function(){try{if(sessionStorage.getItem("ambient")!=="on")return;var au=new Audio("/assets/audio/ambient/ambient.mp3");au.volume=0.5;if(au.volume!==0.5)return;au.loop=true;au.preload="auto";au.volume=0;var at=parseFloat(sessionStorage.getItem("ambient-at"))||0,lf=parseFloat(sessionStorage.getItem("ambient-left"))||0;if(at>0)au.addEventListener("loadedmetadata",function(){var g=lf>0?(Date.now()-lf)/1000:0;au.currentTime=(at+g)%(au.duration||at+g+1);},{once:true});window.__ambient=au;var p=au.play();if(p&&p.then)p.then(function(){var t0=performance.now();(function s(t){var k=Math.min(1,(t-t0)/200);if(!window.__ambTaken)au.volume=0.35*k;if(k<1&&!window.__ambTaken)requestAnimationFrame(s);})(t0);},function(){});}catch(e){}})();</script>
-<link rel="stylesheet" href="/css/style.css?v=20262336" />
-<link rel="stylesheet" href="/css/ask-voice.css?v=20262336" />
-<link rel="stylesheet" href="/css/tags.css?v=20262336" />
-<link rel="stylesheet" href="/css/barefoot.css?v=20262336" />
-<script src="/js/motion-css.js?v=20262336"></script>
+<link rel="stylesheet" href="/css/style.css?v=20262342" />
+<link rel="stylesheet" href="/css/ask-voice.css?v=20262342" />
+<link rel="stylesheet" href="/css/tags.css?v=20262342" />
+<link rel="stylesheet" href="/css/barefoot.css?v=20262342" />
+<script src="/js/motion-css.js?v=20262342"></script>
 </head>
 <body>
 
@@ -67,12 +67,12 @@
 <!-- ============ CASE STUDY: Barefoot Nomads. Text from barefoot-nomads-case-study.md, kept as written;
      page-only pieces in css/barefoot.css and js/barefoot.js. Screens in assets/projects/barefootnomads/images/screens/
      (name.webp full length, name-top.webp the first fold, name-thumb.webp the gallery thumbnail). ============ -->
-<main class="cs bn" id="case" data-slug="barefootnomads" style="--tint: var(--sky-bg); --tint-panel: var(--sky-panel); --tint-ink: var(--ink)">
+<main class="cs bn" id="case" data-slug="barefootnomads" style="--tint: var(--sky-bg); --tint-panel: var(--sky-panel); --tint-ink: var(--ink); --tone-accent: var(--sky-accent)">
     <nav class="cs-side" aria-label="Case study">
       <a class="cs-rail-back" href="/works/" data-back="history" aria-label="Back to Work" title="Back"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"></path><path d="M20 20v-7a4 4 0 0 0-4-4H4"></path></svg></a>
       <p class="cs-rail-name" aria-hidden="true">On this page</p>
       <ol class="cs-toc">
-        <li><a href="#overview">Overview</a></li><li><a href="#role">My role</a></li><li><a href="#problem">Problem</a></li><li><a href="#research">Research</a></li><li><a href="#reframe">Reframing</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#design">Design</a></li><li><a href="#validation">Validation</a></li><li><a href="#visual">Visual language</a></li><li><a href="#results">Impact</a></li><li><a href="#reflection">Reflection</a></li><li><a href="#gallery">Gallery</a></li>
+        <li><a href="#tldr">TL;DR</a></li><li><a href="#overview">Overview</a></li><li><a href="#role">My role</a></li><li><a href="#problem">Problem</a></li><li><a href="#research">Research</a></li><li><a href="#reframe">Reframing</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#design">Design</a></li><li><a href="#validation">Validation</a></li><li><a href="#visual">Visual language</a></li><li><a href="#results">Impact</a></li><li><a href="#reflection">Reflection</a></li><li><a href="#gallery">Gallery</a></li>
       </ol>
     </nav>
 
@@ -82,7 +82,8 @@
           <nav class="cs-crumbs cs-in" style="--d:0" aria-label="Breadcrumb"><ol class="cs-bc"><li><a href="/works/" data-back="history">Work</a></li><li aria-current="page">Barefoot Nomads</li></ol></nav>
           <h1 class="cs-title cs-in" style="--d:1">Barefoot Nomads</h1>
           <p class="cs-headline cs-in" style="--d:2">Turning a DM-run travel community into a self-serve booking platform</p>
-          <p class="bn-read cs-in" style="--d:3">8 min read</p>
+          <p class="cs-read cs-in" style="--d:3">16 min read</p>
+          
         </div>
         <div class="cs-in" style="--d:2"><button class="cs-ask" type="button" data-ask-trigger="" data-ask="Tell me about Barefoot Nomads." aria-haspopup="dialog" aria-controls="askPanel" aria-label="Ask AI about Barefoot Nomads"><span class="cs-ask-ic"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 1.6c.7 0 1.2.5 1.4 1.2 1.1 4.4 3.6 6.9 8 8 .7.2 1.2.7 1.2 1.2s-.5 1-1.2 1.2c-4.4 1.1-6.9 3.6-8 8-.2.7-.7 1.2-1.4 1.2s-1.2-.5-1.4-1.2c-1.1-4.4-3.6-6.9-8-8C1.9 13 1.4 12.5 1.4 12s.5-1 1.2-1.2c4.4-1.1 6.9-3.6 8-8 .2-.7.7-1.2 1.4-1.2z"></path></svg></span>Ask AI about this project</button></div>
       </div>
@@ -101,6 +102,32 @@
         <div class="cs-cover-media bn-cover"><video data-ambient data-label="trip video" muted loop playsinline preload="metadata" poster="/assets/projects/barefootnomads/images/cover-poster.webp" width="1280" height="960" aria-label="Travellers on horseback, riding through a snowy pine forest"><source src="/assets/videos/projects/barefootnomads.mp4" type="video/mp4"></video></div>
         <button class="wv-reel-btn" type="button" aria-label="Pause the trip video" aria-pressed="false"><svg class="i-pause" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-play" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg></button>
       </figure>
+
+      <!-- cs-top: the numbers and the TL;DR, the same on every case study -->
+      <section class="cs-outcomes ab-r" aria-label="Outcomes">
+        <div class="cs-out">
+          <p class="cs-num">7 → 1</p>
+          <p class="cs-out-label">manual touchpoints per booking</p>
+        </div>
+        <div class="cs-out">
+          <p class="cs-num" data-to="6" data-prefix="" data-suffix="">6</p>
+          <p class="cs-out-label">founder-only tasks the wider team can now do</p>
+        </div>
+        <div class="cs-out">
+          <p class="cs-num" data-to="40" data-prefix="" data-suffix="+">40+</p>
+          <p class="cs-out-label">screens designed and handed off, across desktop, mobile and admin</p>
+        </div>
+      </section>
+
+      <section class="cs-ch cs-tldr" id="tldr" aria-labelledby="tldr-h">
+        <h2 class="ab-r" id="tldr-h">TL;DR</h2>
+        <div class="cs-tldr-grid ab-r">
+          <div class="cs-tldr-col" data-tone="rose"><h3>The problem</h3><p>A 3-year-old travel community running 90+ trips entirely through Instagram DMs, WhatsApp and one Google Sheet. Every booking took 7 manual steps, and the two founders were the bottleneck for everything.</p></div>
+          <div class="cs-tldr-col" data-tone="lilac"><h3>What I did</h3><p>I led research and design end to end. I reframed a "make us a website" brief into <strong>two connected products</strong>, a traveller storefront and an internal admin console, and designed 40+ screens across desktop, mobile and admin.</p></div>
+          <div class="cs-tldr-col" data-tone="mint"><h3>The impact</h3><p>Every top enquiry question is now answered before a traveller has to ask. A booking takes <strong>1 step instead of 7</strong>. <strong>6 routine operational tasks</strong> moved from the founders to the wider team. Validated with travellers before handoff.</p></div>
+        </div>
+      </section>
+      <!-- /cs-top -->
 
       <section class="cs-context ab-r" aria-label="Team, role and tools">
         <div class="cs-ctx-col">
@@ -131,47 +158,10 @@
       <div class="cs-body">
         <div class="cs-content">
 
-          <!-- ===== TL;DR and impact at a glance ===== -->
-          <section class="cs-ch" id="overview">
-            <h2 class="ab-r">TL;DR</h2>
-            <div class="bn-tldr ab-r">
-              <div class="bn-tldr-col"><h3>The problem</h3><p>A 3-year-old travel community running 90+ trips entirely through Instagram DMs, WhatsApp and one Google Sheet. Every booking took 7 manual steps, and the two founders were the bottleneck for everything.</p></div>
-              <div class="bn-tldr-col"><h3>What I did</h3><p>I led research and design end to end. I reframed a "make us a website" brief into <strong>two connected products</strong>, a traveller storefront and an internal admin console, and designed 40+ screens across desktop, mobile and admin.</p></div>
-              <div class="bn-tldr-col is-impact"><h3>The impact</h3><p>Every top enquiry question is now answered before a traveller has to ask. A booking takes <strong>1 step instead of 7</strong>. <strong>6 routine operational tasks</strong> moved from the founders to the wider team. Validated with travellers before handoff.</p></div>
-            </div>
-
-            <h3 class="cs-sub ab-r">Impact at a glance</h3>
-            <div class="bn-glance">
-              <div class="cs-stat bn-stat is-hero ab-r" style="--i:0">
-                <p class="cs-stat-num bn-big"><span>7</span><span class="bn-to"><span class="sr-only">→</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span>1</span></p>
-                <p class="cs-out-label">Manual touchpoints per booking</p>
-                <span class="bn-collapse" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-              </div>
-              <div class="cs-stat bn-stat ab-r" style="--i:1">
-                <p class="cs-stat-num bn-big">5 / 5</p>
-                <p class="cs-out-label">Top-5 enquiry questions answered on the trip page</p>
-                <span class="bn-units is-dots" data-n="5" data-on="5" aria-hidden="true"></span>
-              </div>
-              <div class="cs-stat bn-stat ab-r" style="--i:2">
-                <p class="cs-stat-num bn-big" data-value="6">6</p>
-                <p class="cs-out-label">Founder-only tasks made delegable</p>
-                <span class="bn-units is-squares" data-n="6" data-on="6" aria-hidden="true"></span>
-              </div>
-              <div class="cs-stat bn-stat ab-r" style="--i:3">
-                <p class="cs-stat-num bn-big">5 / 5</p>
-                <p class="cs-out-label">Testers who found the full price before checkout (final prototype), up from 2 / 5</p>
-                <span class="bn-before-after" aria-hidden="true"><span class="bn-units is-dots is-was" data-n="5" data-on="2" aria-hidden="true"></span><span class="bn-units is-dots" data-n="5" data-on="5" aria-hidden="true"></span></span>
-              </div>
-              <div class="cs-stat bn-stat ab-r" style="--i:4">
-                <p class="cs-stat-num bn-big" data-value="40+">40+</p>
-                <p class="cs-out-label">Screens designed and handed off</p>
-                <span class="bn-units is-grid" data-n="40" data-on="40" aria-hidden="true"></span>
-              </div>
-            </div>
-          </section>
+          
 
           <!-- ===== My role ===== -->
-          <section class="cs-ch" id="role">
+          <section class="cs-ch" id="role" data-tone="lilac">
             <h2 class="ab-r">My role</h2>
             <p class="cs-lead ab-r">I was the <strong>only designer</strong> on the project and worked directly with both founders and a freelance developer.</p>
             <ul class="bn-roles">
@@ -183,7 +173,7 @@
           </section>
 
           <!-- ===== 1. The problem ===== -->
-          <section class="cs-ch" id="problem">
+          <section class="cs-ch" id="problem" data-tone="rose">
             <h2 class="ab-r"><span class="bn-n">1</span>The problem</h2>
             <p class="ab-r">Barefoot Nomads started the way a lot of Indian travel communities do. Bhumi had been leading friends on treks since college; she started posting trips on Instagram, people messaged, paid over UPI, and a WhatsApp group was made for every batch. Three years and 90+ adventures later, with co-founder Suvik running operations and a small group of trip captains, <strong>the community had grown but the system hadn't.</strong></p>
             <div class="bn-brief ab-r">
@@ -199,7 +189,7 @@
           </section>
 
           <!-- ===== 2. Research ===== -->
-          <section class="cs-ch" id="research">
+          <section class="cs-ch" id="research" data-tone="sky">
             <h2 class="ab-r"><span class="bn-n">2</span>Research</h2>
             <h3 class="cs-sub ab-r">What I needed to learn</h3>
             <ol class="bn-qs">
@@ -345,7 +335,7 @@
           </section>
 
           <!-- ===== 3. Reframing ===== -->
-          <section class="cs-ch" id="reframe">
+          <section class="cs-ch" id="reframe" data-tone="butter">
             <h2 class="ab-r"><span class="bn-n">3</span>Reframing the problem</h2>
             <h3 class="cs-sub ab-r">Envisioning workshops</h3>
             <p class="ab-r">I ran two workshops with Bhumi and Suvik in FigJam.</p>
@@ -392,7 +382,7 @@
           </section>
 
           <!-- ===== 4. Information architecture ===== -->
-          <section class="cs-ch" id="architecture">
+          <section class="cs-ch" id="architecture" data-tone="aqua">
             <h2 class="ab-r"><span class="bn-n">4</span>Information architecture</h2>
             <div class="bn-ia ab-r">
               <div class="bn-tree">
@@ -438,7 +428,7 @@
           </section>
 
           <!-- ===== 5. Design ===== -->
-          <section class="cs-ch" id="design">
+          <section class="cs-ch" id="design" data-tone="aqua">
             <h2 class="ab-r"><span class="bn-n">5</span>Design, decision by decision</h2>
             <p class="ab-r">I shipped the work in three <strong>drops</strong> so the founders could react to real screens early and the developer could start building while design continued.</p>
             <ol class="bn-drops ab-r">
@@ -604,7 +594,7 @@
           </section>
 
           <!-- ===== 6. Validation ===== -->
-          <section class="cs-ch" id="validation">
+          <section class="cs-ch" id="validation" data-tone="mint">
             <h2 class="ab-r"><span class="bn-n">6</span>Validation</h2>
             <p class="ab-r">Before Drop 2 went to development, I ran <strong>moderated usability tests with 5 participants</strong> (2 repeat Nomads, 3 first-time visitors) on a clickable prototype of the trip page and booking flow.</p>
             <div class="bn-test-setup">
@@ -642,7 +632,7 @@
           </section>
 
           <!-- ===== 7. Visual language ===== -->
-          <section class="cs-ch" id="visual">
+          <section class="cs-ch" id="visual" data-tone="aqua">
             <h2 class="ab-r"><span class="bn-n">7</span>Visual language</h2>
             <p class="cs-lead ab-r">The brand had to feel like <strong>friends on the road</strong>, not a corporate tour operator.</p>
             <div class="bn-vl">
@@ -666,13 +656,36 @@
           </section>
 
           <!-- ===== 8. Impact ===== -->
-          <section class="cs-ch" id="results">
+          <section class="cs-ch" id="results" data-tone="mint">
             <h2 class="ab-r"><span class="bn-n">8</span>Impact</h2>
-            <figure class="bn-seven ab-r" aria-label="Booking: 7 manual touchpoints, then 1">
-              <div class="bn-seven-row"><p class="bn-seven-k">Before</p><ol aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol><p class="bn-seven-n">7</p></div>
-              <div class="bn-seven-row is-after"><p class="bn-seven-k">After</p><ol aria-hidden="true"><li></li></ol><p class="bn-seven-n">1</p></div>
-              <figcaption>Manual touchpoints per booking</figcaption>
-            </figure>
+            <h3 class="cs-sub ab-r">At a glance</h3>
+            <div class="bn-glance">
+              <div class="cs-stat bn-stat is-hero ab-r" style="--i:0">
+                <p class="cs-stat-num bn-big"><span>7</span><span class="bn-to"><span class="sr-only">→</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span>1</span></p>
+                <p class="cs-out-label">Manual touchpoints per booking</p>
+                <span class="bn-collapse" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              </div>
+              <div class="cs-stat bn-stat ab-r" style="--i:1">
+                <p class="cs-stat-num bn-big">5 / 5</p>
+                <p class="cs-out-label">Top-5 enquiry questions answered on the trip page</p>
+                <span class="bn-units is-dots" data-n="5" data-on="5" aria-hidden="true"></span>
+              </div>
+              <div class="cs-stat bn-stat ab-r" style="--i:2">
+                <p class="cs-stat-num bn-big" data-value="6">6</p>
+                <p class="cs-out-label">Founder-only tasks made delegable</p>
+                <span class="bn-units is-squares" data-n="6" data-on="6" aria-hidden="true"></span>
+              </div>
+              <div class="cs-stat bn-stat ab-r" style="--i:3">
+                <p class="cs-stat-num bn-big">5 / 5</p>
+                <p class="cs-out-label">Testers who found the full price before checkout (final prototype), up from 2 / 5</p>
+                <span class="bn-before-after" aria-hidden="true"><span class="bn-units is-dots is-was" data-n="5" data-on="2" aria-hidden="true"></span><span class="bn-units is-dots" data-n="5" data-on="5" aria-hidden="true"></span></span>
+              </div>
+              <div class="cs-stat bn-stat ab-r" style="--i:4">
+                <p class="cs-stat-num bn-big" data-value="40+">40+</p>
+                <p class="cs-out-label">Screens designed and handed off</p>
+                <span class="bn-units is-grid" data-n="40" data-on="40" aria-hidden="true"></span>
+              </div>
+            </div>
             <div class="bn-impact3">
               <div class="bn-col ab-r" style="--i:0">
                 <h3>For travellers</h3>
@@ -709,7 +722,7 @@
           </section>
 
           <!-- ===== 9. Reflection ===== -->
-          <section class="cs-ch" id="reflection">
+          <section class="cs-ch" id="reflection" data-tone="sand">
             <h2 class="ab-r"><span class="bn-n">9</span>Reflection</h2>
             <div class="bn-reflect">
               <article class="bn-ref is-lead ab-r" style="--i:0"><h3>The best design decision came before any screens.</h3><p>Two weeks of watching the business run turned "make a website" into two connected products. That reframing is the part of this project I'm proudest of.</p></article>
@@ -829,14 +842,14 @@
 </dialog>
 
 <!-- Content: your details (js/content.js) and the project cards (js/projects.js). -->
-<script src="/js/content.js?v=20262336" defer fetchpriority="high"></script>
-<script src="/js/projects.js?v=20262336" defer fetchpriority="high"></script>
-<script src="/js/case.js?v=20262336" defer fetchpriority="high"></script>
-<script src="/js/barefoot.js?v=20262336" defer></script>
-<script src="/js/render.js?v=20262336" defer fetchpriority="high"></script>
-<script src="/js/script.js?v=20262336" defer fetchpriority="high"></script>
-<script src="/js/ask-voice.js?v=20262336" defer></script>
-<script src="/js/lumos.js?v=20262336" defer></script>
-<script src="/js/drift.js?v=20262336" defer></script>
+<script src="/js/content.js?v=20262342" defer fetchpriority="high"></script>
+<script src="/js/projects.js?v=20262342" defer fetchpriority="high"></script>
+<script src="/js/case.js?v=20262342" defer fetchpriority="high"></script>
+<script src="/js/barefoot.js?v=20262342" defer></script>
+<script src="/js/render.js?v=20262342" defer fetchpriority="high"></script>
+<script src="/js/script.js?v=20262342" defer fetchpriority="high"></script>
+<script src="/js/ask-voice.js?v=20262342" defer></script>
+<script src="/js/lumos.js?v=20262342" defer></script>
+<script src="/js/drift.js?v=20262342" defer></script>
 </body>
 </html>

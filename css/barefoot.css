@@ -13,13 +13,18 @@
    - .bn-enq        the two enquiry tracks (a real toggle)
    - .bn-findings   usability results, first and final prototype
    - .bn-pair/.bn-shot/.bn-lb  screens, and the full-length viewer
-   Data marks use the project's sky ink; the brand's amber (#f2af29)
-   appears only in pieces of the product itself.
+   Data marks and panels follow the chapter's colour (data-tone, see the
+   case-study rule in style.css); the brand's amber (#f2af29) appears only
+   in pieces of the product itself.
    ========================================================= */
-.bn {
-  --bn-mark: var(--sky-ink);
-  --bn-track: color-mix(in srgb, var(--sky-ink) 14%, var(--bg));
+/* Re-declared on each chapter, so they pick up the chapter's colour. */
+.bn,
+.bn [data-tone] {
+  --bn-mark: var(--tint-ink);
+  --bn-track: color-mix(in srgb, var(--tint-ink) 14%, var(--bg));
   --bn-panel: var(--tint);
+}
+.bn {
   --bn-amber: #f2af29;
   --bn-brand-ink: #121212;
   --bn-good: #1f7a3a;
@@ -32,8 +37,11 @@
   --bn-full-ink: #9b2617;
   --bn-r: 0.625rem;
 }
+:root[data-theme="dark"] .bn,
+:root[data-theme="dark"] .bn [data-tone] {
+  --bn-track: color-mix(in srgb, var(--tint-ink) 16%, var(--bg));
+}
 :root[data-theme="dark"] .bn {
-  --bn-track: color-mix(in srgb, var(--sky-ink) 16%, var(--bg));
   --bn-good: #5fcf7f;
   --bn-issue: #f39a5f;
   --bn-ok-bg: #1d3323;

@@ -97,6 +97,26 @@
   --sand-bg: #fbf8f4;
   --sand-panel: #f7f2e9;
   --sand-ink: #503b16;
+  /* Three more pastel families for the case studies, same recipe. */
+  --peach-bg: #fdf5ef;
+  --peach-panel: #fbeadd;
+  --peach-ink: #5a2a0c;
+  --butter-bg: #fcf9eb;
+  --butter-panel: #f6eecd;
+  --butter-ink: #4a3d07;
+  --aqua-bg: #f1f9f8;
+  --aqua-panel: #e2f2f0;
+  --aqua-ink: #0f3f3a;
+  /* Each family also has an accent: the hue at mid strength, for icons,
+     lines and chart marks (3:1 or more on its tint). */
+  --mint-accent: #4a8a35;
+  --lilac-accent: #6f58d8;
+  --rose-accent: #c4553f;
+  --sky-accent: #3274b5;
+  --sand-accent: #8a6a2c;
+  --peach-accent: #bd6328;
+  --butter-accent: #937708;
+  --aqua-accent: #23847a;
   --lime-bg: #effbdd;
   --lime-ink: #2f5a12; /* pale lime (#E0FFB7) softened on white */
   --blue-bg: var(--blue-50);
@@ -161,6 +181,23 @@
   --sand-bg: #28241d;
   --sand-panel: #312c23;
   --sand-ink: #eee2ce;
+  --peach-bg: #2a211b;
+  --peach-panel: #34281f;
+  --peach-ink: #f5dcc8;
+  --butter-bg: #27251a;
+  --butter-panel: #312e1f;
+  --butter-ink: #efe4b4;
+  --aqua-bg: #1a2625;
+  --aqua-panel: #20302e;
+  --aqua-ink: #c8ece7;
+  --mint-accent: #8cc777;
+  --lilac-accent: #a897f2;
+  --rose-accent: #ef917e;
+  --sky-accent: #82b4e8;
+  --sand-accent: #d9bd86;
+  --peach-accent: #eba57a;
+  --butter-accent: #dcc25a;
+  --aqua-accent: #6fc7bc;
   --lime-bg: #1d2617;
   --lime-ink: #b6e37b;
   --blue-bg: #191f34;
@@ -9377,7 +9414,9 @@ html[data-plain] :is(.hs, .im-doodle, .pxdog, .scroll-line, .sb-spill) {
 .dsp {
   position: fixed;
   z-index: 120;
-  width: min(21rem, calc(100vw - 1rem));
+  /* Wide enough that every hint below the toggles fits in two lines, even
+     where the browser enlarges small text to 13px, so the panel never jumps. */
+  width: min(max(22rem, 284px), calc(100vw - 1rem));
   max-height: calc(100vh - 6rem);
   overflow: auto;
   overscroll-behavior: contain;
@@ -11809,4 +11848,147 @@ html.theme-fading .edge-blur {
    screen reader starts in it); it shows no ring for that. */
 .ask-panel:focus {
   outline: none;
+}
+
+/* =========================================================
+   Case studies: one skeleton and one colour rule for every project.
+   Skeleton, top to bottom: title, a two-line description and the read
+   time; the cover; three numbers (.cs-outcomes); the TL;DR (.cs-tldr:
+   the problem, what I did, the impact); team, role, tools and timeline
+   (.cs-context); then the chapters.
+   Colour follows the part of the story, never the project, so a reader
+   learns it once and sees it on every case study. Each chapter carries
+   data-tone; inside it --tint, --tint-panel, --tint-ink and
+   --tone-accent switch to that family, so every box, card and chart in
+   the chapter takes it on:
+     rose    the problem
+     peach   people: who we designed for
+     sky     research and what we found
+     butter  goals, principles and framing
+     lilac   how I worked: role, process, delivery
+     aqua    design: the solution, screens, systems
+     mint    evidence: validation, results, measures
+     sand    looking back: reflection, what comes next
+   The project's own tint stays on its cover, its overview and the card
+   that leads to it.
+   ========================================================= */
+.cs {
+  --tone-accent: var(--ink-soft);
+}
+.cs [data-tone="rose"] {
+  --tint: var(--rose-bg);
+  --tint-panel: var(--rose-panel);
+  --tint-ink: var(--rose-ink);
+  --tone-accent: var(--rose-accent);
+}
+.cs [data-tone="peach"] {
+  --tint: var(--peach-bg);
+  --tint-panel: var(--peach-panel);
+  --tint-ink: var(--peach-ink);
+  --tone-accent: var(--peach-accent);
+}
+.cs [data-tone="sky"] {
+  --tint: var(--sky-bg);
+  --tint-panel: var(--sky-panel);
+  --tint-ink: var(--sky-ink);
+  --tone-accent: var(--sky-accent);
+}
+.cs [data-tone="butter"] {
+  --tint: var(--butter-bg);
+  --tint-panel: var(--butter-panel);
+  --tint-ink: var(--butter-ink);
+  --tone-accent: var(--butter-accent);
+}
+.cs [data-tone="lilac"] {
+  --tint: var(--lilac-bg);
+  --tint-panel: var(--lilac-panel);
+  --tint-ink: var(--lilac-ink);
+  --tone-accent: var(--lilac-accent);
+}
+.cs [data-tone="aqua"] {
+  --tint: var(--aqua-bg);
+  --tint-panel: var(--aqua-panel);
+  --tint-ink: var(--aqua-ink);
+  --tone-accent: var(--aqua-accent);
+}
+.cs [data-tone="mint"] {
+  --tint: var(--mint-bg);
+  --tint-panel: var(--mint-panel);
+  --tint-ink: var(--mint-ink);
+  --tone-accent: var(--mint-accent);
+}
+.cs [data-tone="sand"] {
+  --tint: var(--sand-bg);
+  --tint-panel: var(--sand-panel);
+  --tint-ink: var(--sand-ink);
+  --tone-accent: var(--sand-accent);
+}
+
+/* Read time under the description. */
+.cs-read {
+  margin-top: 0.625rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  color: var(--ink-soft);
+}
+
+/* The three numbers under the cover, with no lines around or between them. */
+.cs-outcomes .cs-num {
+  color: var(--ink);
+}
+.cs-outcomes + .cs-context,
+.cs-tldr + .cs-context {
+  margin-top: 2.75rem;
+}
+
+/* TL;DR: three cards, each in its part of the story's colour. */
+.cs-tldr {
+  margin-top: 2.75rem;
+}
+.cs-tldr-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 1.125rem;
+}
+.cs-tldr-col {
+  padding: 1.125rem 1.125rem 1.25rem;
+  border-radius: 0.875rem;
+  background: var(--tint);
+}
+.cs-tldr-col h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--tint-ink);
+}
+.cs-tldr-col h3::before {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--tone-accent);
+}
+.cs-tldr-col p {
+  margin-top: 0.625rem;
+  font-size: max(var(--min-fs, 0px), 0.9375rem);
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--ink) 76%, transparent);
+}
+.cs-tldr-col strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+@media (max-width: 900px) {
+  .cs-tldr-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (forced-colors: active) {
+  .cs-tldr-col {
+    border: 1px solid CanvasText;
+  }
 }

@@ -44,8 +44,12 @@
   --dd-gold: #e8c26e;
   /* on the page itself */
   --dd-accent: #b42f22; /* 5.9:1 on white */
-  --dd-panel: var(--tint);
   --dd-r: 0.75rem;
+}
+/* Re-declared on each chapter, so panels pick up the chapter's colour. */
+.dd,
+.dd [data-tone] {
+  --dd-panel: var(--tint);
 }
 :root[data-theme="dark"] .dd {
   --dd-accent: #ff8a7c;

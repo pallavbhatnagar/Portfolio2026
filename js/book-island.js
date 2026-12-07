@@ -191,6 +191,31 @@
   const loading = () =>
     show('<div class="bi-loading" aria-label="Loading"><i></i><i></i><i></i></div>', state.type ? "slots" : "type");
 
+  // The day's times. On phones only the first few show (css/book-island.css),
+  // with a button under them that opens the full list; wider screens list
+  // them all in their own scrolling column and never see the button.
+  const FEW = 6;
+  const timesHtml = (day) => {
+    const list = (day && state.slots[day]) || [];
+    if (!day) return "";
+    const label = new Date(day + "T12:00:00").toLocaleDateString(undefined, {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+    });
+    const buttons = list
+      .map(
+        (s) =>
+          `<button class="bi-time" type="button" data-t="${s}">${new Date(s).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}</button>`,
+      )
+      .join("");
+    const more =
+      list.length > FEW
+        ? `<button class="bi-more" type="button" aria-expanded="false" data-n="${list.length}"><span>Show all ${list.length} times</span>${icon.back}</button>`
+        : "";
+    return `<p class="bi-day">${esc(label)}</p><div class="bi-time-list">${buttons}</div>${more}`;
+  };
+
   const viewTypes = () => {
     loading();
     loadTypes()
@@ -236,21 +261,6 @@
             has = slots[key] && slots[key].length;
           cells += `<button class="bi-cell${has ? " has" : ""}${key === state.day ? " is-on" : ""}${date.getTime() === today.getTime() ? " is-today" : ""}" type="button" data-day="${key}" ${has ? "" : "disabled"} aria-pressed="${key === state.day}" aria-label="${date.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })}${has ? "" : ", no times"}">${d}</button>`;
         }
-        const times = state.day
-          ? slots[state.day]
-              .map(
-                (s) =>
-                  `<button class="bi-time" type="button" data-t="${s}">${new Date(s).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}</button>`,
-              )
-              .join("")
-          : "";
-        const dayLabel = state.day
-          ? new Date(state.day + "T12:00:00").toLocaleDateString(undefined, {
-              weekday: "long",
-              day: "numeric",
-              month: "long",
-            })
-          : "";
         show(
           `<div class="bi-pick">
         <div class="bi-side"><img class="bi-host" src="${HOST.photo}" alt="" width="24" height="24"><p class="bi-kicker">${esc(t.title)}</p><p class="bi-meta">${icon.clock}${t.lengthInMinutes} min</p><p class="bi-meta">${icon.video}${esc(
@@ -261,7 +271,7 @@
         <div class="bi-cal"><div class="bi-cal-head"><b>${esc(monthName)}</b><span><button class="bi-nav" type="button" data-m="-1" aria-label="Previous month" ${canPrev ? "" : "disabled"}>${icon.back}</button><button class="bi-nav is-next" type="button" data-m="1" aria-label="Next month">${icon.back}</button></span></div>
           <div class="bi-week" aria-hidden="true">${["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((w) => `<span>${w}</span>`).join("")}</div>
           <div class="bi-grid">${cells}</div>${avail.length ? "" : '<p class="bi-none">No open times this month. Try the next one.</p>'}</div>
-        <div class="bi-times">${state.day ? `<p class="bi-day">${esc(dayLabel)}</p><div class="bi-time-list">${times}</div>` : ""}</div>
+        <div class="bi-times">${timesHtml(state.day)}</div>
       </div>`,
           "slots",
         );
@@ -338,10 +348,41 @@
       viewSlots();
       return;
     }
+    // A day: only the times change, in place, so the calendar stays put.
     const cell = e.target.closest(".bi-cell.has");
     if (cell) {
       state.day = cell.dataset.day;
-      viewSlots();
+      view.querySelectorAll(".bi-cell.has").forEach((c) => {
+        c.classList.toggle("is-on", c === cell);
+        c.setAttribute("aria-pressed", String(c === cell));
+      });
+      const box = view.querySelector(".bi-times");
+      box.innerHTML = timesHtml(state.day);
+      if (!still()) {
+        box.classList.remove("is-in");
+        void box.offsetWidth;
+        box.classList.add("is-in");
+      }
+      place(target(), "1.75rem");
+      railSoon();
+      requestAnimationFrame(timesMore);
+      return;
+    }
+    const more = e.target.closest(".bi-more");
+    if (more) {
+      const all = more.getAttribute("aria-expanded") !== "true";
+      more.setAttribute("aria-expanded", String(all));
+      more.firstChild.textContent = all ? "Show fewer times" : `Show all ${more.dataset.n} times`;
+      view.querySelector(".bi-time-list").classList.toggle("is-all", all);
+      place(target(), "1.75rem");
+      railSoon();
+      // Open: bring the day's times up to the top of the sheet. Closed: back
+      // to the calendar, which is where the short list sits.
+      const day = view.querySelector(".bi-day");
+      body.scrollTo({
+        top: all && day ? day.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop - 12 : 0,
+        behavior: still() ? "auto" : "smooth",
+      });
       return;
     }
     const add = e.target.closest(".bi-add");

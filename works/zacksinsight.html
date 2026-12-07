@@ -28,10 +28,10 @@
 <script>(function(){var d=document.documentElement;d.classList.add("js");try{if(!sessionStorage.getItem("preloaded"))d.classList.add("is-preloading");}catch(e){}try{var s=localStorage.getItem("theme");var dark=s?s==="dark":matchMedia("(prefers-color-scheme: dark)").matches;if(dark){d.setAttribute("data-theme","dark");var tc=document.querySelector("meta[name=theme-color]");if(tc)tc.setAttribute("content","#141414");}}catch(e){}})();</script>
 <style>/* First paint, before the stylesheets load: the page colour for the theme, and the hello screen colour while it shows, so nothing flashes white. */html{background:#fff}html[data-theme="dark"]{background:#141414}html.is-preloading{background:#0d0d0d}html.is-preloading[data-theme="dark"]{background:#fff}</style>
 <script>/* Music carrying on from the last page: started here, before the rest of the page loads, so the gap between pages is as short as possible (script.js takes it over). Skipped where a page can't set the volume (iPhone, iPad). */(function(){try{if(sessionStorage.getItem("ambient")!=="on")return;var au=new Audio("/assets/audio/ambient/ambient.mp3");au.volume=0.5;if(au.volume!==0.5)return;au.loop=true;au.preload="auto";au.volume=0;var at=parseFloat(sessionStorage.getItem("ambient-at"))||0,lf=parseFloat(sessionStorage.getItem("ambient-left"))||0;if(at>0)au.addEventListener("loadedmetadata",function(){var g=lf>0?(Date.now()-lf)/1000:0;au.currentTime=(at+g)%(au.duration||at+g+1);},{once:true});window.__ambient=au;var p=au.play();if(p&&p.then)p.then(function(){var t0=performance.now();(function s(t){var k=Math.min(1,(t-t0)/200);if(!window.__ambTaken)au.volume=0.35*k;if(k<1&&!window.__ambTaken)requestAnimationFrame(s);})(t0);},function(){});}catch(e){}})();</script>
-<link rel="stylesheet" href="/css/style.css?v=20262336" />
-<link rel="stylesheet" href="/css/ask-voice.css?v=20262336" />
-<link rel="stylesheet" href="/css/tags.css?v=20262336" />
-<script src="/js/motion-css.js?v=20262336"></script>
+<link rel="stylesheet" href="/css/style.css?v=20262342" />
+<link rel="stylesheet" href="/css/ask-voice.css?v=20262342" />
+<link rel="stylesheet" href="/css/tags.css?v=20262342" />
+<script src="/js/motion-css.js?v=20262342"></script>
 </head>
 <body>
 
@@ -64,12 +64,12 @@
 <div class="page">
 
 <!-- ============ CASE STUDY: Zacks Insight. ============ -->
-<main class="cs" id="case" data-slug="zacksinsight" style="--tint: var(--mint-bg); --tint-panel: var(--mint-panel); --tint-ink: var(--ink)">
+<main class="cs" id="case" data-slug="zacksinsight" style="--tint: var(--mint-bg); --tint-panel: var(--mint-panel); --tint-ink: var(--ink); --tone-accent: var(--mint-accent)">
     <nav class="cs-side" aria-label="Case study">
       <a class="cs-rail-back" href="/works/" data-back="history" aria-label="Back to Work" title="Back"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"></path><path d="M20 20v-7a4 4 0 0 0-4-4H4"></path></svg></a>
       <p class="cs-rail-name" aria-hidden="true">On this page</p>
       <ol class="cs-toc">
-        <li><a href="#overview">Overview</a></li><li><a href="#problem">Problem</a></li><li><a href="#focus">Focus</a></li><li><a href="#process">Process</a></li><li><a href="#solution">Solution</a></li><li><a href="#reflection">Looking back</a></li>
+        <li><a href="#tldr">TL;DR</a></li><li><a href="#overview">Overview</a></li><li><a href="#problem">Problem</a></li><li><a href="#focus">Focus</a></li><li><a href="#process">Process</a></li><li><a href="#solution">Solution</a></li><li><a href="#reflection">Looking back</a></li>
       </ol>
     </nav>
 
@@ -79,6 +79,7 @@
           <nav class="cs-crumbs cs-in" style="--d:0" aria-label="Breadcrumb"><ol class="cs-bc"><li><a href="/works/" data-back="history">Work</a></li><li aria-current="page">Zacks Insight</li></ol></nav>
           <h1 class="cs-title cs-in" style="--d:1">Zacks Insight</h1>
           <p class="cs-headline cs-in" style="--d:2">Turning portfolio data into decisions investors actually understand.</p>
+          <p class="cs-read cs-in" style="--d:3">1 min read</p>
         </div>
         <div class="cs-in" style="--d:2"><button class="cs-ask" type="button" data-ask-trigger="" data-ask="Tell me about Zacks Insight." aria-haspopup="dialog" aria-controls="askPanel" aria-label="Ask AI about Zacks Insight"><span class="cs-ask-ic"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 1.6c.7 0 1.2.5 1.4 1.2 1.1 4.4 3.6 6.9 8 8 .7.2 1.2.7 1.2 1.2s-.5 1-1.2 1.2c-4.4 1.1-6.9 3.6-8 8-.2.7-.7 1.2-1.4 1.2s-1.2-.5-1.4-1.2c-1.1-4.4-3.6-6.9-8-8C1.9 13 1.4 12.5 1.4 12s.5-1 1.2-1.2c4.4-1.1 6.9-3.6 8-8 .2-.7.7-1.2 1.4-1.2z"></path></svg></span>Ask AI about this project</button></div>
       </div>
@@ -96,6 +97,32 @@
         <span class="cs-cover-tags"><span class="cs-cover-tag cs-cover-dom">Fintech</span><span class="cs-cover-tag">Concept</span></span>
         <div class="cs-cover-media"><img src="/assets/projects/zacksinsight/images/cover.jpg" alt="Zacks Insight concept: a portfolio chart, sector split and an AI answer" fetchpriority="high"></div>
       </figure>
+
+      <!-- cs-top: the numbers and the TL;DR, the same on every case study -->
+      <section class="cs-outcomes ab-r" aria-label="Outcomes">
+        <div class="cs-out">
+          <p class="cs-num" data-to="5" data-prefix="" data-suffix="">5</p>
+          <p class="cs-out-label">parts to the concept, from the dashboard to trust</p>
+        </div>
+        <div class="cs-out">
+          <p class="cs-num" data-to="3" data-prefix="" data-suffix="">3</p>
+          <p class="cs-out-label">ideas that shaped it: explain, show the evidence, ask in your own words</p>
+        </div>
+        <div class="cs-out">
+          <p class="cs-num" data-to="2025" data-prefix="" data-suffix="">2025</p>
+          <p class="cs-out-label">self-initiated and designed solo, for the web</p>
+        </div>
+      </section>
+
+      <section class="cs-ch cs-tldr" id="tldr" aria-labelledby="tldr-h">
+        <h2 class="ab-r" id="tldr-h">TL;DR</h2>
+        <div class="cs-tldr-grid ab-r">
+          <div class="cs-tldr-col" data-tone="rose"><h3>The problem</h3><p>Investors have more financial data than ever, but many portfolio tools show the numbers without saying what they mean.</p></div>
+          <div class="cs-tldr-col" data-tone="lilac"><h3>What I did</h3><p>I designed the concept end to end: a portfolio dashboard, AI summaries and insights, a chat assistant and the data visualisations, with every AI answer showing its data and how sure it is.</p></div>
+          <div class="cs-tldr-col" data-tone="mint"><h3>The outcome</h3><p>A concept for a tracker that becomes a companion, helping investors move from watching their numbers to understanding what drives them. The next step is testing the key flows with real people.</p></div>
+        </div>
+      </section>
+      <!-- /cs-top -->
 
       <section class="cs-context ab-r" aria-label="Team, role and tools">
         <div class="cs-ctx-col">
@@ -126,32 +153,32 @@
             <p class="cs-lead ab-r">A concept for an investment tool that explains a portfolio, not just reports on it: AI summaries, insights and a chat assistant built on the investor's own holdings.</p>
           </section>
 
-          <section class="cs-ch" id="problem">
+          <section class="cs-ch" id="problem" data-tone="rose">
             <h2 class="ab-r">The problem</h2>
             <p class="ab-r">Investors have more financial data than ever, but making sense of it is another matter. Many portfolio tools show the numbers without saying what they mean.</p>
             <p class="ab-r">The opportunity was to close the gap between raw data and something an investor can understand and act on.</p>
           </section>
 
-          <section class="cs-ch" id="focus">
+          <section class="cs-ch" id="focus" data-tone="butter">
             <h2 class="ab-r">What mattered most</h2>
             <div class="cs-insights">
               <article class="cs-insight ab-r" style="--i:0"><h3>Explain, then show</h3><p>Each insight says what changed and why, with the numbers behind it a tap away.</p></article><article class="cs-insight ab-r" style="--i:1"><h3>Show the evidence</h3><p>AI answers point to the data they use and say how sure they are, instead of sounding like advice.</p></article><article class="cs-insight ab-r" style="--i:2"><h3>Ask in your own words</h3><p>A chat assistant answers plain questions about your own portfolio.</p></article>
             </div>
           </section>
 
-          <section class="cs-ch" id="process">
+          <section class="cs-ch" id="process" data-tone="lilac">
             <h2 class="ab-r">Process</h2>
             <ol class="cs-steps">
               <li class="cs-step ab-r" style="--i:0"><span class="cs-step-n">01</span><div><h3>Overview</h3><p>A consolidated dashboard of holdings and performance.</p></div></li><li class="cs-step ab-r" style="--i:1"><span class="cs-step-n">02</span><div><h3>Summaries</h3><p>AI summaries of performance, concentration and exposure.</p></div></li><li class="cs-step ab-r" style="--i:2"><span class="cs-step-n">03</span><div><h3>Insights</h3><p>An insights engine that flags notable moves and possible risks.</p></div></li><li class="cs-step ab-r" style="--i:3"><span class="cs-step-n">04</span><div><h3>Ask</h3><p>A conversational assistant for questions about your investments.</p></div></li><li class="cs-step ab-r" style="--i:4"><span class="cs-step-n">05</span><div><h3>Trust</h3><p>Ways for each AI answer to show its data and its uncertainty.</p></div></li>
             </ol>
           </section>
 
-          <section class="cs-ch" id="solution">
+          <section class="cs-ch" id="solution" data-tone="aqua">
             <h2 class="ab-r">The solution</h2>
             <p class="cs-lead ab-r">A portfolio tracker that becomes a companion: it helps investors move from watching their numbers to understanding what is driving them.</p>
           </section>
 
-          <section class="cs-ch" id="reflection">
+          <section class="cs-ch" id="reflection" data-tone="sand">
             <h2 class="ab-r">Looking back</h2>
             <!-- TODO: what worked, what you'd change, and any verified results. -->
             <p class="ab-r">As a concept, the next step would be to put the key flows in front of real people and see where they hesitate.</p>
@@ -241,13 +268,13 @@
 </dialog>
 
 <!-- Content: your details (js/content.js) and the project cards (js/projects.js). -->
-<script src="/js/content.js?v=20262336" defer fetchpriority="high"></script>
-<script src="/js/projects.js?v=20262336" defer fetchpriority="high"></script>
-<script src="/js/case.js?v=20262336" defer fetchpriority="high"></script>
-<script src="/js/render.js?v=20262336" defer fetchpriority="high"></script>
-<script src="/js/script.js?v=20262336" defer fetchpriority="high"></script>
-<script src="/js/ask-voice.js?v=20262336" defer></script>
-<script src="/js/lumos.js?v=20262336" defer></script>
-<script src="/js/drift.js?v=20262336" defer></script>
+<script src="/js/content.js?v=20262342" defer fetchpriority="high"></script>
+<script src="/js/projects.js?v=20262342" defer fetchpriority="high"></script>
+<script src="/js/case.js?v=20262342" defer fetchpriority="high"></script>
+<script src="/js/render.js?v=20262342" defer fetchpriority="high"></script>
+<script src="/js/script.js?v=20262342" defer fetchpriority="high"></script>
+<script src="/js/ask-voice.js?v=20262342" defer></script>
+<script src="/js/lumos.js?v=20262342" defer></script>
+<script src="/js/drift.js?v=20262342" defer></script>
 </body>
 </html>
