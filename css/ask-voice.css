@@ -985,8 +985,16 @@
     margin-top: 12px;
     font-size: max(var(--min-fs, 0px), 12.5px);
   }
+  /* Room for both buttons at their own width, with full side padding
+     (the site's phone buttons otherwise share the row and pull their
+     padding in, which squeezed "Go back to chat" against its edges). */
+  .vc-done {
+    max-width: calc(100vw - 2rem);
+  }
   .vc-done-acts .btn {
+    flex: 0 0 auto;
     min-height: 2.9rem;
+    padding: 0.375rem 1.25rem;
   }
   /* Talk, a size up for a thumb; the call clock that replaces it matches. */
   .ask-talk {

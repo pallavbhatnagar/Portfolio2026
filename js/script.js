@@ -4425,14 +4425,30 @@ window.addEventListener("pageshow", (e) => {
         //    would make the browser lay the page out again).
         const near = (b, m) => b.bottom > -m && b.top < H + m;
         const inView = (b) => b.width > 0 && b.height > 0 && near(b, 40) && b.right > -40 && b.left < W + 40;
-        // Sections entirely off screen go in as empty boxes of the same
-        // size; cards well off to the side in sliding rows, likewise.
+        // Every block entirely off screen goes in as an empty box of the
+        // same height (the outermost one; what is inside goes with it), so
+        // nothing out of view can lay out differently in the copy and push
+        // what is on screen. (Samsung Internet sizes the screen-height units
+        // differently in the copy's frame while its toolbar is hidden: a
+        // first screen far up the page came out taller and the page's bottom
+        // edge sat higher, showing more footer until the circle landed.)
+        // Cards well off to the side in sliding rows, likewise.
         const away = [];
-        document.querySelectorAll("main > *, section, footer").forEach((el) => {
-          if (away.some((o) => o.el.contains(el))) return;
-          const b = el.getBoundingClientRect();
-          if (b.height > 0 && !near(b, 100)) away.push({ el, h: b.height });
-        });
+        const scan = (parent) => {
+          for (let el = parent.firstElementChild; el; el = el.nextElementSibling) {
+            if (/^(SCRIPT|STYLE|LINK|NOSCRIPT|TEMPLATE)$/.test(el.tagName) || el.classList.contains("theme-clone"))
+              continue;
+            const b = el.getBoundingClientRect();
+            if (b.height > 0 && !near(b, 100)) {
+              // Things placed on their own (fixed, absolute) don't push the
+              // page; they stay as they are.
+              if (!/^(fixed|absolute)$/.test(getComputedStyle(el).position)) away.push({ el, h: b.height });
+              continue;
+            }
+            scan(el);
+          }
+        };
+        scan(document.body);
         const isAway = (el) => away.some((o) => o.el.contains(el));
         const hollow = [];
         document.querySelectorAll(".lf-card, .bcv, .tq-card, .ab-snap, .pt-tile, .wk-item").forEach((el) => {
@@ -4566,6 +4582,19 @@ window.addEventListener("pageshow", (e) => {
         const vids = Array.from(document.querySelectorAll("video")).filter(
           (v) => v.readyState >= 2 && inView(v.getBoundingClientRect()),
         );
+        // Past the page's ends the root shows a colour painted on it (the
+        // footer's near the bottom, the chat panel's grey while it is open).
+        // Which one, so the copy can take the new theme's.
+        const painted = document.body.style.backgroundColor;
+        const footEl = document.querySelector(".site-footer");
+        const rowEl = document.querySelector(".app-row");
+        const rootPaint = !painted
+          ? null
+          : footEl && painted === getComputedStyle(footEl).backgroundColor
+            ? ".site-footer"
+            : rowEl && painted === getComputedStyle(rowEl).backgroundColor
+              ? ".app-row"
+              : null;
         const kids = Array.from(document.body.children);
         const flowAt = kids.findIndex((el) => {
           const p = getComputedStyle(el).position;
@@ -4680,7 +4709,7 @@ window.addEventListener("pageshow", (e) => {
           const el = inCopy(o.id);
           if (!el) return;
           while (el.firstChild) el.removeChild(el.firstChild);
-          el.style.cssText += `;box-sizing:border-box;height:${o.h}px;min-height:0;max-height:none;padding-top:0;padding-bottom:0;border-top-width:0;border-bottom-width:0;overflow:hidden;`;
+          el.style.cssText += `;box-sizing:border-box;height:${o.h}px;min-height:0;max-height:none;flex:0 0 auto;padding-top:0;padding-bottom:0;border-top-width:0;border-bottom-width:0;overflow:hidden;`;
         });
         pinCss.forEach((css, id) => {
           const el = inCopy(id);
@@ -4759,7 +4788,15 @@ window.addEventListener("pageshow", (e) => {
             return;
           }
           try {
-            // The new page colour, for the layer's reach under the bars.
+            // The new page colour, for the layer's reach under the bars. At
+            // the end of the page that is the new footer colour (the copy came
+            // with the old one painted on its root).
+            const src = rootPaint && d.querySelector(rootPaint);
+            if (src) {
+              const c = d.defaultView.getComputedStyle(src).backgroundColor;
+              d.documentElement.style.backgroundColor = c;
+              d.body.style.backgroundColor = c;
+            }
             job.bg = getComputedStyle(d.body).backgroundColor;
             layer.style.background = job.bg;
             // Line the copy up with the page as it is on screen right now:
@@ -5030,7 +5067,7 @@ window.addEventListener("pageshow", (e) => {
         if (started || job.done) return;
         started = true;
         clearTimeout(late);
-        if (job.bg) paintBars(job.bg);
+        paintBars(toDark ? "#141414" : "#ffffff");
         mirror(job);
         const loop = () => {
           mirror(job);
