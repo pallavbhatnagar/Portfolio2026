@@ -199,13 +199,13 @@
   border-radius: 0.375rem 0.625rem 0.625rem 0.375rem;
 }
 .air-k-app {
-  --c: #f2a7c4;
+  --c: #cf4f86;
 }
 .air-k-ins {
-  --c: #b7a7ef;
+  --c: #6f58d8;
 }
 .air-k-both {
-  --c: #f0cd86;
+  --c: #b8820f;
 }
 :root[data-theme="dark"] .air-k-app {
   --c: #b65a80;
@@ -341,23 +341,7 @@
   interpolate-size: allow-keywords;
 }
 
-/* ---------- Opening ---------- */
-.air-glance {
-  margin: 2rem 0 4.5rem;
-}
-.air-glance .cs-stats {
-  margin-top: 0;
-}
-.air-glance .cs-stat-num {
-  font-size: max(var(--min-fs, 0px), clamp(1.5rem, 2.6vw, 1.875rem));
-  white-space: nowrap;
-}
-.air-glance .cs-out-label {
-  margin-top: 0.375rem;
-  font-size: max(var(--min-fs, 0px), var(--fs-small));
-  line-height: 1.45;
-  color: var(--ink-soft);
-}
+/* ---------- Ways into the research ---------- */
 .air-ways {
   display: flex;
   flex-wrap: wrap;
@@ -1224,9 +1208,6 @@ details.air-sec[open]::details-content {
   .cs-ch.air-part + .cs-ch.air-part {
     margin-top: 3.5rem;
   }
-  .air-glance .cs-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .air-part-head {
     grid-template-columns: 1fr;
   }
@@ -1326,5 +1307,919 @@ details.air-sec[open]::details-content {
 @media (max-width: 1024px) {
   .air-tab-bar {
     bottom: 0.1875rem;
+  }
+}
+
+/* =========================================================
+   The story, above the full research (built by story.js).
+   Seven short chapters for a first read: the short version, why
+   it mattered, what I did, what I found, what I designed, how I'd
+   measure it, what comes next. Every chart is drawn from the
+   research's own numbers.
+   Colours: one mark colour per single-series chart (--air-mark for
+   people, --air-ins for the rules), and the three "who fixes it"
+   colours (.air-k-*) only where ownership is the point. The light
+   set passes the colour-blind and contrast checks on --surface.
+   ========================================================= */
+.cs[data-slug="askresilinc"] {
+  --air-ins: #6f58d8;
+  --air-mark: var(--air-ink);
+  --air-track: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+:root[data-theme="dark"] .cs[data-slug="askresilinc"] {
+  --air-ins: #9d8be6;
+  --air-track: color-mix(in srgb, var(--ink) 12%, transparent);
+}
+.air-story {
+  scroll-margin-top: 5.25rem;
+}
+.air-story .cs-sub {
+  margin-top: 2.5rem;
+}
+.air-story > .cs-sub + p {
+  margin-top: 0.5rem;
+}
+.air-story .cs-belief {
+  margin-top: 1.5rem;
+}
+.cs-ch.air-story + .cs-ch.air-part {
+  margin-top: 3rem;
+}
+.air-claim {
+  max-width: 30ch;
+  margin-top: 0.875rem;
+  font-size: max(var(--min-fs, 0px), clamp(1.25rem, 2.4vw, 1.5rem));
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+.cs-ch > .cs-lead.air-claim {
+  font-size: max(var(--min-fs, 0px), clamp(1.25rem, 2.4vw, 1.5rem));
+  line-height: 1.3;
+}
+.air-kpis {
+  margin-top: 1.75rem;
+}
+.air-note {
+  margin-top: 1rem;
+  padding: 0.875rem 1rem;
+  border-radius: 0.625rem;
+  background: var(--air-soft);
+}
+.air-note p {
+  font-size: max(var(--min-fs, 0px), 0.9375rem);
+  line-height: 1.55;
+  color: var(--ink);
+}
+.air-note strong {
+  font-weight: 600;
+}
+
+/* A chart panel */
+.air-fig {
+  margin: 1.5rem 0 0;
+  padding: 1.25rem;
+  border-radius: 0.875rem;
+  background: var(--surface);
+}
+.air-fig-h {
+  font-size: max(var(--min-fs, 0px), 1rem);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.air-fig-src {
+  margin-top: 1.125rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* Why it mattered: trust, in two pairs of bars */
+.air-trust-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem;
+  margin-top: 1rem;
+}
+.air-trust-h {
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  font-weight: 600;
+  color: var(--ink);
+}
+.air-hb {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.air-hb li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2.75rem;
+  align-items: center;
+  gap: 0.375rem 0.625rem;
+  margin-top: 0.875rem;
+}
+.air-hb-l {
+  grid-column: 1 / -1;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+.air-hb-track {
+  height: 0.625rem;
+  border-radius: 0.3125rem;
+  background: var(--air-track);
+  overflow: hidden;
+}
+.air-hb-track i {
+  display: block;
+  width: calc(var(--v) * 1%);
+  height: 100%;
+  border-radius: 0.3125rem;
+  background: var(--air-mark);
+  transform-origin: left;
+}
+.air-hb-v {
+  font-size: max(var(--min-fs, 0px), 1rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--ink);
+}
+.air-trust-gap {
+  margin-top: 1rem;
+  padding-left: 0.625rem;
+  border-left: 2px solid var(--air-mark);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+/* What I did: four steps on a rail, each with its number */
+.air-pipe {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.air-pipe li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 8.5rem 1.75rem minmax(0, 1fr);
+  grid-template-areas: "n dot h" "n dot p";
+  column-gap: 1rem;
+  padding-bottom: 1.5rem;
+}
+.air-pipe li:last-child {
+  padding-bottom: 0;
+}
+.air-pipe li::before {
+  content: "";
+  grid-area: dot;
+  justify-self: center;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-top: 0.4375rem;
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 2px var(--air-ink);
+}
+.air-pipe li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 1.625rem;
+  bottom: 0.125rem;
+  left: calc(8.5rem + 1rem + 0.875rem - 0.75px);
+  width: 1.5px;
+  background: var(--hairline);
+}
+.air-pipe-n {
+  grid-area: n;
+  text-align: right;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.3;
+  color: var(--ink-soft);
+}
+.air-pipe-n b {
+  display: block;
+  font-size: max(var(--min-fs, 0px), 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.air-pipe h3 {
+  grid-area: h;
+  padding-top: 0.125rem;
+  font-size: max(var(--min-fs, 0px), 1.125rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.air-pipe li > p:last-child {
+  grid-area: p;
+  max-width: 48ch;
+  margin-top: 0.25rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+/* Evidence, rule, test */
+.air-chains {
+  display: grid;
+  gap: 0.625rem;
+  margin-top: 1.25rem;
+}
+.air-chain-head,
+.air-chain {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.air-chain-head span {
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  font-weight: 600;
+  color: var(--ink);
+}
+.air-chain-c {
+  position: relative;
+  padding: 0.875rem 1rem 1rem;
+  border-radius: 0.625rem;
+  background: var(--surface);
+}
+.air-chain-c.is-ev {
+  background: var(--air-soft);
+}
+/* the arrow into the next cell, in the gap between them */
+.air-chain-c:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -0.875rem;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-top: 1.5px solid var(--ink-soft);
+  border-right: 1.5px solid var(--ink-soft);
+  transform: translateY(-50%) rotate(45deg);
+}
+.air-chain-k {
+  display: none;
+}
+.air-chain-big {
+  font-size: max(var(--min-fs, 0px), 1.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--air-ink);
+}
+.air-chain-c p:not(.air-chain-big) {
+  margin-top: 0.5rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.5;
+  color: var(--ink);
+}
+.air-chain-c .air-id + p {
+  margin-top: 0.5rem;
+}
+
+/* What I found: problems by reply, grouped by who fixes them */
+.air-hm-wrap {
+  margin-top: 0.75rem;
+  overflow-x: auto;
+}
+.air-hm {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+}
+.air-hm thead th {
+  width: 3.75rem;
+  padding: 0 0.25rem 0.25rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-align: center;
+  color: var(--ink-soft);
+  cursor: default;
+}
+.air-hm thead .air-hm-p {
+  width: auto;
+}
+.air-hm-g th {
+  padding: 1.125rem 0 0.375rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--ink);
+}
+.air-hm tbody:first-of-type .air-hm-g th {
+  padding-top: 0.625rem;
+}
+.air-hm-g b {
+  margin-left: 0.25rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.air-hm-sw {
+  display: inline-block;
+  width: 0.625rem;
+  height: 0.625rem;
+  margin-right: 0.5rem;
+  border-radius: 0.1875rem;
+  background: var(--c);
+}
+.air-hm tbody tr:not(.air-hm-g) > * {
+  border-top: 1px solid var(--hairline);
+}
+.air-hm tbody th[scope="row"] {
+  padding: 0.5625rem 0.75rem 0.5625rem 0;
+  text-align: left;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.air-hm td {
+  text-align: center;
+  vertical-align: middle;
+}
+.air-hm td i {
+  display: inline-block;
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 50%;
+  background: var(--c);
+  vertical-align: middle;
+  transform: translateY(-1px);
+}
+.air-hm tbody td:not(.is-hit)::before {
+  content: "";
+  display: inline-block;
+  width: 0.25rem;
+  height: 0.25rem;
+  border-radius: 50%;
+  background: var(--air-track);
+  vertical-align: middle;
+}
+.air-hm tfoot > tr > * {
+  padding-top: 0.75rem;
+  border-top: 1.5px solid color-mix(in srgb, var(--ink) 22%, transparent);
+}
+.air-hm tfoot th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+.air-hm tfoot td {
+  font-size: max(var(--min-fs, 0px), 1rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  .air-hm tbody tr:not(.air-hm-g):hover > * {
+    background: color-mix(in srgb, var(--ink) 4%, transparent);
+  }
+}
+
+/* What the instruction file fixes on its own */
+.air-alone-bar {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 0.25rem;
+  margin-top: 1rem;
+}
+.air-alone-bar i {
+  height: 2.25rem;
+  border-radius: 0.3125rem;
+}
+.air-alone-bar i:first-child {
+  border-radius: 0.5625rem 0.3125rem 0.3125rem 0.5625rem;
+}
+.air-alone-bar i:last-child {
+  border-radius: 0.3125rem 0.5625rem 0.5625rem 0.3125rem;
+}
+.air-alone-bar .is-full,
+.air-alone-key .is-full::before {
+  background: var(--air-ins);
+}
+.air-alone-bar .is-part,
+.air-alone-key .is-part::before {
+  background: repeating-linear-gradient(135deg, var(--air-ins) 0 2px, transparent 2px 6px);
+  box-shadow: inset 0 0 0 1.5px var(--air-ins);
+}
+.air-alone-bar .is-none,
+.air-alone-key .is-none::before {
+  background: var(--air-track);
+}
+.air-alone-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0.875rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  color: var(--ink-soft);
+}
+.air-alone-key li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.air-alone-key li::before {
+  content: "";
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 0.1875rem;
+}
+.air-alone-key b {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* What I designed: the five pieces */
+.air-shelf {
+  margin: 1.5rem 0 0;
+  padding: 0 1.25rem;
+  list-style: none;
+  border-radius: 0.875rem;
+  background: var(--surface);
+}
+.air-shelf li {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+.air-shelf li + li {
+  border-top: 1px solid var(--hairline);
+}
+.air-shelf-n {
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  color: var(--ink-soft);
+}
+.air-shelf-n b {
+  display: block;
+  font-size: max(var(--min-fs, 0px), 1.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.air-shelf h3 {
+  font-size: max(var(--min-fs, 0px), 1.0625rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.air-shelf li p:not(.air-shelf-n) {
+  margin-top: 0.25rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+/* Rules per family */
+.air-fam ul {
+  display: grid;
+  gap: 1rem;
+  /* gap is the space above each divider; the padding below it matches */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.air-fam li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "name n" "bar bar" "ex ex";
+  align-items: baseline;
+  gap: 0.375rem 0.75rem;
+}
+.air-fam li + li {
+  padding-top: 1rem;
+  border-top: 1px solid var(--hairline);
+}
+.air-fam-name {
+  grid-area: name;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  font-weight: 500;
+  color: var(--ink);
+}
+.air-fam-bar {
+  grid-area: bar;
+  height: 0.625rem;
+  border-radius: 0.3125rem;
+  background: var(--air-track);
+  overflow: hidden;
+}
+.air-fam-bar i {
+  display: block;
+  width: calc(var(--v) * 100%);
+  height: 100%;
+  border-radius: 0.3125rem;
+  background: var(--air-ins);
+  transform-origin: left;
+}
+.air-fam-n {
+  grid-area: n;
+  font-size: max(var(--min-fs, 0px), 1rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--ink);
+}
+.air-fam-ex {
+  grid-area: ex;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.air-fam-ex .air-id {
+  margin-right: 0.25rem;
+}
+
+/* How I'd measure it: the release gate */
+.air-gate-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.air-gate-c {
+  align-self: stretch;
+  padding: 1rem 1.125rem 1.125rem;
+  border-radius: 0.625rem;
+  background: var(--bg);
+}
+.air-gate-k {
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+.air-gate-v {
+  margin-top: 0.25rem;
+  font-size: max(var(--min-fs, 0px), 1.125rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.air-gate-c > p:last-child {
+  margin-top: 0.875rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.air-gate-and {
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.air-gate-pf {
+  display: inline-flex;
+  gap: 0.25rem;
+  margin-top: 0.875rem;
+  padding: 0.1875rem;
+  border-radius: 0.5rem;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.air-gate-pf span {
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.375rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+.air-gate-pf .is-pass {
+  background: var(--fill);
+  color: var(--fill-ink);
+}
+.air-gate-meter {
+  position: relative;
+  height: 0.625rem;
+  margin: 1.125rem 0 1.875rem;
+  border-radius: 0.3125rem;
+  background: var(--air-track);
+}
+/* the zone a new version has to land in: past half */
+.air-gate-meter i {
+  position: absolute;
+  inset: 0 0 0 50%;
+  border-radius: 0 0.3125rem 0.3125rem 0;
+  background: repeating-linear-gradient(135deg, var(--air-ins) 0 2px, transparent 2px 6px);
+  box-shadow: inset 0 0 0 1.5px var(--air-ins);
+}
+.air-gate-meter span {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: max(var(--min-fs, 0px), 0.75rem);
+  font-weight: 600;
+  color: var(--ink);
+}
+.air-gate-meter::before {
+  content: "";
+  position: absolute;
+  top: -0.25rem;
+  bottom: -0.25rem;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--ink);
+}
+
+/* What should change for people */
+.air-kpi {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.air-kpi li {
+  padding: 1rem 1rem 1.125rem;
+  border-radius: 0.625rem;
+  background: var(--surface);
+}
+.air-kpi-d {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.1875rem 0.5rem 0.1875rem 0.375rem;
+  border-radius: 999px;
+  background: var(--bg);
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
+  font-weight: 600;
+  color: var(--ink);
+}
+.air-kpi h4 {
+  margin-top: 0.75rem;
+  font-size: max(var(--min-fs, 0px), 1rem);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  line-height: 1.35;
+}
+.air-kpi p {
+  margin-top: 0.375rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* The routine: four rhythms, each longer than the last */
+.air-cad {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.air-cad li {
+  position: relative;
+  padding-top: 1.5rem;
+}
+.air-cad li::before {
+  content: "";
+  position: absolute;
+  top: 0.3125rem;
+  left: 0;
+  right: -1.25rem;
+  height: 1.5px;
+  background: var(--hairline);
+}
+.air-cad li:last-child::before {
+  right: 0;
+}
+.air-cad li::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 2px var(--air-ink);
+}
+.air-cad-f {
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  font-weight: 600;
+  color: var(--ink);
+}
+.air-cad li p:not(.air-cad-f) {
+  margin-top: 0.375rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* What comes next */
+.air-road {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.air-road li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+}
+.air-road li:last-child {
+  padding-bottom: 0;
+}
+.air-road li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 2.125rem;
+  bottom: 0.375rem;
+  left: calc(0.875rem - 0.75px);
+  width: 1.5px;
+  background: var(--hairline);
+}
+/* the last step only happens if the others run out: dashed */
+.air-road li:nth-last-child(2)::after {
+  background: repeating-linear-gradient(to bottom, var(--ink-soft) 0 3px, transparent 3px 7px);
+  opacity: 0.6;
+}
+.air-road-n {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--air-panel);
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
+  font-weight: 600;
+  color: var(--air-ink);
+}
+.air-road li:last-child .air-road-n {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--air-ink);
+  border: 0;
+}
+.air-road h3 {
+  padding-top: 0.125rem;
+  font-size: max(var(--min-fs, 0px), 1.0625rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.air-road p {
+  margin-top: 0.25rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+/* Bars grow and dots land as each chart scrolls in; still in Calm and reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js:not([data-motion="calm"]) .ab-r:not(.is-in) .air-hb-track i,
+  html.js:not([data-motion="calm"]) .ab-r:not(.is-in) .air-fam-bar i {
+    transform: scaleX(0.02);
+  }
+  html.js:not([data-motion="calm"]) .ab-r:not(.is-in) .air-alone-bar i,
+  html.js:not([data-motion="calm"]) .ab-r:not(.is-in) .air-hm td i {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  html:not([data-motion="calm"]) .air-hb-track i,
+  html:not([data-motion="calm"]) .air-fam-bar i {
+    transition: transform 0.7s var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 60ms + 150ms);
+  }
+  html:not([data-motion="calm"]) .air-alone-bar i,
+  html:not([data-motion="calm"]) .air-hm td i {
+    transition:
+      transform 0.45s var(--ease-out),
+      opacity 0.3s ease;
+    transition-delay: calc(var(--i, 0) * 40ms + 150ms);
+  }
+}
+
+@media (max-width: 1024px) {
+  .air-kpi {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .air-trust-cols {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .air-pipe li {
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    grid-template-areas: "dot n" "dot h" "dot p";
+    column-gap: 0.875rem;
+  }
+  .air-pipe li:not(:last-child)::after {
+    left: calc(0.875rem - 0.75px);
+  }
+  .air-pipe-n {
+    margin-bottom: 0.375rem;
+    text-align: left;
+  }
+  .air-pipe-n b {
+    display: inline;
+    margin-right: 0.25rem;
+    font-size: max(var(--min-fs, 0px), 1.375rem);
+  }
+  .air-chain-head {
+    display: none;
+  }
+  .air-chain {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding-bottom: 0.75rem;
+  }
+  .air-chain + .air-chain {
+    padding-top: 1rem;
+    border-top: 1px solid var(--hairline);
+  }
+  .air-chain-k {
+    display: block;
+    margin-bottom: 0.375rem;
+    font-size: max(var(--min-fs, 0px), var(--fs-small));
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .air-chain-c:not(:last-child)::after {
+    top: auto;
+    right: auto;
+    bottom: -0.75rem;
+    left: 1.25rem;
+    transform: rotate(135deg);
+  }
+  .air-hm-q {
+    display: none;
+  }
+  .air-hm thead th {
+    width: 2rem;
+  }
+  .air-shelf li {
+    grid-template-columns: 1fr;
+    gap: 0.375rem;
+  }
+  .air-shelf-n b {
+    display: inline;
+    margin-right: 0.25rem;
+  }
+  .air-gate-row {
+    grid-template-columns: 1fr;
+  }
+  .air-gate-and {
+    justify-self: center;
+  }
+  .air-kpi {
+    grid-template-columns: 1fr;
+  }
+  .air-cad {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .air-cad li {
+    padding: 0 0 0 1.75rem;
+  }
+  .air-cad li::before {
+    top: 0.75rem;
+    bottom: -1rem;
+    left: 0.3125rem;
+    right: auto;
+    width: 1.5px;
+    height: auto;
+  }
+  .air-cad li:last-child::before {
+    display: none;
+  }
+  .air-cad li::after {
+    top: 0.25rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .air-hb-track i,
+  .air-fam-bar i,
+  .air-hm td i,
+  .air-hm-sw,
+  .air-alone-bar i,
+  .air-alone-key li::before,
+  .air-gate-meter i {
+    forced-color-adjust: none;
+    border: 1px solid CanvasText;
+  }
+  .air-hb-track i,
+  .air-fam-bar i,
+  .air-hm td i,
+  .air-alone-bar .is-full {
+    background: CanvasText;
   }
 }
