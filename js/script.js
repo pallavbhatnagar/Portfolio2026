@@ -3972,6 +3972,37 @@ window.addEventListener("pageshow", (e) => {
       document.removeEventListener("touchmove", onTouchMove);
       document.removeEventListener("wheel", onWheel);
     };
+    // Runs fn once the panel's own slide (width on desktop, transform on
+    // tablets and phones) has finished. Only the latest open or close counts:
+    // a new one cancels the last one's pending step. Without this, closing
+    // and quickly reopening left the close's "hide" waiting, and it hid the
+    // panel while it was open, so the button seemed to stop working. Slides
+    // inside the panel (buttons, chips) are ignored, and a timer covers the
+    // case where no slide runs at all (reduced motion, Calm, already shut).
+    let cancelSlide = null;
+    const afterSlide = (fn) => {
+      if (cancelSlide) cancelSlide();
+      if (reduce.matches) {
+        fn();
+        return;
+      }
+      let timer = 0;
+      const stop = () => {
+        askPanel.removeEventListener("transitionend", onEnd);
+        clearTimeout(timer);
+        if (cancelSlide === stop) cancelSlide = null;
+      };
+      const finish = () => {
+        stop();
+        fn();
+      };
+      const onEnd = (e) => {
+        if (e.target === askPanel && (e.propertyName === "width" || e.propertyName === "transform")) finish();
+      };
+      cancelSlide = stop;
+      askPanel.addEventListener("transitionend", onEnd);
+      timer = setTimeout(finish, 600);
+    };
     // toTop (a case study's "Ask AI about this project"): the page goes back
     // to its top as the panel opens, so the project's cover sits beside the
     // chat about it.
@@ -4005,8 +4036,7 @@ window.addEventListener("pageshow", (e) => {
       void askPanel.offsetWidth;
       askPanel.classList.add("is-open");
       askTriggers.forEach((t) => t.setAttribute("aria-expanded", "true"));
-      if (reduce.matches) focusAskInput(true);
-      else askPanel.addEventListener("transitionend", () => focusAskInput(true), { once: true });
+      afterSlide(() => focusAskInput(true));
     };
     // One sound, on opening only (sound-effects/apple_intelligence.mp3);
     // closing is silent.
@@ -4022,11 +4052,9 @@ window.addEventListener("pageshow", (e) => {
       unpinPage();
       hold();
       askTriggers.forEach((t) => t.setAttribute("aria-expanded", "false"));
-      const finish = () => {
+      afterSlide(() => {
         askPanel.hidden = true;
-      };
-      if (reduce.matches) finish();
-      else askPanel.addEventListener("transitionend", finish, { once: true });
+      });
       giveBack(askTrigger);
     };
     askTriggers.forEach((t) => t.setAttribute("aria-expanded", "false"));
