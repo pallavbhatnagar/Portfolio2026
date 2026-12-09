@@ -1,0 +1,2272 @@
+/* =========================================================
+   AI Name Normalization (works/ainamenormalization.html) only.
+   The shared case-study chapters (.cs-*) carry the page; these are the
+   pieces that show its data:
+   - .nn-roles/.nn-own  my role, and what I didn't own
+   - .nn-life      a ticket's five states
+   - .nn-cands     the candidates on every record (with .nn-qs)
+   - .nn-cases/.nn-msgs  scenarios, and the console's own error messages
+   - .nn-names     three spellings, one open question
+   - .nn-relay     the old five-tool route (friction in red)
+   - .nn-method    research in numbers
+   - .nn-ins       findings, each with its design answer
+   - .nn-qs/.nn-checks  research questions; what analysts re-checked
+   - .nn-hmw/.nn-dec    how might we; decisions with what I didn't do
+   - .nn-feat/.nn-more  checklists; fold-out detail (with .nn-table)
+   - .nn-len       field lengths in real files
+   - .nn-loop      two consoles, one review loop
+   - .nn-arch      under the hood: how one name moves through the system
+   - .nn-shot/.nn-anno/.nn-lb  screens, pinned notes, the full-size viewer
+   - .nn-aside     a short side note
+   - .nn-a11y      accessibility, each card with a small proof
+   - .nn-gallery   full screen gallery, folded; thumbnails open the viewer
+   - .nn-tri       a sample batch split by AI confidence
+   - .nn-keys      the keyboard shortcuts
+   - .nn-reasons   the nine No Data reasons
+   - .nn-time      time per record, before and after
+   - .nn-changes   what the pilot changed
+   - .nn-phases    the three phases
+   Every flow uses one track language: a line that ends in a solid
+   arrowhead on the next node. Red (--nn-bad) marks only friction in the
+   old process. Confidence colours (green, amber, red, grey) appear only
+   where they mean confidence, always with a label.
+   ========================================================= */
+.nn,
+.nn [data-tone] {
+  --nn-mark: var(--tint-ink);
+  --nn-panel: var(--tint);
+  --nn-card: color-mix(in srgb, var(--tint) 60%, var(--bg));
+  --nn-track: color-mix(in srgb, var(--tint-ink) 12%, var(--bg));
+}
+.nn {
+  --nn-r: 0.625rem;
+  --nn-node: 1.75rem;
+  --nn-bad: #c4553f;
+  --nn-bad-ink: #a23d29;
+  --nn-vh: #1d6b36;
+  --nn-hi: #2e8a4a;
+  --nn-md: #c98a12;
+  --nn-lo: #cc5a3f;
+  --nn-no: #9aa1aa;
+}
+:root[data-theme="dark"] .nn {
+  --nn-bad: #ef917e;
+  --nn-bad-ink: #f4b2a2;
+  --nn-vh: #93dca8;
+  --nn-hi: #5fbf7c;
+  --nn-md: #e0ad4a;
+  --nn-lo: #ec8a72;
+  --nn-no: #6f757d;
+}
+
+/* Captions under the drawn figures. */
+.nn-cap {
+  margin-top: 0.875rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+/* A solid arrowhead, used at the end of every track line. */
+.nn-relay .nn-hop::after,
+.nn-loop-steps li:not(:last-child)::after,
+.nn-loop-back i::before,
+.nn-arch-step:not(:last-child)::after,
+.nn-life-main li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  width: 0.5rem;
+  height: 0.625rem;
+  background: var(--arrow, var(--nn-mark));
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+/* ---------- Three spellings, one question ---------- */
+.nn-names {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(3rem, 0.45fr) minmax(0, 1fr);
+  align-items: center;
+  margin: 1.5rem 0 0;
+  padding: 1.5rem;
+  border-radius: var(--nn-r);
+  background: var(--nn-panel);
+}
+.nn-names .nn-cap {
+  grid-column: 1 / -1;
+  margin-top: 1.25rem;
+}
+.nn-names-in {
+  display: grid;
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nn-names-in li {
+  padding: 0.75rem 0.875rem;
+  border-radius: 0.5rem;
+  background: var(--bg);
+  box-shadow: 0 0 0 1px var(--hairline);
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.nn-names-lines {
+  display: block;
+  width: 100%;
+  height: 9.375rem;
+  overflow: visible;
+}
+.nn-names-lines path {
+  fill: none;
+  stroke: var(--nn-mark);
+  stroke-opacity: 0.45;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+  vector-effect: non-scaling-stroke;
+}
+.nn-names-out {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  background: var(--bg);
+  box-shadow: 0 0 0 1.5px var(--nn-mark);
+}
+.nn-q {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--nn-mark);
+  color: var(--bg);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.nn-names-out p {
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.nn-names-out b {
+  display: block;
+  margin-bottom: 0.125rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---------- The old route: five tools, four handoffs ----------
+   Each tool sits on a dashed red track. The track between two tools
+   carries a file: a sheet downloaded, edited and sent on by hand. */
+.nn-relay {
+  margin: 1.25rem 0 0;
+}
+.nn-relay ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) max-content;
+  margin: 0;
+  padding: 1.25rem 1.25rem 1.375rem;
+  border-radius: var(--nn-r);
+  background: var(--nn-panel);
+  list-style: none;
+}
+.nn-relay li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "tool hop" "text text";
+  align-items: center;
+  align-content: start;
+}
+.nn-tool {
+  grid-area: tool;
+  justify-self: start;
+  padding: 0.3125rem 0.625rem;
+  border-radius: 99px;
+  background: var(--bg);
+  box-shadow: 0 0 0 1px var(--hairline);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.nn-hop {
+  --arrow: var(--nn-bad);
+  grid-area: hop;
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 1.5rem;
+  margin: 0 0.1875rem 0 0.3125rem;
+}
+.nn-hop::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0.375rem;
+  border-top: 1.5px dashed var(--nn-bad);
+}
+.nn-relay .nn-hop::after {
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+}
+.nn-file {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  margin-right: 0.375rem;
+  border-radius: 0.375rem;
+  background: color-mix(in srgb, var(--nn-bad) 14%, var(--bg));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--nn-bad) 40%, transparent);
+  color: var(--nn-bad);
+}
+.nn-relay li p {
+  grid-area: text;
+  margin-top: 0.625rem;
+  padding-right: 0.75rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.4;
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
+}
+/* The caption doubles as the legend for the red files. */
+.nn-warn {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  margin-top: 0.625rem;
+  padding: 0.75rem 0.875rem;
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--nn-bad) 9%, var(--bg));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nn-bad) 30%, transparent);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.45;
+  color: var(--ink);
+}
+.nn-warn-ic {
+  flex: none;
+  display: grid;
+  margin-top: 0.0625rem;
+  color: var(--nn-bad);
+}
+.nn-warn b {
+  font-weight: 600;
+  color: var(--nn-bad-ink);
+}
+.nn-pain {
+  margin-top: 1.75rem;
+}
+.nn-pain .cs-stat-num {
+  color: var(--nn-bad-ink);
+}
+.nn-q {
+  background: var(--nn-bad);
+}
+/* The question the rest of the page answers. */
+.nn-ask {
+  margin-top: 1.75rem;
+  padding: 0.125rem 0 0.125rem 1rem;
+  border-left: 2px solid var(--tone-accent);
+  font-size: max(var(--min-fs, 0px), 1.125rem);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.nn-ask strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---------- Research in numbers ---------- */
+.nn-method {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.nn-method li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4375rem;
+  padding: 0.5rem 0.8125rem 0.5625rem;
+  border-radius: 99px;
+  background: var(--nn-card);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  color: var(--ink-soft);
+}
+.nn-method b {
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+/* ---------- Findings, each with its design answer ---------- */
+.nn-ins {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+.nn-ins article {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 0.875rem 0.9375rem;
+  border-radius: 0.4375rem;
+  background: var(--nn-card);
+}
+.nn-ins h3 {
+  margin-bottom: 1rem;
+  font-size: max(var(--min-fs, 0px), 1.125rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.nn-ins .nn-so {
+  display: flex;
+  gap: 0.4375rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--hairline);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.nn-so svg {
+  flex: none;
+  margin-top: 0.125rem;
+  color: var(--tone-accent);
+}
+
+/* ---------- Research questions ---------- */
+.nn-qs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: nn-q;
+}
+.nn-qs li {
+  position: relative;
+  padding: 0.75rem 0.875rem 0.8125rem 2.5rem;
+  border-radius: 0.4375rem;
+  background: var(--nn-card);
+  counter-increment: nn-q;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.45;
+  color: var(--ink);
+}
+.nn-qs li::before {
+  content: counter(nn-q);
+  position: absolute;
+  top: 0.75rem;
+  left: 0.875rem;
+  display: grid;
+  place-items: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+  background: var(--tone-accent);
+  font-size: max(var(--min-fs, 0px), 0.6875rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--bg);
+}
+
+/* ---------- The four things analysts re-checked ---------- */
+.nn-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0.75rem 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+.nn-checks li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  padding: 0.4375rem 0.75rem 0.4375rem 0.5625rem;
+  border-radius: 99px;
+  background: var(--bg);
+  box-shadow: 0 0 0 1px var(--hairline);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  font-weight: 500;
+  color: var(--ink);
+}
+.nn-checks li::before {
+  content: "";
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 0.1875rem;
+  box-shadow: inset 0 0 0 1.5px var(--tone-accent);
+}
+
+/* ---------- How might we ---------- */
+.nn-hmw {
+  display: grid;
+  gap: 0.375rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.nn-hmw li {
+  padding: 0.75rem 1rem;
+  border-left: 2px solid var(--tone-accent);
+  border-radius: 0 0.4375rem 0.4375rem 0;
+  background: var(--nn-card);
+  font-size: max(var(--min-fs, 0px), 1.0625rem);
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+/* ---------- Decisions: what, why, and what I didn't do ---------- */
+.nn-dec {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.nn-dec article {
+  display: flex;
+  flex-direction: column;
+  padding: 0.9375rem 0.875rem 0.875rem;
+  border-radius: 0.4375rem;
+  background: var(--nn-card);
+}
+.nn-more .nn-dec article {
+  background: var(--bg);
+}
+.nn-dec h3 {
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  font-weight: 600;
+  line-height: 1.35;
+}
+.nn-dec p {
+  margin-top: 0.3125rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
+}
+.nn-dec .nn-not {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  color: var(--ink-soft);
+}
+.nn-not span {
+  display: block;
+  margin: 0.25rem 0 0.125rem;
+  padding-top: 0.625rem;
+  border-top: 1px solid var(--hairline);
+  font-size: max(var(--min-fs, 0px), 0.75rem);
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+/* ---------- Feature checklists ---------- */
+.nn-feat {
+  display: grid;
+  gap: 0.5rem 1.25rem;
+  margin: 0.875rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.nn-feat.is-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.nn-feat li {
+  display: flex;
+  gap: 0.5rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--ink) 78%, transparent);
+}
+.nn-feat svg {
+  flex: none;
+  margin-top: 0.1875rem;
+  color: var(--tone-accent);
+}
+.nn-feat b {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---------- Fold-out detail ---------- */
+.nn-more {
+  margin-top: 1rem;
+  border-radius: var(--nn-r);
+  background: var(--nn-card);
+}
+.nn-more summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0.875rem 0.75rem 1rem;
+  border-radius: var(--nn-r);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.nn-more summary::-webkit-details-marker {
+  display: none;
+}
+.nn-more summary:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.nn-more-ic {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--bg);
+  transition: transform 0.25s var(--ease-out);
+}
+.nn-more[open] .nn-more-ic {
+  transform: rotate(180deg);
+}
+.nn-more-body {
+  padding: 0 0.875rem 0.875rem;
+}
+.nn-more-body > .nn-dec {
+  margin-top: 0;
+}
+.nn-more-note {
+  margin-top: 0.75rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.nn-table {
+  overflow-x: auto;
+  border-radius: 0.4375rem;
+  background: var(--bg);
+}
+.nn-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.45;
+}
+.nn-table th,
+.nn-table td {
+  padding: 0.625rem 0.75rem;
+  border-bottom: 1px solid var(--hairline);
+  text-align: left;
+  vertical-align: top;
+}
+.nn-table th {
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.nn-table td {
+  color: color-mix(in srgb, var(--ink) 78%, transparent);
+}
+.nn-table td:first-child {
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.nn-table tr:last-child td {
+  border-bottom: 0;
+}
+
+/* ---------- My role ---------- */
+.nn-roles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 1.25rem 0 0;
+}
+.nn-roles ul {
+  display: contents;
+  list-style: none;
+}
+.nn-roles li {
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--ink);
+}
+.nn-roles h3 {
+  font-size: max(var(--min-fs, 0px), 1.0625rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.nn-roles p {
+  margin-top: 0.375rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
+}
+.nn-own {
+  align-self: start;
+  padding: 0.875rem 1rem;
+  border-radius: 0.4375rem;
+  background: var(--nn-card);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--ink) 78%, transparent);
+}
+.nn-own strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---------- A ticket's states ---------- */
+.nn-life {
+  --gap: 2.25rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--gap);
+  margin: 1.25rem 0 0;
+  padding: 1.25rem;
+  border-radius: var(--nn-r);
+  background: var(--nn-panel);
+}
+.nn-life-main {
+  display: contents;
+}
+.nn-life-main li {
+  position: relative;
+  padding: 0.75rem 0.875rem;
+  border-radius: 0.4375rem;
+  background: var(--bg);
+  box-shadow: 0 0 0 1px var(--hairline);
+}
+.nn-life-main li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: calc(var(--gap) - 0.5rem);
+  height: 1.5px;
+  background: var(--nn-mark);
+}
+.nn-life-main li:not(:last-child)::after {
+  top: 50%;
+  left: calc(100% + var(--gap) - 0.5rem);
+  transform: translateY(-50%);
+}
+.nn-life b,
+.nn-life-h {
+  display: block;
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.nn-life span {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.nn-life-hold {
+  position: relative;
+  grid-column: 2;
+  margin-top: 1.5rem;
+  padding: 0.75rem 0.875rem;
+  border-radius: 0.4375rem;
+  border: 1.5px dashed color-mix(in srgb, var(--nn-mark) 45%, transparent);
+}
+/* Two-way link: a ticket goes on hold and comes back. */
+.nn-life-hold::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 1.5px);
+  left: calc(50% - 0.3125rem);
+  width: 0.625rem;
+  height: calc(1.5rem - 3px);
+  background: var(--nn-mark);
+  clip-path: polygon(
+    50% 0,
+    100% 0.5rem,
+    calc(50% + 0.75px) 0.5rem,
+    calc(50% + 0.75px) calc(100% - 0.5rem),
+    100% calc(100% - 0.5rem),
+    50% 100%,
+    0 calc(100% - 0.5rem),
+    calc(50% - 0.75px) calc(100% - 0.5rem),
+    calc(50% - 0.75px) 0.5rem,
+    0 0.5rem
+  );
+}
+.nn-life-h {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  color: var(--nn-mark);
+}
+.nn-life-hold ul {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.nn-life-hold span {
+  margin-top: 0.125rem;
+}
+.nn-life .nn-cap {
+  grid-column: 1 / -1;
+}
+
+/* ---------- The candidates on every record ---------- */
+.nn-cands {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 1rem;
+  color: var(--ink-soft);
+}
+.nn-cands b {
+  display: block;
+  margin-bottom: 0.1875rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---------- Hard cases: scenarios and messages ---------- */
+.nn-cases {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+.nn-cases td:first-child {
+  width: 32%;
+  white-space: normal;
+}
+.nn-msgs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.nn-msgs article {
+  padding: 0.9375rem 0.875rem 0.875rem;
+  border-radius: 0.4375rem;
+  background: var(--nn-card);
+}
+.nn-msgs h3 {
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  font-weight: 600;
+  line-height: 1.35;
+}
+.nn-msgs ul {
+  display: grid;
+  gap: 0.375rem;
+  margin: 0.625rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.nn-msgs li {
+  position: relative;
+  padding: 0.5rem 0.625rem 0.5625rem 1.875rem;
+  border-radius: 0.375rem;
+  background: var(--bg);
+  box-shadow: 0 0 0 1px var(--hairline);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.45;
+  color: var(--ink);
+}
+/* A small "i" mark, like the console's own notices. */
+.nn-msgs li::before {
+  content: "i";
+  position: absolute;
+  top: 0.875rem;
+  left: 0.5625rem;
+  display: grid;
+  place-items: center;
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--tone-accent);
+  font-size: 0.5625rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--tone-accent);
+}
+
+/* ---------- Field lengths ---------- */
+.nn-len {
+  margin: 1.25rem 0 0;
+  padding: 1.25rem 1.375rem 1.25rem;
+  border-radius: var(--nn-r);
+  background: var(--nn-panel);
+}
+.nn-len ul,
+.nn-time ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nn-len li,
+.nn-time li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4.5rem;
+  align-items: center;
+  gap: 0.375rem 0.75rem;
+}
+.nn-len li + li,
+.nn-time li + li {
+  margin-top: 0.875rem;
+}
+.nn-len-l,
+.nn-time-l {
+  grid-column: 1 / -1;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+.nn-len-bar,
+.nn-time-bar {
+  height: 0.75rem;
+  border-radius: 0.375rem;
+  background: var(--nn-track);
+  overflow: hidden;
+}
+.nn-len-bar i,
+.nn-time-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 0.375rem;
+  background: var(--nn-mark);
+  transform-origin: left;
+}
+.nn-len-bar i {
+  width: calc(var(--v) * 1%);
+}
+.nn-len-v,
+.nn-time-v {
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+/* ---------- Two consoles, one loop ----------
+   Five numbered nodes on one track. Lead nodes are open, analyst nodes
+   filled. The return path arcs back from the review (5) into the
+   analyst review (3), centre to centre. */
+.nn-loop {
+  margin: 1.5rem 0 0;
+  padding: 1rem 1.25rem 1.25rem;
+  border-radius: var(--nn-r);
+  background: var(--nn-panel);
+}
+.nn-loop-steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nn-loop-steps li {
+  position: relative;
+  padding-right: 0.875rem;
+}
+.nn-node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--nn-node);
+  height: var(--nn-node);
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1.5px var(--nn-mark);
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.is-an .nn-node {
+  background: var(--nn-mark);
+  color: var(--bg);
+}
+/* Track from this node to the next one. */
+.nn-loop-steps li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--nn-node) / 2);
+  left: calc(var(--nn-node) + 0.3125rem);
+  right: 0.3125rem;
+  border-top: 1.5px solid var(--nn-mark);
+  transform: translateY(-50%);
+}
+.nn-loop-steps li:not(:last-child)::after {
+  top: calc(var(--nn-node) / 2);
+  right: 0.25rem;
+  transform: translateY(-50%);
+}
+.nn-who {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.125rem 0.4375rem;
+  border-radius: 99px;
+  background: var(--nn-card);
+  font-size: max(var(--min-fs, 0px), 0.75rem);
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.is-an .nn-who {
+  background: var(--nn-mark);
+  color: var(--bg);
+}
+.nn-loop-steps h3 {
+  margin-top: 0.5rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  font-weight: 600;
+  line-height: 1.3;
+}
+.nn-loop-steps p {
+  margin-top: 0.25rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.nn-loop-back {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  height: 2.75rem;
+}
+.nn-loop-back i {
+  position: relative;
+  grid-column: 3 / 6;
+  align-self: end;
+  /* Percent margins on a grid item resolve against its area: 3 columns. */
+  margin: 0 calc(100% / 3 - var(--nn-node) / 2) 0 calc(var(--nn-node) / 2);
+  height: 1.625rem;
+  border: 1.5px dashed var(--nn-mark);
+  border-bottom: 0;
+  border-radius: 0.75rem 0.75rem 0 0;
+}
+.nn-loop-back i::before {
+  bottom: 0.0625rem;
+  left: -1.5px;
+  width: 0.625rem;
+  height: 0.5rem;
+  transform: translateX(-50%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.nn-loop-back span {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0 0.5rem;
+  background: var(--nn-panel);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.nn-loop-ends {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.625rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.nn-loop-ends li {
+  padding: 0.75rem 0.8125rem 0.8125rem 1.75rem;
+  position: relative;
+  border-radius: 0.5rem;
+  background: var(--nn-card);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.nn-loop-ends li::before {
+  content: "";
+  position: absolute;
+  top: 1.05rem;
+  left: 0.8125rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--nn-mark);
+}
+.nn-loop-ends .is-back::before {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--nn-mark);
+}
+.nn-loop-ends .is-nd::before {
+  border-radius: 0.125rem;
+}
+.nn-loop-ends b {
+  display: block;
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---------- Under the hood ----------
+   A vertical spine: one node per stage, an arrowhead into the next.
+   The AI stage is the filled accent node, the lead's approval the
+   filled ink node: the two points the design is built around. */
+.nn-arch {
+  margin: 1.25rem 0 0;
+  padding: 1.5rem 1.5rem 1.25rem;
+  border-radius: var(--nn-r);
+  background: var(--nn-panel);
+}
+.nn-arch-flow {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nn-arch-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--nn-node) minmax(0, 1fr);
+  column-gap: 1rem;
+  padding-bottom: 1.625rem;
+}
+.nn-arch-step:last-child {
+  padding-bottom: 0;
+}
+.nn-arch-node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--nn-node);
+  height: var(--nn-node);
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1.5px var(--nn-mark);
+  color: var(--nn-mark);
+}
+.nn-arch-step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--nn-node) + 0.3125rem);
+  bottom: 0.3125rem;
+  left: calc(var(--nn-node) / 2);
+  border-left: 1.5px solid color-mix(in srgb, var(--nn-mark) 60%, transparent);
+  transform: translateX(-50%);
+}
+.nn-arch-step:not(:last-child)::after {
+  bottom: 0.25rem;
+  left: calc(var(--nn-node) / 2);
+  width: 0.625rem;
+  height: 0.5rem;
+  transform: translateX(-50%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.is-ai .nn-arch-node {
+  background: var(--tone-accent);
+  box-shadow: none;
+  color: #fff;
+}
+:root[data-theme="dark"] .is-ai .nn-arch-node {
+  color: var(--bg);
+}
+.is-gate .nn-arch-node {
+  background: var(--nn-mark);
+  box-shadow: none;
+  color: var(--bg);
+}
+.is-end .nn-arch-node::after {
+  content: "";
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--nn-mark);
+}
+.nn-arch-step h3 {
+  min-height: var(--nn-node);
+  padding-top: 0.1875rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  font-weight: 600;
+  line-height: 1.4;
+}
+.nn-arch-step p {
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.45;
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
+}
+.nn-arch-step .nn-arch-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  margin-top: 0.625rem;
+  padding: 0.3125rem 0.6875rem;
+  border-radius: 99px;
+  background: var(--bg);
+  box-shadow: 0 0 0 1px var(--hairline);
+  font-weight: 500;
+  color: var(--ink);
+}
+.nn-arch-chip::before {
+  content: "";
+  flex: none;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 50%;
+  background: var(--tone-accent);
+}
+.nn-arch-tiers {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.375rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.nn-arch-tiers li {
+  padding: 0.6875rem 0.625rem 0.75rem;
+  border-radius: 0.4375rem;
+  background: var(--bg);
+  box-shadow: inset 0 3px 0 var(--c);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+.nn-arch-tiers b {
+  display: block;
+  margin-bottom: 0.125rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.nn-arch-tiers .is-vh {
+  --c: var(--nn-vh);
+}
+.nn-arch-tiers .is-hi {
+  --c: var(--nn-hi);
+}
+.nn-arch-tiers .is-md {
+  --c: var(--nn-md);
+}
+.nn-arch-tiers .is-lo {
+  --c: var(--nn-lo);
+}
+.nn-arch-tiers .is-no {
+  --c: var(--nn-no);
+}
+
+/* ---------- Screens ---------- */
+.nn-fig {
+  margin: 1.25rem 0 0;
+}
+.nn-fig figcaption {
+  margin-top: 0.5rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.nn-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  align-items: start;
+  margin-top: 1.25rem;
+}
+.nn-pair .nn-fig {
+  margin: 0;
+}
+.nn-shot {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0.75rem;
+  border: 0;
+  border-radius: var(--nn-r);
+  background: var(--nn-panel);
+  cursor: zoom-in;
+  overflow: hidden;
+}
+.nn-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.3125rem;
+  box-shadow: 0 0 0 1px var(--hairline);
+  transition: transform 0.4s var(--ease-out);
+}
+.nn-zoom {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: rgba(18, 18, 18, 0.72);
+  color: #fff;
+  opacity: 0;
+  transform: scale(0.92);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s var(--ease-out);
+}
+.nn-shot:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.nn-shot:focus-visible .nn-zoom {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .nn-shot:hover img {
+    transform: scale(1.012);
+  }
+  .nn-shot:hover .nn-zoom {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (hover: none) {
+  .nn-zoom {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- A screen with pinned notes ---------- */
+.nn-anno-img {
+  position: relative;
+  display: block;
+  transition: transform 0.4s var(--ease-out);
+}
+.nn-anno .nn-shot img {
+  transition: none;
+}
+.nn-pin {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow:
+    0 0 0 2px var(--bg),
+    0 0.125rem 0.375rem rgba(0, 0, 0, 0.22);
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--bg);
+  transform: translate(-50%, -50%);
+}
+.nn-anno-notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: nn-pin;
+}
+.nn-anno-notes li {
+  position: relative;
+  padding-left: 2rem;
+  counter-increment: nn-pin;
+}
+.nn-anno-notes li::before {
+  content: counter(nn-pin);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 50%;
+  background: var(--ink);
+  font-size: max(var(--min-fs, 0px), 0.75rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--bg);
+}
+.nn-anno-notes b {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---------- A short side note ---------- */
+.nn-aside {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+  margin-top: 1.5rem;
+  padding: 1rem 1.125rem;
+  border-radius: var(--nn-r);
+  background: var(--nn-panel);
+}
+.nn-aside-ic {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--tone-accent);
+}
+.nn-aside p {
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--ink) 75%, transparent);
+}
+.nn-aside b {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---------- Accessibility: three cards, each with a small proof ---------- */
+.nn-a11y {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  align-items: start;
+  margin-top: 1.25rem;
+}
+.nn-a11y article {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  padding: 0.5rem 0.5rem 1rem;
+  border-radius: var(--nn-r);
+  background: var(--nn-card);
+}
+.nn-a11y h3 {
+  margin: 0.875rem 0.375rem 0;
+  font-size: max(var(--min-fs, 0px), 1.125rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.nn-a11y h3 + p {
+  margin: 0.375rem 0.375rem 0;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
+}
+.nn-a11y-fig {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 0.5rem;
+  min-height: 8.5rem;
+  padding: 0.875rem;
+  border-radius: 0.5rem;
+  background: var(--bg);
+  box-shadow: 0 0 0 1px var(--hairline);
+}
+.nn-a11y-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.nn-a11y-row.is-grey {
+  filter: grayscale(1);
+}
+.nn-a11y-tag {
+  justify-self: start;
+  font-size: max(var(--min-fs, 0px), 0.75rem);
+  color: var(--ink-soft);
+}
+.nn-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125rem;
+  padding: 0.1875rem 0.5rem 0.1875rem 0.4375rem;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--c) 14%, var(--bg));
+  font-size: max(var(--min-fs, 0px), 0.75rem);
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.nn-badge i {
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 50%;
+  background: var(--c);
+}
+.nn-badge.is-hi {
+  --c: var(--nn-hi);
+}
+.nn-badge.is-md {
+  --c: var(--nn-md);
+}
+.nn-badge.is-lo {
+  --c: var(--nn-lo);
+}
+.nn-badge.is-no {
+  --c: var(--nn-no);
+}
+/* A candidate card wearing the focus ring. */
+.nn-a11y-card {
+  position: relative;
+  display: grid;
+  gap: 0.125rem;
+  padding: 0.5625rem 0.75rem 0.625rem;
+  border-radius: 0.4375rem;
+  background: var(--bg);
+  box-shadow: 0 0 0 1px var(--hairline);
+  outline: 2px solid var(--tone-accent);
+  outline-offset: 3px;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+.nn-a11y-card b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.nn-a11y-n {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 0.25rem;
+  box-shadow: 0 0 0 1px var(--hairline);
+  font-size: max(var(--min-fs, 0px), 0.6875rem);
+  font-weight: 600;
+}
+.nn-a11y-keys {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.375rem;
+  font-size: max(var(--min-fs, 0px), 0.75rem);
+  color: var(--ink-soft);
+}
+.nn-a11y-keys kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding: 0 0.375rem;
+  border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  border-bottom-width: 2px;
+  border-radius: 0.3125rem;
+  background: var(--bg);
+  font-family: inherit;
+  font-size: max(var(--min-fs, 0px), 0.75rem);
+  font-weight: 600;
+  color: var(--ink);
+}
+/* The same address, cut off and in full. */
+.nn-a11y-cut,
+.nn-a11y-full {
+  position: relative;
+  padding: 0.5rem 0.625rem;
+  border-radius: 0.375rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.4;
+}
+.nn-a11y-cut {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  color: var(--ink-soft);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--ink) 35%, transparent);
+}
+.nn-a11y-full {
+  background: var(--nn-panel);
+  color: var(--ink);
+}
+
+/* ---------- Full screen gallery (same pattern as Dota Drafter) ---------- */
+.nn-gallery {
+  margin-top: 1rem;
+  border-radius: var(--nn-r);
+  background: var(--nn-panel);
+}
+.nn-gallery summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--nn-r);
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.nn-gallery summary::-webkit-details-marker {
+  display: none;
+}
+.nn-gallery summary:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.nn-g-ic {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--bg);
+  transition: transform 0.25s var(--ease-out);
+}
+.nn-gallery[open] .nn-g-ic {
+  transform: rotate(180deg);
+}
+.nn-g-group {
+  padding: 0 1.25rem 1.25rem;
+}
+.nn-g-h {
+  margin: 0.5rem 0 0.75rem;
+  font-size: max(var(--min-fs, 0px), 1rem);
+  font-weight: 600;
+}
+.nn-g-grid {
+  display: grid;
+  gap: 0.75rem 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nn-g-grid.is-d {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.nn-g-grid.is-p {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.nn-g-item {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: var(--ink);
+  cursor: zoom-in;
+}
+.nn-g-img {
+  display: block;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: var(--bg);
+  box-shadow: 0 0 0 1px var(--hairline);
+}
+.nn-g-img img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: 50% 0;
+  transition: transform 0.4s var(--ease-out);
+}
+.is-p .nn-g-img img {
+  aspect-ratio: 4 / 5;
+}
+.nn-g-cap {
+  display: block;
+  margin-top: 0.3125rem;
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+.nn-g-item:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 0.5rem;
+}
+@media (hover: hover) and (pointer: fine) {
+  .nn-g-item:hover .nn-g-img img {
+    transform: scale(1.03);
+  }
+  .nn-g-item:hover .nn-g-cap {
+    color: var(--ink);
+  }
+}
+
+/* ---------- A batch split by confidence ---------- */
+.nn-tri {
+  margin: 1.25rem 0 0;
+  padding: 1.25rem 1.375rem;
+  border-radius: var(--nn-r);
+  background: var(--nn-panel);
+}
+.nn-tri-groups {
+  display: grid;
+  grid-template-columns: 15fr 25fr 14fr 6fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+.nn-tri-g {
+  min-width: 0;
+}
+.nn-tri-g.is-no {
+  min-width: 5.5rem;
+}
+.nn-tri-h {
+  display: flex;
+  flex-direction: column;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+.nn-tri-h b {
+  font-size: max(var(--min-fs, 0px), 1.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.nn-tri-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 0.75rem;
+}
+.nn-tri-dots i {
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 0.1875rem;
+  background: var(--c);
+}
+.nn-tri-g.is-hi {
+  --c: var(--nn-hi);
+}
+.nn-tri-g.is-md {
+  --c: var(--nn-md);
+}
+.nn-tri-g.is-lo {
+  --c: var(--nn-lo);
+}
+.nn-tri-g.is-no {
+  --c: var(--nn-no);
+}
+.nn-tri-act {
+  margin-top: 0.625rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  font-weight: 600;
+  color: var(--ink);
+}
+/* ---------- Keyboard ---------- */
+.nn-keys {
+  margin: 1.25rem 0 0;
+  padding: 1.25rem 1.375rem;
+  border-radius: var(--nn-r);
+  background: var(--nn-panel);
+}
+.nn-keys dl {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+.nn-keys dt {
+  display: flex;
+  align-items: center;
+  gap: 0.3125rem;
+}
+.nn-keys dd {
+  margin: 0.625rem 0 0;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+.nn-keys kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  padding: 0 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  border-bottom-width: 3px;
+  border-radius: 0.4375rem;
+  background: var(--bg);
+  font-family: inherit;
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  font-weight: 600;
+  color: var(--ink);
+}
+.nn-keys kbd.is-wide {
+  min-width: 3.75rem;
+}
+.nn-to {
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  color: var(--ink-soft);
+}
+
+/* ---------- No Data reasons ---------- */
+.nn-reasons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 1.125rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.nn-reasons li {
+  padding: 0.4375rem 0.75rem;
+  border-radius: 99px;
+  background: var(--nn-card);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+/* ---------- Time per record ---------- */
+.nn-time {
+  margin: 1.5rem 0 0;
+  padding: 1.25rem 1.375rem;
+  border-radius: var(--nn-r);
+  background: var(--nn-panel);
+}
+.nn-time-bar {
+  height: 1.25rem;
+  border-radius: 0.4375rem;
+}
+.nn-time-bar i {
+  width: calc(var(--v) / 2.7 * 100%);
+  border-radius: 0.4375rem;
+}
+.nn-time .is-before .nn-time-bar i {
+  background: color-mix(in srgb, var(--nn-mark) 38%, var(--bg));
+}
+.nn-time-v {
+  font-size: max(var(--min-fs, 0px), 1.125rem);
+}
+.nn-time li {
+  grid-template-columns: minmax(0, 1fr) 6rem;
+}
+.nn-tasks {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* ---------- What the pilot changed ---------- */
+.nn-changes {
+  margin-top: 1rem;
+  border-top: 1px solid var(--hairline);
+}
+.nn-change {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 0.9375rem 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.nn-change p {
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  line-height: 1.55;
+  color: var(--ink);
+}
+.nn-change .nn-said {
+  color: var(--ink-soft);
+}
+
+/* ---------- Three phases (a real sequence) ---------- */
+.nn-phases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: nn-ph;
+}
+.nn-phases li {
+  padding: 1rem 0.875rem 1.125rem;
+  border-radius: 0.4375rem;
+  background: var(--nn-card);
+  counter-increment: nn-ph;
+}
+.nn-when {
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  font-weight: 600;
+  color: var(--tone-accent);
+}
+.nn-when::before {
+  content: "Phase " counter(nn-ph) ", ";
+}
+.nn-phases h3 {
+  margin-top: 0.375rem;
+  font-size: max(var(--min-fs, 0px), 1.125rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.nn-phases p {
+  margin-top: 0.375rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--ink) 70%, transparent);
+}
+/* ---------- Viewer ---------- */
+.nn-lb {
+  width: min(124rem, 100vw - 2rem);
+  max-width: none;
+  height: calc(100dvh - 2rem);
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0.875rem;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+.nn-lb[open] {
+  display: flex;
+  flex-direction: column;
+}
+.nn-lb::backdrop {
+  background: rgba(10, 10, 10, 0.72);
+}
+.nn-lb-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.625rem 0.625rem 0.625rem 1.125rem;
+  border-bottom: 1px solid var(--hairline);
+}
+.nn-lb-cap {
+  flex: 1;
+  min-width: 0;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  font-weight: 500;
+  line-height: 1.4;
+}
+.nn-lb-count {
+  margin-right: 0.375rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+.nn-lb-btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+}
+.nn-lb-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.nn-lb-btn:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .nn-lb-btn:not(:disabled):hover {
+    background: var(--surface);
+  }
+}
+.nn-lb-scroll {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 1.25rem;
+  background: var(--tint);
+  outline: none;
+}
+.nn-lb-img {
+  display: block;
+  width: 100%;
+  max-width: 120rem;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 0.375rem;
+  box-shadow: 0 0 0 1px var(--hairline);
+}
+.nn-lb.is-narrow .nn-lb-img {
+  max-width: 84rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nn-anno .nn-shot:hover img {
+    transform: none;
+  }
+  .nn-anno .nn-shot:hover .nn-anno-img {
+    transform: scale(1.012);
+  }
+}
+
+/* ---------- Motion: bars grow, squares land and steps arrive in order
+   as each figure scrolls in. Still in Calm and with reduced motion. ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html.js:not([data-motion="calm"]) .ab-r:not(.is-in) .nn-len-bar i,
+  html.js:not([data-motion="calm"]) .ab-r:not(.is-in) .nn-time-bar i {
+    transform: scaleX(0.02);
+  }
+  html.js:not([data-motion="calm"]) .ab-r:not(.is-in) .nn-tri-dots i {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  html:not([data-motion="calm"]) .nn-len-bar i,
+  html:not([data-motion="calm"]) .nn-time-bar i {
+    transition: transform 0.8s var(--ease-out);
+    transition-delay: 0.15s;
+  }
+  html:not([data-motion="calm"]) .nn-tri-dots i {
+    transition:
+      transform 0.45s var(--ease-out),
+      opacity 0.3s ease;
+    transition-delay: calc(var(--u, 0) * 12ms + 150ms);
+  }
+  html:not([data-motion="calm"]) .nn-relay li,
+  html:not([data-motion="calm"]) .nn-loop-steps li,
+  html:not([data-motion="calm"]) .nn-arch-step {
+    transition:
+      opacity 0.6s var(--ease-out),
+      transform 0.6s var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 80ms + 100ms);
+  }
+  html.js:not([data-motion="calm"]) .ab-r:not(.is-in) .nn-relay li,
+  html.js:not([data-motion="calm"]) .ab-r:not(.is-in) .nn-loop-steps li {
+    opacity: 0;
+    transform: translateX(-0.5rem);
+  }
+  html.js:not([data-motion="calm"]) .ab-r:not(.is-in) .nn-arch-step {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  .nn-ins .ab-r,
+  .nn-hmw .ab-r,
+  .nn-a11y .ab-r,
+  .nn-phases .ab-r,
+  .nn-change.ab-r {
+    transition-delay: calc(var(--i, 0) * 60ms);
+  }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1024px) {
+  .nn-a11y {
+    grid-template-columns: 1fr;
+  }
+  .nn-ins {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nn-keys dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .nn-shot {
+    padding: 0.5rem;
+  }
+  .nn-roles,
+  .nn-cands {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nn-msgs {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Phone: every track turns vertical ---------- */
+@media (max-width: 640px) {
+  .nn-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .nn-table table,
+  .nn-table tbody,
+  .nn-table tr,
+  .nn-table td {
+    display: block;
+  }
+  .nn-table tr {
+    padding: 0.75rem 0.875rem;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .nn-table tr:last-child {
+    border-bottom: 0;
+  }
+  .nn-table td {
+    padding: 0;
+    border-bottom: 0;
+  }
+  .nn-table td:first-child {
+    white-space: normal;
+  }
+  .nn-table td + td {
+    margin-top: 0.5rem;
+  }
+  .nn-table td[data-l]::before {
+    content: attr(data-l);
+    display: block;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+
+  .nn-names {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+  .nn-names-lines {
+    display: none;
+  }
+  .nn-names-out {
+    margin-top: 0.875rem;
+  }
+
+  .nn-relay ol {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+  .nn-relay li {
+    grid-template-columns: 6.25rem minmax(0, 1fr);
+    grid-template-areas: "tool text" "hop .";
+    column-gap: 0.875rem;
+  }
+  .nn-tool {
+    justify-self: stretch;
+    text-align: center;
+  }
+  .nn-relay li p {
+    margin-top: 0;
+    padding-right: 0;
+  }
+  .nn-hop {
+    height: 2.75rem;
+    margin: 0.25rem 0;
+  }
+  .nn-hop::before {
+    top: 0;
+    bottom: 0.375rem;
+    left: 50%;
+    right: auto;
+    border-top: 0;
+    border-left: 1.5px dashed var(--nn-bad);
+    transform: translateX(-50%);
+  }
+  .nn-relay .nn-hop::after {
+    top: auto;
+    bottom: 0;
+    right: auto;
+    left: 50%;
+    width: 0.625rem;
+    height: 0.5rem;
+    transform: translateX(-50%);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+  .nn-file {
+    margin: 0 0 0.375rem;
+  }
+
+  .nn-loop {
+    padding: 1rem;
+  }
+  .nn-loop-back {
+    display: none;
+  }
+  .nn-loop-steps {
+    grid-template-columns: 1fr;
+  }
+  .nn-loop-steps li {
+    display: grid;
+    grid-template-columns: var(--nn-node) minmax(0, 1fr);
+    column-gap: 0.875rem;
+    padding: 0 0 1.25rem;
+  }
+  .nn-loop-steps li:last-child {
+    padding-bottom: 0;
+  }
+  .nn-node {
+    grid-row: 1 / span 3;
+    align-self: start;
+  }
+  .nn-who {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 0.25rem;
+  }
+  .nn-loop-steps h3,
+  .nn-loop-steps p {
+    grid-column: 2;
+  }
+  .nn-loop-steps li:not(:last-child)::before {
+    top: calc(var(--nn-node) + 0.3125rem);
+    bottom: 0.3125rem;
+    left: calc(var(--nn-node) / 2);
+    right: auto;
+    border-top: 0;
+    border-left: 1.5px solid var(--nn-mark);
+    transform: translateX(-50%);
+  }
+  .nn-loop-steps li:not(:last-child)::after {
+    top: auto;
+    bottom: 0.25rem;
+    right: auto;
+    left: calc(var(--nn-node) / 2);
+    width: 0.625rem;
+    height: 0.5rem;
+    transform: translateX(-50%);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+  .nn-loop-ends {
+    grid-template-columns: 1fr;
+    margin-top: 1rem;
+  }
+
+  .nn-arch {
+    padding: 1.125rem 1rem 1rem;
+  }
+  .nn-arch-tiers {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .nn-arch-tiers li {
+    display: grid;
+    grid-template-columns: 5.25rem minmax(0, 1fr);
+    gap: 0.5rem;
+    padding: 0.5rem 0.625rem 0.5rem 0.875rem;
+    box-shadow: inset 3px 0 0 var(--c);
+  }
+  .nn-arch-tiers b {
+    margin: 0;
+  }
+
+  .nn-pin {
+    width: 1.125rem;
+    height: 1.125rem;
+    font-size: max(var(--min-fs, 0px), 0.6875rem);
+  }
+  .nn-anno-notes {
+    grid-template-columns: 1fr;
+  }
+
+  .nn-ins,
+  .nn-qs,
+  .nn-cands,
+  .nn-roles,
+  .nn-feat.is-2,
+  .nn-phases,
+  .nn-tasks {
+    grid-template-columns: 1fr;
+  }
+  .nn-roles {
+    gap: 1rem;
+  }
+  .nn-cases td:first-child {
+    width: auto;
+  }
+
+  /* Ticket states: a column, with the hold box set to the right of the track. */
+  .nn-life {
+    --gap: 1.5rem;
+    grid-template-columns: 1fr;
+    row-gap: var(--gap);
+    padding: 1rem;
+  }
+  .nn-life-main li:not(:last-child)::before {
+    top: 100%;
+    left: 1.25rem;
+    width: 1.5px;
+    height: calc(var(--gap) - 0.5rem);
+  }
+  .nn-life-main li:not(:last-child)::after {
+    top: calc(100% + var(--gap) - 0.5rem);
+    left: calc(1.25rem - 0.3125rem + 0.75px);
+    width: 0.625rem;
+    height: 0.5rem;
+    transform: none;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+  .nn-life-hold {
+    grid-column: 1;
+    margin-top: 0;
+  }
+  .nn-life-hold::before {
+    display: none;
+  }
+  .nn-life .nn-cap {
+    margin-top: 0;
+  }
+  .nn-g-group {
+    padding: 0 1rem 1rem;
+  }
+  .nn-g-grid.is-d {
+    grid-template-columns: 1fr;
+  }
+  .nn-g-grid.is-p {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nn-tri-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nn-change {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .nn-keys dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nn-len li {
+    grid-template-columns: minmax(0, 1fr) 4.5rem;
+  }
+  .nn-lb {
+    width: 100vw;
+    height: 100dvh;
+    border-radius: 0;
+  }
+  .nn-lb-scroll {
+    padding: 0.75rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .nn-len-bar i,
+  .nn-time-bar i,
+  .nn-tri-dots i,
+  .nn-relay .nn-hop::after,
+  .nn-loop-steps li:not(:last-child)::after,
+  .nn-loop-back i::before,
+  .nn-arch-step:not(:last-child)::after,
+  .is-end .nn-arch-node::after {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+  .nn-node,
+  .nn-arch-node,
+  .nn-pin,
+  .nn-anno-notes li::before {
+    border: 1px solid CanvasText;
+  }
+}

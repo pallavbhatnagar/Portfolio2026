@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="/assets/favicon/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png" />
+<link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png" />
+<link rel="mask-icon" href="/assets/favicon/safari-pinned-tab.svg" color="#0d0d0d" />
+<link rel="manifest" href="/assets/favicon/site.webmanifest" />
+<meta name="msapplication-config" content="/assets/favicon/browserconfig.xml" />
+<meta name="theme-color" content="#ffffff" />
+<title>AI Name Normalization | Pallav Bhatnagar</title>
+<meta name="description" content="AI Name Normalization: two consoles where AI does the research and people make the call, turning a five-tool data operation into one flow." />
+<link rel="canonical" href="https://pallavbhatnagar.in/works/ainamenormalization" />
+<!-- Link previews (LinkedIn, Slack, WhatsApp, X) -->
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Pallav Bhatnagar" />
+<meta property="og:title" content="AI Name Normalization | Pallav Bhatnagar" />
+<meta property="og:description" content="Two consoles where AI does the research and people make the call." />
+<meta property="og:url" content="https://pallavbhatnagar.in/works/ainamenormalization" />
+<meta property="og:image" content="https://pallavbhatnagar.in/assets/projects/ainamenormalization/images/cover.jpg" />
+<meta property="og:image:alt" content="A supplier record with three candidate companies below it, each showing which fields match" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preload" href="/assets/fonts/Manrope-Variable.woff2" as="font" type="font/woff2" crossorigin />
+<script>/* Display settings ("Make it comfortable" in the nav): applied before anything paints. Calm motion also answers every reduced-motion question the scripts ask. */(function(){var d=document.documentElement,s={};try{s=JSON.parse(localStorage.getItem("display")||"{}")||{};}catch(e){}var T=s.text!=null?Math.max(-1,Math.min(1,+s.text||0)):0;try{if(sessionStorage.getItem("nav-seen"))d.classList.add("nav-seen");sessionStorage.setItem("nav-seen","1");}catch(e){}if(T>0)d.setAttribute("data-text","1");if(T<0)d.setAttribute("data-text-small","");["read","contrast","links","focus","plain","saber"].forEach(function(k){if(s[k])d.setAttribute("data-"+k,"");});if(s.motion)d.setAttribute("data-motion",s.motion);var mm=window.matchMedia.bind(window),hooks=[];window.__motionHooks=hooks;window.matchMedia=function(q){var real=mm(q);if(!/prefers-reduced-motion/.test(q))return real;var wantReduce=/reduce/.test(q),fns=[];var o={media:q,onchange:null,get matches(){var m=d.getAttribute("data-motion");if(m==="calm")return wantReduce;if(m==="lively")return !wantReduce;return real.matches;},addEventListener:function(t,f){fns.push(f);},removeEventListener:function(t,f){var i=fns.indexOf(f);if(i>-1)fns.splice(i,1);},addListener:function(f){fns.push(f);},removeListener:function(f){var i=fns.indexOf(f);if(i>-1)fns.splice(i,1);},dispatchEvent:function(){return true;}};var fire=function(){var e={matches:o.matches,media:q};fns.forEach(function(f){try{f(e);}catch(x){}});if(o.onchange)try{o.onchange(e);}catch(x){}};hooks.push(fire);try{real.addEventListener("change",fire);}catch(x){}return o;};})();</script>
+<script>(function(){var d=document.documentElement;d.classList.add("js");try{if(!sessionStorage.getItem("preloaded"))d.classList.add("is-preloading");}catch(e){}try{var s=localStorage.getItem("theme");var dark=s?s==="dark":matchMedia("(prefers-color-scheme: dark)").matches;if(dark){d.setAttribute("data-theme","dark");var tc=document.querySelector("meta[name=theme-color]");if(tc)tc.setAttribute("content","#141414");}}catch(e){}})();</script>
+<style>/* First paint, before the stylesheets load: the page colour for the theme, and the hello screen colour while it shows, so nothing flashes white. */html{background:#fff}html[data-theme="dark"]{background:#141414}html.is-preloading{background:#0d0d0d}html.is-preloading[data-theme="dark"]{background:#fff}</style>
+<script>/* Music carrying on from the last page: started here, before the rest of the page loads, so the gap between pages is as short as possible (script.js takes it over). Skipped where a page can't set the volume (iPhone, iPad). */(function(){try{if(sessionStorage.getItem("ambient")!=="on")return;var au=new Audio("/assets/audio/ambient/ambient.mp3");au.volume=0.5;if(au.volume!==0.5)return;au.loop=true;au.preload="auto";au.volume=0;var at=parseFloat(sessionStorage.getItem("ambient-at"))||0,lf=parseFloat(sessionStorage.getItem("ambient-left"))||0;if(at>0)au.addEventListener("loadedmetadata",function(){var g=lf>0?(Date.now()-lf)/1000:0;au.currentTime=(at+g)%(au.duration||at+g+1);},{once:true});window.__ambient=au;var p=au.play();if(p&&p.then)p.then(function(){var t0=performance.now();(function s(t){var k=Math.min(1,(t-t0)/200);if(!window.__ambTaken)au.volume=0.35*k;if(k<1&&!window.__ambTaken)requestAnimationFrame(s);})(t0);},function(){});}catch(e){}})();</script>
+<link rel="stylesheet" href="/css/style.css?v=20262369" />
+<link rel="stylesheet" href="/css/ask-voice.css?v=20262369" />
+<link rel="stylesheet" href="/css/ainn.css?v=20262369" />
+<link rel="stylesheet" href="/css/tags.css?v=20262369" />
+<script src="/js/motion-css.js?v=20262369"></script>
+</head>
+<body>
+
+<div class="app-row" id="appRow">
+<div class="site-shell" id="siteShell">
+
+<header class="site-header" id="top">
+  <nav class="nav" aria-label="Primary">
+    <a class="nav-home" href="/">Home</a>
+    <ul class="nav-links">
+      <li><a href="/works/" aria-current="page">Work</a></li>
+      <li><a href="/about">About</a></li>
+      <li class="nav-ctrls">
+        <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Play ambient music" title="Play ambient music" hidden><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="snd-on" d="M163.51,24.81a8,8,0,0,0-8.42.88L85.25,80H40A16,16,0,0,0,24,96v64a16,16,0,0,0,16,16H85.25l69.84,54.31A8,8,0,0,0,168,224V32A8,8,0,0,0,163.51,24.81ZM152,207.64,92.91,161.69A7.94,7.94,0,0,0,88,160H40V96H88a7.94,7.94,0,0,0,4.91-1.69L152,48.36ZM208,104v48a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm32-16v80a8,8,0,0,1-16,0V88a8,8,0,0,1,16,0Z"/><path class="snd-off" d="M192,152V104a8,8,0,0,1,16,0v48a8,8,0,0,1-16,0Zm40-72a8,8,0,0,0-8,8v80a8,8,0,0,0,16,0V88A8,8,0,0,0,232,80ZM221.92,210.62a8,8,0,1,1-11.84,10.76L168,175.09V224a8,8,0,0,1-12.91,6.31L85.25,176H40a16,16,0,0,1-16-16V96A16,16,0,0,1,40,80H81.55L50.08,45.38A8,8,0,0,1,61.92,34.62ZM152,157.49,96.1,96H40v64H88a7.94,7.94,0,0,1,4.91,1.69L152,207.64ZM125.06,69.31l26.94-21v58.47a8,8,0,0,0,16,0V32a8,8,0,0,0-12.91-6.31l-39.85,31a8,8,0,0,0,9.82,12.63Z"/></svg></button>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle class="sun-core" cx="12" cy="12" r="4.2"/>
+            <path class="sun-rays" d="M12 2.2v2.4M12 19.4v2.4M2.2 12h2.4M19.4 12h2.4M5.07 5.07l1.7 1.7M17.23 17.23l1.7 1.7M5.07 18.93l1.7-1.7M17.23 6.77l1.7-1.7"/>
+            <path class="moon" d="M20.2 14.1A8.6 8.6 0 0 1 9.9 3.8a8.6 8.6 0 1 0 10.3 10.3z"/>
+          </svg>
+        </button>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<div class="shell-scroll" id="shellScroll">
+<div class="scroll-sentinel" aria-hidden="true"></div>
+
+<div class="page">
+
+<!-- ============ CASE STUDY: AI Name Normalization. Two consoles (Lead and Analyst) for Resilinc's Data Operations team. Page-only pieces: css/ainn.css and js/ainn.js. Screens are from Pallav's own coded prototypes; customer names in them are made up, and supplier data is sample data. The PM's text and images are not used. ============ -->
+<main class="cs nn" id="case" data-slug="ainamenormalization" style="--tint: var(--sky-bg); --tint-panel: var(--sky-panel); --tint-ink: var(--ink); --tone-accent: var(--sky-accent)">
+    <nav class="cs-side" aria-label="Case study">
+      <a class="cs-rail-back" href="/works/" data-back="history" aria-label="Back to Work" title="Back"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"></path><path d="M20 20v-7a4 4 0 0 0-4-4H4"></path></svg></a>
+      <p class="cs-rail-name" aria-hidden="true">On this page</p>
+      <ol class="cs-toc">
+        <li><a href="#tldr">TL;DR</a></li><li><a href="#role">My role</a></li><li><a href="#problem">The problem</a></li><li><a href="#research">What I found</a></li><li><a href="#shape">Shaping the product</a></li><li><a href="#system">Under the hood</a></li><li><a href="#lead">The Lead Console</a></li><li><a href="#analyst">The Analyst Console</a></li><li><a href="#cases">The hard cases</a></li><li><a href="#access">System and accessibility</a></li><li><a href="#pilot">The pilot</a></li><li><a href="#impact">Impact</a></li><li><a href="#reflection">Reflection</a></li><li><a href="#gallery">Gallery</a></li>
+      </ol>
+    </nav>
+
+    <header class="cs-hero">
+      <div class="cs-hero-row">
+        <div class="cs-hero-text">
+          <nav class="cs-crumbs cs-in" style="--d:0" aria-label="Breadcrumb"><ol class="cs-bc"><li><a href="/works/" data-back="history">Work</a></li><li aria-current="page">AI Name Normalization</li></ol></nav>
+          <h1 class="cs-title cs-in" style="--d:1">AI Name Normalization</h1>
+          <p class="cs-headline cs-in" style="--d:2">Two consoles where AI does the research and people make the call.</p>
+          <p class="cs-read cs-in" style="--d:3">16 min read</p>
+        </div>
+        <div class="cs-in" style="--d:2"><button class="cs-ask" type="button" data-ask-trigger="" data-ask="Tell me about AI Name Normalization." aria-haspopup="dialog" aria-controls="askPanel" aria-label="Ask AI about AI Name Normalization"><span class="cs-ask-ic"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 1.6c.7 0 1.2.5 1.4 1.2 1.1 4.4 3.6 6.9 8 8 .7.2 1.2.7 1.2 1.2s-.5 1-1.2 1.2c-4.4 1.1-6.9 3.6-8 8-.2.7-.7 1.2-1.4 1.2s-1.2-.5-1.4-1.2c-1.1-4.4-3.6-6.9-8-8C1.9 13 1.4 12.5 1.4 12s.5-1 1.2-1.2c4.4-1.1 6.9-3.6 8-8 .2-.7.7-1.2 1.4-1.2z"></path></svg></span>Ask AI about this project</button></div>
+      </div>
+    </header>
+
+    <div class="cs-locked-content">
+      <figure class="cs-cover">
+        <span class="cs-cover-tags"><span class="cs-cover-tag cs-cover-dom">Enterprise SaaS</span><span class="cs-cover-tag">Case study</span></span>
+        <div class="cs-cover-media"><img src="/assets/projects/ainamenormalization/images/cover.webp" alt="A supplier record, Bosch Automotive Parts, with three candidate companies and which fields match, beside a lead's approval list" width="3200" height="1600" fetchpriority="high"></div>
+      </figure>
+
+      <!-- cs-top: the numbers and the TL;DR, the same on every case study -->
+      <section class="cs-outcomes ab-r" aria-label="Outcomes">
+        <div class="cs-out"><p class="cs-num">5 → 1</p><p class="cs-out-label">tools in the exception workflow, now one connected flow</p></div>
+        <div class="cs-out"><p class="cs-num" data-to="1" data-prefix="~" data-suffix=" min">~1 min</p><p class="cs-out-label">per record in the pilot, down from ~2.7 in Excel</p></div>
+        <div class="cs-out"><p class="cs-num" data-to="3" data-prefix="~" data-suffix=" days">~3 days</p><p class="cs-out-label">target for a 100-supplier upload, down from ~9 business days</p></div>
+      </section>
+
+      <section class="cs-ch cs-tldr" id="tldr" aria-labelledby="tldr-h">
+        <h2 class="ab-r" id="tldr-h">TL;DR</h2>
+        <div class="cs-tldr-grid ab-r">
+          <div class="cs-tldr-col" data-tone="rose"><h3>The problem</h3><p>About 30,000 supplier names a month needed a person. Each crossed five tools, and analysts re-checked every record by hand, even when the AI was sure.</p></div>
+          <div class="cs-tldr-col" data-tone="lilac"><h3>What I did</h3><p>As the only designer, I designed two connected consoles: one for <strong>leads</strong> to take in, assign and approve work, one for <strong>analysts</strong> to see every candidate and its evidence on one screen.</p></div>
+          <div class="cs-tldr-col" data-tone="mint"><h3>The outcome</h3><p><strong>Five tools became one flow.</strong> In the pilot, time per record fell from <strong>~2.7 to ~1 minute</strong>.</p></div>
+        </div>
+      </section>
+      <!-- /cs-top -->
+
+      <section class="cs-context ab-r" aria-label="Team, role and tools">
+        <div class="cs-ctx-col">
+          <div class="cs-ctx-block">
+            <h2 class="cs-ctx-h">The project</h2>
+            <p>Internal tools for Resilinc's Data Operations team, who map every supplier a customer sends to one trusted company record. Built with Amigo Fernandes (Product Manager), Data Ops leads and analysts, Data Science, Data Engineering and an external build partner.</p>
+          </div>
+          <div class="cs-ctx-block"><h2 class="cs-ctx-h">Tools used</h2><ul class="cs-tools"><li><span class="cs-tool-ic" aria-hidden="true"><img src="/assets/projects/ainamenormalization/tools/figma.png" alt="" width="26" height="26" loading="lazy"></span>Figma</li><li><span class="cs-tool-ic" style="--tool:#2f6fb3" aria-hidden="true">P</span>Vibe-coded prototypes</li><li><span class="cs-tool-ic" style="--tool:#5b4bc4" aria-hidden="true">A</span>Atlas, Resilinc's design system</li></ul></div>
+        </div>
+        <div class="cs-ctx-col">
+          <div class="cs-ctx-block">
+            <h2 class="cs-ctx-h">My role</h2>
+            <p>Sole designer on both consoles, from research to handoff</p>
+            <ul class="cs-focus"><li>Contextual research</li><li>Information architecture</li><li>Interaction design</li><li>Coded prototypes</li><li>Pilot testing</li></ul>
+          </div>
+          <div class="cs-ctx-block">
+            <h2 class="cs-ctx-h">Timeline and platform</h2>
+            <p><strong>March to October 2026</strong>, in three phases. Desktop web app.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="cs-body">
+        <div class="cs-content">
+
+<section class="cs-ch" id="role" data-tone="lilac">
+<h2 class="ab-r">My role</h2>
+<p class="cs-lead ab-r">I was the <strong>only designer</strong> on the project, working with the PM, Data Operations, Data Science and engineering from research to handoff.</p>
+<div class="nn-roles">
+<ul>
+  <li class="ab-r" style="--i:0"><h3>Research</h3><p>Shadowed analysts and leads, mapped every tool and handoff, and studied real customer files and matching scenarios</p></li>
+  <li class="ab-r" style="--i:1"><h3>Structure</h3><p>Split one problem into two consoles for two roles, joined by a review and approval loop</p></li>
+  <li class="ab-r" style="--i:2"><h3>Interaction and UI</h3><p>Every flow, screen and state in both consoles, built on Resilinc's Atlas design system</p></li>
+  <li class="ab-r" style="--i:3"><h3>Coded prototypes</h3><p>Working versions of both consoles, so analysts could try real files and shortcuts before engineering started</p></li>
+  <li class="ab-r" style="--i:4"><h3>Validation</h3><p>Pilot sessions with Data Ops, then changes based on what they found</p></li>
+</ul>
+<p class="nn-own ab-r" style="--i:5"><strong>What I didn't own:</strong> the product plan, the data pipeline and the AI model belonged to the PM, Data Science and engineering. My job was to make that system usable and trustworthy for the people who run it every day.</p>
+</div>
+</section>
+
+<section class="cs-ch" id="problem" data-tone="rose">
+<h2 class="ab-r">The problem</h2>
+<p class="ab-r">Resilinc shows companies the risk deep in their supply chains. That only works if every supplier name a customer sends maps to the one right company.</p>
+<figure class="nn-names ab-r" aria-labelledby="nn-names-cap">
+  <ul class="nn-names-in" aria-label="Names as customers send them">
+    <li style="--i:0">Bosch Automotive Products (Suzhou)</li>
+    <li style="--i:1">ROBERT BOSCH GMBH</li>
+    <li style="--i:2">Bosch Rexroth AG</li>
+  </ul>
+  <svg class="nn-names-lines" viewBox="0 0 120 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 25 C60 25 60 75 120 75"/><path d="M0 75 H120"/><path d="M0 125 C60 125 60 75 120 75"/></svg>
+  <div class="nn-names-out"><span class="nn-q" aria-hidden="true">?</span><p><b>One company, or three?</b>Someone has to decide before the data can be used.</p></div>
+  <figcaption class="nn-cap" id="nn-names-cap">Three names a customer might send: one company, a parent and its divisions, or three separate businesses.</figcaption>
+</figure>
+<p class="ab-r">Most names match automatically. The rest took this route:</p>
+<figure class="nn-relay ab-r" aria-labelledby="nn-relay-cap">
+  <ol>
+    <li style="--i:0"><span class="nn-tool">Jira</span><span class="nn-hop" aria-hidden="true"><i class="nn-file"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3.5 1.75h5.25L12.5 5.5v8.75h-9z"/><path d="M8.75 1.75V5.5h3.75"/></svg></i></span><p>A ticket for each file</p></li>
+    <li style="--i:1"><span class="nn-tool">Email</span><span class="nn-hop" aria-hidden="true"><i class="nn-file"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3.5 1.75h5.25L12.5 5.5v8.75h-9z"/><path d="M8.75 1.75V5.5h3.75"/></svg></i></span><p>Assigned by hand</p></li>
+    <li style="--i:2"><span class="nn-tool">Streamlit</span><span class="nn-hop" aria-hidden="true"><i class="nn-file"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3.5 1.75h5.25L12.5 5.5v8.75h-9z"/><path d="M8.75 1.75V5.5h3.75"/></svg></i></span><p>Run through a matching tool</p></li>
+    <li style="--i:3"><span class="nn-tool">Excel</span><span class="nn-hop" aria-hidden="true"><i class="nn-file"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3.5 1.75h5.25L12.5 5.5v8.75h-9z"/><path d="M8.75 1.75V5.5h3.75"/></svg></i></span><p>Checked row by row</p></li>
+    <li style="--i:4"><span class="nn-tool">Database</span><p>Updated by hand</p></li>
+  </ol>
+  <figcaption class="nn-warn" id="nn-relay-cap"><span class="nn-warn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4"/><path d="M12 17h.01"/></svg></span><span><b>Four handoffs for one name.</b> At each red file, a spreadsheet was downloaded, edited and sent on by hand.</span></figcaption>
+</figure>
+<div class="cs-stats nn-pain"><div class="cs-stat ab-r" style="--i:0"><p class="cs-stat-num">30K</p><p class="cs-out-label">names a month left for people</p></div><div class="cs-stat ab-r" style="--i:1"><p class="cs-stat-num">~180</p><p class="cs-out-label">names per analyst per day</p></div><div class="cs-stat ab-r" style="--i:2"><p class="cs-stat-num">~9 days</p><p class="cs-out-label">for a 100-supplier upload</p></div><div class="cs-stat ab-r" style="--i:3"><p class="cs-stat-num">100%</p><p class="cs-out-label">checked by hand, even the confident ones</p></div></div>
+<h3 class="cs-sub ab-r">Why it mattered</h3>
+<div class="cs-insights cs-cards" style="--cols:3">
+  <article class="cs-insight ab-r" style="--i:0"><h3>For the business</h3><p>Supplier data couldn't move downstream until every name was resolved, so customers waited.</p></article>
+  <article class="cs-insight ab-r" style="--i:1"><h3>For Data Ops</h3><p>Every record got the same manual review, even when the AI was highly confident.</p></article>
+  <article class="cs-insight ab-r" style="--i:2"><h3>For scale</h3><p>Throughput depended on headcount. More customers meant more analysts.</p></article>
+</div>
+<p class="nn-ask ab-r">My question: <strong>what do analysts need to decide fast, and how do leads keep control of the flow?</strong></p>
+</section>
+
+<section class="cs-ch" id="research" data-tone="sky">
+<h2 class="ab-r">What I found</h2>
+<p class="ab-r">I sat with analysts and leads during real batches and mapped every tool and handoff. Four questions drove it:</p>
+<ol class="nn-qs ab-r"><li>How does an unresolved name really move from arrival to a committed record, and where does the time go?</li><li>What evidence do analysts actually check before they trust a match?</li><li>What do leads need to see to prioritise, assign and approve work?</li><li>What does the real data look like at its worst?</li></ol>
+<ul class="nn-method ab-r" aria-label="Research in numbers"><li><b>9</b>sessions during real batches</li><li><b>6</b>analysts shadowed</li><li><b>2</b>leads shadowed</li><li><b>~150</b>observations clustered</li><li><b>6</b>insights kept</li></ul>
+<details class="nn-more ab-r"><summary><span>How I ran the research: five methods</span><span class="nn-more-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="nn-more-body"><div class="nn-table"><table><thead><tr><th>Method</th><th>With whom or what</th><th>Why this method</th></tr></thead><tbody>
+<tr><td>Contextual inquiry</td><td data-l="With whom or what">6 analysts and 2 leads, during real batches</td><td data-l="Why this method">People describe the process they think they follow. I needed to see the one they do follow.</td></tr>
+<tr><td>Tool and handoff mapping</td><td data-l="With whom or what">Email, Jira, Excel, Streamlit, manual database updates</td><td data-l="Why this method">To see every handoff, wait and copy-paste between arrival and commit</td></tr>
+<tr><td>Data and artifact analysis</td><td data-l="With whom or what">Real customer files, Streamlit outputs, analysts' working spreadsheets</td><td data-l="Why this method">To design for real names, not tidy sample data</td></tr>
+<tr><td>Scenario mapping</td><td data-l="With whom or what">Single companies, parents and subsidiaries, website redirects, shared copyright owners, new and existing companies</td><td data-l="Why this method">Every scenario needed a way to be resolved in the UI</td></tr>
+<tr><td>Co-design sessions</td><td data-l="With whom or what">Analysts and leads, with the PM</td><td data-l="Why this method">To test layouts and decide which evidence matters, together</td></tr>
+</tbody></table></div><p class="nn-more-note">I clustered ~150 observations into themes and kept only those seen in at least two sources.</p></div></details>
+<blockquote class="cs-quote ab-r"><p>“The score says 0.9. Fine. But 0.9 based on what? I end up opening the website anyway.”</p><cite>Data Ops analyst</cite></blockquote>
+<p class="ab-r">Even on a “high confidence” match, analysts still checked four things by hand:</p>
+<ul class="nn-checks ab-r" aria-label="What analysts re-checked"><li>Supplier status</li><li>Existing master record</li><li>Base-data match</li><li>Website</li></ul>
+<p class="ab-r">They didn't distrust the AI. They just couldn't see its evidence. Six findings, each with a design answer:</p>
+<div class="nn-ins">
+  <article class="ab-r" style="--i:0"><h3>Moving files took longer than deciding</h3><p class="nn-so"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 10l5 5-5 5"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></svg>One connected flow, no files</p></article>
+  <article class="ab-r" style="--i:1"><h3>Analysts trust evidence, not scores</h3><p class="nn-so"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 10l5 5-5 5"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></svg>Every candidate beside the customer's data, with sources</p></article>
+  <article class="ab-r" style="--i:2"><h3>Easy and hard records got the same effort</h3><p class="nn-so"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 10l5 5-5 5"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></svg>Work sorted by AI confidence, with bulk actions for the sure ones</p></article>
+  <article class="ab-r" style="--i:3"><h3>“We can't tell” had no proper home</h3><p class="nn-so"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 10l5 5-5 5"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></svg>A No Data outcome with a standard reason</p></article>
+  <article class="ab-r" style="--i:4"><h3>Leads tracked capacity in their heads</h3><p class="nn-so"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 10l5 5-5 5"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></svg>A console built on workload and deadlines</p></article>
+  <article class="ab-r" style="--i:5"><h3>One wrong record breaks alerts for every customer</h3><p class="nn-so"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 10l5 5-5 5"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></svg>Lead approval, undo and a full history</p></article>
+</div>
+<h3 class="cs-sub ab-r">Real data is messier than any mock-up</h3>
+<p class="ab-r">Real files had long names, long addresses and non-Latin scripts, so I wrote a length spec for every field before drawing a screen.</p>
+<figure class="nn-len ab-r" aria-labelledby="nn-len-cap">
+  <ul>
+    <li style="--v:40"><span class="nn-len-l">Typical supplier name</span><span class="nn-len-bar" aria-hidden="true"><i></i></span><span class="nn-len-v">~40</span></li>
+    <li style="--v:62"><span class="nn-len-l">Long registered name, from a Vietnamese supplier</span><span class="nn-len-bar" aria-hidden="true"><i></i></span><span class="nn-len-v">60+</span></li>
+    <li style="--v:100"><span class="nn-len-l">Street address, often</span><span class="nn-len-bar" aria-hidden="true"><i></i></span><span class="nn-len-v">100+</span></li>
+  </ul>
+  <figcaption class="nn-cap" id="nn-len-cap">Characters per field in real customer files. One Indian address in the sample ran to 10 lines, and names arrived in several scripts.</figcaption>
+</figure>
+</section>
+
+<section class="cs-ch" id="shape" data-tone="butter">
+<h2 class="ab-r">Shaping the product</h2>
+<h3 class="cs-sub ab-r">How might we…</h3>
+<ul class="nn-hmw"><li class="ab-r" style="--i:0">…let analysts trust a confident match in seconds, without re-researching it?</li><li class="ab-r" style="--i:1">…make the hard cases faster without making the easy ones slower?</li><li class="ab-r" style="--i:2">…give leads control of priority, capacity and quality without making them a bottleneck?</li></ul>
+<h3 class="cs-sub ab-r">Four rules for every screen</h3>
+<p class="ab-r">I built on the UX team's standard of action first, then insight, then data, and added rules of my own:</p>
+<div class="cs-insights cs-cards" style="--cols:2">
+  <article class="cs-insight ab-r" style="--i:0"><h3>Lead with the decision</h3><p>The next action comes first. Evidence supports it; raw data is one click away.</p></article>
+  <article class="cs-insight ab-r" style="--i:1"><h3>Evidence beside the answer</h3><p>No suggestion without what it's based on.</p></article>
+  <article class="cs-insight ab-r" style="--i:2"><h3>Confidence sets the effort</h3><p>The surer the AI, the less it asks of a person. A person still signs off.</p></article>
+  <article class="cs-insight ab-r" style="--i:3"><h3>Every action can be undone</h3><p>Undo, return and history make speed safe.</p></article>
+</div>
+<h3 class="cs-sub ab-r">Two roles, two consoles, one loop</h3>
+<p class="ab-r">Leads manage the flow; analysts make the decisions. One tool for both would have crowded every screen, so each got their own, joined by a review loop.</p>
+<figure class="nn-loop ab-r" aria-labelledby="nn-loop-cap">
+  <div class="nn-loop-back" aria-hidden="true"><i><span>Return with a comment</span></i></div>
+  <ol class="nn-loop-steps">
+    <li class="is-lead" style="--i:0"><span class="nn-node" aria-hidden="true">1</span><span class="nn-who">Lead</span><h3>Create a ticket</h3><p>Any customer file, with priority and a commit date</p></li>
+    <li class="is-lead" style="--i:1"><span class="nn-node" aria-hidden="true">2</span><span class="nn-who">Lead</span><h3>Assign by capacity</h3><p>Split across analysts with room</p></li>
+    <li class="is-an" style="--i:2"><span class="nn-node" aria-hidden="true">3</span><span class="nn-who">Analyst</span><h3>Review by confidence</h3><p>Pick a match, type one, or mark no data</p></li>
+    <li class="is-an" style="--i:3"><span class="nn-node" aria-hidden="true">4</span><span class="nn-who">Analyst</span><h3>Submit</h3><p>In batches, holding back any record</p></li>
+    <li class="is-lead" style="--i:4"><span class="nn-node" aria-hidden="true">5</span><span class="nn-who">Lead</span><h3>Review</h3><p>A second look at every decision</p></li>
+  </ol>
+  <ul class="nn-loop-ends" aria-label="How a lead review ends">
+    <li class="is-ok"><b>Approve or correct</b>Saved to the master record</li>
+    <li class="is-back"><b>Return with a comment</b>Back to the analyst, with the reason</li>
+    <li class="is-nd"><b>No data available</b>A summary goes to the customer</li>
+  </ul>
+  <figcaption class="nn-cap" id="nn-loop-cap">Nothing reaches master data without a lead's approval.</figcaption>
+</figure>
+<h3 class="cs-sub ab-r">Three structural decisions</h3>
+<div class="nn-dec"><article style="--i:0"><h3>Two consoles</h3><p>Leads manage flow: priority, capacity and approval. Analysts manage decisions. One tool would have forced both into a compromise.</p><p class="nn-not"><span>Not this</span>One app with role tabs, every screen cluttered with controls half its users never need</p></article><article style="--i:1"><h3>A lead approves every decision</h3><p>Master data mistakes reach every customer. That second look was the safety net that let us speed up everything else.</p><p class="nn-not"><span>Not this</span>Committing analyst decisions directly: faster on paper, riskier in practice</p></article><article style="--i:2"><h3>People assign, the tool informs</h3><p>Leads wanted to choose who handles which customer. The console's job was to make that choice informed and fast.</p><p class="nn-not"><span>Not this</span>Round-robin auto-assignment that ignores expertise and customer context</p></article></div>
+</section>
+
+<section class="cs-ch" id="system" data-tone="lilac">
+<h2 class="ab-r">Under the hood</h2>
+<p class="ab-r">Engineering, Data Science and a build partner built the pipeline. I designed the screens around it, so I had to know what the AI could tell people, and what it couldn't.</p>
+<figure class="nn-arch ab-r" aria-labelledby="nn-arch-cap">
+  <ol class="nn-arch-flow">
+    <li class="nn-arch-step" style="--i:0"><span class="nn-arch-node" aria-hidden="true"></span><div><h3>Customer data arrives</h3><p>Names that don't match automatically are flagged.</p></div></li>
+    <li class="nn-arch-step is-ai" style="--i:1"><span class="nn-arch-node" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12"><path fill="currentColor" d="M12 1.6c.7 0 1.2.5 1.4 1.2 1.1 4.4 3.6 6.9 8 8 .7.2 1.2.7 1.2 1.2s-.5 1-1.2 1.2c-4.4 1.1-6.9 3.6-8 8-.2.7-.7 1.2-1.4 1.2s-1.2-.5-1.4-1.2c-1.1-4.4-3.6-6.9-8-8C1.9 13 1.4 12.5 1.4 12s.5-1 1.2-1.2c4.4-1.1 6.9-3.6 8-8 .2-.7.7-1.2 1.4-1.2z"/></svg></span><div><h3>An AI agent researches each name</h3><p>It checks legal-entity registries, company databases and the web, then proposes a match with a confidence, its sources and its reasoning.</p><p class="nn-arch-chip">It sees only the supplier name, never the customer's data</p></div></li>
+    <li class="nn-arch-step is-route" style="--i:2"><span class="nn-arch-node" aria-hidden="true"></span><div><h3>Confidence sets the route</h3>
+      <ul class="nn-arch-tiers" aria-label="Route by AI confidence">
+        <li class="is-vh"><b>Very high</b>A lead confirms</li>
+        <li class="is-hi"><b>High</b>A quick analyst check</li>
+        <li class="is-md"><b>Medium</b>Analyst review</li>
+        <li class="is-lo"><b>Low</b>Deeper research</li>
+        <li class="is-no"><b>None</b>Back to the customer</li>
+      </ul></div></li>
+    <li class="nn-arch-step is-gate" style="--i:3"><span class="nn-arch-node" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><h3>A lead approves</h3><p>The only gate. Nothing is written to master data automatically.</p></div></li>
+    <li class="nn-arch-step is-end" style="--i:4"><span class="nn-arch-node" aria-hidden="true"></span><div><h3>The master record is updated</h3><p>Then validated, and the customer is notified.</p></div></li>
+  </ol>
+  <figcaption class="nn-cap" id="nn-arch-cap">How one name moves through the system, simplified.</figcaption>
+</figure>
+<p class="ab-r">For design, this meant the screen had to change with confidence: bulk actions when the AI is sure, full evidence when it isn't, and a person at the end of every path.</p>
+</section>
+
+<section class="cs-ch" id="lead" data-tone="aqua">
+<h2 class="ab-r">The Lead Console</h2>
+<p class="ab-r">For leads, who take in work, balance the team and approve. It replaced a Jira board, an inbox and a lot of memory.</p>
+<h3 class="cs-sub ab-r">A queue that opens on what needs action</h3>
+<p class="ab-r">Total, Open, Pending external action, In progress, Paused and Overdue come first, then every ticket with its customer, priority, commit date and status. One click filters to what's overdue or waiting on a customer.</p>
+<figure class="nn-fig ab-r"><button class="nn-shot" type="button" data-full="/assets/projects/ainamenormalization/images/lead-home.webp" data-fw="2880" data-fh="1800" data-group="lead" data-cap="Lead Console: the ticket queue, led by the numbers that need action" aria-label="Open full screen: Lead Console ticket queue"><img src="/assets/projects/ainamenormalization/images/lead-home-crop.webp" alt="" width="1800" height="940" loading="lazy" decoding="async"><span class="nn-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><figcaption>Open, waiting, in progress, paused and overdue come first</figcaption></figure>
+<h3 class="cs-sub ab-r">A ticket's life, in plain states</h3>
+<p class="ab-r">Every ticket is in one of five states, and the console only offers what that state allows. If a missed commit date gets a new one, the new date is stored next to the original, and every change goes into the ticket's history.</p>
+<figure class="nn-life ab-r" aria-labelledby="nn-life-cap">
+  <ol class="nn-life-main" aria-label="Ticket states, in order">
+    <li><b>Open</b><span>Uploaded and waiting for an analyst</span></li>
+    <li><b>In progress</b><span>Analysts are reviewing; the lead approves</span></li>
+    <li><b>Resolved</b><span>Every supplier assigned and approved</span></li>
+  </ol>
+  <div class="nn-life-hold">
+    <p class="nn-life-h"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>On hold, then resumed</p>
+    <ul>
+      <li><b>Paused</b><span>until work starts again</span></li>
+      <li><b>Pending external action</b><span>until the customer replies</span></li>
+    </ul>
+  </div>
+  <figcaption class="nn-cap" id="nn-life-cap">Assignment locks while a ticket is on hold or resolved, and the console says why. A ticket past its commit date is flagged Overdue.</figcaption>
+</figure>
+<h3 class="cs-sub ab-r">Any customer file, ready in one step</h3>
+<p class="ab-r">Customers never follow a template. A lead uploads any layout, and the console suggests each column with sample values and how full it is.</p>
+<figure class="nn-fig ab-r"><button class="nn-shot" type="button" data-full="/assets/projects/ainamenormalization/images/l-mapping.webp" data-fw="2160" data-fh="1620" data-group="lead" data-cap="New ticket: columns matched automatically, with sample data and fill rate" aria-label="Open full screen: column mapping"><img src="/assets/projects/ainamenormalization/images/l-mapping.webp" alt="" width="2160" height="1620" loading="lazy" decoding="async"><span class="nn-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><figcaption>A mapping is confirmed by its data, not its header</figcaption></figure>
+<details class="nn-more ab-r"><summary><span>Four column-mapping decisions</span><span class="nn-more-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="nn-more-body"><div class="nn-dec"><article style="--i:0"><h3>Upload any layout</h3><p>XLSX, XLS or CSV, then map columns to supplier fields with suggestions. Customers will never follow a template, so the tool adapts.</p><p class="nn-not"><span>Not this</span>A required template for customers</p></article><article style="--i:1"><h3>Sample data and fill rate</h3><p>Leads confirm a mapping by looking at real values, not column names.</p><p class="nn-not"><span>Not this</span>Mapping by column header alone</p></article><article style="--i:2"><h3>Multi-sheet files</h3><p>Many files have one sheet per region with the same layout, so a mapping can be copied from another sheet.</p><p class="nn-not"><span>Not this</span>Mapping every sheet from scratch</p></article><article style="--i:3"><h3>A review step with totals</h3><p>Catches a bad mapping before 1,000 records reach analysts.</p><p class="nn-not"><span>Not this</span>Creating the ticket straight from upload</p></article></div></div></details>
+<h3 class="cs-sub ab-r">Assigning by capacity, not by gut</h3>
+<blockquote class="cs-quote ab-r"><p>“I assign by gut. I find out someone's overloaded when the deadline's already gone.”</p><cite>Data Ops lead</cite></blockquote>
+<p class="ab-r">Leads still choose; the console makes the choice informed:</p>
+<ul class="nn-feat is-2 ab-r"><li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>A workload panel: <b>Available</b>, <b>Near capacity</b> or <b>Full</b> for every analyst</span></li><li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>A capacity ceiling, set once per analyst</span></li><li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Split a ticket across analysts, or assign part of it and leave the rest for later</span></li><li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>A due date on every assignment, visible from the start</span></li></ul>
+<figure class="nn-fig ab-r"><button class="nn-shot" type="button" data-full="/assets/projects/ainamenormalization/images/l-assign.webp" data-fw="1760" data-fh="1640" data-group="lead" data-cap="Assigning a ticket: split across analysts, with each one's live capacity" aria-label="Open full screen: assigning a ticket"><img src="/assets/projects/ainamenormalization/images/l-assign-crop.webp" alt="" width="1680" height="500" loading="lazy" decoding="async"><span class="nn-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><figcaption>A ticket split across two analysts, with everyone's capacity</figcaption></figure>
+<figure class="nn-fig ab-r"><button class="nn-shot" type="button" data-full="/assets/projects/ainamenormalization/images/l-history.webp" data-fw="1760" data-fh="1800" data-group="lead" data-cap="Ticket history: every assignment, submission and return, with the lead's comment" aria-label="Open full screen: ticket history"><img src="/assets/projects/ainamenormalization/images/l-history-crop.webp" alt="" width="1680" height="890" loading="lazy" decoding="async"><span class="nn-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><figcaption>Every step is on record, including a return and its reason</figcaption></figure>
+<h3 class="cs-sub ab-r">Approve, correct, or return with a reason</h3>
+<p class="ab-r">Submitted decisions land in Approval requests, with four ways out:</p>
+<ul class="nn-feat is-2 ab-r"><li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Approve</b> one by one or in bulk</span></li><li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Correct and approve</b>: fix the name or website in place, without bouncing it back</span></li><li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Return to analyst</b> with a required comment, so they get context, not just a rejection</span></li><li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Send to customer</b>: No Data names gathered into one summary, with the reason for each</span></li></ul>
+<figure class="nn-fig ab-r"><button class="nn-shot" type="button" data-full="/assets/projects/ainamenormalization/images/l-approvals.webp" data-fw="1760" data-fh="1240" data-group="lead" data-cap="Approval requests: approve, return with a comment, or send to the customer" aria-label="Open full screen: approval requests"><img src="/assets/projects/ainamenormalization/images/l-approvals-crop.webp" alt="" width="1680" height="620" loading="lazy" decoding="async"><span class="nn-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><figcaption>Approval requests, with download and upload for spreadsheet fans</figcaption></figure>
+<aside class="nn-aside ab-r" aria-label="A bridge from Excel"><span class="nn-aside-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h18"/><path d="M5 17V9a7 7 0 0 1 14 0v8"/><path d="M9 17v-5M15 17v-5M12 17V9"/></svg></span><p><b>A bridge from Excel, not a cliff.</b> Leads who preferred spreadsheets could download decisions, review offline and upload them back. Before anything changes, the console shows what will apply and what will be skipped, and why: already decided, not in this ticket, or invalid.</p></aside>
+</section>
+
+<section class="cs-ch" id="analyst" data-tone="aqua">
+<h2 class="ab-r">The Analyst Console</h2>
+<p class="ab-r">Clear the obvious records in seconds. Give the hard ones real attention.</p>
+<h3 class="cs-sub ab-r">Work sorted by how sure the AI is</h3>
+<p class="ab-r">A batch opens on four numbers: Total records, Auto-eligible (High), Needs review and Exceptions. Every row shows the raw name, the AI's normalized name, the match status, the confidence and its reasoning.</p>
+<figure class="nn-tri ab-r" aria-labelledby="nn-tri-cap">
+  <div class="nn-tri-groups">
+    <div class="nn-tri-g is-hi" data-n="15"><p class="nn-tri-h"><b>15</b>High confidence</p><div class="nn-tri-dots" aria-hidden="true"></div><p class="nn-tri-act">Clear in bulk</p></div>
+    <div class="nn-tri-g is-md" data-n="25"><p class="nn-tri-h"><b>25</b>Medium</p><div class="nn-tri-dots" aria-hidden="true"></div><p class="nn-tri-act">One by one</p></div>
+    <div class="nn-tri-g is-lo" data-n="14"><p class="nn-tri-h"><b>14</b>Low</p><div class="nn-tri-dots" aria-hidden="true"></div><p class="nn-tri-act">One by one</p></div>
+    <div class="nn-tri-g is-no" data-n="3"><p class="nn-tri-h"><b>3</b>No match</p><div class="nn-tri-dots" aria-hidden="true"></div><p class="nn-tri-act">Exceptions</p></div>
+  </div>
+  <figcaption class="nn-cap" id="nn-tri-cap">A sample batch of 57 suppliers, as the console splits it. Each square is a record.</figcaption>
+</figure>
+<figure class="nn-fig ab-r"><button class="nn-shot" type="button" data-full="/assets/projects/ainamenormalization/images/analyst-home.webp" data-fw="2880" data-fh="1800" data-group="analyst" data-cap="Analyst Console: the batch, with AI confidence, match status and reasoning for every record" aria-label="Open full screen: Analyst Console batch"><img src="/assets/projects/ainamenormalization/images/analyst-home-crop.webp" alt="" width="1540" height="1080" loading="lazy" decoding="async"><span class="nn-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><figcaption>Every row shows the AI's answer, how it matched and how sure it is</figcaption></figure>
+<h3 class="cs-sub ab-r">One screen, every candidate, all the evidence</h3>
+<p class="ab-r">The heart of the product. It replaced an Excel row and a stack of browser tabs. Every record shows the possible answers as cards, side by side:</p>
+<ol class="nn-qs nn-cands ab-r" aria-label="The candidates on every record">
+  <li><b>Customer provided</b>What the customer sent</li>
+  <li><b>Customer RCM</b>The closest match in this customer's master records</li>
+  <li><b>All RCM</b>The closest match across all of Resilinc's records</li>
+  <li><b>AI match</b>The model's suggestion, with its confidence, score and sources</li>
+</ol>
+<p class="ab-r">The analyst picks one. If none fit, they can take the AI's cleaned-up name, type one in, or mark the record No Data Available.</p>
+<figure class="nn-fig nn-anno ab-r" aria-labelledby="nn-anno-cap"><button class="nn-shot" type="button" data-full="/assets/projects/ainamenormalization/images/a-detail.webp" data-fw="2880" data-fh="1200" data-group="analyst" data-cap="Record detail: every candidate side by side, each field marked as a match or not" aria-label="Open full screen: record detail"><span class="nn-anno-img"><img src="/assets/projects/ainamenormalization/images/a-detail-crop.webp" alt="" width="1860" height="624" loading="lazy" decoding="async"><span class="nn-pin" style="--x:12%;--y:4.6%" aria-hidden="true">1</span><span class="nn-pin" style="--x:58%;--y:4.6%" aria-hidden="true">2</span><span class="nn-pin" style="--x:69.6%;--y:46.8%" aria-hidden="true">3</span><span class="nn-pin" style="--x:91.4%;--y:89.1%" aria-hidden="true">4</span></span><span class="nn-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
+  <figcaption id="nn-anno-cap"><ol class="nn-anno-notes">
+    <li><b>Side by side.</b> The customer's records, all of Resilinc's, and the AI's matches</li>
+    <li><b>Confidence in the header.</b> Before the analyst reads a word</li>
+    <li><b>A mark on every field.</b> No reading addresses character by character</li>
+    <li><b>Sources one click away.</b> The registries and profiles behind each AI match</li>
+  </ol></figcaption>
+</figure>
+<p class="ab-r">Around the cards, the record view also shows:</p>
+<ul class="nn-feat is-2 ab-r"><li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Exact</b> and <b>Partial</b> badges for name, address, website, DUNS and country</span></li><li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>The AI's reasoning, with its sources as links</span></li><li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Website redirect</b> and <b>shared copyright</b> flags, two signs of a parent company</span></li><li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Transliteration and translation for non-Latin names, with the detected script</span></li><li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Provenance: which run, when it was processed, which sources were checked</span></li><li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Existing tenant names and the base-data match table, on demand</span></li></ul>
+<details class="nn-more ab-r"><summary><span>Four record-view decisions</span><span class="nn-more-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="nn-more-body"><div class="nn-dec"><article style="--i:0"><h3>Candidates side by side</h3><p>Analysts trust a match when they can compare it with the alternatives.</p><p class="nn-not"><span>Not this</span>Only the AI's top answer, which hid the evidence analysts went looking for</p></article><article style="--i:1"><h3>Exact or Partial on every field</h3><p>“10661 Haddington Dr, Suite 160” and “10661 Haddington Drive” are a match. Nobody should read every character to know that.</p><p class="nn-not"><span>Not this</span>One overall score</p></article><article style="--i:2"><h3>Full screen by default</h3><p>Long names and 100+ character addresses were cut off in the first version. Now they wrap, with full-text tooltips.</p><p class="nn-not"><span>Not this</span>A side panel that looked tidy and hid the data</p></article><article style="--i:3"><h3>The AI's cleaned name as an option</h3><p>When every existing match is wrong, the AI's own cleaned-up name is often right, and should be one click away.</p><p class="nn-not"><span>Not this</span>Making analysts retype it</p></article></div></div></details>
+<h3 class="cs-sub ab-r">Built for the keyboard</h3>
+<p class="ab-r">At ~180 records a day, every trip to the mouse adds up. Shortcuts are printed on screen, so nobody has to learn them first.</p>
+<figure class="nn-keys ab-r" aria-label="Keyboard shortcuts in the record view">
+  <dl>
+    <div><dt><kbd>←</kbd><kbd>→</kbd></dt><dd>Previous or next record</dd></div>
+    <div><dt><kbd>1</kbd><span class="nn-to">to</span><kbd>5</kbd></dt><dd>Pick a match</dd></div>
+    <div><dt><kbd>A</kbd><kbd>M</kbd><kbd>N</kbd></dt><dd>AI suggested, manual input, no data</dd></div>
+    <div><dt><kbd class="is-wide">Enter</kbd></dt><dd>Mark as reviewed</dd></div>
+    <div><dt><kbd class="is-wide">Esc</kbd></dt><dd>Close</dd></div>
+  </dl>
+</figure>
+<h3 class="cs-sub ab-r">A good “no” is a feature</h3>
+<p class="ab-r">When a name can't be resolved, the analyst must pick one of nine standard reasons, or choose Other and write a comment. Because the reasons are standard, they can be counted and turned into a clear request back to the customer.</p>
+<ul class="nn-reasons ab-r" aria-label="The nine No Data reasons">
+  <li>Name is generic; need more details</li><li>Multiple matches found; provide more info</li><li>Name is a location; share correct company name</li><li>Invalid company name</li><li>Name refers to a person, not a company</li><li>Incomplete name; need more info</li><li>Need more details to identify the right company</li><li>Company not found with given info</li><li>Address is insufficient to identify company</li>
+</ul>
+<h3 class="cs-sub ab-r">Safe to move fast</h3>
+<ul class="nn-feat is-2 ab-r"><li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Reviewed records can be undone until they're submitted</span></li><li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Submit in batches, and hold any record back</span></li><li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Returned records come back marked, with the lead's comment</span></li><li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>An activity log of every review, submission and return, searchable by record</span></li></ul>
+</section>
+
+<section class="cs-ch" id="cases" data-tone="sky">
+<h2 class="ab-r">The hard cases</h2>
+<p class="ab-r">The happy path was never the hard part. I took the team's list of matching scenarios and checked that each one had a clear way through the console, then designed what happens when things go wrong.</p>
+<h3 class="cs-sub ab-r">Every scenario has a way through</h3>
+<div class="nn-table nn-cases ab-r"><table><thead><tr><th>Scenario</th><th>What the analyst sees</th><th>How it's resolved</th></tr></thead><tbody>
+<tr><td>Same company, written differently: abbreviations, typos, old names</td><td data-l="What the analyst sees">The AI match, with Exact and Partial marks on every field</td><td data-l="How it's resolved">Cleared in bulk when confidence is high, or picked with one key</td></tr>
+<tr><td>A division or regional subsidiary</td><td data-l="What the analyst sees">Website redirect and shared copyright flags, with the customer's records beside all of Resilinc's</td><td data-l="How it's resolved">The analyst picks the parent or the division; the lead checks it on approval</td></tr>
+<tr><td>Already in this customer's records</td><td data-l="What the analyst sees">The Customer RCM card</td><td data-l="How it's resolved">Picked with one key</td></tr>
+<tr><td>A supplier Resilinc doesn't know yet</td><td data-l="What the analyst sees">No existing match, but the AI's cleaned-up name</td><td data-l="How it's resolved">The cleaned name, or Manual input</td></tr>
+<tr><td>A name in another script</td><td data-l="What the analyst sees">Transliteration and translation, with the detected script</td><td data-l="How it's resolved">Resolved like any other record</td></tr>
+<tr><td>Not a company at all: a person, a place, a generic word</td><td data-l="What the analyst sees">Nothing that fits</td><td data-l="How it's resolved">No Data Available with a standard reason, sent to the customer in one summary</td></tr>
+</tbody></table></div>
+<p class="ab-r">In the pilot, all three analysts solved a parent and subsidiary case using the redirect and copyright flags.</p>
+<h3 class="cs-sub ab-r">When things go wrong</h3>
+<p class="ab-r">Every error, lock and empty screen says what happened and what to do next. These messages are from the prototypes.</p>
+<div class="nn-msgs">
+  <article class="ab-r" style="--i:0"><h3>Files that can't be used</h3><ul>
+    <li>Unsupported file type. Upload an XLSX, XLS or CSV file.</li>
+    <li>That file is larger than 50 MB. Split it and upload it in parts.</li>
+    <li>Couldn't open that file. It may be corrupted or password-protected.</li>
+    <li>Include at least one sheet to continue.</li>
+  </ul></article>
+  <article class="ab-r" style="--i:1"><h3>Steps that are locked</h3><ul>
+    <li>This ticket is paused. Assignment is locked until work resumes.</li>
+    <li>This ticket is pending external action. Assignment is locked until the customer responds.</li>
+    <li>This ticket has no records yet. Upload a file to populate it.</li>
+  </ul></article>
+  <article class="ab-r" style="--i:2"><h3>Screens with nothing on them</h3><ul>
+    <li>All records have been returned to the analyst or sent to the customer. Nothing is awaiting approval right now.</li>
+    <li>Every action taken on this ticket (assignment, reassignment, commit date changes, approvals) will be logged here.</li>
+  </ul></article>
+</div>
+</section>
+
+<section class="cs-ch" id="access" data-tone="peach">
+<h2 class="ab-r">Design system and accessibility</h2>
+<p class="ab-r">Both consoles are built on Atlas, Resilinc's design system, so they feel like one product and engineering could build faster.</p>
+<div class="cs-insights cs-cards" style="--cols:3">
+  <article class="cs-insight ab-r" style="--i:0"><h3>One confidence language</h3><p>Green, amber and red for High, Medium and Low, and the same badges and icons in both consoles.</p></article>
+  <article class="cs-insight ab-r" style="--i:1"><h3>Dense, but structured</h3><p>Clear grouping, the essential columns visible without scrolling sideways, detail on demand.</p></article>
+  <article class="cs-insight ab-r" style="--i:2"><h3>Reused, not redrawn</h3><p>Atlas tables, filters, badges and dialogs, shared across both consoles.</p></article>
+</div>
+<h3 class="cs-sub ab-r">Accessibility</h3>
+<p class="ab-r">Analysts spend whole days in these consoles, so the basics had to hold for every eye and every hand.</p>
+<div class="nn-a11y">
+  <article class="ab-r" style="--i:0">
+    <div class="nn-a11y-fig" aria-hidden="true"><p class="nn-a11y-row"><span class="nn-badge is-hi"><i></i>High</span><span class="nn-badge is-md"><i></i>Medium</span><span class="nn-badge is-lo"><i></i>Low</span><span class="nn-badge is-no"><i></i>No match</span></p><p class="nn-a11y-row is-grey"><span class="nn-badge is-hi"><i></i>High</span><span class="nn-badge is-md"><i></i>Medium</span><span class="nn-badge is-lo"><i></i>Low</span><span class="nn-badge is-no"><i></i>No match</span></p><span class="nn-a11y-tag">Colour removed</span></div>
+    <h3>Colour is never the only signal</h3><p>Every confidence and status badge carries a word, so it still reads without colour.</p>
+  </article>
+  <article class="ab-r" style="--i:1">
+    <div class="nn-a11y-fig" aria-hidden="true"><div class="nn-a11y-card"><span class="nn-a11y-n">3</span><b>Robert Bosch GmbH</b><span>bosch.com</span></div><p class="nn-a11y-keys"><kbd>Tab</kbd><kbd>1</kbd><span>to</span><kbd>5</kbd><kbd class="is-wide">Enter</kbd></p></div>
+    <h3>The keyboard reaches everything</h3><p>Every control works without a mouse, and the focused one is always clearly marked.</p>
+  </article>
+  <article class="ab-r" style="--i:2">
+    <div class="nn-a11y-fig" aria-hidden="true"><p class="nn-a11y-cut">No. 88 Suzhou Industrial Park, Buil…</p><p class="nn-a11y-full">No. 88 Suzhou Industrial Park, Building 5, Xinghu Street, Suzhou, Jiangsu Province, China</p></div>
+    <h3>Every name, in full</h3><p>Long names and addresses wrap instead of cutting off, and non-Latin names come with a transliteration.</p>
+  </article>
+</div>
+</section>
+
+<section class="cs-ch" id="pilot" data-tone="mint">
+<h2 class="ab-r">The pilot</h2>
+<p class="ab-r">I built both consoles as working prototypes, with AI as my coding partner, and filled them with realistic data. A static mock-up can't show what an analyst feels at record 150, so I wanted something they could actually work in:</p>
+<ul class="nn-feat is-2 ab-r"><li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Real lengths.</b> Long names and addresses behaved as they would in use, which is how the cut-off text was caught</span></li><li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Real files.</b> XLSX, XLS and CSV uploads, multi-sheet files and column mapping</span></li><li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Real shortcuts.</b> Every key worked, so speed could be timed against the Excel baseline</span></li><li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Real states.</b> Errors, locks, returns and undo, not just the happy path</span></li></ul>
+<p class="ab-r">Then I ran pilot sessions with 3 analysts and 1 lead on a real batch.</p>
+<figure class="nn-time ab-r" aria-labelledby="nn-time-cap">
+  <ul>
+    <li class="is-before" style="--v:2.7"><span class="nn-time-l">Excel, before</span><span class="nn-time-bar" aria-hidden="true"><i></i></span><span class="nn-time-v">~2.7 min</span></li>
+    <li class="is-after" style="--v:1"><span class="nn-time-l">Analyst Console</span><span class="nn-time-bar" aria-hidden="true"><i></i></span><span class="nn-time-v">~1 min</span></li>
+  </ul>
+  <figcaption class="nn-cap" id="nn-time-cap">Time per record in the pilot, against the Excel baseline.</figcaption>
+</figure>
+<div class="cs-stats nn-tasks"><div class="cs-stat ab-r" style="--i:0"><p class="cs-stat-num">4 / 4</p><p class="cs-out-label">approved a batch of confident records without help</p></div><div class="cs-stat ab-r" style="--i:1"><p class="cs-stat-num">3 / 3</p><p class="cs-out-label">analysts solved a parent and subsidiary case</p></div><div class="cs-stat ab-r" style="--i:2"><p class="cs-stat-num">1st try</p><p class="cs-out-label">the lead returned a record with a reason</p></div></div>
+<h3 class="cs-sub ab-r">What the pilot changed</h3>
+<div class="nn-changes">
+  <div class="nn-change ab-r" style="--i:0"><p class="nn-said">“Long names are cut off; I keep hovering.”</p><p>The record view became full screen by default, with wrapping and a length spec for every field</p></div>
+  <div class="nn-change ab-r" style="--i:1"><p class="nn-said">“Which fields actually match?”</p><p>Exact and Partial badges on every field, with street compared separately from city and country</p></div>
+  <div class="nn-change ab-r" style="--i:2"><p class="nn-said">“Where did the AI get this from?”</p><p>Clickable sources in the reasoning, and a provenance section</p></div>
+  <div class="nn-change ab-r" style="--i:3"><p class="nn-said">“Every match is wrong, but the AI's cleaned name is right.”</p><p>The cleaned name became a one-click option</p></div>
+  <div class="nn-change ab-r" style="--i:4"><p class="nn-said">“Our ‘no data’ notes are all different.”</p><p>Nine standard reasons, required before submitting</p></div>
+</div>
+<blockquote class="cs-quote ab-r"><p>“It's the first time the AI's homework is on the same screen as the answer.”</p><cite>Data Ops analyst, in the pilot</cite></blockquote>
+<h3 class="cs-sub ab-r">Shipped in three phases</h3>
+<ol class="nn-phases">
+  <li class="ab-r" style="--i:0"><span class="nn-when">March to May</span><h3>Exception-only review</h3><p>An analyst view to review and bulk-approve confident records, with preview, commit and an audit trail</p></li>
+  <li class="ab-r" style="--i:1"><span class="nn-when">June and July</span><h3>The analyst workbench</h3><p>The full-screen record view, the evidence and the No Data reasons, shaped by the pilot</p></li>
+  <li class="ab-r" style="--i:2"><span class="nn-when">August to October</span><h3>The complete loop</h3><p>The Lead Console (intake, column mapping, assignment, approvals, history), joined to the analysts' submit and return flow</p></li>
+</ol>
+</section>
+
+<section class="cs-ch" id="impact" data-tone="mint">
+<h2 class="ab-r">Impact</h2>
+<p class="ab-r">An unresolved name no longer moves through email, Jira and Excel, and every decision has a second look and a trail. The design was built for the program's targets:</p>
+<div class="cs-stats"><div class="cs-stat ab-r" style="--i:0"><p class="cs-stat-num">5 → 1</p><p class="cs-out-label">tools in the exception workflow</p></div><div class="cs-stat ab-r" style="--i:1"><p class="cs-stat-num">~9 → ~3</p><p class="cs-out-label">business days for a 100-supplier upload (target)</p></div><div class="cs-stat ab-r" style="--i:2"><p class="cs-stat-num">~45–50%</p><p class="cs-out-label">of records cleared in bulk (target)</p></div><div class="cs-stat ab-r" style="--i:3"><p class="cs-stat-num">30–40 hrs</p><p class="cs-out-label">saved per analyst each month (target)</p></div></div>
+<div class="cs-insights cs-cards" style="--cols:3">
+  <article class="cs-insight ab-r" style="--i:0"><h3>For Data Operations</h3><p>No more email, Jira, Excel and file shuffling for one name. Effort matches difficulty, and leads see capacity, priority and deadlines on one screen.</p></article>
+  <article class="cs-insight ab-r" style="--i:1"><h3>For the business</h3><p>Volume can grow without adding headcount in step, and every decision is traceable: who decided, when, and based on what.</p></article>
+  <article class="cs-insight ab-r" style="--i:2"><h3>For data quality</h3><p>A second look on every decision, returns that carry a reason, No Data outcomes you can report on, and real-world data designed for, not discovered in production.</p></article>
+</div>
+</section>
+
+<section class="cs-ch" id="reflection" data-tone="sand">
+<h2 class="ab-r">Reflection</h2>
+<h3 class="cs-sub ab-r">What this shows about how I work</h3>
+<div class="cs-insights cs-cards" style="--cols:2">
+  <article class="cs-insight ab-r" style="--i:0"><h3>I design for operators</h3><p>Internal tools decide how fast a company can grow. Data Ops' daily work got the same care as any customer-facing product.</p></article>
+  <article class="cs-insight ab-r" style="--i:1"><h3>I make AI trustworthy by making it visible</h3><p>The breakthrough wasn't a better score. It was putting the AI's evidence beside its answer.</p></article>
+  <article class="cs-insight ab-r" style="--i:2"><h3>I design systems</h3><p>Two roles, two consoles and one loop, with clear states, handoffs and ways to recover.</p></article>
+  <article class="cs-insight ab-r" style="--i:3"><h3>I test with real people and real data</h3><p>The worst-case data shaped the design as much as the happy path.</p></article>
+</div>
+<h3 class="cs-sub ab-r">Looking back</h3>
+<ul class="cs-bullets nn-refl ab-r">
+  <li><strong>Speed came from showing the evidence.</strong> Analysts weren't slow; they were redoing research the system had already done.</li>
+  <li><strong>Two consoles made everything simpler.</strong> Leads and analysts stopped competing for the same screen.</li>
+  <li><strong>A good “no” is a feature.</strong> Turning “we can't tell” into a structured outcome made the process more honest and more useful to customers.</li>
+  <li><strong>Bridges beat cliffs.</strong> Keeping a spreadsheet route for leads at first made the switch easier than forcing it overnight.</li>
+  <li><strong>Next time:</strong> agree how to measure impact with engineering on day one, so results after launch are tracked, not estimated.</li>
+</ul>
+</section>
+
+<!-- ===== Full screen gallery ===== -->
+<section class="cs-ch" id="gallery">
+<h2 class="ab-r">Full screen gallery</h2>
+<p class="ab-r"><em>More screens from the coded prototypes.</em></p>
+<details class="nn-gallery ab-r">
+  <summary><span>Show 6 more screens</span><span class="nn-g-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+  <div class="nn-g-group"><h3 class="nn-g-h">Lead Console</h3><ul class="nn-g-grid is-d"><li><button class="nn-g-item" type="button" data-full="/assets/projects/ainamenormalization/images/g-new.webp" data-fw="2880" data-fh="1800" data-group="gallery-0" data-cap="Lead Console: a new ticket from any supplier file, in three steps" aria-label="Open full screen: A new ticket in three steps"><span class="nn-g-img"><img src="/assets/projects/ainamenormalization/images/g-new-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="nn-g-cap">A new ticket in three steps</span></button></li><li><button class="nn-g-item" type="button" data-full="/assets/projects/ainamenormalization/images/g-workload.webp" data-fw="2880" data-fh="1800" data-group="gallery-0" data-cap="Lead Console: each analyst's load against their capacity" aria-label="Open full screen: Every analyst's workload"><span class="nn-g-img"><img src="/assets/projects/ainamenormalization/images/g-workload-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="nn-g-cap">Every analyst's workload</span></button></li></ul></div>
+  <div class="nn-g-group"><h3 class="nn-g-h">Analyst Console</h3><ul class="nn-g-grid is-p"><li><button class="nn-g-item" type="button" data-full="/assets/projects/ainamenormalization/images/g-returned.webp" data-fw="1440" data-fh="1800" data-group="gallery-1" data-cap="Analyst Console: a record the lead returned, with the comment on top" aria-label="Open full screen: A returned record, with the reason"><span class="nn-g-img"><img src="/assets/projects/ainamenormalization/images/g-returned-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="nn-g-cap">A returned record, with the reason</span></button></li><li><button class="nn-g-item" type="button" data-full="/assets/projects/ainamenormalization/images/g-nodata.webp" data-fw="1440" data-fh="1800" data-group="gallery-1" data-cap="Analyst Console: No Data Available, with one of the nine standard reasons" aria-label="Open full screen: No Data, with a required reason"><span class="nn-g-img"><img src="/assets/projects/ainamenormalization/images/g-nodata-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="nn-g-cap">No Data, with a required reason</span></button></li><li><button class="nn-g-item" type="button" data-full="/assets/projects/ainamenormalization/images/g-manual.webp" data-fw="1440" data-fh="1800" data-group="gallery-1" data-cap="Analyst Console: typing the right name when no candidate fits" aria-label="Open full screen: Manual input when no match fits"><span class="nn-g-img"><img src="/assets/projects/ainamenormalization/images/g-manual-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="nn-g-cap">Manual input when no match fits</span></button></li><li><button class="nn-g-item" type="button" data-full="/assets/projects/ainamenormalization/images/g-activity.webp" data-fw="1440" data-fh="1800" data-group="gallery-1" data-cap="Analyst Console: the activity log of reviews, submissions and returns" aria-label="Open full screen: A log of every step"><span class="nn-g-img"><img src="/assets/projects/ainamenormalization/images/g-activity-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="nn-g-cap">A log of every step</span></button></li></ul></div>
+</details>
+<p class="cs-note ab-r">Screens are from my coded prototypes. Customer names in them are made up, and the supplier data is sample data.</p>
+</section>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen viewer: any screen above opens here at full size (ainn.js). -->
+    <dialog class="nn-lb" id="nnViewer" aria-label="Screen viewer">
+      <div class="nn-lb-bar">
+        <p class="nn-lb-cap" id="nnViewerCap"></p>
+        <p class="nn-lb-count" id="nnViewerCount" aria-live="polite"></p>
+        <button class="nn-lb-btn" type="button" data-lb="-1" aria-label="Previous screen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button class="nn-lb-btn" type="button" data-lb="1" aria-label="Next screen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+        <button class="nn-lb-btn" type="button" data-lb="close" aria-label="Close viewer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="nn-lb-scroll" id="nnViewerScroll" tabindex="-1"><img class="nn-lb-img" id="nnViewerImg" alt=""></div>
+    </dialog>
+
+    <a class="cs-next" href="/works/askresilinc" style="--tint: var(--lilac-bg); --tint-panel: var(--lilac-panel); --tint-ink: var(--ink)" aria-label="Next project: Humanizing In-House AI">
+      <span class="cs-next-label">Next project</span>
+      <span class="cs-next-name">Humanizing In-House AI</span>
+      <span class="cs-next-arrow"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8.5 7H17v8.5"></path></svg></span>
+    </a></main>
+
+
+<span class="page-end" aria-hidden="true"></span>
+</div>
+<footer class="site-footer" id="contact">
+  <div class="footer-inner">
+    <div class="footer-bar">
+      <div class="footer-mail-row">
+        <a class="footer-mail" href="mailto:bhatnagarpallav@outlook.com">bhatnagarpallav@outlook.com</a>
+        <button class="copy-mail" type="button" data-copy="bhatnagarpallav@outlook.com" aria-label="Copy email address">
+          <svg class="i-copy" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/></svg>
+          <svg class="i-done" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>
+        </button>
+        <span class="copy-note" role="status" aria-live="polite"></span>
+      </div>
+      <!-- Social icons: built from js/content.js; icon files in assets/icons/social/ -->
+      <nav class="footer-links" aria-label="Social" data-site-socials></nav>
+    </div>
+  </div>
+</footer>
+</div>
+
+<div class="shell-scrollbar" id="shellScrollbar" aria-hidden="true"><div class="shell-scrollbar-thumb" id="shellScrollbarThumb"></div></div>
+<a class="to-top" href="#top" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+</a>
+</div>
+
+<!-- ============ TALK TO MY WORK PANEL (same as the home page). The case study's
+     "Ask AI about this project" buttons open it and ask about this project;
+     answers come from the case study content (js/case.js). ============ -->
+<aside class="ask-panel" id="askPanel" hidden aria-label="Talk to my Work">
+  <div class="ask-panel-inner">
+    <div class="ask-panel-head">
+      <button class="ask-panel-close" id="askPanelClose" type="button" aria-label="Close">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2.5" stroke="currentColor" stroke-width="1.3"/><path d="M10 2.5h2a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-2v-11Z" fill="currentColor"/></svg>
+      </button>
+    </div>
+    <div class="ask-panel-scroll" id="askPanelScroll">
+      <p class="ask-panel-lede">Ask about this project, my process, or how to reach me.</p>
+      <div class="ask-panel-suggest" id="askPanelSuggest">
+        <button class="wk-chip" type="button" data-q="What was the problem?">What was the problem?</button>
+        <button class="wk-chip" type="button" data-q="What did you learn?">What did you learn?</button>
+        <button class="wk-chip" type="button" data-q="What were the results?">What were the results?</button>
+        <button class="wk-chip" type="button" data-q="What was your role?">What was your role?</button>
+      </div>
+      <div class="ask-panel-thread" id="askPanelThread" role="log" aria-live="polite" aria-label="Conversation"></div>
+    </div>
+    <form class="ask-panel-form" id="askPanelForm">
+      <label class="ag-form-label" for="askPanelInput">Ask a question</label>
+      <textarea class="ask-panel-input" id="askPanelInput" rows="2" autocomplete="off" placeholder="Ask something…"></textarea>
+      <button class="ask-panel-send" type="submit" aria-label="Send" disabled>
+        <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 11.5v-9M3 6l4-4 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </form>
+  </div>
+</aside>
+</div>
+
+<!-- ============ PASSWORD DIALOG for locked case studies. A project is locked
+     when its card has data-locked. The password is checked in script.js
+     (block 11c); see the note there on how to change it. ============ -->
+<dialog class="lock-dialog" id="lockDialog" aria-labelledby="lockTitle" aria-describedby="lockDesc">
+  <form class="lock-form" id="lockForm" novalidate>
+    <span class="lock-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>
+    <h2 id="lockTitle">This case study is password protected</h2>
+    <p id="lockDesc">Enter the password to read this case study. Don't have one? Email <a href="mailto:bhatnagarpallav@outlook.com">bhatnagarpallav@outlook.com</a> and I'll share it.</p>
+    <label class="lock-label" for="lockInput">Password</label>
+    <input class="lock-input" id="lockInput" name="password" type="password" autocomplete="current-password" aria-describedby="lockError">
+    <p class="lock-error" id="lockError" role="alert"></p>
+    <div class="lock-actions">
+      <button class="btn btn-secondary" type="button" id="lockCancel">Cancel</button>
+      <button class="btn btn-primary" type="submit">Unlock</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Content: your details (js/content.js) and the project cards (js/projects.js). -->
+<script src="/js/content.js?v=20262369" defer fetchpriority="high"></script>
+<script src="/js/projects.js?v=20262369" defer fetchpriority="high"></script>
+<script src="/js/case.js?v=20262369" defer fetchpriority="high"></script>
+<script src="/js/ainn.js?v=20262369" defer></script>
+<script src="/js/render.js?v=20262369" defer fetchpriority="high"></script>
+<script src="/js/script.js?v=20262369" defer fetchpriority="high"></script>
+<script src="/js/ask-voice.js?v=20262369" defer></script>
+<script src="/js/lumos.js?v=20262369" defer></script>
+<script src="/js/drift.js?v=20262369" defer></script>
+</body>
+</html>

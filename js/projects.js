@@ -147,9 +147,26 @@ window.CASE_STUDIES = [
     },
   },
   {
+    // Case study: works/ainamenormalization.html (page-only styles in css/ainn.css, js/ainn.js)
+    slug: "ainamenormalization",
+    name: "AI Name Normalization",
+    kind: "Case study",
+    category: "Enterprise SaaS",
+    year: "2026",
+    tint: "sky",
+    locked: false,
+    thumbnail: "/assets/projects/ainamenormalization/images/thumbnail.jpg",
+    thumbAlt:
+      "A supplier record, Bosch Automotive Parts, with three candidate companies below it, each showing which fields match",
+    works: {
+      text: "Two connected consoles for a data operations team: leads take in, assign and approve work, and analysts see every candidate match and its evidence on one screen. Five tools became one flow.",
+      meta: ["UX designer", "Enterprise SaaS, AI with people in the loop"],
+    },
+  },
+  {
     // Case study: works/askresilinc.html (page-only styles in css/ai-research.css)
     slug: "askresilinc",
-    name: "Ask Resilinc",
+    name: "Humanizing In-House AI",
     kind: "Case study",
     category: "AI research",
     year: "2026",

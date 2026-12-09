@@ -35,8 +35,9 @@ new-portoflio/
 ├── 404.html              Shown for any address that doesn't exist
 ├── works/                One page per case study, at /works/<slug>
 │   ├── wave.html · wealthbasket.html · atlasdesignsystem.html
-│   └── supplychainmap.html · askresilinc.html · dotadrafter.html · barefootnomads.html · zacksinsight.html
-│       (askresilinc.html also loads css/ai-research.css, its own styles)
+│   └── supplychainmap.html · ainamenormalization.html · askresilinc.html · dotadrafter.html · barefootnomads.html · zacksinsight.html
+│       (askresilinc.html also loads css/ai-research.css, its own styles;
+│        ainamenormalization.html loads css/ainn.css and js/ainn.js)
 ├── README.md             This file
 │
 ├── css/
@@ -56,6 +57,7 @@ new-portoflio/
     │   │   └── videos/   the project's videos
     │   ├── atlasdesignsystem/        (same inside)
     │   ├── supplychainmap/
+    │   ├── ainamenormalization/
     │   ├── askresilinc/
     │   ├── dotadrafter/
     │   ├── barefootnomads/

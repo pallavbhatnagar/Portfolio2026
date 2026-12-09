@@ -1,4 +1,4 @@
-/* Ask Resilinc case study (works/askresilinc.html) only.
+/* Humanizing In-House AI case study (works/askresilinc.html) only.
    - Tabs ([data-air-tabs]): click, or arrow keys / Home / End to move.
      The vertical one (the key findings explorer) also follows the arrow
      keys up and down.
