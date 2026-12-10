@@ -555,6 +555,20 @@ window.addEventListener("pageshow", (e) => {
     over();
   }
 
+  // 6c) The footer marks itself as near (.is-near) from half a screen before
+  //     the end of the page, so with the chat open it only shows once it can
+  //     be uncovered (style.css, under .site-footer).
+  {
+    const foot = document.querySelector(".site-footer");
+    if (foot) {
+      if (pageEnd && "IntersectionObserver" in window)
+        new IntersectionObserver(([e]) => foot.classList.toggle("is-near", e.isIntersecting), {
+          rootMargin: "0px 0px 50% 0px",
+        }).observe(pageEnd);
+      else foot.classList.add("is-near");
+    }
+  }
+
   // 7) Back-to-top: scroll the window itself (the #top anchor is the fixed
   //    header, which never moves, so a plain link would do nothing).
   if (toTop) {

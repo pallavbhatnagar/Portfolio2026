@@ -1465,6 +1465,13 @@ body.ask-open .page:has(> main[data-locked]) {
   color: var(--ink);
   overflow: hidden;
 }
+/* With the chat open, the page sits in a card with rounded corners. While
+   the page still covers the footer, the footer's colour would bleed through
+   as a thin line around the card's bottom corners, so it stays clear until
+   the end of the page comes near (script.js 6c) or focus moves into it. */
+body.ask-open .site-footer:not(.is-near):not(:focus-within) {
+  opacity: 0;
+}
 :root[data-theme="dark"] .site-footer {
   background: #0067ff;
   --ink-soft: rgba(255, 255, 255, 0.98); /* 4.6:1 on the blue (0.95 was 4.45:1) */
