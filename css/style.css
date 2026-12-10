@@ -6030,10 +6030,7 @@ body.ask-open .cs-side {
   color: var(--ink-soft);
 }
 
-/* Play button over a still (Vimeo films), and the player that replaces it. */
-.cs-figure-media[data-vimeo] {
-  position: relative;
-} /* the cover's media box is already positioned */
+/* Play button over a still (local films), and the player that replaces it. */
 .cs-play {
   position: absolute;
   left: 50%;
