@@ -6870,6 +6870,10 @@ html[data-motion="calm"] .lumos-hint {
   padding: 3rem var(--pad);
   text-align: center;
 }
+/* With no footer to lift off, the page keeps square corners. */
+.page:has(> main.nf) {
+  border-radius: 0;
+}
 /* One size that scales smoothly with the window; lines stay apart when it wraps. */
 .nf-title {
   font-size: max(var(--min-fs, 0px), clamp(1.75rem, 1.2rem + 2.2vw, 2.5rem));
