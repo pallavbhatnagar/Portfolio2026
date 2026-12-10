@@ -90,12 +90,11 @@ window.CASE_STUDIES = [
   },
   {
     // Case study: works/atlasdesignsystem.html (locked: full page in portfolio-auth/locked-pages)
-    // PLACEHOLDER content from the project notes: check every line.
     slug: "atlasdesignsystem",
     name: "Atlas Design System",
     kind: "Case study",
     category: "Design systems",
-    year: "2024",
+    year: "2025",
     tint: "lilac",
     locked: true,
     thumbnail: "/assets/projects/atlasdesignsystem/images/thumbnail.jpg",
@@ -104,17 +103,17 @@ window.CASE_STUDIES = [
       order: 3,
       image: "/assets/projects/atlasdesignsystem/images/cover.webp",
       imageAlt: "Atlas Design System: colour scale, buttons, toggles and form fields",
-      short: "One design language for separate enterprise products.",
-      hook: "Every team drew its own button. Could they all speak one language?",
-      text: "So I set up one shared language for design and engineering: tokens, parts and rules.",
+      short: "One design system for every product on a supply chain platform.",
+      hook: "Four products had 23 button styles between them. Could they share one system?",
+      text: "So I built Atlas, from tokens to AI components, and set the rules that keep Figma and code in step.",
       metrics: [
-        ["Token groups: colour, type, spacing, elevation, layout", "5"],
-        ["Things documented for every component", "5"],
+        ["Products built on one system", "4"],
+        ["New screens built from Atlas components", "~90%"],
       ],
     },
     works: {
-      text: "A design system that brings enterprise products onto one language of tokens, components and interaction patterns, so separate teams ship one consistent experience.",
-      meta: ["UX designer", "Enterprise SaaS, with design and engineering teams"],
+      text: "A design system I created and own for a supply chain risk platform: tokens, components, AI chat patterns and the governance that keeps Figma and Storybook matched.",
+      meta: ["Design system designer", "Supply chain platform, with front-end engineering and product teams"],
     },
   },
   {

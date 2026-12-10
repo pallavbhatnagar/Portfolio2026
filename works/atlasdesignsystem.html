@@ -12,13 +12,13 @@
 <meta name="msapplication-config" content="/assets/favicon/browserconfig.xml" />
 <meta name="theme-color" content="#ffffff" />
 <title>Atlas Design System | Pallav Bhatnagar</title>
-<meta name="description" content="Atlas Design System: One shared language for enterprise products that grew up apart." />
+<meta name="description" content="Atlas: one design system for a supply chain platform, from tokens and 40 components to AI patterns and governance." />
 <link rel="canonical" href="https://pallavbhatnagar.in/works/atlasdesignsystem" />
 <!-- Link previews (LinkedIn, Slack, WhatsApp, X) -->
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="Pallav Bhatnagar" />
 <meta property="og:title" content="Atlas Design System | Pallav Bhatnagar" />
-<meta property="og:description" content="One shared language for enterprise products that grew up apart." />
+<meta property="og:description" content="One design system for a supply chain platform, from tokens to AI components to governance." />
 <meta property="og:url" content="https://pallavbhatnagar.in/works/atlasdesignsystem" />
 <meta property="og:image" content="https://pallavbhatnagar.in/assets/projects/atlasdesignsystem/images/cover.jpg" />
 <meta property="og:image:alt" content="Atlas design system: colour tokens, buttons, toggles and form fields" />
@@ -28,10 +28,10 @@
 <script>(function(){var d=document.documentElement;d.classList.add("js");try{if(!sessionStorage.getItem("preloaded"))d.classList.add("is-preloading");}catch(e){}try{var s=localStorage.getItem("theme");var dark=s?s==="dark":matchMedia("(prefers-color-scheme: dark)").matches;if(dark){d.setAttribute("data-theme","dark");var tc=document.querySelector("meta[name=theme-color]");if(tc)tc.setAttribute("content","#141414");}}catch(e){}})();</script>
 <style>/* First paint, before the stylesheets load: the page colour for the theme, and the hello screen colour while it shows, so nothing flashes white. */html{background:#fff}html[data-theme="dark"]{background:#141414}html.is-preloading{background:#0d0d0d}html.is-preloading[data-theme="dark"]{background:#fff}</style>
 <script>/* Music carrying on from the last page: started here, before the rest of the page loads, so the gap between pages is as short as possible (script.js takes it over). Skipped where a page can't set the volume (iPhone, iPad). */(function(){try{if(sessionStorage.getItem("ambient")!=="on")return;var au=new Audio("/assets/audio/ambient/ambient.mp3");au.volume=0.5;if(au.volume!==0.5)return;au.loop=true;au.preload="auto";au.volume=0;var at=parseFloat(sessionStorage.getItem("ambient-at"))||0,lf=parseFloat(sessionStorage.getItem("ambient-left"))||0;if(at>0)au.addEventListener("loadedmetadata",function(){var g=lf>0?(Date.now()-lf)/1000:0;au.currentTime=(at+g)%(au.duration||at+g+1);},{once:true});window.__ambient=au;var p=au.play();if(p&&p.then)p.then(function(){var t0=performance.now();(function s(t){var k=Math.min(1,(t-t0)/200);if(!window.__ambTaken)au.volume=0.35*k;if(k<1&&!window.__ambTaken)requestAnimationFrame(s);})(t0);},function(){});}catch(e){}})();</script>
-<link rel="stylesheet" href="/css/style.css?v=20262370" />
-<link rel="stylesheet" href="/css/ask-voice.css?v=20262370" />
-<link rel="stylesheet" href="/css/tags.css?v=20262370" />
-<script src="/js/motion-css.js?v=20262370"></script>
+<link rel="stylesheet" href="/css/style.css?v=20262373" />
+<link rel="stylesheet" href="/css/ask-voice.css?v=20262373" />
+<link rel="stylesheet" href="/css/tags.css?v=20262373" />
+<script src="/js/motion-css.js?v=20262373"></script>
 </head>
 <body>
 
@@ -69,7 +69,7 @@
       <a class="cs-rail-back" href="/works/" data-back="history" aria-label="Back to Work" title="Back"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"></path><path d="M20 20v-7a4 4 0 0 0-4-4H4"></path></svg></a>
       <p class="cs-rail-name" aria-hidden="true">On this page</p>
       <ol class="cs-toc">
-        <li><a href="#tldr">TL;DR</a></li><li><a href="#overview">Overview</a></li><li><a href="#problem">Problem</a></li><li><a href="#focus">Focus</a></li><li><a href="#process">Process</a></li><li><a href="#solution">Solution</a></li><li><a href="#reflection">Looking back</a></li>
+        <li><a href="#tldr">TL;DR</a></li><li><a href="#role">My role</a></li><li><a href="#problem">The problem</a></li><li><a href="#research">The audit</a></li><li><a href="#principles">Principles</a></li><li><a href="#tokens">Tokens and variables</a></li><li><a href="#components">Components</a></li><li><a href="#ai">Designing for AI</a></li><li><a href="#access">Accessibility</a></li><li><a href="#governance">Governance</a></li><li><a href="#impact">Impact</a></li><li><a href="#reflection">Reflection</a></li><li><a href="#gallery">Gallery</a></li>
       </ol>
     </nav>
 
@@ -78,7 +78,7 @@
         <div class="cs-hero-text">
           <nav class="cs-crumbs cs-in" style="--d:0" aria-label="Breadcrumb"><ol class="cs-bc"><li><a href="/works/" data-back="history">Work</a></li><li aria-current="page">Atlas Design System</li></ol></nav>
           <h1 class="cs-title cs-in" style="--d:1">Atlas Design System</h1>
-          <p class="cs-headline cs-in" style="--d:2">One shared language for enterprise products that grew up apart.</p>
+          <p class="cs-headline cs-in" style="--d:2">One system for every product on a supply chain platform, from tokens to AI components to governance.</p>
         </div>
         
       </div>
@@ -86,10 +86,10 @@
 
     <section class="cs-gate" aria-labelledby="cs-gate-title">
       <dl class="gate-facts">
-        <div><dt>Role</dt><dd>UX designer</dd></div>
-        <div><dt>Year</dt><dd>2024</dd></div>
-        <div><dt>Platform</dt><dd>Web</dd></div>
-        <div><dt>Team</dt><dd>Designers and front-end engineers</dd></div>
+        <div><dt>Role</dt><dd>Design system designer, creator and owner</dd></div>
+        <div><dt>Year</dt><dd>2025 to 2026</dd></div>
+        <div><dt>Platform</dt><dd>Figma library and Storybook</dd></div>
+        <div><dt>Team</dt><dd>Front-end engineering, product managers and product designers</dd></div>
       </dl>
       <div class="gate-stage">
         <span class="cs-cover-tags"><span class="cs-cover-tag cs-cover-dom">Design systems</span><span class="cs-cover-tag">Case study</span></span>
@@ -105,14 +105,20 @@
         </form>
       </div>
       <div class="gate-inside">
-        <div class="gate-inside-head"><h3>What's inside</h3><span>6 sections</span></div>
+        <div class="gate-inside-head"><h3>What's inside</h3><span>12 sections</span></div>
         <ol class="gate-chapters">
-          <li><span class="gate-n" aria-hidden="true">01</span><span class="gate-ch">Overview</span></li>
+          <li><span class="gate-n" aria-hidden="true">01</span><span class="gate-ch">My role</span></li>
           <li><span class="gate-n" aria-hidden="true">02</span><span class="gate-ch">The problem</span></li>
-          <li><span class="gate-n" aria-hidden="true">03</span><span class="gate-ch">What mattered most</span></li>
-          <li><span class="gate-n" aria-hidden="true">04</span><span class="gate-ch">Process</span></li>
-          <li><span class="gate-n" aria-hidden="true">05</span><span class="gate-ch">The solution</span></li>
-          <li><span class="gate-n" aria-hidden="true">06</span><span class="gate-ch">Looking back</span></li>
+          <li><span class="gate-n" aria-hidden="true">03</span><span class="gate-ch">The audit</span></li>
+          <li><span class="gate-n" aria-hidden="true">04</span><span class="gate-ch">Principles</span></li>
+          <li><span class="gate-n" aria-hidden="true">05</span><span class="gate-ch">Tokens and variables</span></li>
+          <li><span class="gate-n" aria-hidden="true">06</span><span class="gate-ch">Components</span></li>
+          <li><span class="gate-n" aria-hidden="true">07</span><span class="gate-ch">Designing for AI</span></li>
+          <li><span class="gate-n" aria-hidden="true">08</span><span class="gate-ch">Accessibility</span></li>
+          <li><span class="gate-n" aria-hidden="true">09</span><span class="gate-ch">Governance</span></li>
+          <li><span class="gate-n" aria-hidden="true">10</span><span class="gate-ch">Impact</span></li>
+          <li><span class="gate-n" aria-hidden="true">11</span><span class="gate-ch">Reflection</span></li>
+          <li><span class="gate-n" aria-hidden="true">12</span><span class="gate-ch">Component gallery</span></li>
         </ol>
       </div>
     </section>
@@ -201,13 +207,13 @@
 </dialog>
 
 <!-- Content: your details (js/content.js) and the project cards (js/projects.js). -->
-<script src="/js/content.js?v=20262370" defer fetchpriority="high"></script>
-<script src="/js/projects.js?v=20262370" defer fetchpriority="high"></script>
-<script src="/js/case.js?v=20262370" defer fetchpriority="high"></script>
-<script src="/js/render.js?v=20262370" defer fetchpriority="high"></script>
-<script src="/js/script.js?v=20262370" defer fetchpriority="high"></script>
-<script src="/js/ask-voice.js?v=20262370" defer></script>
-<script src="/js/lumos.js?v=20262370" defer></script>
-<script src="/js/drift.js?v=20262370" defer></script>
+<script src="/js/content.js?v=20262373" defer fetchpriority="high"></script>
+<script src="/js/projects.js?v=20262373" defer fetchpriority="high"></script>
+<script src="/js/case.js?v=20262373" defer fetchpriority="high"></script>
+<script src="/js/render.js?v=20262373" defer fetchpriority="high"></script>
+<script src="/js/script.js?v=20262373" defer fetchpriority="high"></script>
+<script src="/js/ask-voice.js?v=20262373" defer></script>
+<script src="/js/lumos.js?v=20262373" defer></script>
+<script src="/js/drift.js?v=20262373" defer></script>
 </body>
 </html>
