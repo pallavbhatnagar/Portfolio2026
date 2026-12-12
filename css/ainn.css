@@ -1235,6 +1235,25 @@
   }
 }
 
+/* ---------- The early frames, side by side ----------
+   Columns in the ratio of the two pictures (1.71 and 1.36 wide to 1 high),
+   so both come out the same height. Stacked on phones. */
+.nn-early {
+  display: grid;
+  grid-template-columns: minmax(0, 1.26fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  margin-top: 1.25rem;
+}
+.nn-early .nn-fig {
+  margin: 0;
+}
+@media (max-width: 640px) {
+  .nn-early {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* ---------- A screen with pinned notes ---------- */
 .nn-anno-img {
   position: relative;

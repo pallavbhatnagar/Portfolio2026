@@ -18,18 +18,20 @@
 <script>(function(){var d=document.documentElement;d.classList.add("js");try{if(!sessionStorage.getItem("preloaded"))d.classList.add("is-preloading");}catch(e){}try{var s=localStorage.getItem("theme");var dark=s?s==="dark":matchMedia("(prefers-color-scheme: dark)").matches;if(dark){d.setAttribute("data-theme","dark");var tc=document.querySelector("meta[name=theme-color]");if(tc)tc.setAttribute("content","#141414");}}catch(e){}})();</script>
 <style>/* First paint, before the stylesheets load: the page colour for the theme, and the hello screen colour while it shows, so nothing flashes white. */html{background:#fff}html[data-theme="dark"]{background:#141414}html.is-preloading{background:#0d0d0d}html.is-preloading[data-theme="dark"]{background:#fff}</style>
 <script>/* Music carrying on from the last page: started here, before the rest of the page loads, so the gap between pages is as short as possible (script.js takes it over). Skipped where a page can't set the volume (iPhone, iPad). */(function(){try{if(sessionStorage.getItem("ambient")!=="on")return;var au=new Audio("/assets/audio/ambient/ambient.mp3");au.volume=0.5;if(au.volume!==0.5)return;au.loop=true;au.preload="auto";au.volume=0;var at=parseFloat(sessionStorage.getItem("ambient-at"))||0,lf=parseFloat(sessionStorage.getItem("ambient-left"))||0;if(at>0)au.addEventListener("loadedmetadata",function(){var g=lf>0?(Date.now()-lf)/1000:0;au.currentTime=(at+g)%(au.duration||at+g+1);},{once:true});window.__ambient=au;var p=au.play();if(p&&p.then)p.then(function(){var t0=performance.now();(function s(t){var k=Math.min(1,(t-t0)/200);if(!window.__ambTaken)au.volume=0.35*k;if(k<1&&!window.__ambTaken)requestAnimationFrame(s);})(t0);},function(){});}catch(e){}})();</script>
-<link rel="stylesheet" href="/css/style.css?v=20262380" />
-<link rel="stylesheet" href="/css/ask-voice.css?v=20262380" />
-<link rel="stylesheet" href="/css/book-island.css?v=20262380" />
-<link rel="stylesheet" href="/css/hero.css?v=20262380" />
-<link rel="stylesheet" href="/css/hero-facts.css?v=20262380" />
-<link rel="stylesheet" href="/css/hero-figure.css?v=20262380" />
-<link rel="stylesheet" href="/css/home-tiles.css?v=20262380" />
-<link rel="stylesheet" href="/css/testi-strip.css?v=20262380" />
-<link rel="stylesheet" href="/css/home-phone.css?v=20262380" />
-<link rel="stylesheet" href="/css/home-bg.css?v=20262380" />
-<link rel="stylesheet" href="/css/tags.css?v=20262380" />
-<script src="/js/motion-css.js?v=20262380"></script>
+<link rel="stylesheet" href="/css/style.css?v=20262382" />
+<link rel="stylesheet" href="/css/nav-menu.css?v=20262382" />
+<link rel="stylesheet" href="/css/ask-voice.css?v=20262382" />
+<link rel="stylesheet" href="/css/book-island.css?v=20262382" />
+<link rel="stylesheet" href="/css/hero.css?v=20262382" />
+<link rel="stylesheet" href="/css/hero-facts.css?v=20262382" />
+<link rel="stylesheet" href="/css/hero-figure.css?v=20262382" />
+<link rel="stylesheet" href="/css/home-tiles.css?v=20262382" />
+<link rel="stylesheet" href="/css/testi-strip.css?v=20262382" />
+<link rel="stylesheet" href="/css/home-phone.css?v=20262382" />
+<link rel="stylesheet" href="/css/home-bg.css?v=20262382" />
+<link rel="stylesheet" href="/css/home-layout.css?v=20262382" />
+<link rel="stylesheet" href="/css/tags.css?v=20262382" />
+<script src="/js/motion-css.js?v=20262382"></script>
 </head>
 <body>
 
@@ -37,7 +39,7 @@
 <div class="site-shell" id="siteShell">
 <header class="site-header" id="top">
   <nav class="nav" aria-label="Primary">
-    <a class="nav-home" href="/" aria-current="page">Home</a>
+    <a class="nav-home nav-mark" href="/" aria-current="page" aria-label="pallav, home">pallav<span class="nav-dot" aria-hidden="true">.</span></a>
     <ul class="nav-links">
       <li><a href="/works/">Work</a></li>
       <li><a href="/about">About</a></li>
@@ -66,8 +68,8 @@
   <!-- The headline on two lines, with two stickers that act out its words:
        a pointer cursor after "UX designer with", a small system of nodes before "an engineer's mindset", code brackets on
        "obvious". -->
-  <p class="hc-hi hc-rise" style="--d:0"><span class="hc-hi-in">Hi, I'm <button class="say" type="button" data-say="/assets/audio/sound-effects/pallav-bhatnagar.mp3" aria-describedby="say-home">Pallav Bhatnagar<span class="say-tip" id="say-home" role="tooltip"><span>Pronounced (Pah-luv Bhat-naah-gar)</span><span class="say-hint">Click to hear it (US English)</span></span></button>,</span></p>
-  <h1 class="hc-title hc-big"><span class="hc-line hc-rise" style="--d:90">UX designer with<span class="hs hs-knot" aria-hidden="true"><svg viewBox="0 0 64 64"><path class="hs-burst" d="M32 2l6.5 7.8 10-2.2 1.8 10 9.4 4.2-4.2 9.2 4.2 9.2-9.4 4.2-1.8 10-10-2.2L32 62l-6.5-7.8-10 2.2-1.8-10-9.4-4.2L8.5 33 4.3 23.8l9.4-4.2 1.8-10 10 2.2z"/><path d="M24 17l18 15-8.5 1.6 5 10.2-4.6 2.2-5-10.2L24 41.5z" fill="#fff" stroke="#1b1b39" stroke-width="2.6" stroke-linejoin="round"/></svg></span></span> <span class="hc-line hc-rise" style="--d:180"><span class="hs hs-app hs-swap-disc" aria-hidden="true"><svg viewBox="0 0 40 32"><circle cx="20" cy="16" r="14.5" fill="#d4d0f2"/><g fill="none" stroke="#1b1b39" stroke-width="2.2" stroke-linejoin="round"><path d="M14 21l6-10 6 10z"/></g><circle cx="20" cy="11" r="2.8" fill="#1b1b39"/><circle cx="14" cy="21" r="2.8" fill="#1b1b39"/><circle cx="26" cy="21" r="2.8" fill="#1b1b39"/></svg></span>an <span class="hc-blue">engineer's mindset</span><span class="hs hs-tick hs-swap-card" aria-hidden="true"><svg viewBox="0 0 40 32"><rect x="1.5" y="1.5" width="37" height="29" rx="6" fill="#cfe7b0" stroke="#215452" stroke-width="2.4"/><g fill="none" stroke="#215452" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10l-6 6 6 6M26 10l6 6-6 6M22.5 8.5l-5 15"/></g></svg></span></span></h1>
+  <p class="hc-hi hc-rise" style="--d:0"><span class="hc-hi-in">Hi, I'm <button class="say" type="button" data-say="/assets/audio/sound-effects/pallav-bhatnagar.mp3" aria-describedby="say-home">Pallav Bhatnagar<span class="say-tip" id="say-home" role="tooltip"><span>Pronounced (Pah-luv Bhat-naah-gar)</span><span class="say-hint">Click to hear it (US English)</span></span></button></span></p>
+  <h1 class="hc-title hc-big"><span class="hc-line hc-rise" style="--d:90"><span class="hc-seg">UX designer</span> <span class="hc-seg">with an</span><span class="hs hs-knot" aria-hidden="true"><svg viewBox="0 0 64 64"><path class="hs-burst" d="M32 2l6.5 7.8 10-2.2 1.8 10 9.4 4.2-4.2 9.2 4.2 9.2-9.4 4.2-1.8 10-10-2.2L32 62l-6.5-7.8-10 2.2-1.8-10-9.4-4.2L8.5 33 4.3 23.8l9.4-4.2 1.8-10 10 2.2z"/><path d="M24 17l18 15-8.5 1.6 5 10.2-4.6 2.2-5-10.2L24 41.5z" fill="#fff" stroke="#1b1b39" stroke-width="2.6" stroke-linejoin="round"/></svg></span></span> <span class="hc-line hc-rise" style="--d:180"><span class="hs hs-app hs-swap-disc" aria-hidden="true"><svg viewBox="0 0 40 32"><circle cx="20" cy="16" r="14.5" fill="#d4d0f2"/><g fill="none" stroke="#1b1b39" stroke-width="2.2" stroke-linejoin="round"><path d="M14 21l6-10 6 10z"/></g><circle cx="20" cy="11" r="2.8" fill="#1b1b39"/><circle cx="14" cy="21" r="2.8" fill="#1b1b39"/><circle cx="26" cy="21" r="2.8" fill="#1b1b39"/></svg></span><span class="hc-blue"><span class="hc-seg">engineer's</span> <span class="hc-seg">mindset.</span></span><span class="hs hs-tick hs-swap-card" aria-hidden="true"><svg viewBox="0 0 40 32"><rect x="1.5" y="1.5" width="37" height="29" rx="6" fill="#cfe7b0" stroke="#215452" stroke-width="2.4"/><g fill="none" stroke="#215452" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10l-6 6 6 6M26 10l6 6-6 6M22.5 8.5l-5 15"/></g></svg></span></span></h1>
   <p class="hc-lede hc-rise" style="--d:340">I've designed fintech and supply chain products,<br class="lede-br" /> turning data, rules and edge cases into screens that feel simple.</p>
   <button class="hc-ask hc-rise" id="askAiTrigger" type="button" aria-haspopup="dialog" aria-controls="askPanel" aria-expanded="false" aria-label="Talk to my Work" style="--d:420">
     <span class="hc-glow" aria-hidden="true"></span>
@@ -75,7 +77,10 @@
     <span class="hc-q" aria-hidden="true"><span>What impact did your work have?</span></span>
     <span class="hc-go" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none"><path d="M5.5 2.75 9.75 7 5.5 11.25" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   </button>
-  <a class="hc-link hc-resume hc-rise" href="/assets/documents/resume/resume.pdf" data-site-resume download style="--d:520"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download resume</a>
+  <div class="hc-row hc-rise" style="--d:520">
+    <p class="hc-nudge">Short on time? <span class="hc-nudge-b">Talk to my work.</span></p>
+    <a class="hc-link hc-resume" href="/assets/documents/resume/resume.pdf" data-site-resume download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download resume</a>
+  </div>
   <!-- The foot of the first screen: three quiet facts, then a link down to
        the work. The hero fills the screen (css/hero.css), so the projects
        start below it. -->
@@ -94,14 +99,14 @@
   <div class="hc-foot hc-rise" style="--d:640">
     <div class="hc-facts-view">
     <ul class="hc-facts">
-      <li class="hc-fact"><span class="hc-fact-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span class="hc-fact-txt"><b>5+ years in UX</b><span>Designing since 2016</span></span></li>
-      <li class="hc-fact"><span class="hc-fact-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 21 8l-9 4.5L3 8z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16 9 4.5 9-4.5"/></svg></span><span class="hc-fact-txt"><b>8+ projects across industries</b><span>Fintech, supply chain and more</span></span></li>
-      <li class="hc-fact"><span class="hc-fact-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 6.5 6.5 4-4L21 17"/><path d="M15 17h6v-6"/></svg></span><span class="hc-fact-txt"><b>41% fewer checkout drop-offs</b><span>After a redesign, tested with users</span></span></li>
+      <li class="hc-fact"><span class="hc-fact-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span class="hc-fact-txt"><b>5+ years in UX</b><span>Across three teams</span></span></li>
+      <li class="hc-fact"><span class="hc-fact-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 21 8l-9 4.5L3 8z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16 9 4.5 9-4.5"/></svg></span><span class="hc-fact-txt"><b>8+ projects</b><span>Fintech, supply chain etc.</span></span></li>
+      <li class="hc-fact"><span class="hc-fact-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 6.5 6.5 4-4L21 17"/><path d="M15 17h6v-6"/></svg></span><span class="hc-fact-txt"><b>41% fewer drop-offs</b><span>Tested with users</span></span></li>
     </ul>
     <ul class="hc-facts hc-facts-copy" aria-hidden="true">
-      <li class="hc-fact"><span class="hc-fact-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span class="hc-fact-txt"><b>5+ years in UX</b><span>Designing since 2016</span></span></li>
-      <li class="hc-fact"><span class="hc-fact-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 21 8l-9 4.5L3 8z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16 9 4.5 9-4.5"/></svg></span><span class="hc-fact-txt"><b>8+ projects across industries</b><span>Fintech, supply chain and more</span></span></li>
-      <li class="hc-fact"><span class="hc-fact-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 6.5 6.5 4-4L21 17"/><path d="M15 17h6v-6"/></svg></span><span class="hc-fact-txt"><b>41% fewer checkout drop-offs</b><span>After a redesign, tested with users</span></span></li>
+      <li class="hc-fact"><span class="hc-fact-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span class="hc-fact-txt"><b>5+ years in UX</b><span>Across three teams</span></span></li>
+      <li class="hc-fact"><span class="hc-fact-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 21 8l-9 4.5L3 8z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16 9 4.5 9-4.5"/></svg></span><span class="hc-fact-txt"><b>8+ projects</b><span>Fintech, supply chain etc.</span></span></li>
+      <li class="hc-fact"><span class="hc-fact-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 6.5 6.5 4-4L21 17"/><path d="M15 17h6v-6"/></svg></span><span class="hc-fact-txt"><b>41% fewer drop-offs</b><span>Tested with users</span></span></li>
     </ul>
     </div>
     <a class="hc-down" href="#projects" aria-label="Featured work, this way"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5 8 10l3.5-3.5"/></svg></a>
@@ -400,18 +405,19 @@
 </dialog>
 
 <!-- Content: your details (js/content.js) and projects (js/projects.js). -->
-<script src="/js/content.js?v=20262380" defer fetchpriority="high"></script>
-<script src="/js/projects.js?v=20262380" defer fetchpriority="high"></script>
-<script src="/js/render.js?v=20262380" defer fetchpriority="high"></script>
-<script src="/js/script.js?v=20262380" defer fetchpriority="high"></script>
-<script src="/js/ask-voice.js?v=20262380" defer></script>
-<script src="/js/lumos.js?v=20262380" defer></script>
-<script src="/js/hero.js?v=20262380" defer fetchpriority="high"></script>
-<script src="/js/fold.js?v=20262380" defer></script>
-<script src="/js/hero-facts.js?v=20262380" defer></script>
-<script src="/js/hero-figure.js?v=20262380" defer></script>
-<script src="/js/testi-strip.js?v=20262380" defer></script>
-<script src="/js/book-island.js?v=20262380" defer></script>
-<script src="/js/drift.js?v=20262380" defer></script>
+<script src="/js/content.js?v=20262382" defer fetchpriority="high"></script>
+<script src="/js/projects.js?v=20262382" defer fetchpriority="high"></script>
+<script src="/js/render.js?v=20262382" defer fetchpriority="high"></script>
+<script src="/js/nav-menu.js?v=20262382" defer></script>
+<script src="/js/script.js?v=20262382" defer fetchpriority="high"></script>
+<script src="/js/ask-voice.js?v=20262382" defer></script>
+<script src="/js/lumos.js?v=20262382" defer></script>
+<script src="/js/hero.js?v=20262382" defer fetchpriority="high"></script>
+<script src="/js/fold.js?v=20262382" defer></script>
+<script src="/js/hero-facts.js?v=20262382" defer></script>
+<script src="/js/hero-figure.js?v=20262382" defer></script>
+<script src="/js/testi-strip.js?v=20262382" defer></script>
+<script src="/js/book-island.js?v=20262382" defer></script>
+<script src="/js/drift.js?v=20262382" defer></script>
 </body>
 </html>

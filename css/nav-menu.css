@@ -1,0 +1,409 @@
+/* =========================================================
+   Nav, trial layout: the "pallav." wordmark in place of Home, and on phones
+   a menu button that opens a full-screen menu (js/nav-menu.js): the pages
+   as large numbered links, Download resume and Talk to my Work as two
+   cards, then the theme and the display settings.
+   ========================================================= */
+
+/* ---------- The wordmark ---------- */
+.nav-home.nav-mark {
+  font-size: max(var(--min-fs, 0px), 1.375rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+.nav-dot {
+  color: #1f6b5e;
+}
+:root[data-theme="dark"] .nav-dot {
+  color: #e9c58f;
+}
+
+/* ---------- The menu button (phones only) ---------- */
+.nav-burger {
+  display: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin-right: -0.375rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+.nav-burger svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.nav-burger:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+@media (max-width: 640px) {
+  .nav-burger {
+    display: grid;
+  }
+  .nav-home.nav-mark {
+    font-size: max(var(--min-fs, 0px), 1.25rem);
+  }
+  /* Work and About move into the menu. */
+  .nav-links > li:not(.nav-ctrls) {
+    display: none !important;
+  }
+  .nav-ctrls {
+    gap: 0.75rem;
+  }
+}
+
+/* ---------- The menu ---------- */
+.mm {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  padding: 0 calc(var(--pad, 1rem) + 0.875rem) calc(1rem + env(safe-area-inset-bottom));
+  background: var(--bg);
+  color: var(--ink);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* Closed, only the top row shows: the same height as the nav, so the
+     menu starts as the nav bar itself and unrolls down from it (nav-menu.js
+     sets --mm-top). Closing rolls it back up, a little faster. */
+  clip-path: inset(0 0 calc(100% - var(--mm-top, 4rem)) 0);
+  transition: clip-path 0.28s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.mm.is-open {
+  clip-path: inset(0);
+  transition: clip-path 0.6s cubic-bezier(0.32, 0.72, 0, 1); /* a calm unroll (was 0.45s) */
+}
+.mm[hidden] {
+  display: none;
+}
+html.mm-lock,
+html.mm-lock body {
+  overflow: hidden;
+}
+
+.mm-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* the same height as the nav, so the wordmark and the close button sit
+     exactly where the wordmark and the menu button were (nav-menu.js) */
+  min-height: var(--mm-top, 4rem);
+}
+/* The display settings and theme buttons beside the close button, where
+   they sit in the nav. */
+.mm-ctrls {
+  display: flex;
+  align-items: center;
+  gap: 0.8125rem;
+}
+/* the close button is wider than the menu button it replaces, so it tucks
+   in a little to keep all three icons where they are in the nav */
+.mm-ctrls .mm-close {
+  margin-left: -0.4375rem;
+}
+.mm-ic-btn {
+  display: grid;
+  place-items: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.mm-ic-btn svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  overflow: visible;
+}
+.mm-ic-btn:active {
+  transform: scale(0.92);
+}
+.mm-close {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: -0.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+.mm-close svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* The pages: large, numbered, with a hairline under each. */
+.mm-nav ol {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.mm-nav a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--hairline);
+  color: var(--ink);
+  text-decoration: none;
+}
+.mm-n {
+  min-width: 1.25rem;
+  font-size: max(var(--min-fs, 0px), 0.75rem);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+.mm-t {
+  font-size: max(var(--min-fs, 0px), 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+.mm-nav a[aria-current="page"],
+.mm-nav a[aria-current="page"] .mm-n {
+  color: #1f6b5e;
+}
+:root[data-theme="dark"] .mm-nav a[aria-current="page"],
+:root[data-theme="dark"] .mm-nav a[aria-current="page"] .mm-n {
+  color: #e9c58f;
+}
+.mm-nav a:focus-visible,
+.mm-close:focus-visible,
+.mm-ic-btn:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+
+/* Talk to my Work, as a card (pages with the chat): the chat box's colours
+   on its edge and as a soft glow inside, its sparkle, what it is, and a
+   quiet "Talk to me". The whole card is the button. */
+.mm-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: auto;
+  padding-top: 2rem;
+}
+.mm-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  padding: 0.875rem;
+  border: 1px solid transparent;
+  border-radius: 1rem;
+  background:
+    linear-gradient(var(--bg), var(--bg)) padding-box,
+    linear-gradient(120deg, #3965fa, #a56bff 45%, #f2369a) border-box;
+  box-shadow:
+    -1.25rem 1rem 2.5rem -1.5rem rgb(57 101 250 / 0.32),
+    1.25rem 1.25rem 2.5rem -1.5rem rgb(242 54 154 / 0.26);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.16s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.mm-card:active {
+  transform: scale(0.98);
+}
+/* The glow inside: blue from the top left, pink from the bottom right. */
+.mm-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(120% 90% at 0% 0%, rgb(57 101 250 / 0.11), transparent 60%),
+    radial-gradient(110% 90% at 100% 100%, rgb(242 54 154 / 0.09), transparent 60%);
+}
+:root[data-theme="dark"] .mm-card::before {
+  background: radial-gradient(120% 90% at 0% 0%, rgb(57 101 250 / 0.2), transparent 60%),
+    radial-gradient(110% 90% at 100% 100%, rgb(242 54 154 / 0.16), transparent 60%);
+}
+:root[data-theme="dark"] .mm-card {
+  box-shadow:
+    -1.25rem 1rem 2.5rem -1.5rem rgb(57 101 250 / 0.45),
+    1.25rem 1.25rem 2.5rem -1.5rem rgb(242 54 154 / 0.35);
+}
+.mm-ai-head {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+.mm-ic {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.125rem;
+  height: 2.125rem;
+  border-radius: 0.625rem;
+  background: linear-gradient(135deg, #3965fa, #a56bff 55%, #f2369a);
+  color: #fff;
+  box-shadow: 0 0.375rem 1rem -0.375rem rgb(165 107 255 / 0.7);
+}
+.mm-ic svg {
+  width: 0.9375rem;
+  height: 0.9375rem;
+}
+.mm-ai-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 0.0625rem;
+  min-width: 0;
+}
+.mm-ai-txt b {
+  font-size: max(var(--min-fs, 0px), 1rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.mm-ai-txt span {
+  font-size: max(var(--min-fs, 0px), 0.75rem);
+  color: var(--ink-soft);
+}
+.mm-ai-desc {
+  margin: 0.625rem 0 0;
+  font-size: max(var(--min-fs, 0px), 0.875rem);
+  line-height: 1.45;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+/* A caret in a circle at the right of the card's head. */
+.mm-ai-go {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  margin-left: auto;
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  color: var(--ink);
+}
+.mm-ai-go svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.mm-card:active .mm-ai-go svg {
+  transform: translateX(0.125rem);
+}
+.mm-card:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* The display settings, opened from the menu, sit on top of it; the menu
+   takes no taps underneath (nav-menu.js). */
+html.mm-dsp .dsp {
+  z-index: 1001 !important;
+}
+html.mm-dsp .mm {
+  pointer-events: none;
+}
+
+/* ---------- The menu button turning into a cross ----------
+   The close button draws the same three lines as the menu button, in the
+   same spot. As the menu opens, the top and bottom lines turn 45deg into a
+   cross and the middle one shrinks away; closing turns them back, so the
+   nav's menu button is there again as the menu rolls up. */
+.mm-close path {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+  transition:
+    transform 0.28s cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 0.2s ease;
+}
+.mm.is-open .mm-close .mm-l1 {
+  transform: rotate(45deg) translateY(5px);
+}
+.mm.is-open .mm-close .mm-l2 {
+  opacity: 0;
+  transform: scaleX(0.2);
+}
+.mm.is-open .mm-close .mm-l3 {
+  transform: rotate(-45deg) translateY(-5px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mm-close path {
+    transition: none;
+  }
+}
+html[data-motion="calm"] .mm-close path {
+  transition: none;
+}
+/* A focus the script moved after a tap shows no ring (nav-menu.js). */
+.mm .is-quiet:focus-visible,
+.nav-burger.is-quiet:focus-visible {
+  outline: none;
+}
+
+/* ---------- Motion: the menu unrolls from the nav; its parts rise in turn ----------
+   The links and the card rise 8px and fade in, 50ms apart, while the menu
+   opens. Closing, they stay put while the menu rolls up over them
+   (.is-closing). Reduced motion and Calm: a plain 200ms crossfade, nothing
+   moves. */
+.mm.is-open .mm-nav li,
+.mm.is-open .mm-cards {
+  transition:
+    opacity 0.35s ease,
+    transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  transition-delay: calc(var(--i, 0) * 50ms + 120ms);
+}
+.mm:not(.is-open):not(.is-closing) .mm-nav li,
+.mm:not(.is-open):not(.is-closing) .mm-cards {
+  opacity: 0;
+  transform: translateY(0.5rem);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mm,
+  .mm.is-open {
+    clip-path: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .mm.is-open {
+    opacity: 1;
+  }
+  .mm .mm-nav li,
+  .mm .mm-cards {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+html[data-motion="calm"] .mm,
+html[data-motion="calm"] .mm.is-open {
+  clip-path: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+html[data-motion="calm"] .mm.is-open {
+  opacity: 1;
+}
+html[data-motion="calm"] .mm .mm-nav li,
+html[data-motion="calm"] .mm .mm-cards {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+@media (forced-colors: active) {
+  .mm-card {
+    border-color: CanvasText;
+  }
+}

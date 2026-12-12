@@ -1,0 +1,313 @@
+/* =========================================================
+   Home hero, trial layout: flush left, a heavier two-line headline, the
+   chat box the full width of the column, and two example questions beside
+   Download resume. Phones: the headline on four lines at the top; the facts
+   strip, the chat box and the resume link at the foot of the screen.
+   Loaded last on Home, so it wins over the earlier hero rules.
+   ========================================================= */
+
+/* ---------- Every width ---------- */
+.hc {
+  justify-items: start !important;
+  text-align: left !important;
+}
+.hc > .hc-hi,
+.hc > .hc-title,
+.hc > .hc-lede,
+.hc > .hc-ask,
+.hc > .hc-row {
+  justify-self: start !important;
+  text-align: left !important;
+  /* in line with the wordmark (the nav's inner padding) */
+  margin-left: 0.875rem !important;
+  margin-right: 0 !important;
+  grid-column: 1 / -1 !important;
+}
+.hc > .hc-row {
+  grid-row: 6;
+}
+.hc-big .hc-line {
+  margin-inline: 0 !important;
+}
+/* The stickers rest for this layout (markup kept). */
+.hc-title .hs {
+  display: none !important;
+}
+
+/* "Hi, I'm Pallav Bhatnagar": the name in bold. */
+.hc .hc-hi .say {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* The headline: extra bold and tight; the second line in the accent colour. */
+.hc-title.hc-big {
+  font-weight: 800 !important;
+  letter-spacing: -0.05em !important;
+  line-height: 0.98 !important;
+  word-spacing: 0;
+  font-size: max(var(--min-fs, 0px), clamp(2.75rem, 7.4vw, 5.5rem));
+}
+.hc-seg {
+  display: inline;
+}
+
+/* The description wraps on its own (no forced break). */
+.hc .hc-lede {
+  max-width: 34em !important;
+  margin-top: 1.25rem;
+  text-wrap: pretty !important;
+}
+.hc-lede .lede-br {
+  display: none;
+}
+
+/* The chat box: the full width of the column. */
+.hc > .hc-ask {
+  max-width: none !important;
+  min-height: 3.875rem !important; /* a little taller (was 3.5rem) */
+  margin-top: 1.375rem !important; /* closer to the description (was 2rem) */
+  padding-left: 1.25rem !important;
+}
+
+/* A line inviting people to use the chat box on the left (the box already
+   turns through example questions), Download resume on the right. */
+.hc-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  width: 100%;
+  margin-top: 1rem;
+}
+.hc-nudge {
+  margin: 0;
+  font-size: max(var(--min-fs, 0px), 1.0625rem); /* the same size as Download resume */
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+.hc-row .hc-resume {
+  margin: 0 !important;
+  justify-self: auto !important;
+}
+
+/* The chat box and the row below it: a little narrower than the column
+   (86% of it), so the resume link ends where the box does. Phones: the
+   full width. */
+.hc > .hc-ask,
+.hc > .hc-row {
+  width: calc((100% - 1.75rem) * 0.86) !important;
+}
+@media (max-width: 640px) {
+  .hc > .hc-ask,
+  .hc > .hc-row {
+    width: calc(100% - 1.75rem) !important;
+  }
+  .hc > .hc-ask {
+    min-height: 3.625rem !important;
+  }
+  /* "Short on time?" on the left, Download resume on the right. */
+  .hc > .hc-row {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+  /* Download resume stays on one line; the line beside it breaks, if it
+     must, between its two halves ("Short on time?" / "Talk to my work."). */
+  .hc-row .hc-resume {
+    flex: none;
+    white-space: nowrap;
+  }
+  .hc-nudge-b {
+    white-space: nowrap;
+  }
+  /* Both the same size as each other. */
+  .hc-nudge,
+  .hc-row .hc-resume {
+    font-size: max(var(--min-fs, 0px), 0.9375rem) !important;
+  }
+}
+
+/* ---------- Desktop and tablet: the hero a touch smaller (about 6%) ----------
+   The name, headline, description, chat box, the line under it and the
+   resume link, together. */
+@media (min-width: 641px) {
+  .hc > .hc-hi {
+    font-size: max(var(--min-fs, 0px), 1.3rem) !important;
+  }
+  .hc-title.hc-big {
+    font-size: max(var(--min-fs, 0px), clamp(2.6rem, 6.95vw, 5.15rem));
+  }
+  .hc > .hc-lede {
+    font-size: max(var(--min-fs, 0px), 1.25rem) !important;
+  }
+  .hc > .hc-ask {
+    min-height: 3.625rem !important;
+  }
+  .hc > .hc-ask,
+  .hc > .hc-row {
+    width: calc((100% - 1.75rem) * 0.81) !important; /* was 0.86, in step with the headline */
+  }
+  .hc-ask .hc-q {
+    font-size: max(var(--min-fs, 0px), 1.0625rem) !important;
+  }
+  .hc-nudge,
+  .hc-row .hc-resume {
+    font-size: max(var(--min-fs, 0px), 1rem) !important;
+  }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 640px) {
+  /* A column: the words at the top, the facts, chat box and resume link
+     pushed to the foot of the screen. */
+  .hc {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch !important;
+  }
+  .hc > .hc-ask,
+  .hc > .hc-row {
+    align-self: flex-start;
+  }
+  .hc > .hc-hi,
+  .hc > .hc-title,
+  .hc > .hc-lede {
+    align-self: flex-start;
+  }
+  .hc-title.hc-big {
+    font-size: max(var(--min-fs, 0px), clamp(2.5rem, 15.8vw, 4.75rem));
+    line-height: 0.98 !important;
+    letter-spacing: -0.05em !important;
+  }
+  .hc-seg {
+    display: block;
+  }
+  /* The headline runs the full width of the column. */
+  .hc > .hc-title {
+    width: calc(100% - 1.75rem) !important;
+  }
+  .hc .hc-lede {
+    max-width: none !important;
+    margin-top: 1rem;
+    font-size: max(var(--min-fs, 0px), 0.9375rem) !important;
+  }
+  .hc > .hc-foot {
+    order: 1;
+    margin-top: auto !important;
+    padding-top: 2rem;
+  }
+  .hc > .hc-ask {
+    order: 2;
+    margin-top: 1rem !important;
+  }
+  .hc > .hc-row {
+    order: 3;
+    margin-top: 1rem !important;
+  }
+  .hc-down {
+    display: none !important;
+  }
+
+  /* The facts as pills sliding past, each in its own colour (the tile
+     colours of the desktop row: lilac blue, sage, pink) with its icon in a
+     round tile. */
+  .hc .fl-ticker {
+    padding: 0.25rem 0;
+    border: 0;
+  }
+  .hc .fl-run {
+    gap: 0.5rem;
+    padding-right: 0.5rem;
+  }
+  .hc .fl-run li:not(.fl-star) {
+    --pc: #c3cff9;
+    --pi: #1b1b39;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.3125rem 1rem 0.3125rem 0.3125rem;
+    border: 1px solid color-mix(in srgb, var(--pc) 85%, var(--ink) 6%);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--pc) 34%, var(--bg));
+  }
+  .hc .fl-run li:nth-child(6n + 3) {
+    --pc: #cfe7b0;
+    --pi: #215452;
+  }
+  .hc .fl-run li:nth-child(6n + 5) {
+    --pc: #fbd0e4;
+    --pi: #7a1f4f;
+  }
+  :root[data-theme="dark"] .hc .fl-run li:not(.fl-star) {
+    border-color: color-mix(in srgb, var(--pc) 32%, var(--bg));
+    background: color-mix(in srgb, var(--pc) 12%, var(--bg));
+  }
+  .hc .fl-run .fl-stk {
+    display: grid !important;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    rotate: 0deg;
+    box-shadow: none;
+    background: var(--pc);
+    color: var(--pi);
+  }
+  .hc .fl-run .fl-stk svg {
+    width: 52%;
+    height: 52%;
+  }
+  .hc .fl-run .fl-star {
+    display: none !important;
+  }
+  .hc .fl-run b {
+    font-size: max(var(--min-fs, 0px), 0.875rem);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .hc .fl-run span {
+    font-size: max(var(--min-fs, 0px), 0.8125rem);
+  }
+
+  /* The description at three quarters of the column, so it reads as a
+     short paragraph under the headline. */
+  .hc > .hc-lede {
+    width: calc((100% - 1.75rem) * 0.75) !important;
+  }
+}
+
+/* ---------- Tablet and desktop: the facts row as wide as the nav ----------
+   From the wordmark's left edge to the last nav icon's right edge, spread
+   evenly, with the arrow down to the work centred below. */
+@media (min-width: 641px) {
+  .hc > .hc-foot {
+    width: calc(100% - 1.75rem) !important;
+    margin-left: 0.875rem !important;
+    margin-right: 0 !important;
+  }
+  .hc .fl-ix .fl-row {
+    justify-content: space-between;
+    column-gap: 1.5rem;
+  }
+  /* the facts and the arrow sit a little lower, nearer the fold */
+  .hc > .hc-foot {
+    translate: 0 1.25rem;
+  }
+  /* the arrow a little closer under the facts */
+  .hc-foot .hc-down {
+    translate: 0 -0.5rem;
+  }
+}
+
+/* The narrowest phones (up to 380px): the longest example question still
+   fits in the box, with the text a touch smaller and the usual inset. */
+@media (max-width: 380px) {
+  .hc > .hc-ask {
+    padding-left: 1.125rem !important;
+    gap: 0.625rem !important;
+  }
+  .hc-ask .hc-q {
+    font-size: max(var(--min-fs, 0px), 0.9375rem) !important;
+  }
+}

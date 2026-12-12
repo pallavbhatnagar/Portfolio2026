@@ -28,11 +28,12 @@
 <script>(function(){var d=document.documentElement;d.classList.add("js");try{if(!sessionStorage.getItem("preloaded"))d.classList.add("is-preloading");}catch(e){}try{var s=localStorage.getItem("theme");var dark=s?s==="dark":matchMedia("(prefers-color-scheme: dark)").matches;if(dark){d.setAttribute("data-theme","dark");var tc=document.querySelector("meta[name=theme-color]");if(tc)tc.setAttribute("content","#141414");}}catch(e){}})();</script>
 <style>/* First paint, before the stylesheets load: the page colour for the theme, and the hello screen colour while it shows, so nothing flashes white. */html{background:#fff}html[data-theme="dark"]{background:#141414}html.is-preloading{background:#0d0d0d}html.is-preloading[data-theme="dark"]{background:#fff}</style>
 <script>/* Music carrying on from the last page: started here, before the rest of the page loads, so the gap between pages is as short as possible (script.js takes it over). Skipped where a page can't set the volume (iPhone, iPad). */(function(){try{if(sessionStorage.getItem("ambient")!=="on")return;var au=new Audio("/assets/audio/ambient/ambient.mp3");au.volume=0.5;if(au.volume!==0.5)return;au.loop=true;au.preload="auto";au.volume=0;var at=parseFloat(sessionStorage.getItem("ambient-at"))||0,lf=parseFloat(sessionStorage.getItem("ambient-left"))||0;if(at>0)au.addEventListener("loadedmetadata",function(){var g=lf>0?(Date.now()-lf)/1000:0;au.currentTime=(at+g)%(au.duration||at+g+1);},{once:true});window.__ambient=au;var p=au.play();if(p&&p.then)p.then(function(){var t0=performance.now();(function s(t){var k=Math.min(1,(t-t0)/200);if(!window.__ambTaken)au.volume=0.35*k;if(k<1&&!window.__ambTaken)requestAnimationFrame(s);})(t0);},function(){});}catch(e){}})();</script>
-<link rel="stylesheet" href="/css/style.css?v=20262380" />
-<link rel="stylesheet" href="/css/ask-voice.css?v=20262380" />
-<link rel="stylesheet" href="/css/ainn.css?v=20262380" />
-<link rel="stylesheet" href="/css/tags.css?v=20262380" />
-<script src="/js/motion-css.js?v=20262380"></script>
+<link rel="stylesheet" href="/css/style.css?v=20262382" />
+<link rel="stylesheet" href="/css/nav-menu.css?v=20262382" />
+<link rel="stylesheet" href="/css/ask-voice.css?v=20262382" />
+<link rel="stylesheet" href="/css/ainn.css?v=20262382" />
+<link rel="stylesheet" href="/css/tags.css?v=20262382" />
+<script src="/js/motion-css.js?v=20262382"></script>
 </head>
 <body>
 
@@ -41,7 +42,7 @@
 
 <header class="site-header" id="top">
   <nav class="nav" aria-label="Primary">
-    <a class="nav-home" href="/">Home</a>
+    <a class="nav-home nav-mark" href="/" aria-label="pallav, home">pallav<span class="nav-dot" aria-hidden="true">.</span></a>
     <ul class="nav-links">
       <li><a href="/works/" aria-current="page">Work</a></li>
       <li><a href="/about">About</a></li>
@@ -220,6 +221,13 @@
 
 <section class="cs-ch" id="shape" data-tone="butter">
 <h2 class="ab-r">Shaping the product</h2>
+<h3 class="cs-sub ab-r">Where I started</h3>
+<p class="ab-r">My first Figma frames treated the work as one record at a time: the customer's data on one side, up to four AI options on the other, each with a confidence score, and a rough overview of counts, quick filters and a table.</p>
+<div class="nn-early">
+<figure class="nn-fig ab-r" style="--i:0"><button class="nn-shot" type="button" data-full="/assets/projects/ainamenormalization/images/early-record.webp" data-fw="2880" data-fh="1683" data-group="early" data-cap="An early Figma frame: one record, the customer's data beside four AI options, each with only a score" aria-label="Open full screen: the early record frame"><img src="/assets/projects/ainamenormalization/images/early-record-crop.webp" alt="An early record screen: the customer's raw data on the left, and four AI options on the right with confidence scores from 4% to 20%" width="1400" height="818" loading="lazy" decoding="async"><span class="nn-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><figcaption>The first record screen: four options, scored but not explained</figcaption></figure>
+<figure class="nn-fig ab-r" style="--i:1"><button class="nn-shot" type="button" data-full="/assets/projects/ainamenormalization/images/early-overview.webp" data-fw="1800" data-fh="1323" data-group="early" data-cap="An early Figma sketch of the overview: four counts, quick filters for High, Low and No Match, and a table" aria-label="Open full screen: the early overview sketch"><img src="/assets/projects/ainamenormalization/images/early-overview-crop.webp" alt="A rough overview sketch: four count boxes, quick filters for High, Low and No Match, a search, and a table of supplier name, AI suggestion, confidence, status and action" width="1000" height="735" loading="lazy" decoding="async"><span class="nn-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button><figcaption>A first sketch of the overview: counts, filters and a table</figcaption></figure>
+</div>
+<p class="ab-r">Set against what I found, they had three gaps. A score with no evidence asked analysts to trust a number. Working through record 14 of 100 gave every record the same effort, easy or hard. And there was nowhere for leads to assign or approve work. The rest of the design came from closing those gaps.</p>
 <h3 class="cs-sub ab-r">How might we…</h3>
 <ul class="nn-hmw"><li class="ab-r" style="--i:0">…let analysts trust a confident match in seconds, without re-researching it?</li><li class="ab-r" style="--i:1">…make the hard cases faster without making the easy ones slower?</li><li class="ab-r" style="--i:2">…give leads control of priority, capacity and quality without making them a bottleneck?</li></ul>
 <h3 class="cs-sub ab-r">Four rules for every screen</h3>
@@ -601,14 +609,15 @@
 </dialog>
 
 <!-- Content: your details (js/content.js) and the project cards (js/projects.js). -->
-<script src="/js/content.js?v=20262380" defer fetchpriority="high"></script>
-<script src="/js/projects.js?v=20262380" defer fetchpriority="high"></script>
-<script src="/js/case.js?v=20262380" defer fetchpriority="high"></script>
-<script src="/js/ainn.js?v=20262380" defer></script>
-<script src="/js/render.js?v=20262380" defer fetchpriority="high"></script>
-<script src="/js/script.js?v=20262380" defer fetchpriority="high"></script>
-<script src="/js/ask-voice.js?v=20262380" defer></script>
-<script src="/js/lumos.js?v=20262380" defer></script>
-<script src="/js/drift.js?v=20262380" defer></script>
+<script src="/js/content.js?v=20262382" defer fetchpriority="high"></script>
+<script src="/js/projects.js?v=20262382" defer fetchpriority="high"></script>
+<script src="/js/case.js?v=20262382" defer fetchpriority="high"></script>
+<script src="/js/ainn.js?v=20262382" defer></script>
+<script src="/js/render.js?v=20262382" defer fetchpriority="high"></script>
+<script src="/js/nav-menu.js?v=20262382" defer></script>
+<script src="/js/script.js?v=20262382" defer fetchpriority="high"></script>
+<script src="/js/ask-voice.js?v=20262382" defer></script>
+<script src="/js/lumos.js?v=20262382" defer></script>
+<script src="/js/drift.js?v=20262382" defer></script>
 </body>
 </html>
