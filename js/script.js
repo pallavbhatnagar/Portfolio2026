@@ -345,10 +345,24 @@ window.addEventListener("pageshow", (e) => {
       shellScrollbarThumb.style.height = `${thumbH}px`;
       shellScrollbarThumb.style.top = `${scrollRatio * maxThumbTop}px`;
     };
+    // The page moving into the card as the chat opens (and being held in
+    // place there) is not the reader scrolling, so the thumb stays hidden for
+    // that moment.
+    let quietUntil = 0;
+    let wasOpen = document.body.classList.contains("ask-open");
+    new MutationObserver(() => {
+      const open = document.body.classList.contains("ask-open");
+      if (open !== wasOpen) quietUntil = performance.now() + 800;
+      wasOpen = open;
+    }).observe(document.body, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
     shellScroll.addEventListener(
       "scroll",
       () => {
         updateThumb();
+        if (performance.now() < quietUntil) return;
         shellScrollbar.classList.add("is-scrolling");
         clearTimeout(hideTimer);
         hideTimer = setTimeout(() => shellScrollbar.classList.remove("is-scrolling"), 900);
@@ -3880,6 +3894,12 @@ window.addEventListener("pageshow", (e) => {
     const holdInPlace = (el) => {
       if (!el || !el.isConnected) return () => {};
       const top = el.getBoundingClientRect().top;
+      // At the very top of the page nothing is held: the page moves down the
+      // few pixels of the card's margin with it. Holding it there scrolled the
+      // page 10px down as the chat opened, so it read as scrolled (the nav
+      // turned to its scrolled bar and the scroll bar moved off the top).
+      const shellEl = inShellScroll() ? shellScroll : null;
+      if (window.scrollY < 4 && (!shellEl || shellEl.scrollTop < 4)) return () => {};
       return () => {
         const until = performance.now() + 650;
         const step = () => {
