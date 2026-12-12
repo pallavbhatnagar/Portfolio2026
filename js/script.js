@@ -3112,12 +3112,11 @@ window.addEventListener("pageshow", (e) => {
     let seen = false,
       userPaused = false,
       heard = false;
+    // It streams as it plays (preload stays "none" and play() fetches what
+    // it needs). It used to be switched to preload="auto", which pulled the
+    // whole 10-16MB scene at once and held up every picture below it.
     const start = () => {
       if (!seen || userPaused || reduce.matches) return;
-      if (omVid.preload === "none") {
-        omVid.preload = "auto";
-        omVid.load();
-      }
       omVid.play().catch(() => {});
     };
     if ("IntersectionObserver" in window) {
@@ -3141,10 +3140,6 @@ window.addEventListener("pageshow", (e) => {
       }
       if (omVid.paused) {
         userPaused = false;
-        if (omVid.preload === "none") {
-          omVid.preload = "auto";
-          omVid.load();
-        }
         omVid.play().catch(() => {});
       }
     };
@@ -3170,10 +3165,6 @@ window.addEventListener("pageshow", (e) => {
       }
       userPaused = !omVid.paused;
       if (omVid.paused) {
-        if (omVid.preload === "none") {
-          omVid.preload = "auto";
-          omVid.load();
-        }
         omVid.play().catch(() => {});
       } else omVid.pause();
     });
@@ -3210,7 +3201,7 @@ window.addEventListener("pageshow", (e) => {
         omVid.setAttribute("aria-label", it.dataset.label || "");
         if (src) src.src = it.dataset.src;
         else omVid.src = it.dataset.src;
-        omVid.preload = "auto";
+        omVid.preload = "metadata"; // the new scene streams as it plays, not all at once
         omVid.load();
         showTag();
         if (wasPlaying || (!omVid.muted && !userPaused)) omVid.play().catch(() => {});
@@ -6050,4 +6041,61 @@ window.addEventListener("pageshow", (e) => {
   // Opening or closing the chat panel.
   new MutationObserver(() => paint(true)).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   paint(true);
+})();
+
+/* Pictures marked loading="lazy" are asked for about a screen and a half
+   before they scroll into view. Safari waits until a picture is nearly on
+   screen, so on iPhone they appeared late, one by one, as you scrolled;
+   other browsers already start well ahead. Pictures in a row that scrolls
+   sideways (the book shelf, card rows) all load together when the row comes
+   near, as they slide into view by themselves rather than with the page. */
+(() => {
+  if (!("IntersectionObserver" in window)) return;
+  const LAZY = 'img[loading="lazy"]';
+  const eager = (img) => {
+    img.loading = "eager";
+  };
+  // The nearest box that clips the picture sideways (a scrolling row).
+  const rowOf = (img) => {
+    for (let el = img.parentElement; el && el !== document.body; el = el.parentElement) {
+      const ox = getComputedStyle(el).overflowX;
+      if (ox !== "visible" && ox !== "clip" && el.scrollWidth > el.clientWidth + 2) return el;
+    }
+    return null;
+  };
+  const io = new IntersectionObserver(
+    (list) =>
+      list.forEach((e) => {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        if (e.target.tagName === "IMG") eager(e.target);
+        else e.target.querySelectorAll(LAZY).forEach(eager);
+      }),
+    { rootMargin: "150% 0px 150% 0px" },
+  );
+  const rows = new Set();
+  const watch = (imgs) =>
+    imgs.forEach((img) => {
+      const row = rowOf(img);
+      if (!row) io.observe(img);
+      else if (!rows.has(row)) {
+        rows.add(row);
+        io.observe(row);
+      }
+    });
+  const start = () => {
+    watch(document.querySelectorAll(LAZY));
+    // pictures the page adds later (cards, galleries) too
+    new MutationObserver((muts) =>
+      muts.forEach((m) =>
+        m.addedNodes.forEach((n) => {
+          if (n.nodeType !== 1) return;
+          watch(n.matches(LAZY) ? [n] : n.querySelectorAll(LAZY));
+        }),
+      ),
+    ).observe(document.body, { childList: true, subtree: true });
+  };
+  // after the first screen has drawn, so it doesn't slow the start
+  if (document.readyState === "complete") setTimeout(start, 200);
+  else addEventListener("load", () => setTimeout(start, 200), { once: true });
 })();

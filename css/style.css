@@ -8574,20 +8574,11 @@ main.ab:has(.ab-table) {
 }
 
 /* "Pallav", with how to say it: a small tooltip on hover, focus or tap. */
-/* The dotted line under a name you can hear: a row of small dots drawn as a
-   repeating background (not a dotted underline, which Safari and Firefox
-   thin out or drop). The dots scale with the text, never smaller than 1px. */
+/* A name you can hear: no line under it; the tooltip on hover, focus or tap
+   and the help cursor say it can be clicked. */
 .say {
   position: relative;
   text-decoration: none;
-  background-image: radial-gradient(
-    circle,
-    color-mix(in srgb, currentColor 45%, transparent) max(0.75px, 0.03em),
-    transparent calc(max(0.75px, 0.03em) + 0.6px)
-  );
-  background-size: max(4px, 0.15em) max(3px, 0.1em);
-  background-repeat: repeat-x;
-  background-position: 0 100%;
   cursor: help;
   outline: none;
 }
