@@ -21,9 +21,9 @@
     for (let i = 0; i < n; i++) html += `<i${i < on ? ' class="is-on"' : ""} style="--u:${i}"></i>`;
     box.innerHTML = html;
   });
-  // Stagger indexes for the journey map and the 7 -> 1 picture.
+  // Stagger indexes for the journey map.
   root
-    .querySelectorAll(".bn-lane, .bn-seven-row")
+    .querySelectorAll(".bn-lane")
     .forEach((row) => row.querySelectorAll("li").forEach((li, i) => li.style.setProperty("--k", i)));
 
   // ---------- Channel icons for the seven steps ----------

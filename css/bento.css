@@ -7,7 +7,6 @@
    ========================================================= */
 .off-bento {
   --bt-night: #141a12;
-  --bt-lime: #b6e37b;
   --bt-pad: 1.5rem;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));

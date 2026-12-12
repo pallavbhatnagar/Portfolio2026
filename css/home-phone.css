@@ -11,47 +11,6 @@
    5. Closing: the two buttons share the row evenly.
    ========================================================= */
 @media (max-width: 640px) {
-  /* ---------- 1. Hero facts: three figures in a row ---------- */
-  .fl-cx .fl-ticker {
-    display: none !important;
-  }
-  .fl-cx .fl-counters {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0;
-    margin: 0;
-    padding: 1.125rem 0;
-    border-top: 1px solid var(--hairline);
-    border-bottom: 1px solid var(--hairline);
-  }
-  .fl-cx .fl-counters li {
-    display: flex !important;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.25rem;
-    padding: 0 0.75rem !important;
-  }
-  .fl-cx .fl-counters li:first-child {
-    padding-left: 0 !important;
-  }
-  .fl-cx .fl-counters li + li {
-    border-left: 1px solid var(--hairline) !important;
-  }
-  .fl-cx .fl-num {
-    margin: 0 !important;
-    font-size: max(var(--min-fs, 0px), 1.75rem) !important;
-    line-height: 1;
-  }
-  .fl-cx .fl-txt b {
-    font-size: max(var(--min-fs, 0px), 0.875rem) !important;
-  }
-  .fl-cx .fl-txt span {
-    display: none !important;
-  }
-  .hc-down {
-    display: none !important;
-  }
-
   /* ---------- 2. Projects: a sideways swipe ---------- */
   .proj-tiles {
     display: flex !important;
@@ -60,7 +19,6 @@
     padding: 0.25rem var(--pad) 0.5rem;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--pad);
     overscroll-behavior-x: contain;
     scrollbar-width: none;
   }
@@ -128,9 +86,6 @@
   .vx-bar {
     display: none !important;
   }
-  .vx-card {
-    border-radius: 1rem !important;
-  }
 
   /* ---------- 4. Testimonials ---------- */
   .testi-head {
@@ -155,13 +110,7 @@
 
   /* ---------- 5. Closing ---------- */
   .next-actions {
-    display: grid !important;
     grid-template-columns: 1fr 1fr;
-    gap: 0.625rem;
-  }
-  .next-actions .btn {
-    width: 100%;
-    justify-content: center;
   }
 }
 
@@ -263,7 +212,6 @@
     min-width: 0;
   }
   .vx-card {
-    width: 100%;
     box-sizing: border-box;
   }
   .value {
@@ -283,9 +231,6 @@
    The result leads (a large figure with its line beside it), then what the
    habit is, then what you get and how long, side by side under a rule. */
 @media (max-width: 640px) {
-  .vx-card {
-    padding: 1.25rem 1.25rem 1.375rem !important;
-  }
   .vx-panel {
     display: flex !important;
     flex-direction: column;
@@ -354,13 +299,7 @@
     line-height: 1.08 !important;
     letter-spacing: -0.04em !important;
   }
-  .hc .hc-lede {
-    margin-top: 1rem !important;
-  }
   .hc > .hc-ask {
-    justify-self: stretch !important;
-    width: 100% !important;
-    max-width: none !important;
     margin-top: 1.5rem !important;
   }
   .hc > .hc-resume {
@@ -368,39 +307,6 @@
   }
   .hc > .hc-foot {
     margin-top: 0 !important;
-  }
-  .fl-cx .fl-counters {
-    padding: 1rem 0.5rem !important;
-    border: 0 !important;
-    border-radius: 1rem;
-    background: var(--surface);
-  }
-  :root[data-theme="dark"] .fl-cx .fl-counters {
-    background: var(--surface-2);
-  }
-  .fl-cx .fl-counters li {
-    align-items: center !important;
-    text-align: center;
-    padding: 0 0.5rem !important;
-  }
-  .fl-cx .fl-counters li:first-child {
-    padding-left: 0.5rem !important;
-  }
-  .fl-cx .fl-counters li + li {
-    border-left: 1px solid color-mix(in srgb, var(--ink) 10%, transparent) !important;
-  }
-  .fl-cx .fl-num {
-    justify-content: center;
-    font-size: max(var(--min-fs, 0px), 1.875rem) !important;
-  }
-  .fl-cx .fl-txt {
-    align-items: center;
-    text-align: center;
-  }
-  .fl-cx .fl-txt b {
-    font-size: max(var(--min-fs, 0px), 0.8125rem) !important;
-    font-weight: 500;
-    color: var(--ink-soft);
   }
   .fl,
   .fl * {
@@ -425,43 +331,9 @@
   .hc-big .hc-line {
     margin-inline: auto !important;
   }
-  .hc .hc-lede {
-    text-wrap: balance;
-  }
   .hc-ask .hc-q,
   .hc-ask .hc-q span {
     text-align: left;
-  }
-  .fl-cx .fl-counters,
-  :root[data-theme="dark"] .fl-cx .fl-counters {
-    background: none !important;
-    border-radius: 0;
-    padding: 0.25rem 0 !important;
-  }
-}
-/* Phones: more room above the figures, and no dividers between them. */
-@media (max-width: 640px) {
-  .hc {
-    grid-template-rows: auto auto auto auto auto auto 4rem auto !important;
-  }
-  .fl-cx .fl-counters li + li {
-    border-left: 0 !important;
-  }
-  .fl-cx .fl-counters {
-    border-top: 0 !important;
-    border-bottom: 0 !important;
-  }
-}
-/* Phones: more room under the nav and above the figures. */
-@media (max-width: 640px) {
-  .hc {
-    padding-top: calc(var(--pad) + 8.5rem) !important;
-    grid-template-rows: auto auto auto auto auto auto 5.25rem auto !important;
-  }
-}
-@media (max-width: 640px) {
-  .hc {
-    grid-template-rows: auto auto auto auto auto auto 7rem auto !important;
   }
 }
 
@@ -516,8 +388,7 @@
   .hc {
     min-height: 100vh !important;
     min-height: 100svh !important;
-    padding-bottom: 1rem !important; /* the strip sits near the foot of the screen, clear of its edge */
-    grid-template-rows: auto auto auto auto auto auto minmax(3rem, 1fr) auto !important;
+    padding-bottom: 1rem !important;
   }
   /* Phones: no arrow down to the work; the strip takes its place lower down. */
   .hc-down {
@@ -577,61 +448,6 @@
   }
   .hc > .hc-hi {
     margin-bottom: 0.875rem !important; /* was 0.45rem */
-  }
-}
-@media (max-width: 374px) {
-  .hc .hc-lede {
-    font-size: max(var(--min-fs, 0px), 0.9375rem) !important;
-  }
-}
-
-/* The hero figures in full at every width: number, label and the line under it. */
-.fl-cx .fl-counters .fl-txt span {
-  display: block !important;
-}
-@media (max-width: 1024px) {
-  .fl-cx .fl-counters .fl-txt span {
-    font-size: max(var(--min-fs, 0px), 0.8125rem) !important;
-    line-height: 1.35;
-    color: var(--ink-soft);
-  }
-}
-@media (max-width: 640px) {
-  .fl-cx .fl-counters .fl-txt {
-    gap: 0.125rem;
-  }
-  .fl-cx .fl-counters .fl-txt b {
-    color: var(--ink) !important;
-    font-weight: 600 !important;
-  }
-  .fl-cx .fl-counters .fl-txt span {
-    font-size: max(var(--min-fs, 0px), 0.75rem) !important;
-    max-width: 12ch;
-    margin-inline: auto;
-    text-wrap: balance;
-  }
-}
-/* The line under each figure: in full on wider screens, a short version on phones. */
-.fl-cx .fl-counters .fl-txt span.fl-short {
-  display: none !important;
-}
-.fl-cx .fl-counters .fl-txt span.fl-long {
-  display: inline !important;
-}
-@media (max-width: 640px) {
-  .fl-cx .fl-counters .fl-txt span.fl-long {
-    position: absolute !important;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
-  .fl-cx .fl-counters .fl-txt span.fl-short {
-    display: inline !important;
-  }
-  .fl-cx .fl-counters .fl-txt > span {
-    max-width: none !important;
   }
 }
 /* Phones: a touch larger, still on two lines. */
@@ -718,15 +534,6 @@
    The three figures under the hero and the closing "Currently" section with
    its buttons. Written to settle the older layers above (hence html in front
    and !important where they use it). */
-html .fl-cx .fl-num {
-  font-size: max(var(--min-fs, 0px), clamp(1.8rem, 2.75vw, 2.4rem)) !important;
-}
-html .fl-cx .fl-txt b {
-  font-size: max(var(--min-fs, 0px), 0.9375rem) !important;
-}
-html .fl-cx .fl-txt span {
-  font-size: max(var(--min-fs, 0px), 0.8125rem) !important;
-}
 html .next-ch .next-badge {
   font-size: max(var(--min-fs, 0px), 0.875rem);
 }
@@ -747,12 +554,6 @@ html .next-actions .nav-ai-ic {
   height: 1.125rem;
 }
 @media (max-width: 640px) {
-  html .fl-cx .fl-num {
-    font-size: max(var(--min-fs, 0px), 1.6875rem) !important;
-  }
-  html .fl-cx .fl-txt b {
-    font-size: max(var(--min-fs, 0px), 0.75rem) !important;
-  }
   html .next-ch .next-badge {
     font-size: max(var(--min-fs, 0px), 0.9375rem);
   }

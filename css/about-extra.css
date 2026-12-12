@@ -89,19 +89,21 @@
 }
 /* Dark theme: the line glows softly, the bold trace a little more, and the
    "now" dot (and any dot you point at) carries a bright halo, with the
-   pulsing ring glowing as it spreads. */
+   pulsing ring glowing as it spreads. The glows are SVG filters in the
+   drawing (about.html, #plg-*): Safari skips CSS drop-shadow on the shapes
+   inside an SVG and draws them dimmed. */
 :root[data-theme="dark"] .ab-path .pl-main {
-  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.35)) drop-shadow(0 0 8px rgba(170, 185, 255, 0.22));
+  filter: url(#plg-line);
 }
 :root[data-theme="dark"] .ab-path .pl-trace {
-  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.45)) drop-shadow(0 0 12px rgba(170, 185, 255, 0.3));
+  filter: url(#plg-trace);
 }
 :root[data-theme="dark"] .ab-path .pl-now,
 :root[data-theme="dark"] .ab-path .pl-node.is-focus {
-  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.7)) drop-shadow(0 0 12px rgba(170, 185, 255, 0.45));
+  filter: url(#plg-dot);
 }
 :root[data-theme="dark"] .ab-path .pl-ring {
-  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.5));
+  filter: url(#plg-ring);
 }
 @media (forced-colors: active) {
   .ab-path .pl-main,
@@ -300,17 +302,7 @@
    waveform that fills in as it plays (js/about-extra.js). Demo audio for
    now. Phones: its own row under the name. */
 .ab-sig .vn {
-  order: 2;
   margin-left: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.5rem 0.875rem 0.5rem 0.5rem;
-  border-radius: 999px;
-  background: var(--surface);
-}
-:root[data-theme="dark"] .ab-sig .vn {
-  background: var(--surface-2);
 }
 .vn-play {
   flex: none;
@@ -368,22 +360,9 @@
 .vn-wave i.is-on {
   background: var(--ink);
 }
-.ab-sig .ab-down {
-  order: 3;
-}
 @media (max-width: 640px) {
-  .ab-glance .ab-sig {
-    flex-wrap: wrap;
-  }
   .ab-sig .vn {
-    order: 4;
-    flex: 1 0 100%;
-    margin: 0.25rem 0 0;
     justify-content: flex-start;
-  }
-  .ab-sig .vn .vn-wave {
-    flex: 1;
-    justify-content: space-between;
   }
 }
 @media (forced-colors: active) {
@@ -399,27 +378,17 @@
    (18 bars, js/about-extra.js). */
 @media (max-width: 640px) {
   .ab-glance .ab-sig {
-    flex-wrap: nowrap !important;
     gap: 0.625rem;
   }
   .ab-sig .vn {
     order: 2 !important;
-    flex: none !important;
-    margin: 0 0 0 auto !important;
-    padding: 0.375rem 0.625rem 0.375rem 0.375rem;
-    gap: 0.5rem;
   }
   .ab-sig .vn .vn-wave {
-    flex: none !important;
-    justify-content: flex-start;
     height: 1.25rem;
   }
   .ab-sig .vn-play {
     width: 1.75rem;
     height: 1.75rem;
-  }
-  .ab-sig .ab-down {
-    margin-left: 0 !important;
   }
   .ab-sig-dp {
     width: 2.75rem;
@@ -452,11 +421,7 @@
   .ab-glance .ab-sig {
     position: relative;
   }
-  .ab-sig .vn {
-    margin-left: auto !important;
-  }
   .ab-sig .ab-down {
-    position: absolute !important;
     right: 0.25rem;
     top: calc(100% + 0.25rem);
   }
@@ -465,7 +430,6 @@
 @media (max-width: 640px) {
   .ab-sig .vn {
     padding-right: 0.75rem;
-    gap: 0.625rem;
   }
   .ab-sig-text {
     min-width: 0;
@@ -497,56 +461,27 @@
 .ab-sig .vn {
   display: inline-flex !important;
   align-items: center;
-  gap: 0.75rem;
-  height: 3.25rem;
-  padding: 0 1rem 0 0.4375rem !important;
-  border: 1px solid var(--hairline);
-  border-radius: 999px;
-  background: var(--bg) !important;
-  box-shadow: 0 0.25rem 1rem -0.75rem rgba(0, 0, 0, 0.25);
 }
 :root[data-theme="dark"] .ab-sig .vn {
-  background: var(--surface) !important;
   box-shadow: none;
 }
 .vn .vn-play {
   position: relative;
-  width: 2.375rem;
-  height: 2.375rem;
-  background: var(--ink);
-  color: var(--bg);
-}
-.vn .vn-play svg {
-  width: 0.9375rem;
-  height: 0.9375rem;
 }
 .vn .vn-play .i-play {
   margin-left: 2px;
 }
-@media (hover: hover) and (pointer: fine) {
-  .vn .vn-play:hover {
-    background: var(--ink);
-    transform: scale(1.05);
-  }
-}
 .vn .vn-play::after {
   content: "";
   position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-  border: 2px solid var(--ink);
-  opacity: 0;
 }
 .vn-body {
   display: flex;
-  flex-direction: column;
   justify-content: center;
-  gap: 0.3125rem;
   min-width: 0;
   flex: 1 1 auto;
 }
 .vn-meta {
-  display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
@@ -559,22 +494,13 @@
   white-space: nowrap;
 }
 .vn-time {
-  font-size: max(var(--min-fs, 0px), 0.75rem);
   font-weight: 500;
-  color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
 }
 .vn .vn-wave {
-  height: 1rem;
-  gap: 2px;
   width: 100%;
-  justify-content: space-between;
 }
 .vn .vn-wave i {
-  width: 2px;
-  min-width: 2px;
-  border-radius: 2px;
-  background: color-mix(in srgb, var(--ink) 18%, transparent);
   transition:
     background-color 0.15s linear,
     transform 0.2s var(--ease-out);
@@ -585,7 +511,6 @@
 }
 .vn .vn-wave i.is-head {
   background: var(--ink);
-  transform: scaleY(1.35);
 }
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-motion="calm"]) .vn.is-playing .vn-play::after {
@@ -602,21 +527,7 @@
     transform: scale(1.35);
   }
 }
-@media (min-width: 641px) {
-  .ab-sig .vn {
-    width: 15.5rem;
-  }
-}
 @media (max-width: 640px) {
-  .ab-sig .vn {
-    height: 2.875rem;
-    gap: 0.5rem;
-    padding: 0 0.75rem 0 0.3125rem !important;
-  }
-  .vn .vn-play {
-    width: 2.125rem;
-    height: 2.125rem;
-  }
   .vn-label {
     font-size: max(var(--min-fs, 0px), 0.75rem);
   }
@@ -639,88 +550,22 @@
    the bars still ahead ripple softly. */
 .ab-sig .vn {
   --vn-a: #1f6b5e;
-  height: 3.25rem;
-  gap: 0.75rem;
-  padding: 0 1.125rem 0 0.375rem !important;
-  border: 0;
-  border-radius: 999px;
-  box-shadow: none;
-  background: color-mix(in srgb, var(--vn-a) 9%, var(--bg)) !important;
 }
 :root[data-theme="dark"] .ab-sig .vn {
   --vn-a: #e9c58f;
-  background: color-mix(in srgb, var(--vn-a) 10%, var(--bg)) !important;
-}
-.vn .vn-play {
-  width: 2.5rem;
-  height: 2.5rem;
-  background: var(--vn-a);
-  color: var(--bg);
-  box-shadow: 0 0.375rem 1rem -0.5rem color-mix(in srgb, var(--vn-a) 70%, transparent);
 }
 .vn .vn-play::after {
-  inset: -4px;
   border: 0;
   opacity: 1;
   animation: none !important;
-  background: conic-gradient(
-    var(--vn-a) calc(var(--p, 0) * 360deg),
-    color-mix(in srgb, var(--vn-a) 16%, transparent) 0
-  );
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
-  mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
-}
-@media (hover: hover) and (pointer: fine) {
-  .vn .vn-play:hover {
-    background: var(--vn-a);
-    transform: scale(1.06);
-  }
 }
 .vn-label {
   color: color-mix(in srgb, var(--vn-a) 85%, var(--ink));
   letter-spacing: 0.01em;
 }
-.vn-time {
-  color: color-mix(in srgb, var(--vn-a) 70%, var(--ink-soft));
-}
-.vn .vn-wave {
-  height: 1.125rem;
-}
-.vn .vn-wave i {
-  width: 2.5px;
-  min-width: 2.5px;
-  border-radius: 3px;
-  background: color-mix(in srgb, var(--vn-a) 26%, transparent);
-}
-.vn .vn-wave i.is-on,
-.vn .vn-wave i.is-head {
-  background: var(--vn-a);
-}
-.vn .vn-wave i.is-head {
-  transform: scaleY(1.4);
-}
-@media (prefers-reduced-motion: no-preference) {
-  html:not([data-motion="calm"]) .vn.is-playing .vn-wave i:not(.is-on):not(.is-head) {
-    animation: vn-ripple 1.1s ease-in-out calc(var(--d) * -70ms) infinite alternate;
-  }
-}
-@keyframes vn-ripple {
-  from {
-    transform: scaleY(0.55);
-  }
-  to {
-    transform: scaleY(1.15);
-  }
-}
 @media (max-width: 640px) {
   .ab-sig .vn {
-    height: 2.875rem;
-    padding: 0 0.875rem 0 0.3125rem !important;
     gap: 0.5rem;
-  }
-  .vn .vn-play {
-    width: 2.125rem;
-    height: 2.125rem;
   }
   .vn .vn-wave i {
     width: 2px;
@@ -744,43 +589,14 @@ html[data-contrast][data-theme="dark"] .ab-sig .vn {
 
 /* Voice note: a bigger play button, and the waveform kept inside the
    capsule (thinner bars, clipped to its own box). */
-.ab-sig .vn {
-  height: 3.5rem;
-  padding: 0 1.25rem 0 0.375rem !important;
-}
 @media (min-width: 641px) {
   .ab-sig .vn {
     width: 17rem;
   }
 }
-.vn .vn-play {
-  width: 2.875rem;
-  height: 2.875rem;
-}
-.vn .vn-play svg {
-  width: 1.0625rem;
-  height: 1.0625rem;
-}
-.vn-body {
-  overflow: hidden;
-}
-.vn .vn-wave {
-  gap: 1.5px;
-  overflow: hidden;
-}
-.vn .vn-wave i {
-  width: 2px;
-  min-width: 2px;
-  flex: 0 0 2px;
-}
 @media (max-width: 640px) {
   .ab-sig .vn {
-    height: 3.125rem;
     padding: 0 0.875rem 0 0.3125rem !important;
-  }
-  .vn .vn-play {
-    width: 2.5rem;
-    height: 2.5rem;
   }
 }
 
@@ -789,25 +605,12 @@ html[data-contrast][data-theme="dark"] .ab-sig .vn {
    rectangle, the play button a rounded square with a bigger icon. */
 .ab-glance .ab-sig {
   flex-wrap: wrap !important;
-  row-gap: 0.875rem;
 }
 .ab-sig .vn {
   order: 4 !important;
   flex: 1 0 100% !important;
   width: auto !important;
   margin: 0 !important;
-  height: 3.5rem;
-  border-radius: 0.875rem;
-  padding: 0 1.125rem 0 0.4375rem !important;
-}
-.vn .vn-play {
-  border-radius: 0.625rem;
-  width: 2.75rem;
-  height: 2.75rem;
-}
-.vn .vn-play svg {
-  width: 1.375rem;
-  height: 1.375rem;
 }
 .vn .vn-play::after {
   border-radius: 0.875rem;
@@ -837,12 +640,7 @@ html[data-contrast][data-theme="dark"] .ab-sig .vn {
     flex-wrap: wrap !important;
   }
   .ab-sig .vn {
-    height: 3.25rem;
     margin: 0 !important;
-  }
-  .vn .vn-play {
-    width: 2.5rem;
-    height: 2.5rem;
   }
   .ab-sig .ab-down {
     position: static !important;
@@ -866,16 +664,10 @@ html[data-contrast][data-theme="dark"] .ab-sig .vn {
   background: none !important;
 }
 .vn .vn-play {
-  width: 2rem;
-  height: 2rem;
   border-radius: 50%;
   background: var(--ink);
   color: var(--bg);
   box-shadow: none;
-}
-.vn .vn-play svg {
-  width: 0.875rem;
-  height: 0.875rem;
 }
 .vn .vn-play::before,
 .vn .vn-play::after {
@@ -908,13 +700,8 @@ html[data-contrast][data-theme="dark"] .ab-sig .vn {
 .vn .vn-wave {
   order: 1;
   flex: 1 1 auto;
-  height: 1rem;
-  gap: 2px;
 }
 .vn .vn-wave i {
-  width: 2px;
-  min-width: 2px;
-  flex: 0 0 2px;
   background: color-mix(in srgb, var(--ink) 20%, transparent);
 }
 .vn .vn-wave i.is-on,
@@ -932,10 +719,6 @@ html[data-contrast][data-theme="dark"] .ab-sig .vn {
 @media (max-width: 640px) {
   .ab-sig .vn {
     height: auto;
-  }
-  .vn .vn-play {
-    width: 2rem;
-    height: 2rem;
   }
 }
 /* "Outside the brief": the typed word in bold. */
@@ -1074,23 +857,12 @@ html[data-contrast][data-theme="dark"] .ab-glance .ab-sig {
 }
 .ab-glance .ab-sig .vn-play svg {
   position: absolute;
-  right: -3px;
-  bottom: -3px;
-  width: 1.75rem !important;
-  height: 1.75rem !important;
-  padding: 0.4375rem;
   box-sizing: border-box;
   border-radius: 50%;
-  background: var(--vc-a);
-  color: var(--bg);
-  box-shadow:
-    0 0 0 3px color-mix(in srgb, var(--vc-a) 5%, var(--bg)),
-    0 0.375rem 0.875rem -0.25rem rgba(0, 0, 0, 0.35);
   transition: transform 0.2s var(--ease-out);
 }
 .ab-glance .ab-sig .vn-play .i-play {
   margin: 0 !important;
-  padding-left: 0.5rem;
 }
 @media (hover: hover) and (pointer: fine) {
   .ab-glance .ab-sig .vn-play:hover svg {
@@ -1130,11 +902,7 @@ html[data-contrast][data-theme="dark"] .ab-glance .ab-sig {
 .ab-glance .ab-sig .vn-wave {
   grid-area: wave;
   align-self: start;
-  display: flex !important;
   width: 100%;
-  height: 1.5rem !important;
-  gap: 2px;
-  overflow: hidden;
   cursor: pointer;
 }
 .ab-glance .ab-sig .vn-wave i {
@@ -1304,7 +1072,6 @@ html[data-motion="calm"] .ab-sig .ab-sig-dp::before {
   margin-left: -1px;
   border-radius: 1px;
   background: var(--vc-a, var(--ink));
-  opacity: 0;
   transition: opacity 0.25s ease;
 }
 .vn-wave .vw-head::after {

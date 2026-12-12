@@ -31,7 +31,6 @@ html[data-plain] #next-title {
    the dark theme. Phones: above the heading, centred. */
 #next-title {
   position: relative;
-  padding-left: 1.7em;
 }
 @media (max-width: 640px) {
   #next-title {
@@ -40,9 +39,6 @@ html[data-plain] #next-title {
 }
 /* Crystal: in the AI colours, and hung out in the left margin, beyond the
    content grid, so the heading lines up with the rest of the column. */
-#next-title {
-  padding-left: 0;
-}
 #next-title {
   padding-left: 0;
 }

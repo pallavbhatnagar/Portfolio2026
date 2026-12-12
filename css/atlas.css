@@ -41,7 +41,6 @@
   --at-blue: #1154a2;
   --at-blue-50: #f1f7fe;
   --at-purple: #6f2dd4;
-  --at-purple-50: #f5f3ff;
   --at-n50: #f6f7f9;
   --at-n700: #424e62;
   --at-ink: #0d2444;
@@ -610,15 +609,6 @@
   box-shadow: 0 0 0 1px rgb(13 36 68 / 0.1);
   color: var(--at-ink);
 }
-.at-canvas-h {
-  margin: 0 0 0.5rem;
-  font-size: max(var(--min-fs, 0px), 0.75rem);
-  font-weight: 600;
-  color: #5b6577;
-}
-.at-canvas-h:not(:first-child) {
-  margin-top: 1rem;
-}
 .at-canvas .b {
   display: inline-flex;
   align-items: center;
@@ -634,35 +624,6 @@
   line-height: 1;
   color: #fff;
   white-space: nowrap;
-}
-.at-sizes,
-.at-types {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 0.5rem;
-}
-/* Heights in real px, as the size property defines them. */
-.at-sizes .b {
-  min-width: 0;
-  height: calc(var(--h) * 1px);
-  padding: 0 calc(var(--h) * 0.4px);
-  font-size: calc(9px + var(--h) * 0.1px);
-}
-.at-types .b.is-mk {
-  border-radius: 99px;
-}
-.at-types .b.is-ai {
-  background: var(--at-purple);
-}
-.at-types .b.is-2 {
-  background: #fff;
-  box-shadow: inset 0 0 0 1px var(--at-blue);
-  color: var(--at-blue);
-}
-.at-types .b.is-3 {
-  background: none;
-  color: var(--at-blue);
 }
 
 /* ---------- The rest of the library ---------- */
@@ -1040,23 +1001,18 @@
 /* Atlas's own colours, for everything drawn on the product canvas. */
 .at-canvas {
   --b50: #f1f7fe;
-  --b400: #4799e9;
   --b700: #1154a2;
   --b950: #0d2444;
   --n50: #f6f7f9;
   --n400: #8595ab;
   --n700: #424e62;
-  --n950: #22262f;
   --g50: #eefbf5;
-  --g400: #4cbf92;
   --g700: #13694e;
   --r50: #fff1f1;
-  --r400: #ff6666;
   --r700: #c51010;
   --y50: #fff9eb;
   --y700: #b1400c;
   --p50: #f5f3ff;
-  --p400: #a98ef7;
   --p700: #6f2dd4;
   --ln: rgb(13 36 68 / 0.14);
 }

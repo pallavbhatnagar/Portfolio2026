@@ -116,6 +116,27 @@
     backBtn = wrap.querySelector(".bi-back"),
     bar = wrap.querySelector(".bi-bar");
   let from = null;
+  // Focus the script moves for you (into the sheet as it opens, back to the
+  // button as it closes) shows its ring only after a key press. After a tap
+  // or a click it moves quietly (.is-quiet), so Safari draws no ring around
+  // the close button and nothing looks selected.
+  let byKey = false;
+  addEventListener(
+    "keydown",
+    (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      byKey = true;
+      document.querySelectorAll(".is-quiet").forEach((el) => el.classList.remove("is-quiet"));
+    },
+    true,
+  );
+  addEventListener("pointerdown", () => (byKey = false), true);
+  addEventListener("focusout", (e) => e.target.classList && e.target.classList.remove("is-quiet"), true);
+  const quietFocus = (el) => {
+    if (!el) return;
+    if (!byKey) el.classList.add("is-quiet");
+    el.focus({ preventScroll: true });
+  };
   // Phones get the action sheet; the radius rounds only its top corners.
   const sheetMq = matchMedia("(max-width: 640px)");
   const isSheet = () => sheetMq.matches;
@@ -553,7 +574,7 @@
         island.style.transform = "";
       });
       root.classList.add("bi-locked");
-      setTimeout(() => wrap.querySelector(".bi-close").focus({ preventScroll: true }), still() ? 0 : 420);
+      setTimeout(() => quietFocus(wrap.querySelector(".bi-close")), still() ? 0 : 420);
       return;
     }
     island.classList.add("no-anim");
@@ -567,7 +588,7 @@
     state.type = null;
     viewTypes();
     root.classList.add("bi-locked");
-    setTimeout(() => wrap.querySelector(".bi-close").focus({ preventScroll: true }), still() ? 0 : 450);
+    setTimeout(() => quietFocus(wrap.querySelector(".bi-close")), still() ? 0 : 450);
   };
   const close = () => {
     if (wrap.hidden || wrap.classList.contains("is-closing")) return;
@@ -586,7 +607,7 @@
       island.classList.remove("is-settling");
       island.style.transform = "";
       root.classList.remove("bi-locked");
-      if (from) from.focus({ preventScroll: true });
+      quietFocus(from);
     };
     if (still()) done();
     else setTimeout(done, sheet ? 380 : 440);

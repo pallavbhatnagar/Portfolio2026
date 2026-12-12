@@ -104,7 +104,6 @@ html.is-lumos .lumos-say:not(.lumos-nudge) { view-transition-name: lumos-say; } 
   // ---- State ----
   let on = false,
     running = false,
-    raf = 0,
     last = 0,
     t = 0;
   const ptr = { x: innerWidth / 2, y: innerHeight * 0.42, vx: 0, vy: 0 }; // the wand tip
@@ -171,7 +170,6 @@ html.is-lumos .lumos-say:not(.lumos-nudge) { view-transition-name: lumos-say; } 
   };
 
   const frame = (now) => {
-    raf = 0;
     const dt = Math.min(2.5, last ? (now - last) / 16.667 : 1); // in 60fps frames
     last = now;
     t += dt / 60;
@@ -341,7 +339,7 @@ html.is-lumos .lumos-say:not(.lumos-nudge) { view-transition-name: lumos-say; } 
     ptr.vy *= 0.8; // the pointer's speed settles between moves
 
     const busy = on || rad.v > 0.5 || sparks.length || smoke.length || flash > 0 || ring >= 0;
-    if (busy && !document.hidden) raf = requestAnimationFrame(frame);
+    if (busy && !document.hidden) requestAnimationFrame(frame);
     else {
       running = false;
       last = 0;
@@ -352,7 +350,7 @@ html.is-lumos .lumos-say:not(.lumos-nudge) { view-transition-name: lumos-say; } 
     if (!running) {
       running = true;
       last = 0;
-      raf = requestAnimationFrame(frame);
+      requestAnimationFrame(frame);
     }
   };
   document.addEventListener("visibilitychange", () => {

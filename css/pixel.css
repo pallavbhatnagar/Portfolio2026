@@ -9,31 +9,11 @@
   --pc-b: #e4eefc;
   --pc-s: #c7daf6;
   --pc-h: #f7fbff;
-  --pl-sky: #cfe3fb;
-  --pl-far: #6fae6a;
-  --pl-farS: #5e9c5b;
-  --pl-near: #3f8a46;
-  --pl-nearS: #2f6f39;
-  --pl-trunk: #6b4a2f;
-  --pl-grass: #7cc35e;
-  --pl-grassD: #5fa748;
-  --pl-wall: #c9c2b2;
-  --pl-wallD: #a59d8b;
 }
 :root[data-theme="dark"] :is(.ab-table, .px-land) {
   --pc-b: #3a4256;
   --pc-s: #2c3344;
   --pc-h: #4a5369;
-  --pl-sky: #1b2236;
-  --pl-far: #1f3a2c;
-  --pl-farS: #1a3226;
-  --pl-near: #183024;
-  --pl-nearS: #12261c;
-  --pl-trunk: #2a2018;
-  --pl-grass: #2a4a2c;
-  --pl-grassD: #223e25;
-  --pl-wall: #3a3a42;
-  --pl-wallD: #2c2c33;
 }
 .pc-b {
   fill: var(--pc-b);
@@ -143,32 +123,6 @@
    ground band that the footer slides out from under. */
 .px-land {
   --sky: #5b9be6;
-  --cl0: #ffffff;
-  --cl1: #d6ebff;
-  --cl2: #9cc6f2;
-  --cl3: #6f9fdd;
-  --hillFar: #8cc56a;
-  --hillNear: #5fa857;
-  --hillNearL: #74b862;
-  --pineL: #6fb25f;
-  --pineD: #3f8a4c;
-  --leafL: #b9e36e;
-  --leaf: #5dbb5a;
-  --leafD: #2f7a4b;
-  --bloom: #fff1a8;
-  --bloomP: #f4a7a0;
-  --bark: #6b4b3e;
-  --barkD: #4a3330;
-  --bench: #8a5d48;
-  --benchD: #5c3d33;
-  --bush: #2f6d45;
-  --bushL: #3f8a52;
-  --grass: #3f9a4c;
-  --grassL: #7ccf5e;
-  --ground: #2b2833;
-  --groundTop: #3a3542;
-  --star: transparent;
-  --star2: transparent;
   position: relative;
   height: clamp(14rem, 22vw, 22rem);
   margin-top: -2rem;
@@ -179,32 +133,6 @@
 }
 :root[data-theme="dark"] .px-land {
   --sky: #141a33;
-  --cl0: #4a5274;
-  --cl1: #39405e;
-  --cl2: #2c324c;
-  --cl3: #22273d;
-  --hillFar: #1f3326;
-  --hillNear: #172a1f;
-  --hillNearL: #1d3326;
-  --pineL: #1d3a2a;
-  --pineD: #132a1e;
-  --leafL: #2f5a3a;
-  --leaf: #22452e;
-  --leafD: #183424;
-  --bloom: #e8d98a;
-  --bloomP: #c98d88;
-  --bark: #3a2a25;
-  --barkD: #2a1e1b;
-  --bench: #4a3329;
-  --benchD: #33241e;
-  --bush: #142a1d;
-  --bushL: #1b3626;
-  --grass: #1d3a24;
-  --grassL: #2c5a33;
-  --ground: #0f0f14;
-  --groundTop: #18171f;
-  --star: #c9d2ff;
-  --star2: #ffffff;
 }
 .page:has(.px-land) {
   overflow: clip;
@@ -302,16 +230,12 @@ html[data-contrast] .px-clouds {
    leaves and faint wind lines, and at night the robot's lights blink. */
 .px-land.is-photo {
   height: auto;
-  aspect-ratio: 2172 / 514;
-  margin-top: -2rem;
   background: none;
-  overflow: hidden;
 }
 .fp-fx {
   position: absolute;
   inset: 0;
   width: 100%;
-  height: 100%;
   overflow: visible;
   pointer-events: none;
 }
@@ -358,8 +282,6 @@ html[data-contrast] .px-clouds {
 }
 @media (max-width: 640px) {
   .px-land.is-photo {
-    aspect-ratio: auto;
-    height: 9rem;
     margin-top: -1.25rem;
   }
 }
@@ -392,13 +314,6 @@ main.ab {
 .px-land.is-photo + .page-end {
   margin-top: calc(2rem - 1px); /* the room above the footer, less the 1px overlap */
   position: relative;
-}
-@media (max-width: 640px) {
-  /* The painting on phones: taller, trimmed from the left, the right side
-     (the tree and the figures on the hill) kept whole. */
-  .px-land.is-photo {
-    height: 12.5rem;
-  }
 }
 
 /* The painting now lives inside the effects SVG (so every layer shares

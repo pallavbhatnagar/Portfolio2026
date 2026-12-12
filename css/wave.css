@@ -565,9 +565,6 @@
   color: var(--ink);
   transform: translateX(-50%);
 }
-.wv-spec-end {
-  display: none;
-}
 .wv-personas {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

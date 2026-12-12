@@ -161,6 +161,13 @@
   outline: 2px solid var(--bi-frame-ink);
   outline-offset: 2px;
 }
+/* Focus the script moved after a tap or a click (.is-quiet, book-island.js)
+   shows no ring: the close button as the sheet opens, the Book a call button
+   as it closes. A key press brings the rings back. */
+.bi .is-quiet:focus-visible,
+a.btn.is-quiet:focus-visible {
+  outline: none !important;
+}
 
 /* The sheet inside the frame, in the island's colours. */
 .bi-body {

@@ -1360,28 +1360,18 @@ window.addEventListener("pageshow", (e) => {
     ["play", "playing", "pause", "ended", "volumechange", "emptied"].forEach((t) =>
       document.addEventListener(t, check, true),
     );
-    // Embedded players (Vimeo films, SoundCloud) say what they're doing by
-    // message. Ask each one for its play and pause events once it's ready.
-    const embed = (src) =>
-      (src || "").startsWith("https://player.vimeo.com/")
-        ? "vimeo"
-        : (src || "").startsWith("https://w.soundcloud.com/")
-          ? "sc"
-          : "";
+    // The SoundCloud player (in a chat answer) says what it's doing by
+    // message. Ask it for its play and pause events once it's ready.
+    const SC = "https://w.soundcloud.com";
     const frameOf = (win) => [...document.querySelectorAll("iframe")].find((f) => f.contentWindow === win);
     const listen = (f) => {
-      const kind = embed(f.src);
-      if (!kind || !f.contentWindow) return;
-      const origin = new URL(f.src).origin;
-      const evs = kind === "vimeo" ? ["play", "pause", "ended", "volumechange"] : ["play", "pause", "finish"];
-      // Vimeo takes the message as an object, SoundCloud as JSON text.
-      evs.forEach((v) => {
-        const msg = { method: "addEventListener", value: v };
-        f.contentWindow.postMessage(kind === "vimeo" ? msg : JSON.stringify(msg), origin);
-      });
+      if (!(f.src || "").startsWith(SC + "/") || !f.contentWindow) return;
+      ["play", "pause", "finish"].forEach((v) =>
+        f.contentWindow.postMessage(JSON.stringify({ method: "addEventListener", value: v }), SC),
+      );
     };
     addEventListener("message", (e) => {
-      if (e.origin !== "https://player.vimeo.com" && e.origin !== "https://w.soundcloud.com") return;
+      if (e.origin !== SC) return;
       const f = frameOf(e.source);
       if (!f) return;
       let d = e.data;
@@ -1396,10 +1386,9 @@ window.addEventListener("pageshow", (e) => {
       const ev = d.event || d.method;
       if (ev === "ready") listen(f);
       else if (ev === "play" || ev === "playing") mark(f, true);
-      else if (ev === "pause" || ev === "ended" || ev === "finish" || ev === "error") mark(f, false);
-      else if (ev === "volumechange" && d.data && typeof d.data.volume === "number") mark(f, d.data.volume > 0);
+      else if (ev === "pause" || ev === "finish" || ev === "error") mark(f, false);
     });
-    // A film that's removed (or a chat answer that's cleared) stops counting.
+    // A player that's removed (or a chat answer that's cleared) stops counting.
     new MutationObserver(() =>
       loud.forEach((x) => {
         if (x.isConnected === false) {
@@ -2370,9 +2359,7 @@ window.addEventListener("pageshow", (e) => {
     const SIZES = [1, 0.92, 0.97, 0.89, 0.95];
     all.forEach((b) => b.style.setProperty("--s", String(SIZES[Number(b.dataset.book) % SIZES.length])));
   }
-  const readingEl = document.querySelector("[data-reading]");
-  // The pick is marked on the shelf even when the page has no "Now
-  // reading" line ([data-reading]).
+  // The book being read now is marked on the shelf (a new pick every two weeks).
   if (shelf) {
     const covers = Array.from(shelf.querySelectorAll(".bcv[data-book]"));
     const n = covers.length / 2;
@@ -2385,8 +2372,6 @@ window.addEventListener("pageshow", (e) => {
       if (on && !tag) cv.insertAdjacentHTML("beforeend", '<span class="bcv-tag">Now reading</span>');
       if (!on && tag) tag.remove();
     });
-    const title = covers.find((cv) => Number(cv.dataset.book) === pick)?.querySelector(".bcv-t")?.textContent;
-    if (title && readingEl) readingEl.textContent = title;
   }
 
   // Stickers (.hs) on headings: the heading gets .is-in the first time it
@@ -4511,7 +4496,7 @@ window.addEventListener("pageshow", (e) => {
         scan(document.body);
         const isAway = (el) => away.some((o) => o.el.contains(el));
         const hollow = [];
-        document.querySelectorAll(".lf-card, .bcv, .tq-card, .ab-snap, .pt-tile, .wk-item").forEach((el) => {
+        document.querySelectorAll(".lf-card, .bcv, .tq-card, .ab-snap, .wk-item").forEach((el) => {
           if (isAway(el)) return;
           const b = el.getBoundingClientRect();
           if (b.width > 0 && (b.right < -W * 0.6 || b.left > W * 1.6 || !near(b, 100)))
@@ -4703,13 +4688,7 @@ window.addEventListener("pageshow", (e) => {
           }
           return id;
         };
-        const animIds = anims.map((a) => ({
-          id: mark(a.t),
-          name: a.name,
-          pseudo: a.pseudo,
-          time: a.time,
-          state: a.state,
-        }));
+        anims.forEach((a) => mark(a.t));
         const pinCss = new Map(pins.map((p) => [mark(p.el), p.css]));
         // Text blocks: their lines break only where the page's do (with the
         // kept size, so the page's own updates never undo it).

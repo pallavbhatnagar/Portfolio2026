@@ -36,8 +36,6 @@
   /* marks on the arena (validated: red, green, amber on #0b0f1a) */
   --dd-mark: #e5523f;
   --dd-mark-2: #b22e22;
-  --dd-pass: #2fb383;
-  --dd-key: #c99316;
   --dd-red-text: #ff7a6b;
   --dd-pass-text: #6ee7b7;
   --dd-key-text: #fcd34d;
@@ -115,11 +113,6 @@
 }
 
 /* ---------- Small shared parts ---------- */
-.dd-read {
-  margin-top: 0.625rem;
-  font-size: max(var(--min-fs, 0px), var(--fs-small));
-  color: var(--ink-soft);
-}
 .dd-links {
   display: flex;
   flex-wrap: wrap;
@@ -444,35 +437,6 @@
 .dd-cover-shot:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 3px;
-}
-
-/* ---------- TL;DR ---------- */
-.dd-tldr {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
-  margin-top: 1rem;
-}
-.dd-tldr-col {
-  padding-top: 0.875rem;
-  border-top: 2px solid var(--ink);
-}
-.dd-tldr-col.is-impact {
-  border-top-color: #d23b2d;
-}
-.dd-tldr-col h3 {
-  font-size: max(var(--min-fs, 0px), var(--fs-body));
-  font-weight: 600;
-}
-.dd-tldr-col p {
-  margin-top: 0.5rem;
-  font-size: max(var(--min-fs, 0px), var(--fs-small));
-  line-height: 1.6;
-  color: color-mix(in srgb, var(--ink) 78%, transparent);
-}
-.dd-tldr-col strong {
-  font-weight: 600;
-  color: var(--ink);
 }
 
 /* ---------- Scoreboard ---------- */
@@ -2905,7 +2869,6 @@ html[data-theme="dark"] .dd-xl {
     width: 2px;
     height: 0.75rem;
   }
-  .dd-tldr,
   .dd-impact {
     grid-template-columns: 1fr;
   }

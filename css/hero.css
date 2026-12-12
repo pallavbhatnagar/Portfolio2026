@@ -7,17 +7,13 @@
    opens the chat and asks the one showing.
    ========================================================= */
 .hc {
-  --hc-io: cubic-bezier(0.77, 0, 0.175, 1);
   --hc-out: cubic-bezier(0.23, 1, 0.32, 1);
   position: relative;
   isolation: isolate;
-  display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  text-align: center;
   padding-top: calc(var(--pad) + 8rem);
-  padding-bottom: 6.5rem;
 }
 
 /* ---------- Words ---------- */
@@ -57,12 +53,7 @@
   background: color-mix(in srgb, var(--bg) 82%, transparent);
   -webkit-backdrop-filter: blur(14px) saturate(160%);
   backdrop-filter: blur(14px) saturate(160%);
-  --hc-base: 0 1.5rem 3rem -1.75rem rgba(57, 60, 120, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.6);
   --hc-k: 0.7; /* how strong the AI shade is; softer on white */
-  box-shadow:
-    var(--hc-base),
-    -1.75rem 1rem 3rem -1.25rem rgb(57 101 250 / calc(0.34 * var(--hc-k))),
-    1.25rem 1.25rem 3rem -1.25rem rgb(242 54 154 / calc(0.26 * var(--hc-k)));
   font: inherit;
   text-align: left;
   color: var(--ink);
@@ -73,7 +64,6 @@
 }
 :root[data-theme="dark"] .hc-ask {
   --hc-k: 1;
-  --hc-base: 0 1.5rem 3rem -1.5rem rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 /* A soft shade in the AI colours under the box, drifting slowly from side
    to side (still with motion reduced or in Calm). */
@@ -115,15 +105,6 @@
   z-index: -1;
   padding: 1.5px;
   border-radius: inherit;
-  background: conic-gradient(
-    from var(--hc-a),
-    #3965fa,
-    #9b7fe8 12%,
-    #f2369a 24%,
-    transparent 36%,
-    transparent 64%,
-    #3965fa
-  );
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
@@ -254,7 +235,6 @@
 @media (max-width: 640px) {
   .hc {
     padding-top: calc(var(--pad) + 7.5rem);
-    padding-bottom: 4rem;
   } /* a little more air under the nav */
   .hc-title {
     font-size: max(var(--min-fs, 0px), clamp(1.5rem, 8.2vw, 3.25rem));
@@ -288,9 +268,6 @@
    ========================================================= */
 .hc-title.hc-big {
   max-width: none;
-  font-size: max(var(--min-fs, 0px), clamp(1.625rem, 6.3vw, 4.75rem));
-  font-weight: 800;
-  letter-spacing: -0.05em;
   word-spacing: 0.08em;
   line-height: 1;
 }
@@ -298,7 +275,6 @@
   position: relative;
   display: block;
   width: fit-content;
-  margin-inline: auto;
   white-space: nowrap;
 }
 .hs-knot {
@@ -335,7 +311,6 @@
 }
 @media (max-width: 640px) {
   .hc-title.hc-big {
-    font-size: max(var(--min-fs, 0px), clamp(1.5rem, 8.4vw, 2.75rem));
     line-height: 1.12;
   }
   .hs-knot {
@@ -407,21 +382,6 @@
     display: none;
   }
 }
-
-/* The wash behind the hero: three soft pools of colour drifting slowly
-   (pale blue, rose and lilac in the light theme; navy into plum in the
-   dark), fading into the page at the bottom so the next section starts
-   clean. Still with motion reduced or in Calm. */
-.hc {
-  --hx-a: #dfe6ff;
-  --hx-b: #f9dcee;
-  --hx-c: #e9e0ff;
-}
-:root[data-theme="dark"] .hc {
-  --hx-a: #172a52;
-  --hx-b: #43192f;
-  --hx-c: #261a47;
-}
 /* On "untangle" in the "How I untangle a product." heading, the highlight
    is drawn deeper and wider so it reads as boldly as it did on the hero's
    bigger type. */
@@ -441,7 +401,6 @@
   box-sizing: border-box;
   min-height: 100vh;
   min-height: 100svh;
-  padding-bottom: max(14rem, 37vh);
 } /* lifts the centred hero well clear of the facts, scaled to the screen height */
 .hc-foot {
   position: absolute;
@@ -450,8 +409,6 @@
   bottom: 0.875rem;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 1.75rem;
 }
 .hc-facts {
   display: flex;
@@ -525,16 +482,10 @@
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
-  min-height: 32px;
-  padding: 0 0.25rem;
   font-size: max(var(--min-fs, 0px), var(--fs-small));
   font-weight: 500;
   color: var(--ink);
   text-decoration: none;
-}
-.hc-down svg {
-  width: 0.9375rem;
-  height: 0.9375rem;
 }
 .hc-down:focus-visible {
   outline: 2px solid var(--ink);
@@ -665,14 +616,10 @@
 /* Phones: the ribbon and the link sit at the bottom of the first screen, as
    on wide screens; the hero lifts to leave them room. */
 @media (max-width: 640px) {
-  .hc {
-    padding-bottom: max(11rem, 27vh);
-  }
   .hc-foot {
     position: absolute;
     left: var(--pad);
     right: var(--pad);
-    bottom: 1.25rem;
     margin-top: 0;
     width: auto;
     gap: 1.25rem;
@@ -686,9 +633,6 @@
   }
   .hc-foot {
     bottom: 1.75rem;
-  }
-  .hc {
-    padding-bottom: max(8.5rem, 22vh);
   }
 }
 /* Tablets and narrow windows (641-900px): the three facts stay in one row
@@ -746,8 +690,6 @@ html[data-motion="calm"] .hc-down {
 .hc {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr) auto auto auto auto auto minmax(2.5rem, 1.35fr) auto;
-  justify-items: center;
   align-content: stretch;
   padding-bottom: 1rem;
 }
@@ -792,18 +734,8 @@ html[data-motion="calm"] .hc-down {
     padding-bottom: 1.5rem;
   }
 }
-/* Short screens (a landscape tablet or a small laptop window): less air under
-   the nav, so the facts and the link still end on the first screen. */
-@media (min-width: 641px) and (max-height: 700px) {
-  .hc {
-    padding-top: calc(var(--pad) + 5rem);
-  }
-}
 /* The facts: each title and line on one line, the three spaced evenly with
    air between them, and more room above them on every screen. */
-.hc {
-  grid-template-rows: minmax(0, 1fr) auto auto auto auto auto minmax(5rem, 1.6fr) auto;
-}
 .hc-fact-txt b,
 .hc-fact-txt span {
   white-space: nowrap;
@@ -812,9 +744,6 @@ html[data-motion="calm"] .hc-down {
 @media (min-width: 641px) {
   .hc-facts {
     flex-direction: row;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 1.25rem clamp(2rem, 6vw, 4.5rem);
   }
   .hc-fact {
     flex: none;
@@ -871,13 +800,8 @@ html[data-motion="calm"] .hc-down {
    run wider than the hero's text column (up to the page edges), and the
    gaps between the facts shrink before anything would wrap. */
 @media (min-width: 641px) {
-  .hc > .hc-foot {
-    width: min(calc(100vw - 2 * var(--pad)), 68rem);
-  }
   .hc-facts {
     flex-wrap: nowrap;
-    justify-content: center;
-    gap: clamp(1rem, 4vw, 4.5rem);
   }
 }
 /* Less space between the facts and the arrow under them. */
@@ -931,21 +855,10 @@ html[data-motion="calm"] .hc-down {
   }
 }
 
-/* Trial: the headline in medium (500) instead of extra-bold (800). Lighter
-   strokes read a touch wider, so the tracking opens slightly. */
-.hc-title.hc-big {
-  font-weight: 500;
-  letter-spacing: -0.04em;
-}
-
 /* Trial: the ask box keeps its design (the light travelling round the edge,
    the soft shade underneath, the dark send key) but in greys only, no blue,
    violet or pink. */
 .hc-ask {
-  box-shadow:
-    var(--hc-base),
-    -1.75rem 1rem 3rem -1.25rem rgb(60 60 60 / calc(0.22 * var(--hc-k))),
-    1.25rem 1.25rem 3rem -1.25rem rgb(120 120 120 / calc(0.2 * var(--hc-k)));
   --hc-base: 0 1.5rem 3rem -1.75rem rgba(40, 40, 40, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6);
 }
 :root[data-theme="dark"] .hc-ask {
@@ -975,17 +888,6 @@ html[data-motion="calm"] .hc-down {
       1.75rem 1rem 3rem -1.25rem rgb(120 120 120 / calc(0.22 * var(--hc-k))),
       -1.25rem 1.25rem 3rem -1.25rem rgb(60 60 60 / calc(0.2 * var(--hc-k)));
   }
-}
-.hc-ask::before {
-  background: conic-gradient(
-    from var(--hc-a),
-    #6b6b6b,
-    #a3a3a3 12%,
-    #d6d6d6 24%,
-    transparent 36%,
-    transparent 64%,
-    #6b6b6b
-  );
 }
 :root[data-theme="dark"] .hc-ask::before {
   background: conic-gradient(
@@ -1037,19 +939,9 @@ html[data-motion="calm"] .hc-down {
 
 /* Trial: the ask box holds still. No light travelling round the edge, no
    drifting shade: a plain grey edge and a soft, steady grey shadow. */
-.hc-ask {
-  animation: none !important;
-  border-color: color-mix(in srgb, var(--ink) 18%, transparent);
-  box-shadow:
-    var(--hc-base),
-    0 1rem 2.5rem -1.25rem rgb(60 60 60 / 0.22);
-}
 :root[data-theme="dark"] .hc-ask {
   border-color: rgba(255, 255, 255, 0.16);
   box-shadow: var(--hc-base);
-}
-.hc-ask::before {
-  display: none;
 }
 
 /* Trial: the ask box in its colours again, held still: the blue, violet
@@ -1100,24 +992,8 @@ html:not([data-motion="calm"]) .hc .hc-ask {
 /* Trial: a softer edge light on the ask box: the same colours, toned down. */
 .hc .hc-ask::before {
   opacity: 1;
-} /* light: full colour */
-:root[data-theme="dark"] .hc .hc-ask::before {
-  opacity: 0.55;
-}
-/* The ask box with softer corners (was 1.25rem), its send key to match. */
-.hc .hc-ask {
-  border-radius: 0.75rem;
-}
-.hc .hc-go {
-  border-radius: 0.5rem;
 }
 /* Rounder ask boxes: the hero's and the chat panel's, with their send keys. */
-.hc .hc-ask {
-  border-radius: 1.5rem;
-}
-.hc .hc-go {
-  border-radius: 1rem;
-}
 .ask-panel-form {
   border-radius: 1rem !important;
 }
@@ -1267,14 +1143,6 @@ html[data-contrast][data-theme="dark"] .hc-blue {
   }
 }
 
-/* The ask box a little less round (was 1.5rem), its send key to match. */
-.hc .hc-ask {
-  border-radius: 1rem;
-}
-.hc .hc-go {
-  border-radius: 0.625rem;
-}
-
 /* The ask box a size down: a little narrower and lower, with its text,
    sparkle and send key to match. */
 .hc .hc-ask {
@@ -1296,14 +1164,6 @@ html[data-contrast][data-theme="dark"] .hc-blue {
     font-size: max(var(--min-fs, 0px), 1.03125rem); /* phones: the longer questions still fit */
   }
 }
-.hc .hc-go {
-  width: 2.5rem;
-  height: 2.5rem;
-}
-.hc .hc-go svg {
-  width: 0.96875rem;
-  height: 0.96875rem;
-}
 
 /* The ask box as an input field: the page colour with a thin edge, soft
    corners and a send key to match. Its AI light always travels round the
@@ -1320,7 +1180,6 @@ html[data-contrast][data-theme="dark"] .hc-blue {
 }
 :root[data-theme="dark"] .hc .hc-ask {
   border-color: color-mix(in srgb, var(--ink) 18%, transparent);
-  background: var(--bg);
 }
 /* The send key: a full circle, ink on the page colour (black in light,
    white in dark), a size down (was 2.5rem). */
