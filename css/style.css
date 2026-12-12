@@ -11672,3 +11672,21 @@ html.theme-fading .edge-blur {
     border: 1px solid CanvasText;
   }
 }
+
+/* Phones and tablets: the chat is as tall as the screen with the browser's
+   bars showing (svh), from the top, so nothing in it sits behind Safari's
+   bottom bar (on iPhone the bar floats over the page, and a panel pinned to
+   the very bottom hid the call controls and the typing box under it). On
+   phones the chat's colour carries on below it, behind the translucent bar. */
+@media (max-width: 1299px) {
+  .ask-panel {
+    bottom: auto;
+    height: 100vh;
+    height: 100svh;
+  }
+}
+@media (max-width: 640px) {
+  .ask-panel {
+    box-shadow: 0 50vh 0 var(--chat-bg);
+  }
+}

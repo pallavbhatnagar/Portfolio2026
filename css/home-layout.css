@@ -277,10 +277,13 @@
     font-size: max(var(--min-fs, 0px), 0.8125rem);
   }
 
-  /* The description at three quarters of the column, so it reads as a
-     short paragraph under the headline. */
+  /* The description at most of the column (88%), so it reads as a short
+     paragraph under the headline. */
   .hc > .hc-lede {
-    width: calc((100% - 1.75rem) * 0.75) !important;
+    width: calc((100% - 1.75rem) * 0.88) !important;
+    /* plain wrapping: Safari's "pretty" evens every line out and leaves
+       them all short, so the text never reached this width on iPhone */
+    text-wrap: wrap !important;
   }
 }
 
