@@ -105,10 +105,18 @@
     width: calc(100% - 1.75rem) !important;
   }
   .hc > .hc-ask {
-    min-height: 3.375rem !important;
+    min-height: 3.0625rem !important; /* a touch smaller (was 3.375rem) */
   }
   .hc-ask .hc-q {
-    font-size: max(var(--min-fs, 0px), 1rem) !important;
+    font-size: max(var(--min-fs, 0px), 0.9375rem) !important;
+  }
+  .hc .hc-go {
+    width: 2.0625rem !important;
+    height: 2.0625rem !important;
+  }
+  .hc .hc-ask .nav-ai-ic {
+    width: 1.125rem !important;
+    height: 1.125rem !important;
   }
   .hc > .hc-hi {
     font-size: max(var(--min-fs, 0px), 1.09375rem) !important;
@@ -233,8 +241,8 @@
     --pc: #c3cff9;
     --pi: #1b1b39;
     gap: 0.5rem;
-    min-height: 2.5rem;
-    padding: 0.25rem 0.875rem 0.25rem 0.25rem;
+    min-height: 2.25rem; /* a touch smaller (was 2.5rem) */
+    padding: 0.1875rem 0.75rem 0.1875rem 0.1875rem;
     border: 1px solid color-mix(in srgb, var(--pc) 85%, var(--ink) 6%);
     border-radius: 999px;
     background: color-mix(in srgb, var(--pc) 34%, var(--bg));
@@ -253,8 +261,8 @@
   }
   .hc .fl-run .fl-stk {
     display: grid !important;
-    width: 1.75rem;
-    height: 1.75rem;
+    width: 1.5rem;
+    height: 1.5rem;
     border-radius: 50%;
     rotate: 0deg;
     box-shadow: none;
@@ -269,12 +277,12 @@
     display: none !important;
   }
   .hc .fl-run b {
-    font-size: max(var(--min-fs, 0px), 0.875rem);
+    font-size: max(var(--min-fs, 0px), 0.8125rem);
     font-weight: 800;
     letter-spacing: -0.01em;
   }
   .hc .fl-run span {
-    font-size: max(var(--min-fs, 0px), 0.8125rem);
+    font-size: max(var(--min-fs, 0px), 0.75rem);
   }
 
   /* The description at most of the column (88%), so it reads as a short
