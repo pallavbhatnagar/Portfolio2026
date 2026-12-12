@@ -105,7 +105,13 @@
     width: calc(100% - 1.75rem) !important;
   }
   .hc > .hc-ask {
-    min-height: 3.625rem !important;
+    min-height: 3.375rem !important;
+  }
+  .hc-ask .hc-q {
+    font-size: max(var(--min-fs, 0px), 1rem) !important;
+  }
+  .hc > .hc-hi {
+    font-size: max(var(--min-fs, 0px), 1.09375rem) !important;
   }
   /* "Short on time?" on the left, Download resume on the right. */
   .hc > .hc-row {
@@ -167,6 +173,7 @@
     display: flex !important;
     flex-direction: column;
     align-items: stretch !important;
+    padding-top: calc(var(--pad) + 5.75rem) !important; /* the words a little higher (was 7.5rem) */
   }
   .hc > .hc-ask,
   .hc > .hc-row {
@@ -178,7 +185,7 @@
     align-self: flex-start;
   }
   .hc-title.hc-big {
-    font-size: max(var(--min-fs, 0px), clamp(2.5rem, 15.8vw, 4.75rem));
+    font-size: max(var(--min-fs, 0px), clamp(2.25rem, 13.8vw, 4.25rem)); /* a touch smaller (was 15.8vw) */
     line-height: 0.98 !important;
     letter-spacing: -0.05em !important;
   }
@@ -226,8 +233,8 @@
     --pc: #c3cff9;
     --pi: #1b1b39;
     gap: 0.5rem;
-    min-height: 2.75rem;
-    padding: 0.3125rem 1rem 0.3125rem 0.3125rem;
+    min-height: 2.5rem;
+    padding: 0.25rem 0.875rem 0.25rem 0.25rem;
     border: 1px solid color-mix(in srgb, var(--pc) 85%, var(--ink) 6%);
     border-radius: 999px;
     background: color-mix(in srgb, var(--pc) 34%, var(--bg));
@@ -246,8 +253,8 @@
   }
   .hc .fl-run .fl-stk {
     display: grid !important;
-    width: 2rem;
-    height: 2rem;
+    width: 1.75rem;
+    height: 1.75rem;
     border-radius: 50%;
     rotate: 0deg;
     box-shadow: none;
