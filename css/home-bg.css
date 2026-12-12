@@ -96,3 +96,24 @@ html[data-plain] #next-title {
     color: CanvasText !important;
   }
 }
+
+/* ---------- The headline about 20% bigger (phones about 12%) ----------
+   Desktop and tablet up to 5.1rem (was 4.25rem), phones 8.5vw (was 7.6vw). */
+.hc-title.hc-big {
+  font-size: max(var(--min-fs, 0px), clamp(1.8rem, 6.84vw, 5.1rem));
+}
+@media (max-width: 640px) {
+  .hc-title.hc-big {
+    font-size: max(var(--min-fs, 0px), clamp(1.54rem, 8.5vw, 2.8rem));
+  }
+}
+/* The description breaks after "products," on wide screens only;
+   narrower screens balance it on their own. */
+@media (max-width: 1023px) {
+  .hc-lede .lede-br {
+    display: none;
+  }
+  .hc .hc-lede {
+    text-wrap: balance;
+  }
+}
