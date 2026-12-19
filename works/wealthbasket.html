@@ -28,11 +28,12 @@
 <script>(function(){var d=document.documentElement;d.classList.add("js");try{if(!sessionStorage.getItem("preloaded"))d.classList.add("is-preloading");}catch(e){}try{var s=localStorage.getItem("theme");var dark=s?s==="dark":matchMedia("(prefers-color-scheme: dark)").matches;if(dark){d.setAttribute("data-theme","dark");var tc=document.querySelector("meta[name=theme-color]");if(tc)tc.setAttribute("content","#141414");}}catch(e){}})();</script>
 <style>/* First paint, before the stylesheets load: the page colour for the theme, and the hello screen colour while it shows, so nothing flashes white. */html{background:#fff}html[data-theme="dark"]{background:#141414}html.is-preloading{background:#0d0d0d}html.is-preloading[data-theme="dark"]{background:#fff}</style>
 <script>/* Music carrying on from the last page: started here, before the rest of the page loads, so the gap between pages is as short as possible (script.js takes it over). Skipped where a page can't set the volume (iPhone, iPad). */(function(){try{if(sessionStorage.getItem("ambient")!=="on")return;var au=new Audio("/assets/audio/ambient/ambient.mp3");au.volume=0.5;if(au.volume!==0.5)return;au.loop=true;au.preload="auto";au.volume=0;var at=parseFloat(sessionStorage.getItem("ambient-at"))||0,lf=parseFloat(sessionStorage.getItem("ambient-left"))||0;if(at>0)au.addEventListener("loadedmetadata",function(){var g=lf>0?(Date.now()-lf)/1000:0;au.currentTime=(at+g)%(au.duration||at+g+1);},{once:true});window.__ambient=au;var p=au.play();if(p&&p.then)p.then(function(){var t0=performance.now();(function s(t){var k=Math.min(1,(t-t0)/200);if(!window.__ambTaken)au.volume=0.35*k;if(k<1&&!window.__ambTaken)requestAnimationFrame(s);})(t0);},function(){});}catch(e){}})();</script>
-<link rel="stylesheet" href="/css/style.css?v=20262390" />
-<link rel="stylesheet" href="/css/nav-menu.css?v=20262390" />
-<link rel="stylesheet" href="/css/ask-voice.css?v=20262390" />
-<link rel="stylesheet" href="/css/tags.css?v=20262390" />
-<script src="/js/motion-css.js?v=20262390"></script>
+<link rel="stylesheet" href="/css/style.css?v=20262394" />
+<link rel="stylesheet" href="/css/nav-menu.css?v=20262394" />
+<link rel="stylesheet" href="/css/ask-voice.css?v=20262394" />
+<link rel="stylesheet" href="/css/wealthbasket.css?v=20262394" />
+<link rel="stylesheet" href="/css/tags.css?v=20262394" />
+<script src="/js/motion-css.js?v=20262394"></script>
 </head>
 <body>
 
@@ -72,7 +73,7 @@
       <a class="cs-rail-back" href="/works/" data-back="history" aria-label="Back to Work" title="Back"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"></path><path d="M20 20v-7a4 4 0 0 0-4-4H4"></path></svg></a>
       <p class="cs-rail-name" aria-hidden="true">On this page</p>
       <ol class="cs-toc">
-        <li><a href="#tldr">TL;DR</a></li><li><a href="#overview">Overview</a></li><li><a href="#problem">Problem</a></li><li><a href="#users">Users</a></li><li><a href="#research">Research</a></li><li><a href="#process">Process</a></li><li><a href="#solution">Solution</a></li><li><a href="#flows">Flows</a></li><li><a href="#web">Web</a></li><li><a href="#results">Results</a></li><li><a href="#reflection">Reflection</a></li>
+        <li><a href="#tldr">TL;DR</a></li><li><a href="#overview">The product</a></li><li><a href="#problem">The challenge</a></li><li><a href="#research">Research</a></li><li><a href="#process">Process</a></li><li><a href="#solution">Decisions</a></li><li><a href="#flows">The flows</a></li><li><a href="#results">Outcome</a></li><li><a href="#reflection">Reflection</a></li>
       </ol>
     </nav>
 
@@ -81,8 +82,8 @@
         <div class="cs-hero-text">
           <nav class="cs-crumbs cs-in" style="--d:0" aria-label="Breadcrumb"><ol class="cs-bc"><li><a href="/works/" data-back="history">Work</a></li><li aria-current="page">WealthBasket</li></ol></nav>
           <h1 class="cs-title cs-in" style="--d:1">WealthBasket</h1>
-          <p class="cs-headline cs-in" style="--d:2">Helping first-time investors put money into expert-built portfolios on Paytm Money, and making it easy to keep investing.</p>
-          <p class="cs-read cs-in" style="--d:3">5 min read</p>
+          <p class="cs-headline cs-in" style="--d:2">Getting first-time investors to trust portfolios built by experts on Paytm Money, and making it easy for everyone to keep investing.</p>
+          <p class="cs-read cs-in" style="--d:3">6 min read</p>
         </div>
         <div class="cs-in" style="--d:2"><button class="cs-ask" type="button" data-ask-trigger="" data-ask="Tell me about WealthBasket." aria-haspopup="dialog" aria-controls="askPanel" aria-label="Ask AI about WealthBasket"><span class="cs-ask-ic"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 1.6c.7 0 1.2.5 1.4 1.2 1.1 4.4 3.6 6.9 8 8 .7.2 1.2.7 1.2 1.2s-.5 1-1.2 1.2c-4.4 1.1-6.9 3.6-8 8-.2.7-.7 1.2-1.4 1.2s-1.2-.5-1.4-1.2c-1.1-4.4-3.6-6.9-8-8C1.9 13 1.4 12.5 1.4 12s.5-1 1.2-1.2c4.4-1.1 6.9-3.6 8-8 .2-.7.7-1.2 1.4-1.2z"></path></svg></span>Ask AI about this project</button></div>
       </div>
@@ -154,21 +155,33 @@
         <div class="cs-content">
 
           <section class="cs-ch" id="overview">
-            <h2 class="ab-r">Overview</h2>
+            <h2 class="ab-r">What WealthBasket is</h2>
             <p class="cs-lead ab-r">WealthBasket lets anyone on Paytm Money invest in model portfolios of stocks, exchange-traded funds (ETFs) and real-estate investment trusts (REITs), each built and managed by professional advisers. Diversification lowers the risk, and investors can still adjust a basket to suit them.</p>
-            <div class="cs-insights cs-cards" style="--cols:3"><article class="cs-insight ab-r" style="--i:0"><h3>What a basket is</h3><p>A set of stocks or ETFs, weighted after careful research, that follows one investment idea, theme or strategy. People can use it for long-term wealth or shorter-term goals.</p></article><article class="cs-insight ab-r" style="--i:1"><h3>Who it's for</h3><p>Anyone who wants a diversified, low-cost portfolio without picking every stock themselves, from first-time investors to people who invest every month.</p></article><article class="cs-insight ab-r" style="--i:2"><h3>My part</h3><p>Scoping the project with the client, mapping the journeys, and designing onboarding, the first purchase, monthly SIPs and the web view.</p></article></div>
+            <h3 class="cs-sub ab-r">How a basket works</h3>
+            <ol class="wb-basket ab-r" aria-label="How a basket works">
+              <li style="--i:0"><p class="wb-basket-k">Built by an adviser</p><p>Professional advisers choose the stocks, ETFs and REITs and weight them after careful research.</p></li>
+              <li style="--i:1"><p class="wb-basket-k">Around one idea</p><p>Each basket follows one investment idea, theme or strategy, for long-term wealth or shorter-term goals.</p></li>
+              <li style="--i:2"><p class="wb-basket-k">Bought as one</p><p>Investors buy the whole basket, spread across its holdings, and can still adjust it to suit them.</p></li>
+            </ol>
+            <h3 class="cs-sub ab-r">An app inside an app</h3>
+            <p class="ab-r">We planned WealthBasket to launch inside the Paytm wrapper: a mini-app within the Paytm Money app, opened from its Market section, rather than an app of its own.</p>
+            <figure class="wb-nest ab-r" aria-label="Where WealthBasket lives: inside the Market section of the Paytm Money app">
+              <div class="wb-nest-box is-host"><p class="wb-nest-k">Paytm Money app</p>
+                <div class="wb-nest-box is-market"><p class="wb-nest-k">Market</p>
+                  <div class="wb-nest-box is-wb"><p class="wb-nest-k">WealthBasket</p><p>The mini-app we designed</p></div>
+                </div>
+              </div>
+            </figure>
+            <div class="cs-insights cs-cards" style="--cols:2"><article class="cs-insight ab-r" style="--i:0"><h3>Who it's for</h3><p>Anyone who wants a diversified, low-cost portfolio without picking every stock themselves, from first-time investors to people who invest every month.</p></article><article class="cs-insight ab-r" style="--i:1"><h3>My part</h3><p>Scoping the project with the client, mapping the journeys, and designing onboarding, the first purchase, monthly SIPs and the web view.</p></article></div>
           </section>
 
           <section class="cs-ch" id="problem" data-tone="rose">
-            <h2 class="ab-r">The problem</h2>
+            <h2 class="ab-r">Two investors, opposite needs</h2>
             <p class="cs-lead ab-r">A basket asks people to trust stocks they didn't choose, picked by an adviser they've never met. For a first-time investor that is a big step, and the app had to earn that trust before asking for any money.</p>
-            <p class="ab-r">At the same time, people who already invested wanted the opposite: fewer explanations and faster ways to add money. One design had to serve both without slowing either down.</p>
-          </section>
-
-          <section class="cs-ch" id="users" data-tone="peach">
-            <h2 class="ab-r">Who we designed for</h2>
-            <p class="cs-lead ab-r">Contextual interviews showed a dilemma: new investors need control and transparency to feel safe, while everyday investors want convenience. I mapped a journey for each, which showed the moments that mattered most.</p>
-            <div class="cs-personas is-two">
+            <p class="ab-r">People who already invested wanted the opposite: fewer explanations and faster ways to add money. Contextual interviews showed the same dilemma: new investors need control and transparency to feel safe, while everyday investors want convenience. I mapped a journey for each, which showed the moments that mattered most.</p>
+            <figure class="wb-tension ab-r" aria-label="The two investors, from trust first to speed first">
+              <div class="wb-axis" aria-hidden="true"><span>Trust first</span><i></i><span>Speed first</span></div>
+              <div class="cs-personas is-two">
               <article class="cs-persona ab-r" style="--i:0">
                 <p class="cs-persona-kind">New to investing</p>
                 <h3>The first-time investor</h3>
@@ -183,7 +196,9 @@
                 <p class="cs-persona-h">Needs</p><ul class="cs-bullets"><li>Top-ups and SIPs in a few taps</li><li>Returns at a glance</li><li>A clear heads-up when a basket changes</li></ul>
                 <p class="cs-persona-h">Gets in the way</p><ul class="cs-bullets"><li>Explanations they've already read</li><li>Long checkouts for a repeat purchase</li></ul>
               </article>
-            </div>
+              </div>
+            </figure>
+            <p class="wb-q ab-r"><span>The challenge</span>One design had to serve both, earning a first-timer's trust without slowing down the people who already invest.</p>
           </section>
 
           <section class="cs-ch" id="research" data-tone="sky">
@@ -193,10 +208,9 @@
           </section>
 
           <section class="cs-ch" id="process" data-tone="lilac">
-            <h2 class="ab-r">Process</h2>
+            <h2 class="ab-r">How we worked</h2>
             <p class="cs-lead ab-r">After the workshop, my team and I turned the discussions into a set of work packages and a recommended scope. From there the work ran as a series of sprints, with research and testing between them.</p>
-            
-      <figure class="cs-figure ab-r">
+            <figure class="cs-figure ab-r">
         <div class="cs-figure-media"><img src="/assets/projects/wealthbasket/images/journey.webp" alt="A line drawing of the project path: scoping workshop, exploratory user research, interaction design, UI design, UX patterns, presentation, concept sprint and user testing, with loops where work went back for another pass" loading="lazy" width="1560" height="631"></div>
         <figcaption>The project's path: from the scoping workshop through research, design and concept sprints to user testing, with loops back wherever testing sent us.</figcaption>
       </figure>
@@ -206,16 +220,15 @@
             <h3 class="cs-sub ab-r">Building the bare minimum first</h3>
             <p class="ab-r">I set up a deliberately simple board in Asana. Four columns were enough to keep a client team, developers and designers looking at the same week:</p>
             <div class="cs-rows"><div class="cs-row ab-r" style="--i:0"><h3>Tasks</h3><p>Everything planned for the week.</p></div><div class="cs-row ab-r" style="--i:1"><h3>Active sprint</h3><p>What was being worked on that day.</p></div><div class="cs-row ab-r" style="--i:2"><h3>Sprint backlog</h3><p>Anything carried over from the previous sprint.</p></div><div class="cs-row ab-r" style="--i:3"><h3>Done</h3><p>Finished and reviewed.</p></div></div>
-            
-      <figure class="cs-figure is-photo ab-r">
+            <figure class="cs-figure is-photo ab-r">
         <div class="cs-figure-media"><img src="/assets/projects/wealthbasket/images/whiteboard.webp" alt="A whiteboard covered in early flow sketches, screen boxes and notes from a working session" loading="lazy" width="1600" height="1200"></div>
         <figcaption>Early flows on the whiteboard. Wireframes showed quickly which layouts and components worked before anything went to visual design.</figcaption>
       </figure>
           </section>
 
           <section class="cs-ch" id="solution" data-tone="aqua">
-            <h2 class="ab-r">Key decisions</h2>
-            <p class="cs-lead ab-r">I sketched and prototyped several ideas for each flow, then refined them through internal critiques, user testing and technical checks. Three decisions shaped the product most.</p>
+            <h2 class="ab-r">Three decisions that shaped the product</h2>
+            <p class="cs-lead ab-r">I sketched and prototyped several ideas for each flow, then refined them through internal critiques, user testing and technical checks. Each decision answers one of the two investors, and each comes from something we learned.</p>
             <figure class="cs-belief ab-r">
               <blockquote><p>If it needs a tooltip, it needs another look.</p></blockquote>
               <figcaption>A rule I keep coming back to</figcaption>
@@ -223,24 +236,29 @@
             <div class="cs-decisions">
               <article class="cs-decision ab-r">
                 <div class="cs-crop is-crop"><img src="/assets/projects/wealthbasket/images/onboarding-01.webp" alt="" loading="lazy" style="object-position: 50% 42%; transform-origin: 50% 42%"></div>
-                <div class="cs-decision-copy"><h3>A guided first run instead of a form</h3><p>Onboarding introduces baskets through a friendly guide and a trial investment, game-like and step by step, so a first-timer understands what they're buying before being asked for anything.</p><ul class="cs-tags cs-impact"><li style="--t:0">Builds trust</li><li style="--t:1">Plain language</li><li style="--t:2">Learn by doing</li></ul></div>
+                <div class="cs-decision-copy"><p class="wb-for">For first-time investors</p><h3>A guided first run instead of a form</h3><p>Onboarding introduces baskets through a friendly guide and a trial investment, game-like and step by step, so a first-timer understands what they're buying before being asked for anything.</p><dl class="wb-why"><div><dt>From research</dt><dd>Control before commitment</dd></div><div><dt>Replaced</dt><dd>A form before any payoff</dd></div></dl></div>
               </article>
               <article class="cs-decision ab-r">
                 <div class="cs-crop is-crop"><img src="/assets/projects/wealthbasket/images/purchase-02.webp" alt="" loading="lazy" style="object-position: 96% 38%; transform-origin: 96% 38%"></div>
-                <div class="cs-decision-copy"><h3>Know the investor before suggesting a basket</h3><p>A short risk profile and a clear choice of advisory plan come before the first purchase, so the baskets people see match how much risk they're comfortable with.</p><ul class="cs-tags cs-impact"><li style="--t:0">Better-fit baskets</li><li style="--t:1">Transparency</li><li style="--t:2">Fewer surprises</li></ul></div>
+                <div class="cs-decision-copy"><p class="wb-for">For first-time investors</p><h3>Know the investor before suggesting a basket</h3><p>A short risk profile and a clear choice of advisory plan come before the first purchase, so the baskets people see match how much risk they're comfortable with.</p><dl class="wb-why"><div><dt>From research</dt><dd>Trust comes from transparency</dd></div></dl></div>
               </article>
               <article class="cs-decision ab-r">
                 <div class="cs-crop is-crop"><img src="/assets/projects/wealthbasket/images/sip-02.webp" alt="" loading="lazy" style="object-position: 50% 38%; transform-origin: 50% 38%"></div>
-                <div class="cs-decision-copy"><h3>A monthly SIP in three steps</h3><p>For everyday investors, a systematic investment plan takes an amount, a frequency and a start date on one screen, then a confirmation. Regular investing becomes a habit, not a chore.</p><ul class="cs-tags cs-impact"><li style="--t:0">Fewer taps</li><li style="--t:1">Repeat investing</li><li style="--t:2">Built for regulars</li></ul></div>
+                <div class="cs-decision-copy"><p class="wb-for is-regular">For everyday investors</p><h3>A monthly SIP in three steps</h3><p>For everyday investors, a systematic investment plan takes an amount, a frequency and a start date on one screen, then a confirmation. Regular investing becomes a habit, not a chore.</p><dl class="wb-why"><div><dt>From research</dt><dd>Regulars want speed</dd></div><div><dt>Replaced</dt><dd>A long checkout for a repeat purchase</dd></div></dl></div>
               </article>
             </div>
           </section>
 
           <section class="cs-ch" id="flows" data-tone="aqua">
-            <h2 class="ab-r">The flows, screen by screen</h2>
-            <p class="cs-lead ab-r">Onboarding came first. Once it worked, I walked the back-end developers through it to check it against the platform, then moved on to purchasing and SIPs.</p>
-            
-      <figure class="cs-flow ab-r" aria-labelledby="flow-onboarding">
+            <h2 class="ab-r">From first launch to a monthly SIP</h2>
+            <p class="cs-lead ab-r">Onboarding came first. Once it worked, I walked the back-end developers through it to check it against the platform, then moved on to purchasing, SIPs and the web.</p>
+            <ol class="wb-path ab-r" aria-label="The four core journeys">
+              <li style="--i:0"><a href="#flow-onboarding"><span class="wb-path-n">1</span><b>Onboarding</b><span>A guided, game-like first run</span></a></li>
+              <li style="--i:1"><a href="#flow-purchase"><span class="wb-path-n">2</span><b>Buying a basket</b><span>The first purchase</span></a></li>
+              <li style="--i:2"><a href="#flow-sip"><span class="wb-path-n">3</span><b>Monthly SIP</b><span>After the first purchase</span></a></li>
+              <li style="--i:3"><a href="#flow-web"><span class="wb-path-n">4</span><b>On the web</b><span>After purchase, in the browser</span></a></li>
+            </ol>
+            <figure class="cs-flow ab-r" aria-labelledby="flow-onboarding">
         <div class="cs-flow-head">
           <div><h3 id="flow-onboarding">Onboarding</h3><p>A guided, game-like first run</p></div>
           <div class="cs-flow-nav">
@@ -255,8 +273,7 @@
           <img src="/assets/projects/wealthbasket/images/onboarding-03.webp" alt="Onboarding, part 3: an introduction to investing in WealthBaskets and the first basket's details" loading="lazy" width="1336" height="768">
         </div>
       </figure>
-            
-      <figure class="cs-flow ab-r" aria-labelledby="flow-purchase">
+            <figure class="cs-flow ab-r" aria-labelledby="flow-purchase">
         <div class="cs-flow-head">
           <div><h3 id="flow-purchase">Buying a basket</h3><p>The first purchase</p></div>
           <div class="cs-flow-nav">
@@ -272,8 +289,7 @@
           <img src="/assets/projects/wealthbasket/images/purchase-04.webp" alt="First purchase, part 4: paying the advisory fee and the payment success screen" loading="lazy" width="1336" height="768">
         </div>
       </figure>
-            
-      <figure class="cs-flow ab-r" aria-labelledby="flow-sip">
+            <figure class="cs-flow ab-r" aria-labelledby="flow-sip">
         <div class="cs-flow-head">
           <div><h3 id="flow-sip">Monthly SIP</h3><p>After the first purchase</p></div>
           <div class="cs-flow-nav">
@@ -288,13 +304,9 @@
           <img src="/assets/projects/wealthbasket/images/sip-03.webp" alt="SIP, part 3: confirming the SIP and the payment success screen" loading="lazy" width="1336" height="768">
         </div>
       </figure>
-          </section>
-
-          <section class="cs-ch" id="web" data-tone="aqua">
-            <h2 class="ab-r">On the web</h2>
-            <p class="cs-lead ab-r">The same flows carried over to Paytm Money on the web, so investors could check and manage their baskets from a browser after buying on their phone.</p>
-            
-      <figure class="cs-flow ab-r" aria-labelledby="flow-web">
+            <h3 class="cs-sub ab-r">On the web</h3>
+            <p class="ab-r">The same flows carried over to Paytm Money on the web, so investors could check and manage their baskets from a browser after buying on their phone.</p>
+            <figure class="cs-flow ab-r" aria-labelledby="flow-web">
         <div class="cs-flow-head">
           <div><h3 id="flow-web">Web app</h3><p>After purchase, in the browser</p></div>
           <div class="cs-flow-nav">
@@ -313,18 +325,18 @@
           </section>
 
           <section class="cs-ch" id="results" data-tone="mint">
-            <h2 class="ab-r">Results</h2>
+            <h2 class="ab-r">What happened next</h2>
             <p class="cs-lead ab-r">The flows went into the build with the client's team, and Paytm Money took WealthBasket to market. I wasn't able to test or measure the designs after handoff, so I can't share usage numbers; the screens above are the work as delivered.</p>
+            <figure class="cs-figure is-photo ab-r">
+        <div class="cs-figure-media"><img src="/assets/projects/wealthbasket/images/campaign.webp" alt="Paytm Money's WealthBasket campaign artwork: an illustrated investment expert surrounded by money bags" loading="lazy" width="1140" height="713"></div>
+        <figcaption>Paytm Money's launch artwork for WealthBasket.</figcaption>
+      </figure>
           </section>
 
           <section class="cs-ch" id="reflection" data-tone="sand">
             <h2 class="ab-r">Looking back</h2>
             <p class="cs-lead ab-r">As an early fintech enthusiast, this was a chance to learn investing products first-hand. I'm grateful for it, and there are things I'd do differently now.</p>
             <div class="cs-insights cs-cards" style="--cols:3"><article class="cs-insight ab-r" style="--i:0"><h3>Investing is cultural</h3><p>The client taught me how differently people approach high and low investment, and it still shapes how I design fintech products.</p></article><article class="cs-insight ab-r" style="--i:1"><h3>Agree how to measure, early</h3><p>The project's scale and the stakeholders' priorities didn't line up for post-launch testing. Next time I'd agree success measures before the build starts.</p></article><article class="cs-insight ab-r" style="--i:2"><h3>Process is a skill too</h3><p>With what I know now, I'd bring testing earlier and keep the scope tighter. That's what the project was for: learning.</p></article></div>
-      <figure class="cs-figure is-photo ab-r">
-        <div class="cs-figure-media"><img src="/assets/projects/wealthbasket/images/campaign.webp" alt="Paytm Money's WealthBasket campaign artwork: an illustrated investment expert surrounded by money bags" loading="lazy" width="1140" height="713"></div>
-        <figcaption>Paytm Money's launch artwork for WealthBasket.</figcaption>
-      </figure>
             <p class="cs-note ab-r">Some details are left out because the work is confidential. My role was to help frame the product's long-term direction, run the research and make sure the design held up. If you'd like to know more, email me and we can talk it through on a call.</p>
           </section>
         </div>
@@ -412,14 +424,14 @@
 </dialog>
 
 <!-- Content: your details (js/content.js) and the project cards (js/projects.js). -->
-<script src="/js/content.js?v=20262390" defer fetchpriority="high"></script>
-<script src="/js/projects.js?v=20262390" defer fetchpriority="high"></script>
-<script src="/js/case.js?v=20262390" defer fetchpriority="high"></script>
-<script src="/js/render.js?v=20262390" defer fetchpriority="high"></script>
-<script src="/js/nav-menu.js?v=20262390" defer></script>
-<script src="/js/script.js?v=20262390" defer fetchpriority="high"></script>
-<script src="/js/ask-voice.js?v=20262390" defer></script>
-<script src="/js/lumos.js?v=20262390" defer></script>
-<script src="/js/drift.js?v=20262390" defer></script>
+<script src="/js/content.js?v=20262394" defer fetchpriority="high"></script>
+<script src="/js/projects.js?v=20262394" defer fetchpriority="high"></script>
+<script src="/js/case.js?v=20262394" defer fetchpriority="high"></script>
+<script src="/js/render.js?v=20262394" defer fetchpriority="high"></script>
+<script src="/js/nav-menu.js?v=20262394" defer></script>
+<script src="/js/script.js?v=20262394" defer fetchpriority="high"></script>
+<script src="/js/ask-voice.js?v=20262394" defer></script>
+<script src="/js/lumos.js?v=20262394" defer></script>
+<script src="/js/drift.js?v=20262394" defer></script>
 </body>
 </html>

@@ -181,7 +181,7 @@
     display: flex !important;
     flex-direction: column;
     align-items: stretch !important;
-    padding-top: calc(var(--pad) + 5.75rem) !important; /* the words a little higher (was 7.5rem) */
+    padding-top: calc(var(--pad) + 4.375rem) !important; /* closer under the nav (was 7.5rem, then 5.75rem) */
   }
   .hc > .hc-ask,
   .hc > .hc-row {
@@ -327,5 +327,25 @@
   }
   .hc-ask .hc-q {
     font-size: max(var(--min-fs, 0px), 0.9375rem) !important;
+  }
+}
+
+/* Phones: the hero lines up with the nav bar's edges, like every other
+   section (it was set in by the bar's inner padding, to the wordmark). */
+@media (max-width: 640px) {
+  .hc > .hc-hi,
+  .hc > .hc-title,
+  .hc > .hc-lede,
+  .hc > .hc-ask,
+  .hc > .hc-row {
+    margin-left: 0 !important;
+  }
+  .hc > .hc-title,
+  .hc > .hc-ask,
+  .hc > .hc-row {
+    width: 100% !important;
+  }
+  .hc > .hc-lede {
+    width: 88% !important;
   }
 }

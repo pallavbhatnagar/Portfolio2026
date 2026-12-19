@@ -1,0 +1,288 @@
+/* =========================================================
+   WealthBasket case study: the pieces that tell its story, on top of the
+   shared case study styles (style.css, .cs-*).
+     - .wb-basket   how a basket works, in three steps
+     - .wb-nest     where it lives: a mini-app inside the Paytm Money app
+     - .wb-tension  the two investors on a line, trust first to speed first
+     - .wb-q        the challenge, in one line
+     - .wb-for / .wb-why   on each decision: whom it serves, the research
+                    it came from and what it replaced
+     - .wb-path     the four core journeys, each a link to its screens
+   ========================================================= */
+.cs[data-slug="wealthbasket"] {
+  --wb-accent: var(--tone-accent);
+  --wb-first: #3d6fd6; /* first-time investors */
+  --wb-regular: #1f7a5c; /* everyday investors */
+}
+:root[data-theme="dark"] .cs[data-slug="wealthbasket"] {
+  --wb-first: #8fb0ff;
+  --wb-regular: #7fd3b0;
+}
+
+/* ---------- How a basket works ---------- */
+.wb-basket {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 0.5rem 0 1.75rem;
+  padding: 0;
+  list-style: none;
+}
+.wb-basket li {
+  position: relative;
+  padding-top: 1.125rem;
+  border-top: 1px solid var(--hairline);
+}
+.wb-basket li::before {
+  content: "";
+  position: absolute;
+  top: -0.25rem;
+  left: 0;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 50%;
+  background: var(--wb-accent);
+}
+.wb-basket li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: -0.25rem;
+  right: -0.125rem;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-top: 1.5px solid var(--ink-soft);
+  border-right: 1.5px solid var(--ink-soft);
+  transform: rotate(45deg);
+}
+.wb-basket-k {
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  font-weight: 600;
+  color: var(--ink);
+}
+.wb-basket li p + p {
+  margin-top: 0.375rem;
+  font-size: max(var(--min-fs, 0px), 0.9375rem);
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+/* ---------- An app inside an app ---------- */
+.wb-nest {
+  margin: 0.25rem 0 1.75rem;
+}
+.wb-nest-box {
+  padding: 0.75rem 0.875rem 0.875rem;
+  border: 1px solid var(--hairline);
+  border-radius: 1rem;
+}
+.wb-nest-box .wb-nest-box {
+  margin-top: 0.625rem;
+}
+.wb-nest-box.is-host {
+  background: var(--surface);
+}
+.wb-nest-box.is-market {
+  background: var(--bg);
+}
+.wb-nest-box.is-wb {
+  border-color: color-mix(in srgb, var(--wb-accent) 60%, transparent);
+  background: color-mix(in srgb, var(--wb-accent) 12%, var(--bg));
+}
+.wb-nest-k {
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.is-wb .wb-nest-k {
+  font-size: max(var(--min-fs, 0px), 0.9375rem);
+  font-weight: 700;
+  color: var(--ink);
+}
+.is-wb .wb-nest-k + p {
+  margin-top: 0.125rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  color: var(--ink-soft);
+}
+
+/* ---------- The two investors, on one line ---------- */
+.wb-tension {
+  margin: 1.5rem 0 0;
+}
+.wb-axis {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.875rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  font-weight: 600;
+}
+.wb-axis span:first-child {
+  color: var(--wb-first);
+}
+.wb-axis span:last-child {
+  color: var(--wb-regular);
+}
+.wb-axis i {
+  flex: 1;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--wb-first), var(--wb-regular));
+  opacity: 0.55;
+}
+.wb-tension .cs-personas {
+  margin-top: 0;
+}
+.wb-tension .cs-persona:first-child .cs-persona-kind {
+  color: var(--wb-first);
+}
+.wb-tension .cs-persona:last-child .cs-persona-kind {
+  color: var(--wb-regular);
+}
+
+/* ---------- The challenge, in one line ---------- */
+.wb-q {
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--wb-accent);
+  border-radius: 0 0.75rem 0.75rem 0;
+  background: color-mix(in srgb, var(--wb-accent) 9%, transparent);
+  font-size: max(var(--min-fs, 0px), 1.0625rem);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.wb-q span {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+/* ---------- On each decision ---------- */
+.cs-decision-copy .wb-for {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  margin-bottom: 0.5rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  font-weight: 600;
+  color: var(--wb-first);
+}
+.cs-decision-copy .wb-for::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+.cs-decision-copy .wb-for.is-regular {
+  color: var(--wb-regular);
+}
+/* Where it came from and what it replaced: one small box of two lines. */
+.wb-why {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.5rem 1rem;
+  margin: 1rem 0 0;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid var(--hairline);
+  border-radius: 0.75rem;
+}
+.wb-why div {
+  display: contents; /* the labels line up in one column */
+}
+.wb-why dt {
+  white-space: nowrap;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  color: var(--ink-soft);
+}
+.wb-why dd {
+  margin: 0;
+  font-size: max(var(--min-fs, 0px), 0.9375rem);
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+/* ---------- The four core journeys ---------- */
+.wb-path {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.625rem;
+  margin: 0.25rem 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+.wb-path a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  height: 100%;
+  padding: 0.875rem 0.875rem 1rem;
+  border: 1px solid var(--hairline);
+  border-radius: 0.875rem;
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .wb-path a:hover {
+    border-color: color-mix(in srgb, var(--wb-accent) 55%, transparent);
+    background: color-mix(in srgb, var(--wb-accent) 6%, transparent);
+  }
+}
+.wb-path a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.wb-path-n {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-bottom: 0.5rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--wb-accent) 18%, transparent);
+  font-size: max(var(--min-fs, 0px), 0.75rem);
+  font-weight: 700;
+  color: var(--ink);
+}
+.wb-path b {
+  font-size: max(var(--min-fs, 0px), 0.9375rem);
+  font-weight: 700;
+}
+.wb-path a > span:last-child {
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+/* the flow it links to lands clear of the nav */
+.cs[data-slug="wealthbasket"] .cs-flow-head h3 {
+  scroll-margin-top: 7rem;
+}
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 760px) {
+  .wb-basket {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.125rem;
+  }
+  .wb-basket li:not(:last-child)::after {
+    display: none;
+  }
+  .wb-path {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (forced-colors: active) {
+  .wb-axis i {
+    background: CanvasText;
+  }
+  .wb-q {
+    border-left-color: CanvasText;
+  }
+}
