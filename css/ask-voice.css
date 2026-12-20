@@ -748,14 +748,15 @@
 .vc-warn[hidden] {
   display: none;
 }
-/* After the call: how long, and where to go next (the site's own
-   buttons). */
+/* After the call: where to go next (the site's own buttons), side by side
+   across the panel's full width. (It was held to 290px; with iPad's larger
+   text the two need 305px, so they stacked.) */
 .vc-done {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 16px;
-  max-width: 290px;
+  max-width: 100%;
   text-align: center;
   animation: vc-rise 0.4s var(--vc-ease) both;
 }

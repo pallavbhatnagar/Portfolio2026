@@ -1803,14 +1803,6 @@
   position: relative;
   background: #0b1426;
 }
-.wv-film video {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1280 / 674;
-  object-fit: contain;
-  background: #000;
-}
 .wv-film .cs-figure-media img {
   aspect-ratio: 1280 / 674;
 }

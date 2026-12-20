@@ -244,7 +244,6 @@
 :root[data-theme="dark"] .ag-info {
   background: var(--surface-2);
 }
-:root[data-theme="dark"] .metrics dt,
 :root[data-theme="dark"] .wk-what {
   color: var(--ink-soft);
 }
@@ -363,37 +362,30 @@ ol {
    instead. .shell-scroll (the ask-open panel's nested scroller) is excluded —
    a real ::-webkit-scrollbar on a nested overflow:auto container proved
    unreliable across browsers, so it gets a JS-driven custom thumb
-   (.shell-scrollbar) instead; see that rule below and script.js. */
-html,
+   (.shell-scrollbar) instead; see that rule below and script.js.
+   The page itself (html) is left out on purpose: its native bar is hidden,
+   and scrollbar-color is inherited, so switching it on the root restyled
+   every element on the page each time a scroll began and ended. */
 .ask-panel-scroll {
   scrollbar-width: thin;
   scrollbar-color: transparent transparent;
 }
-html::-webkit-scrollbar,
 .ask-panel-scroll::-webkit-scrollbar {
-  width: 6px;
   height: 6px;
 }
-html::-webkit-scrollbar-track,
 .ask-panel-scroll::-webkit-scrollbar-track {
   background: transparent;
 }
-html::-webkit-scrollbar-thumb,
 .ask-panel-scroll::-webkit-scrollbar-thumb {
   background-color: transparent;
   border-radius: 999px;
-  border: 1.5px solid transparent;
   background-clip: padding-box;
   transition: background-color 0.3s ease;
 }
-html.is-scrolling,
-html.edge-hover,
 .ask-panel-scroll.is-scrolling,
 .ask-panel-scroll.edge-hover {
   scrollbar-color: color-mix(in srgb, var(--fade) 65%, transparent) transparent;
 }
-html.is-scrolling::-webkit-scrollbar-thumb,
-html.edge-hover::-webkit-scrollbar-thumb,
 .ask-panel-scroll.is-scrolling::-webkit-scrollbar-thumb,
 .ask-panel-scroll.edge-hover::-webkit-scrollbar-thumb {
   background-color: color-mix(in srgb, var(--fade) 65%, transparent);
@@ -842,11 +834,6 @@ html.edge-hover::-webkit-scrollbar-thumb,
     opacity 0.12s var(--ease-out),
     transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.proj-tip-in svg {
-  width: 1rem;
-  height: 1rem;
-  flex: none;
-}
 .proj-tip.is-on .proj-tip-in {
   opacity: 1;
   transform: rotate(-4deg);
@@ -1215,10 +1202,6 @@ html.edge-hover::-webkit-scrollbar-thumb,
   padding: 1.5rem;
   border: 1px solid var(--hairline);
   border-radius: 0.5rem;
-  background: #fff;
-}
-:root[data-theme="dark"] .vx-card {
-  background: var(--surface-2);
 }
 /* Each skill tints the card its own soft pastel (the site's project tints:
    sky, mint, lilac, rose, sand), crossfading as the skill changes. */
@@ -1417,7 +1400,6 @@ html[data-motion="calm"] .vx-card {
   .site-footer {
     margin-top: -1.25rem;
     padding-top: 1.25rem;
-    min-height: calc(var(--footer-h) + 1.25rem);
   }
 }
 /* Locked stubs (hero and password card only) are shorter than the screen:
@@ -1505,10 +1487,6 @@ body.ask-open .site-footer:not(.is-near):not(:focus-within) {
   color: var(--ink-soft);
   transition: color 0.2s ease;
 }
-.footer-links svg {
-  width: 1.25rem;
-  height: 1.25rem;
-}
 /* Icon files (assets/icons/social/, filled Bootstrap Icons) are drawn in
    black: flipped to white on the dark band. All but full white at rest,
    full on hover or focus. */
@@ -1564,7 +1542,6 @@ body.ask-open .site-footer:not(.is-near):not(:focus-within) {
   opacity: 1;
   visibility: visible;
   transform: none;
-  transition-delay: 0s;
 }
 /* While the Ask AI panel is open, .site-shell (the "web part") is inset
    from the true viewport by --ask-gap and narrowed by the panel's width —
@@ -2648,32 +2625,6 @@ body.ask-open .to-top {
   .im-copy.is-in .im-avatars svg:nth-child(3) {
     transition-delay: 0.16s;
   }
-  .im-copy.is-in .im-avatars svg:nth-child(4) {
-    transition-delay: 0.24s;
-  }
-  .im-copy.is-in .im-avatars svg:nth-child(5) {
-    transition-delay: 0.32s;
-  }
-  .im-copy.is-in .im-avatars svg:nth-child(6) {
-    transition-delay: 0.4s;
-  }
-}
-.im-avatars i {
-  display: grid;
-  place-items: center;
-  width: 1.25rem;
-  height: 1.25rem;
-  margin-left: -0.3125rem;
-  border: 2px solid #fff;
-  border-radius: 50%;
-  background: var(--tint);
-  color: var(--tone);
-  font-size: max(var(--min-fs, 0px), 0.75rem);
-  font-style: normal;
-  font-weight: 500;
-}
-.im-avatars i:first-child {
-  margin-left: 0;
 }
 
 .im-grid {
@@ -2861,9 +2812,6 @@ body.ask-open .to-top {
     grid-template-columns: 1fr;
     gap: var(--space-3);
   }
-  .ab-story .ab-h2 {
-    position: static;
-  }
 }
 
 /* =========================================================
@@ -2913,10 +2861,6 @@ body.ask-open .to-top {
   font-size: max(var(--min-fs, 0px), var(--fs-body));
   line-height: 1.5;
   color: color-mix(in srgb, var(--ink) 68%, transparent);
-}
-.off-p strong {
-  font-weight: 500;
-  color: var(--ink);
 }
 
 /* Music: Dark Gray (#202020) card and the
@@ -3018,9 +2962,6 @@ body.ask-open .to-top {
 }
 .off-books .off-p {
   max-width: none;
-}
-.off-books .off-p strong {
-  white-space: nowrap;
 }
 .bk-edit {
   position: relative;
@@ -3810,7 +3751,6 @@ body.ask-open .to-top {
 /* Phones: full width, the three options sharing it equally. */
 @media (max-width: 640px) {
   .wk-filter {
-    display: flex;
     width: 100%;
   }
   .wk-seg {
@@ -4462,15 +4402,6 @@ html.js .wk-list[data-render]:not(:has(.wk-item)) {
     background-position: 0 0;
   }
 }
-@keyframes ag-breathe {
-  0%,
-  100% {
-    opacity: 0.6;
-  }
-  50% {
-    opacity: 1;
-  }
-}
 @keyframes ag-word {
   from {
     opacity: 0;
@@ -4584,6 +4515,7 @@ html::-webkit-scrollbar {
 }
 .page-scrollbar-thumb {
   position: absolute;
+  top: 0;
   right: 3px;
   width: 3px;
   border-radius: 999px;
@@ -5361,7 +5293,6 @@ body.ask-open .shell-scrollbar {
   padding: 0.4375rem 0.625rem;
   border: 1px solid var(--line);
   border-radius: var(--radius-btn);
-  background: var(--bg);
   font: inherit;
   font-size: max(var(--min-fs, 0px), 1rem);
   white-space: nowrap;
@@ -6062,12 +5993,33 @@ body.ask-open .cs-side {
 .cs-next-arrow {
   display: grid;
   place-items: center;
+  overflow: hidden;
   width: 2.75rem;
   height: 2.75rem;
   border-radius: 50%;
   background: var(--fill);
   color: var(--fill-ink);
   transition: transform 0.45s var(--ease-out);
+}
+/* Once, as it comes into view (js/nudges.js): the arrow goes on ahead, out
+   of the top right, and comes back in from the bottom left. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="calm"]) .cs-next.is-seen .cs-next-arrow svg {
+    animation: cs-next-go 0.6s 0.25s both;
+  }
+}
+@keyframes cs-next-go {
+  0% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.55, 0, 0.8, 0.45);
+  }
+  39.9% {
+    transform: translate(115%, -115%);
+  }
+  40% {
+    transform: translate(-115%, 115%);
+    animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
 }
 .cs-next:focus-visible {
   outline: 2px solid var(--ink);
@@ -6539,7 +6491,7 @@ body.ask-open .cs-side {
   .ag-card {
     box-shadow: inset 0 0 0 1px rgba(13, 13, 13, 0.3);
   }
-  :root[data-theme="dark"] :is(.wk-card, .cs-insight, .cs-quad, .cs-side-card.is-after, .im-card, .vx-card, .ag-card) {
+  :root[data-theme="dark"][data-theme] :is(.wk-card, .cs-insight, .im-card, .vx-card, .ag-card) {
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
   }
   .footer-links img,
@@ -7280,11 +7232,6 @@ html.is-preloading.pl-ready::before {
     background-color 0.2s ease,
     transform 0.2s var(--ease-out);
 }
-.rd-chip svg {
-  width: 0.875rem;
-  height: 0.875rem;
-  flex: none;
-}
 @media (hover: hover) and (pointer: fine) {
   .rd-chip:hover {
     background: color-mix(in srgb, var(--c-bg) 82%, var(--c-ink));
@@ -7317,11 +7264,6 @@ html.is-preloading.pl-ready::before {
 }
 html:not(.js) .rd-ind {
   display: none;
-}
-@media (max-width: 640px) {
-  .rd-line {
-    max-width: none;
-  }
 }
 
 /* Phones: the roles as one row you swipe sideways, edge to edge. The page's
@@ -7364,16 +7306,6 @@ html:not(.js) .rd-ind {
    looser headline leading, a clearer gap under each headline, more
    space between intro lines. Phones keep their spacing. */
 @media (min-width: 641px) {
-  /* Works: role tabs, then the big sentence, then "Start with". */
-  .rd-lines {
-    margin-top: 1.75rem;
-  }
-  .rd-line {
-    line-height: 1.22;
-  }
-  .rd-foot {
-    margin-top: 2rem;
-  }
   /* About: title, intro. */
   .ab-title {
     line-height: 1.1;
@@ -7684,15 +7616,7 @@ main.ab:has(.ab-table) {
 :root[data-theme="dark"] .ab-snap-pic {
   background: color-mix(in srgb, var(--tone) 18%, #f2f1ee);
 }
-.ab-snap-pic svg {
-  width: 46%;
-  height: 46%;
-  color: var(--tone);
-}
 /* The polaroids stay light in dark mode, so their drawings stay dark. */
-:root[data-theme="dark"] .ab-snap-pic svg {
-  color: #3a3a3a;
-}
 .ab-snap-pic img {
   width: 100%;
   height: 100%;
@@ -8054,9 +7978,6 @@ main.ab:has(.ab-table) {
     flex-direction: column;
     align-items: flex-start;
   }
-  .om-s .om-video {
-    align-self: center;
-  }
 }
 .om-video {
   margin: 0;
@@ -8364,7 +8285,6 @@ main.ab:has(.ab-table) {
   fill: #3b2a8c;
 }
 .hs-hand {
-  margin-left: 0.25em;
   border-radius: 50%;
   background: #c3cff9;
   --hr: 10deg;
@@ -8760,7 +8680,6 @@ button.say {
   border-radius: 0.5rem;
   background: #dddddd;
 }
-.lf-pic > svg,
 .lf-pic > img,
 .lf-pic > video {
   display: block;
@@ -8801,8 +8720,7 @@ button.say {
   -webkit-mask-image: -webkit-radial-gradient(white, black);
 }
 .lf-pic > img,
-.lf-pic > video,
-.lf-pic > svg {
+.lf-pic > video {
   scale: 1.01;
 }
 .lf-label {
@@ -8842,22 +8760,6 @@ html:not(.js) .lf-row {
 }
 html:not(.js) .lf-card[aria-hidden="true"] {
   display: none;
-}
-@media (prefers-reduced-motion: no-preference) {
-  /* Placeholder video pictures move a little, as if playing. */
-  .lf-pic[data-type="video"] > svg {
-    animation: lf-drift 9s ease-in-out infinite alternate;
-  }
-}
-@keyframes lf-drift {
-  to {
-    transform: scale(1.12) translate(-3%, -2%);
-  }
-}
-@media (max-width: 1024px) {
-  .ab-life {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 @media (forced-colors: active) {
   .lf-pic {
@@ -8996,12 +8898,12 @@ html[data-motion="calm"] *::after {
 }
 
 /* Higher contrast: the same values the site uses when a device asks for more. */
-html[data-contrast]
-  :is(.wk-card, .cs-insight, .cs-quad, .cs-side-card.is-after, .im-card, .vx-card, .ag-card, .tq-card, .off-card) {
+/* (The attribute is doubled so these outlines win over a card's own shadow.) */
+html[data-contrast][data-contrast] :is(.wk-card, .cs-insight, .im-card, .vx-card, .ag-card, .tq-card, .off-card) {
   box-shadow: inset 0 0 0 1px rgba(13, 13, 13, 0.35);
 }
-html[data-contrast][data-theme="dark"]
-  :is(.wk-card, .cs-insight, .cs-quad, .cs-side-card.is-after, .im-card, .vx-card, .ag-card, .tq-card, .off-card) {
+html[data-contrast][data-contrast][data-theme="dark"]
+  :is(.wk-card, .cs-insight, .im-card, .vx-card, .ag-card, .tq-card, .off-card) {
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4);
 }
 html[data-contrast] .tq-name span,
@@ -10484,9 +10386,6 @@ html.theme-swap *::after {
   .proj-head .proj-intro h2 {
     max-width: none;
   }
-  .proj-head .proj-intro h2 br {
-    display: none;
-  }
 }
 
 /* "Every product has a story.": an open-book sticker after "story", in the
@@ -10557,13 +10456,6 @@ html.theme-swap *::after {
   100% {
     opacity: 0;
     transform: scaleX(-1);
-  }
-}
-/* Up to 900px (where the heading and description stack), "Every product
-   has a story." runs on one line; the break is for the two-column layout. */
-@media (max-width: 1024px) {
-  .proj-head .proj-intro h2 br {
-    display: none;
   }
 }
 /* Phones: the testimonials and closing headings wrap to three or four lines,
@@ -10995,7 +10887,6 @@ html[data-contrast] :focus-visible {
   border-radius: 999px;
   font-size: max(var(--min-fs, 0px), 0.875rem);
   font-weight: 500;
-  color: var(--ink);
 }
 .ab-tools svg {
   width: 0.9375rem;
@@ -11618,7 +11509,6 @@ html.theme-fading .edge-blur {
 .cs-outcomes .cs-num {
   color: var(--ink);
 }
-.cs-outcomes + .cs-context,
 .cs-tldr + .cs-context {
   margin-top: 2.75rem;
 }

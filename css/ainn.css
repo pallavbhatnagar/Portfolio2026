@@ -1963,7 +1963,6 @@
       transform 0.6s var(--ease-out);
     transition-delay: calc(var(--i, 0) * 80ms + 100ms);
   }
-  html.js:not([data-motion="calm"]) .ab-r:not(.is-in) .nn-relay li,
   html.js:not([data-motion="calm"]) .ab-r:not(.is-in) .nn-loop-steps li {
     opacity: 0;
     transform: translateX(-0.5rem);

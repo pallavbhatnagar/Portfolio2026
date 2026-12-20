@@ -10,14 +10,22 @@
   // curve that starts very softly, so a few notches of the wheel never make
   // it switch on all at once.
   const root = document.documentElement;
-  let ticking = false;
+  // It is set on the band itself (script.js builds it): on the root it would
+  // restyle the whole page on every frame.
+  let ticking = false,
+    last = "";
   const set = () => {
     ticking = false;
     root.classList.toggle("home-top", window.scrollY < 24);
     const t = Math.min(1, Math.max(0, window.scrollY / 600));
-    root.style.setProperty("--edge-in", (t * t * (3 - 2 * t)).toFixed(3));
+    const v = (t * t * (3 - 2 * t)).toFixed(3),
+      edge = document.querySelector(".edge-blur");
+    if (!edge || v === last) return;
+    last = v;
+    edge.style.setProperty("--edge-in", v);
   };
   set();
+  addEventListener("load", set);
   addEventListener(
     "scroll",
     () => {

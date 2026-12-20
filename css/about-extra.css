@@ -23,11 +23,6 @@
 .ab-now-time:has(.ab-now-text:empty) {
   visibility: hidden;
 } /* its space is kept until the time is in */
-.ab-now-time b {
-  font-weight: 600;
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-}
 .ab-now-dot {
   position: relative;
   flex: none;
@@ -181,9 +176,6 @@
   .ab-rot {
     color: CanvasText;
   }
-  .ab-caret {
-    background: CanvasText;
-  }
 }
 .ab-caret {
   display: inline-block;
@@ -301,9 +293,6 @@
    A small pill on the right of the name row: a round play button and a
    waveform that fills in as it plays (js/about-extra.js). Demo audio for
    now. Phones: its own row under the name. */
-.ab-sig .vn {
-  margin-left: auto;
-}
 .vn-play {
   flex: none;
   display: grid;
@@ -350,27 +339,9 @@
   height: 1.5rem;
   cursor: pointer;
 }
-.vn-wave i {
-  width: 2px;
-  height: calc(var(--h) * 100%);
-  border-radius: 1px;
-  background: color-mix(in srgb, var(--ink) 22%, transparent);
-  transition: background-color 0.15s linear;
-}
-.vn-wave i.is-on {
-  background: var(--ink);
-}
 @media (max-width: 640px) {
   .ab-sig .vn {
     justify-content: flex-start;
-  }
-}
-@media (forced-colors: active) {
-  .vn-wave i {
-    background: GrayText;
-  }
-  .vn-wave i.is-on {
-    background: CanvasText;
   }
 }
 
@@ -379,9 +350,6 @@
 @media (max-width: 640px) {
   .ab-glance .ab-sig {
     gap: 0.625rem;
-  }
-  .ab-sig .vn {
-    order: 2 !important;
   }
   .ab-sig .vn .vn-wave {
     height: 1.25rem;
@@ -428,9 +396,6 @@
 }
 /* Phones: a wider voice note (28 bars), the name block takes what is left. */
 @media (max-width: 640px) {
-  .ab-sig .vn {
-    padding-right: 0.75rem;
-  }
   .ab-sig-text {
     min-width: 0;
   }
@@ -442,9 +407,7 @@
 /* Phones: the voice note fills the row from where the name block ends. */
 @media (max-width: 640px) {
   .ab-sig .vn {
-    flex: 1 1 auto !important;
     min-width: 0;
-    margin-left: 0.25rem !important;
   }
   .ab-sig .vn .vn-wave {
     flex: 1 1 auto !important;
@@ -490,7 +453,6 @@
 .vn-label {
   font-size: max(var(--min-fs, 0px), 0.8125rem);
   font-weight: 600;
-  color: var(--ink);
   white-space: nowrap;
 }
 .vn-time {
@@ -499,18 +461,6 @@
 }
 .vn .vn-wave {
   width: 100%;
-}
-.vn .vn-wave i {
-  transition:
-    background-color 0.15s linear,
-    transform 0.2s var(--ease-out);
-  transform-origin: center;
-}
-.vn .vn-wave i.is-on {
-  background: var(--ink);
-}
-.vn .vn-wave i.is-head {
-  background: var(--ink);
 }
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-motion="calm"]) .vn.is-playing .vn-play::after {
@@ -531,15 +481,6 @@
   .vn-label {
     font-size: max(var(--min-fs, 0px), 0.75rem);
   }
-  .vn .vn-wave {
-    height: 0.8125rem;
-  }
-}
-@media (forced-colors: active) {
-  .vn .vn-play {
-    background: ButtonText;
-    color: ButtonFace;
-  }
 }
 
 /* ---------- Voice note, v3 ----------
@@ -555,7 +496,6 @@
   --vn-a: #e9c58f;
 }
 .vn .vn-play::after {
-  border: 0;
   opacity: 1;
   animation: none !important;
 }
@@ -563,41 +503,11 @@
   color: color-mix(in srgb, var(--vn-a) 85%, var(--ink));
   letter-spacing: 0.01em;
 }
-@media (max-width: 640px) {
-  .ab-sig .vn {
-    gap: 0.5rem;
-  }
-  .vn .vn-wave i {
-    width: 2px;
-    min-width: 2px;
-  }
-}
 html[data-contrast] .ab-sig .vn {
   --vn-a: #134a40;
 }
 html[data-contrast][data-theme="dark"] .ab-sig .vn {
   --vn-a: #f6dcb0;
-}
-@media (forced-colors: active) {
-  .vn .vn-play::after {
-    background: CanvasText;
-  }
-  .vn .vn-wave i.is-on {
-    background: CanvasText;
-  }
-}
-
-/* Voice note: a bigger play button, and the waveform kept inside the
-   capsule (thinner bars, clipped to its own box). */
-@media (min-width: 641px) {
-  .ab-sig .vn {
-    width: 17rem;
-  }
-}
-@media (max-width: 640px) {
-  .ab-sig .vn {
-    padding: 0 0.875rem 0 0.3125rem !important;
-  }
 }
 
 /* ---------- Voice note under the name ----------
@@ -701,21 +611,6 @@ html[data-contrast][data-theme="dark"] .ab-sig .vn {
   order: 1;
   flex: 1 1 auto;
 }
-.vn .vn-wave i {
-  background: color-mix(in srgb, var(--ink) 20%, transparent);
-}
-.vn .vn-wave i.is-on,
-.vn .vn-wave i.is-head {
-  background: var(--ink);
-}
-.vn .vn-wave i.is-head {
-  transform: none;
-}
-@media (prefers-reduced-motion: no-preference) {
-  html:not([data-motion="calm"]) .vn.is-playing .vn-wave i:not(.is-on):not(.is-head) {
-    animation: none;
-  }
-}
 @media (max-width: 640px) {
   .ab-sig .vn {
     height: auto;
@@ -735,13 +630,6 @@ html[data-contrast][data-theme="dark"] .ab-sig .vn {
   gap: 2px;
   height: 1.375rem;
   overflow: hidden;
-}
-.vn .vn-wave i {
-  flex: 0 0 3px;
-  width: 3px;
-  min-width: 3px;
-  height: calc(var(--h) * 100%);
-  border-radius: 3px;
 }
 /* Voice note: a slightly bigger play button and icon. */
 .vn .vn-play {
@@ -905,19 +793,6 @@ html[data-contrast][data-theme="dark"] .ab-glance .ab-sig {
   width: 100%;
   cursor: pointer;
 }
-.ab-glance .ab-sig .vn-wave i {
-  flex: 0 0 3px;
-  width: 3px;
-  min-width: 3px;
-  border-radius: 3px;
-  background: color-mix(in srgb, var(--vc-a) 22%, transparent);
-  transform: none !important;
-  animation: none !important;
-}
-.ab-glance .ab-sig .vn-wave i.is-on,
-.ab-glance .ab-sig .vn-wave i.is-head {
-  background: var(--vc-a);
-}
 
 /* The scroll hint (phones) tucks into the card's top-right. */
 .ab-glance .ab-sig .ab-down {
@@ -952,9 +827,6 @@ html[data-motion="calm"] .ab-sig .ab-sig-dp::before {
 }
 @media (forced-colors: active) {
   .ab-sig .ab-sig-dp::after {
-    background: CanvasText;
-  }
-  .ab-glance .ab-sig .vn-wave i.is-on {
     background: CanvasText;
   }
 }

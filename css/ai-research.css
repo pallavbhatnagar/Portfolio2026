@@ -126,9 +126,6 @@
   font-size: max(var(--min-fs, 0px), var(--fs-small));
   color: var(--ink-soft);
 }
-.air-dial-note .air-fact {
-  font-weight: 600;
-}
 
 /* ---------- Before and after ---------- */
 .air-pairs {
@@ -158,10 +155,6 @@
 .air-reply.is-before {
   color: var(--ink-soft);
   background: color-mix(in srgb, var(--ink) 4%, transparent);
-}
-.air-reply.is-before s {
-  text-decoration-color: var(--air-strike);
-  text-decoration-thickness: 1.5px;
 }
 .air-reply.is-after {
   background: var(--bg);
@@ -234,12 +227,6 @@
   font-weight: 600;
   color: var(--air-ink);
 }
-.air-ladder span {
-  margin-left: auto;
-  font-size: max(var(--min-fs, 0px), var(--fs-small));
-  font-weight: 400;
-  color: var(--ink-soft);
-}
 
 @media (max-width: 640px) {
   .air-dial {
@@ -258,9 +245,6 @@
   }
   .air-ladder li {
     width: 100%;
-  }
-  .air-ladder span {
-    display: none;
   }
 }
 @media (forced-colors: active) {
@@ -500,9 +484,6 @@ details.air-sec[open]::details-content {
   font-size: max(var(--min-fs, 0px), 1rem);
   line-height: 1.65;
   color: var(--ink-soft);
-}
-.air-sec-body > p:first-child {
-  margin-top: 0;
 }
 .air-sec strong {
   font-weight: 600;

@@ -14,11 +14,6 @@
 .proj-tiles {
   display: grid;
 }
-@media (max-width: 1099px) {
-  .proj-tiles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
 .proj-tiles .pt {
   position: relative;
   display: flex;
@@ -88,12 +83,6 @@
   outline: 2px solid var(--ink);
 }
 @media (hover: hover) and (pointer: fine) {
-  .proj-tiles .pt:hover {
-    background: color-mix(in srgb, var(--ink) 6%, var(--surface));
-  }
-  :root[data-theme="dark"] .proj-tiles .pt:hover {
-    background: color-mix(in srgb, #fff 5%, var(--surface-2));
-  }
   .proj-tiles .pt:not([data-locked]):hover .pt-go svg {
     transform: translate(2px, -2px);
   }
@@ -123,18 +112,6 @@
 #value-title .hc-mark::before,
 .hc-mark::before {
   display: none !important;
-}
-
-/* ---------- Hero: moved in a little from the left edge ----------
-   Everything down to "Download resume"; the facts row stays full width. */
-@media (min-width: 1025px) {
-  .hc > .hc-hi,
-  .hc > .hc-title,
-  .hc > .hc-lede,
-  .hc > .hc-ask,
-  .hc > .hc-resume {
-    margin-left: 0.875rem;
-  } /* in line with "Home" in the nav (its inner padding) */
 }
 
 /* ---------- The nav (and the blueprint) arrive with the hero ----------
@@ -188,7 +165,6 @@
 @media (max-width: 640px) {
   .proj-tiles {
     grid-template-columns: minmax(0, 1fr) !important;
-    gap: 0.875rem !important;
   }
 }
 @media (min-width: 1025px) {
@@ -213,19 +189,6 @@ html:has(.hc) body {
 .proj-tiles {
   gap: 1rem !important;
 }
-.proj-tiles .pt {
-  background: #f5f5f4 !important;
-}
-:root[data-theme="dark"] .proj-tiles .pt {
-  background: #1c1c1c !important;
-}
-.proj-tiles .pt:hover,
-:root[data-theme="dark"] .proj-tiles .pt:hover {
-  background: #f5f5f4 !important;
-}
-:root[data-theme="dark"] .proj-tiles .pt:hover {
-  background: #1c1c1c !important;
-}
 .proj-tiles .pt-media {
   aspect-ratio: 16 / 9.4 !important;
   background: #ececeb;
@@ -245,16 +208,12 @@ html:has(.hc) body {
   }
 }
 .proj-tiles .pt-name {
-  margin-top: 0.5rem !important;
   font-size: max(var(--min-fs, 0px), 1.5rem) !important;
   font-weight: 700 !important;
   letter-spacing: -0.025em !important;
 }
 .proj-tiles .pt-desc {
   line-height: 1.5;
-}
-.proj-tiles .pt-go {
-  padding-top: 1.5rem !important;
 }
 .proj-tiles .pt-go svg {
   stroke-width: 2;
@@ -272,10 +231,6 @@ html:has(.hc) body {
 @media (hover: hover) and (pointer: fine) {
   .proj-tiles .pt {
     transition: background-color 0.35s ease;
-  }
-  .proj-tiles .pt:hover,
-  :root[data-theme="dark"] .proj-tiles .pt:hover {
-    background: var(--tile-tint, #f5f5f4) !important;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -355,12 +310,6 @@ html:has(.hc) body {
 /* Tiles carry their project's colour at rest (no change on hover); every
    tile ends in the same arrow; a locked project shows one round lock on
    its picture. */
-.proj-tiles .pt,
-.proj-tiles .pt:hover,
-:root[data-theme="dark"] .proj-tiles .pt,
-:root[data-theme="dark"] .proj-tiles .pt:hover {
-  background: var(--tile-tint, var(--surface)) !important;
-}
 .proj-tiles .pt-media .shot-lock {
   display: grid;
   place-items: center;
@@ -434,9 +383,6 @@ html:has(.hc) body {
   background: #fbe7c8;
   color: #5a3a08;
 }
-:root[data-theme="dark"] .pt-tag {
-  background: #141414;
-}
 :root[data-theme="dark"] .pt-kind {
   background: #2d2752;
   color: #e7e3fb;
@@ -481,21 +427,6 @@ html:has(.hc) body {
 /* Colour at rest too: the "untangle" card in the colour of the skill that is
    showing, and each testimonial panel (and phone card) in its person's
    colour, all the time, not only when pointed at. */
-.vx-card:has(#vx-p0.is-on) {
-  background: var(--sky-panel) !important;
-}
-.vx-card:has(#vx-p1.is-on) {
-  background: var(--mint-panel) !important;
-}
-.vx-card:has(#vx-p2.is-on) {
-  background: var(--lilac-panel) !important;
-}
-.vx-card:has(#vx-p3.is-on) {
-  background: var(--rose-panel) !important;
-}
-.vx-card:has(#vx-p4.is-on) {
-  background: var(--sand-panel) !important;
-}
 .tq-card:nth-child(1) {
   background: var(--sky-panel) !important;
 }
@@ -579,23 +510,8 @@ html:has(.hc) body {
    - Shorter project tiles: a wider picture and less padding.
    ========================================================= */
 @media (max-width: 640px) {
-  :root {
-    --home-gap: 5.5rem;
-  }
-  .hc {
-    min-height: 0 !important;
-    padding-top: calc(var(--pad) + 6.5rem) !important;
-    grid-template-rows: auto auto auto auto auto auto 2.75rem auto !important;
-    padding-bottom: 0 !important;
-  }
   .hc > .hc-foot {
     position: relative !important;
-  }
-  .projects {
-    margin-top: 5.5rem !important;
-  }
-  .proj-tiles .pt-media {
-    aspect-ratio: 16 / 9 !important;
   }
   .proj-tiles .pt-copy {
     padding: 0.875rem 0.875rem 1rem !important;

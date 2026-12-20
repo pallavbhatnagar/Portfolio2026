@@ -101,8 +101,7 @@
   margin-left: 0;
   margin-right: 0;
 }
-.dd h4,
-.dd h5 {
+.dd h4 {
   margin: 0;
 }
 .dd .cs-content a:not([class]) {

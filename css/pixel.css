@@ -204,12 +204,6 @@ html[data-contrast] .px-clouds {
 .px-cloud:nth-child(8) {
   left: 62%;
 }
-.px-cloud:nth-child(9) {
-  left: 30%;
-}
-.px-cloud:nth-child(10) {
-  left: 92%;
-}
 .px-clouds.is-front .px-cloud:nth-child(3) {
   left: 80%;
 }
@@ -278,11 +272,6 @@ html[data-contrast] .px-clouds {
   100% {
     transform: translate(-1300px, 70px) rotate(-680deg);
     opacity: 0;
-  }
-}
-@media (max-width: 640px) {
-  .px-land.is-photo {
-    margin-top: -1.25rem;
   }
 }
 html[data-plain] .fp-fx {
@@ -377,10 +366,6 @@ main.ab {
    clouds and leaves drift behind the questions. The overlap scales with the
    width, as the painting does. */
 @media (min-width: 1025px) {
-  main.ab {
-    position: relative;
-    z-index: 1;
-  }
   main.ab + .px-land.is-photo {
     margin-top: -7vw;
   }

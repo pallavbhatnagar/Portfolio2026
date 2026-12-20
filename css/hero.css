@@ -67,11 +67,6 @@
 }
 /* A soft shade in the AI colours under the box, drifting slowly from side
    to side (still with motion reduced or in Calm). */
-@media (prefers-reduced-motion: no-preference) {
-  .hc-ask {
-    animation: hc-shade 9s ease-in-out infinite alternate;
-  }
-}
 @keyframes hc-shade {
   0% {
     box-shadow:
@@ -112,11 +107,6 @@
   mask:
     linear-gradient(#000 0 0) content-box exclude,
     linear-gradient(#000 0 0);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .hc-ask::before {
-    animation: hc-turn 6s linear infinite;
-  }
 }
 @keyframes hc-turn {
   to {
@@ -233,9 +223,7 @@
 }
 
 @media (max-width: 640px) {
-  .hc {
-    padding-top: calc(var(--pad) + 7.5rem);
-  } /* a little more air under the nav */
+  /* a little more air under the nav */
   .hc-title {
     font-size: max(var(--min-fs, 0px), clamp(1.5rem, 8.2vw, 3.25rem));
   }
@@ -268,8 +256,6 @@
    ========================================================= */
 .hc-title.hc-big {
   max-width: none;
-  word-spacing: 0.08em;
-  line-height: 1;
 }
 .hc-big .hc-line {
   position: relative;
@@ -310,9 +296,6 @@
   }
 }
 @media (max-width: 640px) {
-  .hc-title.hc-big {
-    line-height: 1.12;
-  }
   .hs-knot {
     right: -0.5em;
     top: -0.5em;
@@ -377,11 +360,6 @@
   background: #4a3f78;
   opacity: 0.3;
 }
-@media (forced-colors: active) {
-  .hc-mark::before {
-    display: none;
-  }
-}
 /* On "untangle" in the "How I untangle a product." heading, the highlight
    is drawn deeper and wider so it reads as boldly as it did on the hero's
    bigger type. */
@@ -429,7 +407,6 @@
 /* Each icon is a small tilted sticker, like the ones on the headings. */
 .hc-fact-ic {
   flex: none;
-  display: grid;
   place-items: center;
   width: 2.125rem;
   height: 2.125rem;
@@ -472,7 +449,6 @@
   color: var(--ink);
 }
 .hc-fact-txt span {
-  max-width: 17em;
   font-size: max(var(--min-fs, 0px), 0.8125rem);
   line-height: 1.4;
   color: var(--ink-soft);
@@ -514,9 +490,6 @@
   }
 }
 @media (max-width: 1024px), (max-height: 700px) {
-  .hc {
-    padding-bottom: 3rem;
-  }
   .hc-foot {
     position: static;
     margin-top: 3rem;
@@ -531,10 +504,6 @@
 .edge-blur > i,
 .edge-blur::after {
   opacity: calc(var(--edge-in, 1) * var(--edge-out, 1));
-}
-/* The projects heading follows the first screen with a little air. */
-.projects {
-  margin-top: 6rem;
 }
 /* Phones: the three facts become a ribbon drifting sideways on an endless
    loop (the second copy only makes the loop seamless; hidden from screen
@@ -563,9 +532,6 @@
   }
   .hc-fact {
     flex: none;
-  }
-  .hc-fact-txt span {
-    max-width: 13.5em;
   }
   .hc-facts-copy {
     display: flex;
@@ -622,15 +588,11 @@
     right: var(--pad);
     margin-top: 0;
     width: auto;
-    gap: 1.25rem;
   }
 }
 /* Phones: no "Selected work, this way" link; the ribbon alone sits at the
    bottom of the first screen. */
 @media (max-width: 640px) {
-  .hc-down {
-    display: none;
-  }
   .hc-foot {
     bottom: 1.75rem;
   }
@@ -638,9 +600,6 @@
 /* Tablets and narrow windows (641-900px): the three facts stay in one row
    at the bottom of the first screen, as on wide screens. */
 @media (min-width: 641px) and (max-width: 1024px) and (min-height: 701px) {
-  .hc {
-    padding-bottom: max(14rem, 33vh);
-  }
   .hc-foot {
     position: absolute;
     left: var(--pad);
@@ -655,9 +614,6 @@
   }
   .hc-fact {
     flex: 1 1 0;
-  }
-  .hc-fact-txt span {
-    max-width: none;
   }
 }
 /* "Selected work, this way" fades away once you start scrolling and returns at
@@ -705,9 +661,6 @@ html[data-motion="calm"] .hc-down {
 .hc > .hc-ask {
   grid-row: 5;
 }
-.hc > .hc-resume {
-  grid-row: 6;
-}
 .hc > .hc-foot {
   grid-row: 8;
   position: relative;
@@ -727,11 +680,6 @@ html[data-motion="calm"] .hc-down {
       transform 0.9s var(--hc-out),
       filter 0.9s var(--hc-out);
     transition-delay: calc(var(--d, 0) * 1ms);
-  }
-}
-@media (max-width: 640px) {
-  .hc {
-    padding-bottom: 1.5rem;
   }
 }
 /* The facts: each title and line on one line, the three spaced evenly with
@@ -814,7 +762,6 @@ html[data-motion="calm"] .hc-down {
    centred, rather than wrapping. */
 @media (min-width: 641px) {
   .hc > .hc-foot {
-    width: 100%;
     min-width: max-content;
   }
   .hc-facts {
@@ -827,8 +774,6 @@ html[data-motion="calm"] .hc-down {
 @media (max-width: 1024px) {
   .hc .hc-lede {
     width: 100%;
-    max-width: var(--hc-title-w, 40em);
-    text-wrap: pretty;
   }
 }
 
@@ -836,11 +781,6 @@ html[data-motion="calm"] .hc-down {
 .hc .hc-lede {
   font-size: max(var(--min-fs, 0px), 1.1875rem);
   line-height: 1.55;
-}
-@media (max-width: 640px) {
-  .hc .hc-lede {
-    font-size: max(var(--min-fs, 0px), 1.0625rem);
-  }
 }
 
 /* Tablets held upright (iPad portrait): the hero no longer stretches to
@@ -864,31 +804,6 @@ html[data-motion="calm"] .hc-down {
 :root[data-theme="dark"] .hc-ask {
   --hc-base: 0 1.5rem 3rem -1.5rem rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
-@media (prefers-reduced-motion: no-preference) {
-  .hc-ask {
-    animation-name: hc-shade-grey;
-  }
-}
-@keyframes hc-shade-grey {
-  0% {
-    box-shadow:
-      var(--hc-base),
-      -1.75rem 1rem 3rem -1.25rem rgb(60 60 60 / calc(0.22 * var(--hc-k))),
-      1.25rem 1.25rem 3rem -1.25rem rgb(120 120 120 / calc(0.2 * var(--hc-k)));
-  }
-  50% {
-    box-shadow:
-      var(--hc-base),
-      0.25rem 1.5rem 3.25rem -1.25rem rgb(90 90 90 / calc(0.24 * var(--hc-k))),
-      1.75rem 0.75rem 3rem -1.25rem rgb(60 60 60 / calc(0.18 * var(--hc-k)));
-  }
-  100% {
-    box-shadow:
-      var(--hc-base),
-      1.75rem 1rem 3rem -1.25rem rgb(120 120 120 / calc(0.22 * var(--hc-k))),
-      -1.25rem 1.25rem 3rem -1.25rem rgb(60 60 60 / calc(0.2 * var(--hc-k)));
-  }
-}
 :root[data-theme="dark"] .hc-ask::before {
   background: conic-gradient(
     from var(--hc-a),
@@ -905,26 +820,8 @@ html[data-motion="calm"] .hc-down {
    the down arrow start at the same left edge. The app sticker hangs in the
    margin beside the second line on wide screens; on phones (no margin) it
    sits at the start of that line instead. */
-.hc {
-  justify-items: start;
-  text-align: left;
-}
-.hc > .hc-hi,
-.hc > .hc-title,
-.hc > .hc-lede,
-.hc > .hc-ask,
-.hc > .hc-resume {
-  justify-self: start;
-}
-.hc-big .hc-line {
-  margin-inline: 0;
-}
 .hc .hc-lede {
   margin-inline: 0;
-  text-wrap: pretty;
-}
-.hc-foot {
-  align-items: flex-start;
 }
 @media (max-width: 640px) {
   .hs-app {
@@ -940,7 +837,6 @@ html[data-motion="calm"] .hc-down {
 /* Trial: the ask box holds still. No light travelling round the edge, no
    drifting shade: a plain grey edge and a soft, steady grey shadow. */
 :root[data-theme="dark"] .hc-ask {
-  border-color: rgba(255, 255, 255, 0.16);
   box-shadow: var(--hc-base);
 }
 
@@ -1000,12 +896,6 @@ html:not([data-motion="calm"]) .hc .hc-ask {
 .ask-panel-send {
   border-radius: 50% !important; /* the send key: a full circle */
 }
-
-/* The headline bold (700). */
-.hc-title.hc-big {
-  font-weight: 700 !important;
-  letter-spacing: -0.045em;
-}
 /* The description a size up (desktop and tablet 1.1875 -> 1.3125rem). */
 @media (min-width: 641px) {
   .hc .hc-lede {
@@ -1029,9 +919,6 @@ html:not([data-motion="calm"]) .hc .hc-ask {
     min-height: 0 !important;
     grid-template-rows: 0 auto auto auto auto auto 6.3rem auto !important; /* was 5rem: the content moved up 1.3rem, the facts stay put */
     padding-bottom: 1rem !important;
-  }
-  .projects {
-    margin-top: 6rem !important;
   }
 }
 
@@ -1067,27 +954,9 @@ html[data-contrast][data-theme="dark"] .hc-blue {
   margin-bottom: 0.75rem;
 }
 /* Compact hero: tighter steps from title to description, box and resume. */
-.hc .hc-lede {
-  margin-top: 0.875rem;
-}
-.hc > .hc-ask {
-  margin-top: 1.5rem;
-}
-.hc > .hc-resume {
-  margin-top: 1rem;
-}
 @media (max-width: 640px) {
   .hc .hc-hi {
     margin-bottom: 0.5rem !important;
-  }
-  .hc .hc-lede {
-    margin-top: 0.625rem !important;
-  }
-  .hc > .hc-ask {
-    margin-top: 1.125rem !important;
-  }
-  .hc > .hc-resume {
-    margin-top: 0.875rem !important;
   }
 }
 
@@ -1129,17 +998,6 @@ html[data-contrast][data-theme="dark"] .hc-blue {
   .hc-rise,
   .hc-foot.hc-rise {
     transition-property: opacity, transform;
-  }
-}
-
-/* The headline a step smaller (about 10%): desktop and tablet up to
-   4.25rem (was 4.75rem), phones 7.6vw (was 8.4vw). */
-.hc-title.hc-big {
-  font-size: max(var(--min-fs, 0px), clamp(1.5rem, 5.7vw, 4.25rem));
-}
-@media (max-width: 640px) {
-  .hc-title.hc-big {
-    font-size: max(var(--min-fs, 0px), clamp(1.375rem, 7.6vw, 2.5rem));
   }
 }
 
@@ -1272,8 +1130,7 @@ html:not([data-motion="none"]) .hc .hc-ask {
 html .hc > .hc-ask {
   z-index: 0;
 }
-.hc > .hc-lede,
-.hc > .hc-resume {
+.hc > .hc-lede {
   position: relative;
   z-index: 1;
 }

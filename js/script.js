@@ -417,6 +417,7 @@ window.addEventListener("pageshow", (e) => {
     bar.innerHTML = '<div class="page-scrollbar-thumb"></div>';
     document.body.appendChild(bar);
     const thumb = bar.firstChild;
+    const coarseBar = window.matchMedia("(hover: none), (pointer: coarse)");
     const root = document.scrollingElement || document.documentElement;
     const metrics = () => {
       const trackH = bar.clientHeight,
@@ -424,17 +425,23 @@ window.addEventListener("pageshow", (e) => {
         contentH = root.scrollHeight;
       return { trackH, viewH, contentH, max: contentH - viewH };
     };
-    let queued = false;
+    let queued = false,
+      lastH = "";
+    const setH = (v) => {
+      if (v !== lastH) thumb.style.height = lastH = v;
+    };
     const update = () => {
       queued = false;
+      if (coarseBar.matches) return; // touch screens don't show it
       const m = metrics();
       if (m.max <= 0) {
-        thumb.style.height = "0px";
+        setH("0px");
         return;
       }
       const h = Math.max((m.viewH / m.contentH) * m.trackH, 24);
-      thumb.style.height = `${h}px`;
-      thumb.style.top = `${(root.scrollTop / m.max) * (m.trackH - h)}px`;
+      setH(`${h}px`);
+      // moved, not repositioned: no layout on every scroll frame
+      thumb.style.transform = `translateY(${((root.scrollTop / m.max) * (m.trackH - h)).toFixed(1)}px)`;
     };
     const queue = () => {
       if (!queued) {
@@ -1034,13 +1041,17 @@ window.addEventListener("pageshow", (e) => {
       // (--edge-out, 1 to 0 over the last 260px before the footer), so it is
       // always gone by the time the footer shows, even after a fast flick
       // or a momentum scroll that lands at the bottom in one frame.
-      const rootEl = document.documentElement;
-      let queued = false;
+      // Set on the band itself: on the root it would restyle the whole page
+      // on every frame.
+      let queued = false,
+        lastV = "";
       const fadeOut = () => {
         queued = false;
         const dist = end.getBoundingClientRect().top - window.innerHeight;
         const v = Math.min(1, Math.max(0, (dist - 40) / 220));
-        rootEl.style.setProperty("--edge-out", v.toFixed(3));
+        if (v.toFixed(3) === lastV) return;
+        lastV = v.toFixed(3);
+        edge.style.setProperty("--edge-out", lastV);
         edge.classList.toggle("is-off", v === 0);
       };
       const queue = () => {
@@ -4115,6 +4126,26 @@ window.addEventListener("pageshow", (e) => {
       if (line) line.style.strokeDashoffset = "";
     };
     abPath.classList.add("is-armed");
+    // How far along the line (0 to 1) each stop sits: the first sample at or
+    // past its x, walking the line in order (the tangle doubles back, so x
+    // alone isn't enough). Measuring a curve is slow, so it is done while the
+    // page is idle, ahead of the scroll that needs it.
+    let at = null;
+    const measure = () => {
+      if (at || !line) return;
+      const N = 160,
+        total = line.getTotalLength(),
+        samples = [];
+      for (let i = 0; i <= N; i++) samples.push(line.getPointAtLength((total * i) / N).x);
+      at = nodes.map((n) => {
+        const cx = Number(n.getAttribute("cx"));
+        const i = samples.findIndex((sx) => sx >= cx - 0.5);
+        return i < 0 ? 1 : i / N;
+      });
+    };
+    addEventListener("load", () =>
+      "requestIdleCallback" in window ? requestIdleCallback(measure, { timeout: 2500 }) : setTimeout(measure, 900),
+    );
     const run = () => {
       // Calm (or reduced motion) chosen since the page loaded: show it all.
       if (reduce.matches) {
@@ -4127,17 +4158,7 @@ window.addEventListener("pageshow", (e) => {
         setTimeout(finish, 90 * jobs.length + 500);
         return;
       }
-      // How far along the line (0 to 1) each stop sits: the first sample at
-      // or past its x, walking the line in order (the tangle doubles back,
-      // so x alone isn't enough).
-      const total = line.getTotalLength();
-      const samples = [];
-      for (let i = 0; i <= 400; i++) samples.push(line.getPointAtLength((total * i) / 400).x);
-      const at = nodes.map((n) => {
-        const cx = Number(n.getAttribute("cx"));
-        const i = samples.findIndex((sx) => sx >= cx - 0.5);
-        return i < 0 ? 1 : i / 400;
-      });
+      measure();
       const dur = 1100,
         t0 = performance.now();
       const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -6051,7 +6072,20 @@ window.addEventListener("pageshow", (e) => {
     root.style.backgroundColor = colour;
     document.body.style.backgroundColor = colour;
   };
-  addEventListener("scroll", () => paint(false), { passive: true });
+  // Once a frame, with the other scroll work, so it never forces a layout.
+  let queued = false;
+  addEventListener(
+    "scroll",
+    () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        paint(false);
+      });
+    },
+    { passive: true },
+  );
   addEventListener("resize", () => paint(true), { passive: true });
   // A theme or contrast change repaints with the footer's new colour.
   new MutationObserver(() => paint(true)).observe(root, {

@@ -313,10 +313,7 @@
     audio = vn.querySelector(".vn-audio"),
     time = vn.querySelector(".vn-time");
   const narrow = matchMedia("(max-width: 640px)");
-  let bars = [],
-    N = 0;
-  // The real loudness of the clip (data-peaks, 0 to 100), resampled to as
-  // many bars as fit: 3px bars with 2px gaps.
+  // The real loudness of the clip (data-peaks, 0 to 100).
   const peaks = (wave.dataset.peaks || "")
     .split(",")
     .map(Number)
@@ -374,8 +371,6 @@
     wave.innerHTML =
       svg("vw-base") +
       `<span class="vw-hover">${svg("")}</span><span class="vw-played">${svg("")}</span><span class="vw-head"></span>`;
-    bars = [];
-    N = n;
   };
   wave.addEventListener("pointermove", (e) => {
     const r = wave.getBoundingClientRect();
@@ -391,7 +386,6 @@
   const paint = () => {
     const d = audio.duration || 0,
       p = d ? audio.currentTime / d : 0;
-    const lit = p * N;
     vn.style.setProperty("--p", p.toFixed(4));
     wave.style.setProperty("--p", p.toFixed(4));
     wave.classList.toggle("has-pos", p > 0.001);
@@ -410,10 +404,6 @@
       lvl += (target - lvl) * 0.25;
       card.style.setProperty("--lvl", lvl.toFixed(3));
     }
-    bars.forEach((b, i) => {
-      b.classList.toggle("is-on", i < Math.floor(lit));
-      b.classList.toggle("is-head", i === Math.floor(lit) && !audio.paused);
-    });
     time.textContent = fmt(audio.paused && !audio.currentTime ? d : d - audio.currentTime);
     if (!audio.paused) raf = requestAnimationFrame(paint);
   };

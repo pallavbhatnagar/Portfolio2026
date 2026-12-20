@@ -29,7 +29,9 @@
   const draw = () => {
     queued = false;
     const vh = innerHeight,
-      hold = still();
+      hold = still(),
+      moves = [];
+    // measure everything first, then move it, so one pass never undoes the other
     for (const it of items) {
       const r = (it.kind === "cover" ? it.el.closest(".cs-cover-media") || it.el : it.el).getBoundingClientRect();
       if (!r.height) continue;
@@ -39,8 +41,9 @@
         p = clamp((-r.top / r.height + 0.2) / 1.2); // exit -20% to exit 100%
       else p = clamp((vh - r.top) / (vh + r.height)); // cover
       if (!hold && (r.bottom < -50 || r.top > vh + 50)) continue;
-      it.el.style.transform = frame(it, p);
+      moves.push([it, frame(it, p)]);
     }
+    for (const [it, v] of moves) it.el.style.transform = v;
   };
   const queue = () => {
     if (!queued) {

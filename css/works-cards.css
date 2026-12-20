@@ -117,7 +117,6 @@
 
 /* Subtler: a text link with an underline, not a filled button. */
 .wk-cta {
-  background: none;
   font-weight: 600;
   text-decoration-color: color-mix(in srgb, var(--ink) 25%, transparent);
   text-underline-offset: 0.3em;

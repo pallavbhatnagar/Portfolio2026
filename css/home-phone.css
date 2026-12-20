@@ -295,19 +295,6 @@
    Headline tighter; the ask box the full width; the three figures as a
    soft panel of three equal cells, each centred (number over its label). */
 @media (max-width: 640px) {
-  .hc-title.hc-big {
-    line-height: 1.08 !important;
-    letter-spacing: -0.04em !important;
-  }
-  .hc > .hc-ask {
-    margin-top: 1.5rem !important;
-  }
-  .hc > .hc-resume {
-    margin-top: 1.125rem !important;
-  }
-  .hc > .hc-foot {
-    margin-top: 0 !important;
-  }
   .fl,
   .fl * {
     text-align: center;
@@ -316,19 +303,9 @@
 
 /* ---------- 1c. Phones: the hero centred; the figures without a panel ---------- */
 @media (max-width: 640px) {
-  .hc {
-    justify-items: center !important;
-    text-align: center !important;
-  }
   .hc > .hc-hi,
   .hc > .hc-title,
-  .hc > .hc-lede,
-  .hc > .hc-resume {
-    justify-self: center !important;
-    text-align: center !important;
-    margin-inline: auto !important;
-  }
-  .hc-big .hc-line {
+  .hc > .hc-lede {
     margin-inline: auto !important;
   }
   .hc-ask .hc-q,
@@ -391,9 +368,6 @@
     padding-bottom: 1rem !important;
   }
   /* Phones: no arrow down to the work; the strip takes its place lower down. */
-  .hc-down {
-    display: none !important;
-  }
   .hc-foot {
     gap: 0 !important;
   }
@@ -405,7 +379,6 @@
    page's intro (all the spare space goes below them). */
 @media (max-width: 640px) {
   .hc {
-    padding-top: calc(var(--pad) + 7.5rem) !important;
     grid-template-rows: 0 auto auto auto auto auto minmax(3rem, 1fr) auto !important;
   }
 }
@@ -430,9 +403,6 @@
 @media (max-width: 640px) {
   .hc > .hc-ask {
     /* never narrower than its questions need */
-    width: max(var(--hc-title-w, 100%), 23.25rem) !important;
-    max-width: 100% !important;
-    justify-self: center !important;
     margin-inline: auto !important;
   }
 }
@@ -442,8 +412,6 @@
 @media (max-width: 640px) {
   .hc .hc-lede {
     width: 100% !important;
-    max-width: none !important;
-    text-wrap: pretty !important;
     margin-top: 1.375rem !important; /* was 0.9rem */
   }
   .hc > .hc-hi {
@@ -451,11 +419,6 @@
   }
 }
 /* Phones: a touch larger, still on two lines. */
-@media (max-width: 640px) {
-  .hc .hc-lede {
-    font-size: max(var(--min-fs, 0px), 1.125rem) !important;
-  }
-}
 @media (max-width: 400px) {
   .hc .hc-lede {
     font-size: max(var(--min-fs, 0px), 1.0625rem) !important;
@@ -589,42 +552,14 @@ html .next-ch {
 
 /* iPad and desktop: the hero centred too, as on phones. */
 @media (min-width: 641px) {
-  .hc {
-    justify-items: center !important;
-    text-align: center !important;
-  }
   .hc > .hc-hi,
   .hc > .hc-title,
   .hc > .hc-lede,
-  .hc > .hc-resume,
   .hc > .hc-ask {
-    justify-self: center !important;
     margin-inline: auto !important;
-  }
-  .hc > .hc-hi,
-  .hc > .hc-title,
-  .hc > .hc-lede,
-  .hc > .hc-resume {
-    text-align: center !important;
-  }
-  .hc-big .hc-line {
-    margin-inline: auto !important;
-  }
-  .hc .hc-lede {
-    text-wrap: balance;
   }
   .hc-ask .hc-q,
   .hc-ask .hc-q span {
     text-align: left;
-  }
-}
-/* The hero's column spans the full grid, so every line centres on the page. */
-@media (min-width: 641px) {
-  .hc > .hc-hi,
-  .hc > .hc-title,
-  .hc > .hc-lede,
-  .hc > .hc-ask,
-  .hc > .hc-resume {
-    grid-column: 1 / -1 !important;
   }
 }

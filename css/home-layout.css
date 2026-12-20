@@ -87,6 +87,50 @@
   line-height: 1.4;
   color: var(--ink-soft);
 }
+/* No line under Download resume (the "Underline links" setting still adds one). */
+.hc-row .hc-link.hc-resume {
+  text-decoration: none;
+}
+/* Its icon: the arrow dips towards the tray on hover; a tap drops it in and
+   a tick takes its place for a moment (js/nudges.js adds .is-done). */
+.hc-resume .dl-tick {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+.hc-resume.is-done :is(.dl-arrow, .dl-tray) {
+  opacity: 0;
+}
+.hc-resume.is-done .dl-arrow {
+  transform: translateY(6px);
+}
+.hc-resume.is-done .dl-tick {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="calm"]) .hc-resume :is(.dl-arrow, .dl-tray) {
+    transition:
+      transform 0.2s var(--ease-out),
+      opacity 0.18s ease;
+  }
+  html:not([data-motion="calm"]) .hc-resume.is-done .dl-tray {
+    transition-delay: 0.12s;
+  }
+  html:not([data-motion="calm"]) .hc-resume.is-done .dl-tick {
+    transition: stroke-dashoffset 0.3s var(--ease-out) 0.2s;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  html:not([data-motion="calm"]) .hc-resume:not(.is-done):hover .dl-arrow {
+    animation: dl-dip 0.45s cubic-bezier(0.77, 0, 0.175, 1);
+  }
+}
+@keyframes dl-dip {
+  50% {
+    transform: translateY(3.5px);
+  }
+}
 .hc-row .hc-resume {
   margin: 0 !important;
   justify-self: auto !important;
@@ -100,10 +144,6 @@
   width: calc((100% - 1.75rem) * 0.86) !important;
 }
 @media (max-width: 640px) {
-  .hc > .hc-ask,
-  .hc > .hc-row {
-    width: calc(100% - 1.75rem) !important;
-  }
   .hc > .hc-ask {
     min-height: 3.0625rem !important; /* a touch smaller (was 3.375rem) */
   }
@@ -201,9 +241,6 @@
     display: block;
   }
   /* The headline runs the full width of the column. */
-  .hc > .hc-title {
-    width: calc(100% - 1.75rem) !important;
-  }
   .hc .hc-lede {
     max-width: none !important;
     margin-top: 1rem;
@@ -288,7 +325,6 @@
   /* The description at most of the column (88%), so it reads as a short
      paragraph under the headline. */
   .hc > .hc-lede {
-    width: calc((100% - 1.75rem) * 0.88) !important;
     /* plain wrapping: Safari's "pretty" evens every line out and leaves
        them all short, so the text never reached this width on iPhone */
     text-wrap: wrap !important;
