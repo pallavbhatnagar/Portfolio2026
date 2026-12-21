@@ -8234,9 +8234,8 @@ main.ab:has(.ab-table) {
 
 /* =========================================================
    Stickers: small, tilted marks placed on a few headings across the site,
-   each acting out its words (a knot and a tick on the Home headline, the
-   project count on Featured work, a speech bubble on "explained", a wave
-   on "Hi"). They pop on, with a little bounce, once their block is in
+   each acting out its words (a book on Featured work, a speech bubble on
+   "explained", a wave on "Hi"). They pop on, with a little bounce, once their block is in
    view (.is-in); reduced motion shows them in place. Decorative only.
    ========================================================= */
 .hs {
@@ -8515,8 +8514,7 @@ main.ab:has(.ab-table) {
   padding-right: 8.25rem;
 }
 
-/* Stickers on section headings, a size up (the Home headline's stay as
-   they are). */
+/* Stickers on section headings, a size up. */
 .hs-ask,
 .hs-plus,
 .hs-heart {
