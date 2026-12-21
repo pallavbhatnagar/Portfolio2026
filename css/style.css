@@ -7425,6 +7425,12 @@ html:not(.js) .rd-ind {
   padding-top: calc(var(--pad) + 7.5rem);
   padding-bottom: 5.25rem;
 }
+/* Desktop: more room between the intro and the filter row. */
+@media (min-width: 1025px) {
+  .wk-reader {
+    padding-bottom: 8.75rem;
+  }
+}
 
 /* The picker sentence. */
 .rd-pick {
