@@ -18,12 +18,13 @@
 <script>(function(){var d=document.documentElement;d.classList.add("js");try{if(!sessionStorage.getItem("preloaded"))d.classList.add("is-preloading");}catch(e){}try{var s=localStorage.getItem("theme");var dark=s?s==="dark":matchMedia("(prefers-color-scheme: dark)").matches;if(dark){d.setAttribute("data-theme","dark");var tc=document.querySelector("meta[name=theme-color]");if(tc)tc.setAttribute("content","#141414");}}catch(e){}})();</script>
 <style>/* First paint, before the stylesheets load: the page colour for the theme, and the hello screen colour while it shows, so nothing flashes white. */html{background:#fff}html[data-theme="dark"]{background:#141414}html.is-preloading{background:#0d0d0d}html.is-preloading[data-theme="dark"]{background:#fff}</style>
 <script>/* Music carrying on from the last page: started here, before the rest of the page loads, so the gap between pages is as short as possible (script.js takes it over). Skipped where a page can't set the volume (iPhone, iPad). */(function(){try{if(sessionStorage.getItem("ambient")!=="on")return;var au=new Audio("/assets/audio/ambient/ambient.mp3");au.volume=0.5;if(au.volume!==0.5)return;au.loop=true;au.preload="auto";au.volume=0;var at=parseFloat(sessionStorage.getItem("ambient-at"))||0,lf=parseFloat(sessionStorage.getItem("ambient-left"))||0;if(at>0)au.addEventListener("loadedmetadata",function(){var g=lf>0?(Date.now()-lf)/1000:0;au.currentTime=(at+g)%(au.duration||at+g+1);},{once:true});window.__ambient=au;var p=au.play();if(p&&p.then)p.then(function(){var t0=performance.now();(function s(t){var k=Math.min(1,(t-t0)/200);if(!window.__ambTaken)au.volume=0.35*k;if(k<1&&!window.__ambTaken)requestAnimationFrame(s);})(t0);},function(){});}catch(e){}})();</script>
-<link rel="stylesheet" href="/css/style.css?v=20262409" />
-<link rel="stylesheet" href="/css/nav-menu.css?v=20262409" />
-<link rel="stylesheet" href="/css/works-extra.css?v=20262409" />
-<link rel="stylesheet" href="/css/works-cards.css?v=20262409" />
-<link rel="stylesheet" href="/css/tags.css?v=20262409" />
-<script src="/js/motion-css.js?v=20262409"></script>
+<link rel="stylesheet" href="/css/style.css?v=20262411" />
+<link rel="stylesheet" href="/css/nav-menu.css?v=20262411" />
+<link rel="stylesheet" href="/css/ask-voice.css?v=20262411" />
+<link rel="stylesheet" href="/css/works-extra.css?v=20262411" />
+<link rel="stylesheet" href="/css/works-cards.css?v=20262411" />
+<link rel="stylesheet" href="/css/tags.css?v=20262411" />
+<script src="/js/motion-css.js?v=20262411"></script>
 </head>
 <body>
 
@@ -120,6 +121,36 @@
   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
 </a>
 </div>
+
+<!-- ============ TALK TO MY WORK PANEL (same as the About page). On phones the
+     card in the menu opens it, through the hidden button below. ============ -->
+<button type="button" data-ask-trigger aria-controls="askPanel" hidden>Talk to my Work</button>
+<aside class="ask-panel" id="askPanel" hidden aria-label="Talk to my Work">
+  <div class="ask-panel-inner">
+    <div class="ask-panel-head">
+      <button class="ask-panel-close" id="askPanelClose" type="button" aria-label="Close">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2.5" stroke="currentColor" stroke-width="1.3"/><path d="M10 2.5h2a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5h-2v-11Z" fill="currentColor"/></svg>
+      </button>
+    </div>
+    <div class="ask-panel-scroll" id="askPanelScroll">
+      <p class="ask-panel-lede">Ask what I've shipped, how I work, where I've worked, or how to reach me.</p>
+      <div class="ask-panel-suggest" id="askPanelSuggest">
+        <button class="wk-chip" type="button" data-q="What have you shipped?">What have you shipped?</button>
+        <button class="wk-chip" type="button" data-q="How do you work?">How do you work?</button>
+        <button class="wk-chip" type="button" data-q="Where have you worked?">Where have you worked?</button>
+        <button class="wk-chip" type="button" data-q="How can I reach you?">How can I reach you?</button>
+      </div>
+      <div class="ask-panel-thread" id="askPanelThread" role="log" aria-live="polite" aria-label="Conversation"></div>
+    </div>
+    <form class="ask-panel-form" id="askPanelForm">
+      <label class="ag-form-label" for="askPanelInput">Ask a question</label>
+      <textarea class="ask-panel-input" id="askPanelInput" rows="2" autocomplete="off" placeholder="Ask something…"></textarea>
+      <button class="ask-panel-send" type="submit" aria-label="Send" disabled>
+        <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 11.5v-9M3 6l4-4 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </form>
+  </div>
+</aside>
 </div>
 
 <!-- ============ PASSWORD DIALOG for locked case studies. A project is locked
@@ -141,14 +172,15 @@
 </dialog>
 
 <!-- Content: your details (js/content.js) and projects (js/projects.js). -->
-<script src="/js/content.js?v=20262409" defer fetchpriority="high"></script>
-<script src="/js/projects.js?v=20262409" defer fetchpriority="high"></script>
-<script src="/js/render.js?v=20262409" defer fetchpriority="high"></script>
-<script src="/js/nav-menu.js?v=20262409" defer></script>
-<script src="/js/script.js?v=20262409" defer fetchpriority="high"></script>
-<script src="/js/lumos.js?v=20262409" defer></script>
-<script src="/js/works-extra.js?v=20262409" defer fetchpriority="high"></script>
-<script src="/js/drift.js?v=20262409" defer></script>
-<script src="/js/nudges.js?v=20262409" defer></script>
+<script src="/js/content.js?v=20262411" defer fetchpriority="high"></script>
+<script src="/js/projects.js?v=20262411" defer fetchpriority="high"></script>
+<script src="/js/render.js?v=20262411" defer fetchpriority="high"></script>
+<script src="/js/nav-menu.js?v=20262411" defer></script>
+<script src="/js/script.js?v=20262411" defer fetchpriority="high"></script>
+<script src="/js/ask-voice.js?v=20262411" defer></script>
+<script src="/js/lumos.js?v=20262411" defer></script>
+<script src="/js/works-extra.js?v=20262411" defer fetchpriority="high"></script>
+<script src="/js/drift.js?v=20262411" defer></script>
+<script src="/js/nudges.js?v=20262411" defer></script>
 </body>
 </html>

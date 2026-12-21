@@ -3669,7 +3669,7 @@ window.addEventListener("pageshow", (e) => {
     return topics.find((topic) => topic.k.some((k) => q.includes(k))) || fallback;
   };
 
-  // 23) Ask AI panel ("Talk to my Work"): a side panel on Home, About and
+  // 23) Ask AI panel ("Talk to my Work"): a side panel on Home, About, Works and
   //     the case studies, answering from the topics above. Opening it on a
   //     desktop also pulls the whole page back
   //     into a rounded card and slides it left (a class on <body>, picked

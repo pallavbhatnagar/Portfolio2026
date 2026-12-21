@@ -5016,6 +5016,14 @@ body.ask-open .shell-scrollbar {
   margin: 0 auto;
   padding: 0 var(--pad) 4.25rem;
 }
+/* Phones and tablets: what moves in a figure (the travelling dots, a line
+   that grows) never widens the page, so it can't scroll sideways. clip,
+   unlike hidden, leaves position: sticky working. */
+@media (max-width: 1024px) {
+  .cs {
+    overflow-x: clip;
+  }
+}
 /* Phones: more room above the footer. */
 @media (max-width: 640px) {
   .cs {
@@ -7310,6 +7318,12 @@ html.is-preloading.pl-ready::before {
     background-color 0.2s ease,
     transform 0.2s var(--ease-out);
 }
+/* The lock on a password-protected project (put in by script.js, 15d). */
+.rd-chip svg {
+  flex: none;
+  width: 0.875rem;
+  height: 0.875rem;
+}
 @media (hover: hover) and (pointer: fine) {
   .rd-chip:hover {
     background: color-mix(in srgb, var(--c-bg) 82%, var(--c-ink));
@@ -8255,6 +8269,14 @@ main.ab:has(.ab-table) {
   width: 1.8em;
   height: 1.8em;
   --hr: -10deg;
+}
+/* Phones: with a long reader ("product managers") there is no room beside
+   the words, so the bubble sits just over their start. */
+@media (max-width: 640px) {
+  html:not([data-text]) .hs-talk {
+    top: -1.6em;
+    left: -0.35em;
+  }
 }
 .hs-talk path {
   fill: #c3cff9;
