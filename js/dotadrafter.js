@@ -6,6 +6,8 @@
      plays once when it comes into view; the three steps also switch it.
      Lines join each counter to the foes it answers; pointing at either side
      lights up the other. With motion reduced (or Calm) it shows the last step.
+   - motion cues: the figures play once as they come into view and again
+     while pointed at (js/nudges.js, css/cues.css).
    - the screen viewer: any screen opens at full size, with previous / next
      through its group (arrow keys too), Esc or the close button to leave.
    The drawings repeat text that's already on the page, so they're hidden
@@ -25,7 +27,7 @@
     let html = "";
     for (let i = 0; i < n; i++) {
       const cls = i < fixed ? ' class="is-fixed"' : i < fixed + kept ? ' class="is-kept"' : "";
-      html += `<i${cls}${ramp ? ` style="--t:${(i / (n - 1)).toFixed(3)}"` : ""}></i>`;
+      html += `<i${cls}${ramp ? ` style="--v:${(i / (n - 1)).toFixed(3)}"` : ""}></i>`;
     }
     box.innerHTML = html;
   });
@@ -200,8 +202,168 @@
         { threshold: 0.4 },
       );
       io.observe(eng);
+
+      // Then one counter lights the foes it answers, to show that both
+      // sides can be pointed at. Reaching the board ends it.
+      document.addEventListener("DOMContentLoaded", () => {
+        if (!window.Nudge) return;
+        let touched = false;
+        const touch = () => {
+          touched = true;
+          clear();
+        };
+        ["pointerenter", "pointerdown", "focusin"].forEach((ev) => eng.addEventListener(ev, touch, { once: true }));
+        const free = () => !touched && eng.dataset.stage === "2" && getComputedStyle(svg).display !== "none";
+        window.Nudge.whenAtRest(eng, 0.6, 3600, () => {
+          if (still() || !free()) return;
+          fromItem(items[2]);
+          setTimeout(() => !touched && clear(), 2200);
+        });
+      });
     }
   }
+
+  // ---------- Motion cues ----------
+  document.addEventListener("DOMContentLoaded", () => {
+    if (!window.Nudge) return;
+    window.Nudge.cues(root, [
+      // enemy, threat, the item that answers it
+      {
+        fig: ".dd-matchups",
+        t: 4.5,
+        parts: [
+          [".dd-mu-t", "beat", 0, 0.8],
+          [".dd-mu-arrow", "nod", 0.25, 0.8],
+          [".dd-slot", "beat", 0.5, 0.8],
+        ],
+      },
+      // one hero, then the five that matter
+      {
+        fig: ".dd-ask",
+        t: 3.5,
+        parts: [
+          [".is-old i", "pop"],
+          [".dd-ask-col:not(.is-old) i", "beat", 0.6, 0.2],
+        ],
+      },
+      { fig: ".dd-hp li", parts: [[".dd-hp-bar i", "fill", 0, 0, "over"]] },
+      {
+        fig: ".dd-ob",
+        parts: [
+          [".dd-pips i", "land", 0, 40],
+          [".dd-pips i", "pop", 0, 0.07, "over"],
+        ],
+      },
+      // notes gather into clusters, clusters into insights
+      {
+        fig: ".dd-funnel",
+        t: 4,
+        parts: [
+          [".dd-fn-dots i, .dd-pips i", "land", 0, 4],
+          [".dd-fn-dots", "pop"],
+          [".dd-fn-arrow svg", "nod", 0.35, 1.15],
+          [".dd-pips.is-sq i", "pop", 0.75, 0.05],
+          [".dd-pips.is-dia i", "swell", 1.9, 0.12],
+        ],
+      },
+      // a draft goes through the six steps
+      {
+        fig: ".dd-flow",
+        t: 5,
+        view: 0.8,
+        parts: [
+          ["li", "beat", 0, 0.6],
+          ["li:not(:last-child)", "run", 0.1, 0.6],
+        ],
+      },
+      { fig: ".dd-tbars li", parts: [[".dd-tb-bar i", "fill", 0, 0, "over"]] },
+      // the items that fully answer a threat
+      {
+        fig: ".dd-matrix",
+        t: 5,
+        view: 0.5,
+        parts: [
+          ['.dd-legend i[data-r="3"]', "beat"],
+          ['td[data-r="3"] i', "beat", 0.4, 0.2],
+        ],
+      },
+      // the hand runs Early, Mid, Late
+      {
+        fig: ".dd-clock",
+        t: 5,
+        parts: [
+          [".dd-clock-hand", "own", 0, 0, "over"],
+          [".is-late", "beat", 0.1, 0, "over"],
+          [".is-early", "beat", 1.9, 0, "over"],
+          [".is-mid", "beat", 2.9, 0, "over"],
+        ],
+      },
+      // 20 taps, 40 ms apart
+      { fig: ".dd-taps", t: 2.6, parts: [[".dd-taps-row i", "pop", 0, 0.04, "over"]] },
+      // the splash is gone, so the launch leads straight to the draft
+      {
+        fig: ".dd-steps",
+        parts: [
+          [".dd-chip:first-child", "beat"],
+          ["svg", "nod", 0.25, 0.5],
+          [".is-gone", "pop", 0.5],
+          [".is-on", "beat", 1.05],
+        ],
+      },
+      // designed, then the rules, then the code
+      {
+        fig: ".dd-made",
+        t: 4,
+        parts: [
+          [".dd-made-ic", "beat", 0, 0.7],
+          ["li:not(:last-child)", "run", 0.3, 0.7],
+        ],
+      },
+      {
+        fig: ".dd-res",
+        parts: [
+          [".dd-pips i", "land", 0, 40],
+          [".dd-race-fast", "beat"],
+          [".dd-race-med", "beat", 0.4],
+          [".dd-pips:not(.is-was) i.is-on", "pop", 0.2, 0.09],
+        ],
+      },
+      { fig: ".dd-changed li", t: 2.4, parts: [["svg", "nod"]] },
+      { fig: ".dd-log", t: 3.5, parts: [[".dd-pass", "pop", 0, 0.13, "over"]] },
+      // the 22 heroes the audit fixed, then the 6 left out
+      {
+        fig: ".dd-audit-grid",
+        t: 4.5,
+        hold: 1.1,
+        parts: [
+          [".dd-roster i", "land", 0, 4],
+          [".dd-roster .is-fixed", "swell", 0, 0.06],
+          [".dd-roster .is-kept", "swell", 1.7, 0.1],
+        ],
+      },
+      {
+        fig: ".dd-releases",
+        parts: [
+          [".dd-ticks i", "land", 0, 14],
+          [".dd-ticks i", "lift", 0, 0.018, "over"],
+        ],
+      },
+      {
+        fig: ".dd-stat",
+        parts: [
+          [".dd-pips i", "land", 0, 40],
+          [".dd-ticks i", "land", 0, 14],
+          [".dd-roster i", "land", 0, 5],
+          [".dd-checks i", "land", 0, 50],
+          [".dd-dial-arc", "own", 0, 0, "over"],
+          [".dd-pips:not(.is-was) i.is-on", "pop", 0, 0.09, "over"],
+          [".dd-ticks i", "lift", 0, 0.018, "over"],
+          [".dd-roster i", "lift", 0, 0.012, "over"],
+          [".dd-checks i", "pop", 0, 0.08, "over"],
+        ],
+      },
+    ]);
+  });
 
   // ---------- Screen viewer ----------
   const dlg = document.getElementById("ddViewer");

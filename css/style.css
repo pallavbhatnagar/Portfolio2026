@@ -1035,11 +1035,12 @@ ol {
 /* One entrance for the heading text. The cards get no entrance; the
    stacking is their motion. */
 @media (prefers-reduced-motion: no-preference) {
-  .js .proj-head:not(.is-in) .proj-intro > * {
+  .js .proj-head:not(.is-in) :is(.proj-intro > *, .proj-all) {
     opacity: 0;
     transform: translateY(0.75rem);
   }
-  .proj-intro > * {
+  .proj-intro > *,
+  .proj-all {
     transition:
       opacity 0.8s var(--ease-out),
       transform 0.8s var(--ease-out);
@@ -5941,6 +5942,39 @@ body.ask-open .cs-side {
   }
 }
 
+/* Three steps along a line (.wb-basket, .wv-flow): once, as they come into
+   view, a light runs from step to step (js/wealthbasket.js, js/wave.js). */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="calm"]) :is(.wb-basket, .wv-flow).is-seen li {
+    background: linear-gradient(90deg, transparent, var(--tone-accent)) -45% 0 / 30% 2px no-repeat border-box;
+    animation: steps-run 0.75s cubic-bezier(0.45, 0, 0.55, 1) calc(0.2s + var(--i, 0) * 0.6s) backwards;
+  }
+  html:not([data-motion="calm"]) :is(.wb-basket, .wv-flow).is-seen li::before {
+    animation: steps-dot 0.5s ease calc(0.15s + var(--i, 0) * 0.6s);
+  }
+  html:not([data-motion="calm"]) :is(.wb-basket, .wv-flow).is-seen li:not(:last-child)::after {
+    animation: steps-arrow 0.5s ease calc(0.65s + var(--i, 0) * 0.6s);
+  }
+}
+@keyframes steps-run {
+  from {
+    background-position: -45% 0;
+  }
+  to {
+    background-position: 145% 0;
+  }
+}
+@keyframes steps-dot {
+  40% {
+    transform: scale(1.9);
+  }
+}
+@keyframes steps-arrow {
+  40% {
+    transform: translateX(4px) rotate(45deg);
+  }
+}
+
 /* Next project: a full-width link that fills with the next project's tint. */
 .cs-next {
   position: relative;
@@ -6001,14 +6035,27 @@ body.ask-open .cs-side {
   color: var(--fill-ink);
   transition: transform 0.45s var(--ease-out);
 }
-/* Once, as it comes into view (js/nudges.js): the arrow goes on ahead, out
-   of the top right, and comes back in from the bottom left. */
+/* The round arrows on project cards (Home, Works) and on the next project.
+   Once, as one comes into view (.is-seen), the arrow goes on ahead, out of
+   the top right, and comes back in from the bottom left. While the card is
+   pointed at (.is-over) it keeps going, with a rest between. A locked
+   card's padlock rattles instead. js/nudges.js sets both classes. */
 @media (prefers-reduced-motion: no-preference) {
-  html:not([data-motion="calm"]) .cs-next.is-seen .cs-next-arrow svg {
-    animation: cs-next-go 0.6s 0.25s both;
+  html:not([data-motion="calm"]) .is-seen :is(.cs-next-arrow, .pt-go, .wk-cta) svg {
+    animation: arrow-go 0.6s calc(0.25s + var(--go, 0) * 0.12s);
+  }
+  html:not([data-motion="calm"]) .is-over :is(.cs-next-arrow, .pt-go, .wk-cta) svg {
+    animation: arrow-loop 1.8s infinite;
+  }
+  html:not([data-motion="calm"]) .wk-item[data-locked] .is-seen .wk-cta svg {
+    animation: none;
+  }
+  html:not([data-motion="calm"]) .wk-item[data-locked] .is-over .wk-cta svg {
+    transform-origin: 50% 30%;
+    animation: lock-loop 1.8s ease-in-out infinite;
   }
 }
-@keyframes cs-next-go {
+@keyframes arrow-go {
   0% {
     transform: none;
     animation-timing-function: cubic-bezier(0.55, 0, 0.8, 0.45);
@@ -6021,6 +6068,37 @@ body.ask-open .cs-side {
     animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
   }
 }
+@keyframes arrow-loop {
+  0% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.55, 0, 0.8, 0.45);
+  }
+  13.9% {
+    transform: translate(118%, -118%);
+  }
+  14% {
+    transform: translate(-118%, 118%);
+    animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  36%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes lock-loop {
+  0%,
+  32%,
+  100% {
+    transform: none;
+  }
+  8%,
+  24% {
+    transform: rotate(-9deg);
+  }
+  16% {
+    transform: rotate(9deg);
+  }
+}
 .cs-next:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 2.99px;
@@ -6030,7 +6108,7 @@ body.ask-open .cs-side {
     transform: none;
   }
   .cs-next:hover .cs-next-arrow {
-    transform: rotate(45deg);
+    transform: scale(1.08);
   }
 }
 

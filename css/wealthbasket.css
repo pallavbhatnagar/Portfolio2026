@@ -123,11 +123,44 @@
   color: var(--wb-regular);
 }
 .wb-axis i {
+  position: relative;
   flex: 1;
   height: 2px;
+}
+.wb-axis i::before {
+  content: "";
+  position: absolute;
+  inset: 0;
   border-radius: 2px;
   background: linear-gradient(90deg, var(--wb-first), var(--wb-regular));
   opacity: 0.55;
+}
+/* The marker: one design between the two. It rides on a box as wide as the
+   line, so moving the box by a share of itself moves the marker along. */
+.wb-dot {
+  position: absolute;
+  inset: 0;
+  transform: translateX(50%);
+}
+.wb-dot::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 0.6875rem;
+  height: 0.6875rem;
+  margin: -0.34375rem 0 0 -0.34375rem;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 3px var(--bg);
+}
+@media (hover: hover) and (pointer: fine) {
+  .wb-tension:has(.cs-persona:first-child:hover) .wb-dot {
+    transform: translateX(1%);
+  }
+  .wb-tension:has(.cs-persona:last-child:hover) .wb-dot {
+    transform: translateX(99%);
+  }
 }
 .wb-tension .cs-personas {
   margin-top: 0;
@@ -240,8 +273,10 @@
   outline-offset: 2px;
 }
 .wb-path-n {
+  position: relative;
   display: grid;
   place-items: center;
+  overflow: hidden;
   width: 1.5rem;
   height: 1.5rem;
   margin-bottom: 0.5rem;
@@ -279,10 +314,114 @@
   }
 }
 @media (forced-colors: active) {
-  .wb-axis i {
+  .wb-axis i::before,
+  .wb-dot::before {
+    forced-color-adjust: none;
     background: CanvasText;
   }
   .wb-q {
     border-left-color: CanvasText;
+  }
+}
+
+/* ---------- Motion cues (js/wealthbasket.js) ---------- */
+/* A journey's number makes way for the arrow down to its screens. */
+.wb-path-n::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  -webkit-mask: var(--wb-down) center / 0.875rem no-repeat;
+  mask: var(--wb-down) center / 0.875rem no-repeat;
+  --wb-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M6 13l6 6 6-6'/%3E%3C/svg%3E");
+  transform: translateY(-105%);
+}
+.wb-path a:focus-visible .wb-path-n > span {
+  transform: translateY(150%);
+}
+.wb-path a:focus-visible .wb-path-n::after {
+  transform: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .wb-path a:hover .wb-path-n > span {
+    transform: translateY(150%);
+  }
+  .wb-path a:hover .wb-path-n::after {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="calm"]) .wb-nest.is-in .is-market {
+    animation: wb-open 0.55s cubic-bezier(0.23, 1, 0.32, 1) 0.45s backwards;
+  }
+  html:not([data-motion="calm"]) .wb-nest.is-in .is-wb {
+    animation:
+      wb-open 0.55s cubic-bezier(0.23, 1, 0.32, 1) 0.8s backwards,
+      wb-ring 0.9s ease-out 1.35s;
+  }
+  html:not([data-motion="calm"]) .wb-dot {
+    transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  html:not([data-motion="calm"]) .wb-axis.is-seen .wb-dot {
+    animation: wb-weigh 3s cubic-bezier(0.77, 0, 0.175, 1) 0.4s;
+  }
+  html:not([data-motion="calm"]) .wb-journey.is-armed img {
+    clip-path: inset(0 100% 0 0);
+  }
+  html:not([data-motion="calm"]) .wb-journey.is-armed.is-seen img {
+    clip-path: inset(0);
+    transition: clip-path 2.2s cubic-bezier(0.45, 0, 0.55, 1) 0.3s;
+  }
+  html:not([data-motion="calm"]) .wb-path.is-seen .wb-path-n {
+    animation: wb-light 0.7s ease calc(0.3s + var(--i) * 0.3s);
+  }
+  html:not([data-motion="calm"]) .wb-path-n > span,
+  html:not([data-motion="calm"]) .wb-path-n::after {
+    transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  html:not([data-motion="calm"]) .cs-flow.is-seen .cs-flow-btn[data-dir="1"] svg {
+    animation: wb-next 0.6s ease 2;
+  }
+}
+@keyframes wb-open {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+@keyframes wb-ring {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--wb-accent) 45%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0 0.625rem transparent;
+  }
+}
+@keyframes wb-weigh {
+  0% {
+    transform: translateX(50%);
+  }
+  28%,
+  38% {
+    transform: translateX(1%);
+  }
+  72%,
+  80% {
+    transform: translateX(99%);
+  }
+  100% {
+    transform: translateX(50%);
+  }
+}
+@keyframes wb-light {
+  40% {
+    scale: 1.2;
+    background: var(--wb-accent);
+    color: var(--bg);
+  }
+}
+@keyframes wb-next {
+  40% {
+    transform: translateX(4px);
   }
 }

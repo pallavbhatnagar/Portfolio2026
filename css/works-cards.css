@@ -185,6 +185,7 @@
 .wk-cta {
   display: grid !important;
   place-items: center;
+  overflow: hidden;
   width: 2.25rem;
   height: 2.25rem;
   padding: 0 !important;
@@ -205,11 +206,7 @@
   .wk-card:hover .wk-cta {
     background: var(--fill) !important;
     color: var(--fill-ink) !important;
-    transform: rotate(45deg);
-  }
-  .wk-card[data-locked]:hover .wk-cta,
-  .wk-item[data-locked] .wk-card:hover .wk-cta {
-    transform: none;
+    transform: scale(1.08);
   }
 }
 

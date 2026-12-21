@@ -269,7 +269,7 @@
 .bn-units.is-was i.is-on {
   background: color-mix(in srgb, var(--bn-mark) 45%, var(--bg));
 }
-.bn-units.is-warn i.is-on {
+.bn-units.is-warn:not(.is-people) i.is-on {
   background: var(--bn-issue);
 }
 .bn-units.is-good i.is-on {
@@ -2503,6 +2503,137 @@
   max-width: 24.375rem;
 }
 
+/* ---------- Motion cues (js/barefoot.js, css/cues.css) ---------- */
+/* Re-declared on each chapter, so the cues pick up its colour. */
+.bn,
+.bn [data-tone] {
+  --cue: var(--bn-mark);
+}
+.bn-ch,
+.bn-neck-out b,
+.bn-pages b {
+  --swell: 1.14;
+}
+.bn-pages b {
+  --cue: var(--bn-amber);
+}
+.bn-reframe {
+  --cue: var(--fill-ink);
+}
+.bn-merge-in {
+  --swell: 1.06;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+.bn-find .is-on,
+.bn-collapse i:last-child {
+  --swell: 1.3;
+}
+.bn-voice span,
+.bn-fm-total {
+  --swell: 1.06;
+  transform-origin: 0 50%;
+}
+.bn-merge .bn-merge-run {
+  stroke-width: 9;
+  stroke-dasharray: 0 2;
+  opacity: 0;
+}
+.bn-before .cue-dot {
+  --to: 0 100%;
+  top: 50%;
+  left: calc(1.1875rem + 1px);
+  height: 100%;
+}
+.bn-drop-k {
+  position: relative;
+}
+.bn-drop-k .cue-dot {
+  --cue-on: var(--bn-panel);
+  top: 50%;
+  right: 0;
+  left: 3.5rem;
+}
+.bn-ans strong {
+  border-radius: 0.1875rem;
+}
+.bn-route .cue-dot {
+  top: 0.46875rem;
+  left: 0.25rem;
+  width: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="calm"]) .cue:is(.is-seen, .is-over) .bn-merge-run {
+    animation: bn-merge-loop var(--t) cubic-bezier(0.45, 0, 0.35, 1) calc(var(--wait) + var(--at)) var(--n);
+  }
+  html:not([data-motion="calm"]) .cue:is(.is-seen, .is-over) .bn-collapse i:not(:last-child) {
+    animation: bn-gather-loop var(--t) cubic-bezier(0.45, 0, 0.35, 1) calc(var(--wait) + var(--at)) var(--n);
+  }
+  html:not([data-motion="calm"]) .cue:is(.is-seen, .is-over) .bn-find-c::before {
+    animation: cue-nod-loop var(--t) cubic-bezier(0.45, 0, 0.35, 1) calc(var(--wait) + var(--at)) var(--n);
+  }
+  html:not([data-motion="calm"]) .bn-tb.is-over .bn-tb-lines path {
+    animation: bn-draw-loop var(--t) cubic-bezier(0.45, 0, 0.35, 1) var(--at) infinite;
+  }
+  html:not([data-motion="calm"]) .bn-price.is-over .bn-room-bar::before {
+    animation: cue-fill-loop var(--t) cubic-bezier(0.45, 0, 0.35, 1) infinite;
+  }
+}
+@keyframes bn-merge-loop {
+  0% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  2% {
+    opacity: 1;
+  }
+  24% {
+    stroke-dashoffset: -1;
+    opacity: 1;
+  }
+  25%,
+  100% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+}
+@keyframes bn-gather-loop {
+  0%,
+  100% {
+    translate: 0 0;
+    opacity: 0.28;
+  }
+  16% {
+    translate: calc((6 - var(--k)) * 0.8125rem) 0;
+    opacity: 1;
+  }
+  17%,
+  52% {
+    translate: calc((6 - var(--k)) * 0.8125rem) 0;
+    opacity: 0;
+  }
+  53% {
+    translate: 0 0;
+    opacity: 0;
+  }
+  66% {
+    translate: 0 0;
+    opacity: 0.28;
+  }
+}
+@keyframes bn-draw-loop {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  5% {
+    stroke-dashoffset: 140;
+  }
+  35%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
 /* ---------- Tablet ---------- */
 @media (max-width: 1024px) {
   .bn-glance {
@@ -2717,19 +2848,19 @@
     transition-delay: calc(var(--i, 0) * 70ms);
   }
   /* Units fill in turn. */
-  html:not([data-motion="calm"]) .js .bn-units i.is-on,
-  html:not([data-motion="calm"]) .js .bn-waffle i.is-on {
+  html.js:not([data-motion="calm"]) .bn-units i.is-on,
+  html.js:not([data-motion="calm"]) .bn-waffle i.is-on {
     transition: opacity 0.4s ease calc(var(--u, 0) * 18ms + 200ms);
   }
-  html:not([data-motion="calm"]) .js .ab-r:not(.is-in) .bn-units i.is-on,
-  html:not([data-motion="calm"]) .js .ab-r:not(.is-in) .bn-waffle i.is-on {
+  html.js:not([data-motion="calm"]) .ab-r:not(.is-in) .bn-units i.is-on,
+  html.js:not([data-motion="calm"]) .ab-r:not(.is-in) .bn-waffle i.is-on {
     opacity: 0.15;
   }
   /* The relay line draws down the seven steps. */
   html:not([data-motion="calm"]) .bn-before::before {
     transition: transform 1.4s var(--ease-io, cubic-bezier(0.77, 0, 0.175, 1)) 0.2s;
   }
-  html:not([data-motion="calm"]) .js .bn-before:not(.is-in)::before {
+  html.js:not([data-motion="calm"]) .bn-before:not(.is-in)::before {
     transform: scaleY(0);
   }
   html:not([data-motion="calm"]) .bn-before li {
@@ -2737,7 +2868,7 @@
       opacity 0.5s ease calc(var(--i) * 160ms + 200ms),
       transform 0.5s var(--ease-out) calc(var(--i) * 160ms + 200ms);
   }
-  html:not([data-motion="calm"]) .js .bn-before:not(.is-in) li {
+  html.js:not([data-motion="calm"]) .bn-before:not(.is-in) li {
     opacity: 0;
     transform: translateX(-0.375rem);
   }
@@ -2747,7 +2878,7 @@
     stroke-dashoffset: 0;
     transition: stroke-dashoffset 1s var(--ease-io, cubic-bezier(0.77, 0, 0.175, 1)) 0.3s;
   }
-  html:not([data-motion="calm"]) .js .bn-tb:not(.is-in) .bn-tb-lines path {
+  html.js:not([data-motion="calm"]) .bn-tb:not(.is-in) .bn-tb-lines path {
     stroke-dashoffset: 140;
   }
   html:not([data-motion="calm"]) .bn-batch {
@@ -2755,7 +2886,7 @@
       opacity 0.5s ease 0.8s,
       transform 0.5s var(--ease-out) 0.8s;
   }
-  html:not([data-motion="calm"]) .js .bn-tb:not(.is-in) .bn-batch {
+  html.js:not([data-motion="calm"]) .bn-tb:not(.is-in) .bn-batch {
     opacity: 0;
     transform: translateX(-0.5rem);
   }
@@ -2765,7 +2896,7 @@
       opacity 0.45s ease,
       transform 0.45s var(--ease-out);
   }
-  html:not([data-motion="calm"]) .js .bn-journey:not(.is-in) .bn-lane li {
+  html.js:not([data-motion="calm"]) .bn-journey:not(.is-in) .bn-lane li {
     opacity: 0;
     transform: translateY(0.375rem);
   }
@@ -2780,7 +2911,7 @@
     transition: transform 0.7s var(--ease-out) 0.3s;
     transform-origin: left center;
   }
-  html:not([data-motion="calm"]) .js .bn-price:not(.is-in) .bn-room-bar::before {
+  html.js:not([data-motion="calm"]) .bn-price:not(.is-in) .bn-room-bar::before {
     transform: scaleX(0);
   }
 }

@@ -1980,6 +1980,448 @@
   }
 }
 
+/* ---------- Cues (js/ainn.js) ----------
+   One idea carries most of them: a dot, the name, travelling the page's
+   own tracks. .is-seen plays a figure once; .is-over repeats it while the
+   mouse is on it, and each loop ends as it began. --at is a part's place
+   in its figure's --t. ---------- */
+.nn-run {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.nn-run::before {
+  content: "";
+  position: absolute;
+  top: -0.3125rem;
+  left: -0.3125rem;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--tone-accent);
+  box-shadow: 0 0 0 2px var(--nn-panel);
+}
+.nn-loop-steps .nn-run {
+  top: calc(var(--nn-node) / 2);
+  left: calc(var(--nn-node) + 0.3125rem);
+  right: 0.5625rem;
+}
+/* The way back: up from the review, across, and down into the analyst. */
+.nn-loop-back .nn-run {
+  inset: -0.75px;
+}
+.nn-loop-back .nn-run::before {
+  left: calc(100% - 0.3125rem);
+}
+.nn-arch-step .nn-run {
+  --to: 0 100%;
+  top: calc(var(--nn-node) + 0.3125rem);
+  bottom: 0.5rem;
+  left: calc(var(--nn-node) / 2);
+}
+.nn-life-main .nn-run {
+  top: 50%;
+  left: 100%;
+  width: calc(var(--gap) - 0.25rem);
+}
+.nn-checks li {
+  position: relative;
+}
+.nn-checks li::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0.5625rem;
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-top: -0.4375rem;
+  background: var(--bg);
+  clip-path: polygon(14% 52%, 26% 40%, 42% 56%, 74% 24%, 86% 36%, 42% 80%);
+  scale: 0;
+}
+/* A note and its pin on the screen above. */
+@media (hover: hover) and (pointer: fine) {
+  .nn-anno .nn-pin {
+    transition:
+      scale 0.25s var(--ease-out),
+      opacity 0.2s ease;
+  }
+  .nn-anno:has(.nn-anno-notes li:hover) .nn-pin {
+    opacity: 0.35;
+  }
+  .nn-anno:has(.nn-anno-notes li:nth-child(1):hover) .nn-pin:nth-of-type(1),
+  .nn-anno:has(.nn-anno-notes li:nth-child(2):hover) .nn-pin:nth-of-type(2),
+  .nn-anno:has(.nn-anno-notes li:nth-child(3):hover) .nn-pin:nth-of-type(3),
+  .nn-anno:has(.nn-anno-notes li:nth-child(4):hover) .nn-pin:nth-of-type(4) {
+    opacity: 1;
+    scale: 1.3;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="calm"]) .nn .is-seen {
+    --wait: 0.8s;
+    --n: 1;
+  }
+  html:not([data-motion="calm"]) .nn .is-over {
+    --wait: 0s;
+    --n: infinite;
+  }
+  /* Whatever the dot reaches answers: a small swell and a soft ring. */
+  html:not([data-motion="calm"])
+    .nn
+    :is(.is-seen, .is-over)
+    :is(.nn-names-in li, .nn-tool, .nn-node, .nn-arch-node, .nn-life-main li, .nn-life-hold) {
+    outline: 0.25rem solid transparent;
+    animation: nn-beat-loop var(--t) ease calc(var(--wait) + var(--at, 0s)) var(--n);
+  }
+  html:not([data-motion="calm"]) .nn :is(.is-seen, .is-over) .nn-run {
+    animation: nn-run-loop var(--t) cubic-bezier(0.45, 0, 0.35, 1) calc(var(--wait) + var(--go, 0s)) var(--n);
+  }
+
+  /* Three names flow into one question. */
+  .nn-names {
+    --t: 4s;
+  }
+  .nn-names-in li,
+  .nn-life-main li,
+  .nn-life-hold {
+    --swell: 1;
+  }
+  .nn-names-in li {
+    --at: calc(var(--i) * 0.25s);
+    --glow: var(--nn-bad);
+  }
+  html:not([data-motion="calm"]) .nn-names.is-seen path {
+    animation: nn-flow-loop 4s cubic-bezier(0.3, 0.5, 0.4, 1) 0.8s;
+  }
+  html:not([data-motion="calm"]) .nn-names.is-over path {
+    animation: nn-flow-loop 4s linear infinite;
+  }
+  html:not([data-motion="calm"]) .nn-names:is(.is-seen, .is-over) .nn-q {
+    animation: nn-ask-loop var(--t) ease calc(var(--wait) + 1.2s) var(--n);
+  }
+
+  /* The old route: the file is sent on, and a new one comes in, tool by tool. */
+  .nn-relay {
+    --t: 4s;
+    --glow: var(--nn-bad);
+  }
+  .nn-tool {
+    --at: calc(var(--i) * 0.5s);
+    --swell: 1.06;
+  }
+  html:not([data-motion="calm"]) .nn-relay:is(.is-seen, .is-over) .nn-file {
+    animation: nn-send-loop var(--t) ease calc(var(--wait) + var(--i) * 0.5s + 0.15s) var(--n);
+  }
+
+  /* Two consoles: along the five steps, then back with a comment. */
+  .nn-loop,
+  .nn-arch,
+  .nn-life {
+    --t: 5s;
+  }
+  .nn-loop-steps li {
+    --at: calc(var(--i) * 0.6s);
+    --go: calc(var(--i) * 0.6s + 0.15s);
+  }
+  html:not([data-motion="calm"]) .nn-loop:is(.is-seen, .is-over) .nn-loop-back .nn-run {
+    animation: nn-back-loop var(--t) linear calc(var(--wait) + 2.65s) var(--n);
+  }
+  html:not([data-motion="calm"]) .nn-loop:is(.is-seen, .is-over) li:nth-child(3) .nn-node {
+    animation-name: nn-beat-twice-loop;
+  }
+
+  /* Under the hood: the AI's star turns, the five routes lift in order,
+     and the name waits at the gate. */
+  .nn-arch-step:nth-child(1) {
+    --go: 0.1s;
+  }
+  .nn-arch-step:nth-child(2) {
+    --at: 0.55s;
+    --go: 1.25s;
+  }
+  .nn-arch-step:nth-child(3) {
+    --at: 1.7s;
+    --go: 2.6s;
+  }
+  .nn-arch-step:nth-child(4) {
+    --at: 3.05s;
+    --go: 3.65s;
+  }
+  .nn-arch-step:nth-child(5) {
+    --at: 4.1s;
+  }
+  html:not([data-motion="calm"]) .nn-arch:is(.is-seen, .is-over) .is-ai .nn-arch-node svg {
+    animation: nn-turn-loop var(--t) cubic-bezier(0.45, 0, 0.35, 1) calc(var(--wait) + 0.6s) var(--n);
+  }
+  html:not([data-motion="calm"]) .nn-arch:is(.is-seen, .is-over) .nn-arch-tiers li {
+    animation: nn-lift-loop var(--t) ease calc(var(--wait) + 1.85s + var(--k, 0) * 0.12s) var(--n);
+  }
+
+  /* A ticket: open, in progress, on hold and back, resolved. */
+  .nn-life-main li:nth-child(1) {
+    --go: 0.35s;
+  }
+  .nn-life-main li:nth-child(2) {
+    --at: 0.75s;
+    --go: 2.55s;
+  }
+  .nn-life-main li:nth-child(3) {
+    --at: 3s;
+  }
+  .nn-life-hold {
+    --at: 1.7s;
+  }
+  html:not([data-motion="calm"]) .nn-life:is(.is-seen, .is-over) .nn-life-hold::before {
+    animation: nn-hold-loop var(--t) ease calc(var(--wait) + 1.3s) var(--n);
+  }
+
+  /* The batch: the sure ones clear together, the rest one by one. */
+  html:not([data-motion="calm"]) .nn-tri.is-seen {
+    --wait: 1.6s;
+  }
+  html:not([data-motion="calm"]) .nn-tri:is(.is-seen, .is-over) .is-hi i {
+    animation: nn-clear-loop 4s ease var(--wait) var(--n);
+  }
+  html:not([data-motion="calm"]) .nn-tri:is(.is-seen, .is-over) :is(.is-md, .is-lo) i {
+    animation: nn-check-loop 4s ease calc(var(--wait) + 1s + var(--k) * 0.07s) var(--n);
+  }
+
+  /* Once only: ticks, pins and the answers' arrows. */
+  html:not([data-motion="calm"]) .nn-checks.is-seen li::before {
+    animation: nn-fill 0.25s ease calc(0.5s + var(--k) * 0.32s) forwards;
+  }
+  html:not([data-motion="calm"]) .nn-checks.is-seen li::after {
+    animation: nn-tick 0.3s cubic-bezier(0.34, 1.4, 0.64, 1) calc(0.58s + var(--k) * 0.32s) forwards;
+  }
+  html:not([data-motion="calm"]) .nn-anno.is-seen .nn-pin,
+  html:not([data-motion="calm"]) .nn-anno.is-seen .nn-anno-notes li::before {
+    outline: 0.25rem solid transparent;
+    animation: nn-pin 0.7s ease calc(0.6s + var(--k) * 0.4s);
+  }
+  html:not([data-motion="calm"]) .nn-ins :is(.is-seen, .is-over) .nn-so svg {
+    animation: nn-so-loop 1.4s cubic-bezier(0.45, 0, 0.35, 1) calc(var(--wait) + var(--i) * 0.1s) var(--n);
+  }
+  html:not([data-motion="calm"]) .nn-ins .is-over .nn-so svg {
+    animation-delay: 0s;
+  }
+
+  /* Keys go down in turn; pointing at a shortcut presses its own. */
+  html:not([data-motion="calm"]) .nn-keys.is-seen kbd {
+    animation: nn-key-loop 1.6s ease calc(0.6s + var(--k) * 0.18s);
+  }
+  html:not([data-motion="calm"]) .nn-keys .is-over kbd {
+    animation: nn-key-loop 1.6s ease calc(var(--j) * 0.2s) infinite;
+  }
+}
+@keyframes nn-beat-loop {
+  0%,
+  12%,
+  100% {
+    scale: 1;
+    outline-color: transparent;
+  }
+  4% {
+    scale: var(--swell, 1.14);
+    outline-color: color-mix(in srgb, var(--glow, var(--tone-accent)) 32%, transparent);
+  }
+}
+@keyframes nn-beat-twice-loop {
+  0%,
+  12%,
+  49%,
+  61%,
+  100% {
+    scale: 1;
+    outline-color: transparent;
+  }
+  4%,
+  53% {
+    scale: 1.14;
+    outline-color: color-mix(in srgb, var(--tone-accent) 32%, transparent);
+  }
+}
+@keyframes nn-run-loop {
+  0% {
+    translate: 0 0;
+    opacity: 0;
+  }
+  1.5%,
+  8.5% {
+    opacity: 1;
+  }
+  10%,
+  100% {
+    translate: var(--to, 100% 0);
+    opacity: 0;
+  }
+}
+/* 0.75rem is the corner of the dashed line. */
+@keyframes nn-back-loop {
+  0% {
+    translate: 0 100%;
+    opacity: 0;
+  }
+  2% {
+    translate: 0 0.75rem;
+    opacity: 1;
+  }
+  3% {
+    translate: -0.22rem 0.22rem;
+  }
+  4% {
+    translate: -0.75rem 0;
+  }
+  15% {
+    translate: calc(-100% + 0.75rem) 0;
+  }
+  16% {
+    translate: calc(-100% + 0.22rem) 0.22rem;
+  }
+  17% {
+    translate: -100% 0.75rem;
+    opacity: 1;
+  }
+  19%,
+  100% {
+    translate: -100% 100%;
+    opacity: 0;
+  }
+}
+@keyframes nn-flow-loop {
+  to {
+    stroke-dashoffset: -96;
+  }
+}
+@keyframes nn-ask-loop {
+  0%,
+  16%,
+  100% {
+    scale: 1;
+    rotate: 0deg;
+  }
+  4% {
+    scale: 1.16;
+    rotate: -10deg;
+  }
+  8% {
+    scale: 1.12;
+    rotate: 8deg;
+  }
+}
+@keyframes nn-send-loop {
+  0%,
+  24%,
+  100% {
+    translate: 0 0;
+    opacity: 1;
+  }
+  9% {
+    translate: var(--off, 1.125rem 0);
+    opacity: 0;
+  }
+  9.1% {
+    translate: var(--in, -1.125rem 0);
+    opacity: 0;
+  }
+}
+@keyframes nn-turn-loop {
+  0% {
+    rotate: 0deg;
+  }
+  14%,
+  100% {
+    rotate: 180deg;
+  }
+}
+@keyframes nn-lift-loop {
+  0%,
+  10%,
+  100% {
+    translate: 0 0;
+  }
+  4% {
+    translate: 0 -0.25rem;
+  }
+}
+@keyframes nn-hold-loop {
+  0%,
+  24%,
+  100% {
+    translate: 0 0;
+  }
+  5%,
+  17% {
+    translate: 0 0.1875rem;
+  }
+  11% {
+    translate: 0 -0.1875rem;
+  }
+}
+@keyframes nn-clear-loop {
+  0%,
+  22%,
+  100% {
+    scale: 1;
+    opacity: 1;
+  }
+  5%,
+  12% {
+    scale: 0.55;
+    opacity: 0.3;
+  }
+}
+@keyframes nn-check-loop {
+  0%,
+  9%,
+  100% {
+    scale: 1;
+    opacity: 1;
+  }
+  4% {
+    scale: 0.55;
+    opacity: 0.3;
+  }
+}
+@keyframes nn-fill {
+  to {
+    background-color: var(--tone-accent);
+  }
+}
+@keyframes nn-tick {
+  to {
+    scale: 1;
+  }
+}
+@keyframes nn-pin {
+  35% {
+    scale: 1.3;
+    outline-color: color-mix(in srgb, var(--ink) 22%, transparent);
+  }
+}
+@keyframes nn-so-loop {
+  0%,
+  55%,
+  100% {
+    translate: 0 0;
+  }
+  25% {
+    translate: 0.25rem 0;
+  }
+}
+@keyframes nn-key-loop {
+  0%,
+  20%,
+  100% {
+    translate: 0 0;
+    background-color: var(--bg);
+  }
+  8% {
+    translate: 0 0.1875rem;
+    background-color: color-mix(in srgb, var(--tone-accent) 22%, var(--bg));
+  }
+}
+
 /* ---------- Tablet ---------- */
 @media (max-width: 1024px) {
   .nn-a11y {
@@ -2255,6 +2697,25 @@
   }
   .nn-lb-scroll {
     padding: 0.75rem;
+  }
+  /* The dots go down the vertical tracks. */
+  .nn-loop-steps .nn-run {
+    --to: 0 100%;
+    top: calc(var(--nn-node) + 0.3125rem);
+    bottom: 0.5rem;
+    left: calc(var(--nn-node) / 2);
+    right: auto;
+  }
+  .nn-life-main .nn-run {
+    --to: 0 100%;
+    top: 100%;
+    left: calc(1.25rem + 0.75px);
+    width: 0;
+    height: calc(var(--gap) - 0.25rem);
+  }
+  .nn-file {
+    --off: 0 0.75rem;
+    --in: 0 -0.75rem;
   }
 }
 

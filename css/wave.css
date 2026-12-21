@@ -2110,3 +2110,227 @@
     forced-color-adjust: none;
   }
 }
+
+/* ---------- Motion cues (js/wave.js adds .is-seen) ---------- */
+.wv-flow li:nth-child(2) {
+  --i: 1;
+}
+.wv-flow li:nth-child(3) {
+  --i: 2;
+}
+/* Pointing at a trader fills their dot on the line above. */
+.wv-spec-dot::after {
+  transform-origin: 0 0; /* its middle, after the shift */
+}
+@media (hover: hover) and (pointer: fine) {
+  .wv-spec:has(.wv-persona:nth-child(1):hover) .wv-spec-dot:nth-child(2)::after,
+  .wv-spec:has(.wv-persona:nth-child(2):hover) .wv-spec-dot:nth-child(3)::after,
+  .wv-spec:has(.wv-persona:nth-child(3):hover) .wv-spec-dot:nth-child(4)::after {
+    background: var(--wv-accent);
+    scale: 1.4;
+  }
+}
+.wv-cas-g i:nth-child(2) {
+  --k: 1;
+}
+.wv-cas-g i:nth-child(3) {
+  --k: 2;
+}
+.wv-cas-g i:nth-child(4) {
+  --k: 3;
+}
+.wv-cas-g i:nth-child(5) {
+  --k: 4;
+}
+.wv-cas-g i:nth-child(6) {
+  --k: 5;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="calm"]) .wv-spec-dot::after {
+    transition:
+      scale 0.3s cubic-bezier(0.23, 1, 0.32, 1),
+      background-color 0.2s ease;
+  }
+  html:not([data-motion="calm"]) .wv-spec-axis.is-seen .wv-spec-line {
+    background:
+      linear-gradient(90deg, transparent, var(--wv-accent)) -45% 0 / 30% 100% no-repeat,
+      linear-gradient(to right, var(--line), var(--wv-accent));
+    animation: wv-run 1.5s linear 0.3s backwards;
+  }
+  html:not([data-motion="calm"]) .wv-spec-axis.is-seen .wv-spec-dot::after {
+    animation: wv-dot 0.6s ease calc(0.6s + var(--i) * 0.4s);
+  }
+  html:not([data-motion="calm"]) .wv-drop.is-seen .wv-bar button {
+    animation: wv-lift 0.5s ease calc(0.8s + var(--i) * 0.16s);
+  }
+  html:not([data-motion="calm"]) .wv-drop.is-seen .wv-drop-loop svg {
+    animation: wv-spin 0.9s cubic-bezier(0.45, 0, 0.55, 1) 2.1s;
+  }
+  html:not([data-motion="calm"]) .wv-nav.is-seen .wv-quad li {
+    animation: wv-chip 0.45s ease calc(0.2s + var(--q, 0) * 0.12s + var(--t) * 0.06s);
+  }
+  html:not([data-motion="calm"]) .wv-nav.is-seen .is-key li {
+    animation-delay: calc(0.95s + var(--t) * 0.11s);
+  }
+  html:not([data-motion="calm"]) .wv-nav.is-seen .is-key {
+    animation: wv-ring 0.9s ease-out 1.5s;
+  }
+  html:not([data-motion="calm"]) .wv-loop:is(.is-seen, .is-over) .wv-ic {
+    animation: wv-hook-loop 3.6s ease calc(var(--i) * 0.6s) var(--n, 1);
+  }
+  html:not([data-motion="calm"]) .wv-loop:is(.is-seen, .is-over) li:not(:last-child)::after {
+    transform-origin: 0 0;
+    animation: wv-line-loop 3.6s cubic-bezier(0.23, 1, 0.32, 1) calc(0.25s + var(--i) * 0.6s) var(--n, 1);
+  }
+  html:not([data-motion="calm"]) .wv-loop:is(.is-seen, .is-over) .wv-loop-back path {
+    animation: wv-back-loop 3.6s cubic-bezier(0.45, 0, 0.55, 1) 2.1s var(--n, 1);
+  }
+  html:not([data-motion="calm"]) .wv-loop.is-over {
+    --n: infinite;
+  }
+  html:not([data-motion="calm"]) .wv-merge.is-armed .wv-merge-lines {
+    clip-path: inset(0 0 100%);
+  }
+  html:not([data-motion="calm"]) .wv-merge.is-armed.is-seen .wv-merge-lines {
+    clip-path: inset(0);
+    transition: clip-path 0.8s cubic-bezier(0.45, 0, 0.55, 1) 0.55s;
+  }
+  html:not([data-motion="calm"]) .wv-merge.is-seen .wv-merge-in li {
+    animation: wv-drop-in 0.5s ease calc(0.2s + var(--i, 0) * 0.1s);
+  }
+  html:not([data-motion="calm"]) .wv-merge.is-seen .wv-merge-out {
+    animation: wv-land 0.6s ease 1.2s;
+  }
+  html:not([data-motion="calm"]) .wv-oc.is-seen .wv-oc-now {
+    animation: wv-price 1.8s cubic-bezier(0.45, 0, 0.55, 1) 0.5s;
+  }
+  html:not([data-motion="calm"]) .wv-cascade.is-seen .wv-cas-g i {
+    animation: wv-build 0.55s ease calc(0.2s + var(--i) * 0.5s + var(--k, 0) * 0.06s);
+  }
+  html:not([data-motion="calm"]) .wv-cascade.is-seen li:not(:last-child)::after {
+    animation: wv-on 0.5s ease calc(0.55s + var(--i) * 0.5s);
+  }
+}
+.wv-merge-in li:nth-child(2) {
+  --i: 1;
+}
+.wv-merge-in li:nth-child(3) {
+  --i: 2;
+}
+.wv-merge-in li:nth-child(4) {
+  --i: 3;
+}
+@keyframes wv-run {
+  from {
+    background-position:
+      -45% 0,
+      0 0;
+  }
+  to {
+    background-position:
+      145% 0,
+      0 0;
+  }
+}
+@keyframes wv-dot {
+  40% {
+    scale: 1.6;
+    background: var(--wv-accent);
+  }
+}
+@keyframes wv-lift {
+  40% {
+    translate: 0 -0.3125rem;
+  }
+}
+@keyframes wv-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes wv-chip {
+  45% {
+    translate: 0 -0.25rem;
+  }
+}
+@keyframes wv-ring {
+  from {
+    box-shadow:
+      inset 0 0 0 1.5px var(--wv-accent),
+      0 0 0 0 color-mix(in srgb, var(--wv-accent) 45%, transparent);
+  }
+  to {
+    box-shadow:
+      inset 0 0 0 1.5px var(--wv-accent),
+      0 0 0 0.625rem transparent;
+  }
+}
+/* The habit loop: hook, line, next hook, then the dashes run back. One turn
+   is 3.6s and each part moves only early in its own, so a turn begins and
+   ends still. */
+@keyframes wv-hook-loop {
+  7% {
+    scale: 1.16;
+    background: var(--wv-accent);
+    color: var(--bg);
+  }
+  18%,
+  100% {
+    scale: 1;
+    background: var(--bg);
+    color: var(--wv-accent);
+  }
+}
+@keyframes wv-line-loop {
+  0% {
+    transform: scale(var(--lx, 0), var(--ly, 1));
+  }
+  12%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes wv-back-loop {
+  33%,
+  100% {
+    stroke-dashoffset: -42;
+  }
+}
+@keyframes wv-drop-in {
+  45% {
+    translate: 0 0.25rem;
+  }
+}
+@keyframes wv-land {
+  40% {
+    scale: 1.07;
+  }
+}
+@keyframes wv-price {
+  30% {
+    translate: 0 -1.625rem;
+  }
+  68% {
+    translate: 0 1.125rem;
+  }
+}
+@keyframes wv-build {
+  40% {
+    translate: 0 -0.25rem;
+    scale: 1.12;
+  }
+}
+@keyframes wv-on {
+  40% {
+    translate: var(--on, 0.1875rem 0);
+  }
+}
+@media (max-width: 640px) {
+  .wv-loop {
+    --lx: 1;
+    --ly: 0;
+  }
+  .wv-cascade {
+    --on: 0 0.1875rem;
+  }
+}

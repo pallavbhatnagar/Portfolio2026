@@ -66,20 +66,28 @@
   outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
+/* The three tones share one cell, so the panel keeps its height. */
+.air-chats {
+  display: grid;
+}
 .air-chat {
-  display: none;
+  display: flex;
+  grid-area: 1 / 1;
   flex-direction: column;
   gap: 0.75rem;
   margin-top: 1.125rem;
+  visibility: hidden;
 }
 #tone-casual:checked ~ .air-chats .is-casual,
 #tone-formal:checked ~ .air-chats .is-formal,
 #tone-terse:checked ~ .air-chats .is-terse {
-  display: flex;
+  --in: air-in;
+  --lit: air-fact;
+  visibility: visible;
 }
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-motion="calm"]) .air-chat > * {
-    animation: air-in 0.32s var(--ease-out) both;
+    animation: var(--in, none) 0.32s var(--ease-out) both;
   }
   html:not([data-motion="calm"]) .air-chat > *:nth-child(2) {
     animation-delay: 0.08s;
@@ -2106,5 +2114,98 @@ details.air-sec[open]::details-content {
   .air-hm td i,
   .air-alone-bar .is-full {
     background: CanvasText;
+  }
+}
+
+/* ---------- Motion cues (js/air.js, css/cues.css) ---------- */
+.cs[data-slug="askresilinc"] {
+  --cue: var(--air-ins);
+}
+.air-pipe,
+.air-chain,
+.air-cad,
+.air-road {
+  --cue: var(--air-ink);
+}
+.air-hm i,
+.air-hm tfoot td {
+  --swell: 1.3;
+}
+.air-alone-key b,
+.air-gate-and {
+  --swell: 1.2;
+}
+.air-gate .is-pass {
+  --swell: 1.05;
+}
+.air-pipe-n b {
+  transform-origin: 100% 50%;
+}
+.air-shelf-n b,
+.air-cad-f {
+  --swell: 1.07;
+  transform-origin: 0 50%;
+}
+.air-kpi .is-up {
+  --nod: 0 -0.1875rem;
+}
+.air-kpi .is-down {
+  --nod: 0 0.1875rem;
+}
+.air-pipe .cue-dot {
+  --to: 0 100%;
+  top: 0.8125rem;
+  left: calc(8.5rem + 1rem + 0.875rem);
+  height: 100%;
+}
+.air-chain .cue-dot {
+  top: 50%;
+  left: 100%;
+  width: 1.25rem;
+}
+.air-cad .cue-dot {
+  top: 0.375rem;
+  left: 0.375rem;
+  width: calc(100% + 1.25rem);
+}
+.air-road .cue-dot {
+  --to: 0 100%;
+  top: 1.75rem;
+  left: 0.875rem;
+  height: calc(100% - 1.75rem);
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Whatever the tone, the facts stay: they light up in each one. */
+  html:not([data-motion="calm"]) .air-chat .air-fact {
+    outline: 0.1875rem solid transparent;
+    animation: var(--lit, none) 0.9s ease 0.45s;
+  }
+}
+@keyframes air-fact {
+  40% {
+    outline-color: color-mix(in srgb, var(--air-ink) 38%, transparent);
+  }
+}
+@media (max-width: 640px) {
+  .air-pipe-n b,
+  .air-shelf-n b {
+    display: inline-block;
+    transform-origin: 0 50%;
+  }
+  .air-pipe .cue-dot {
+    left: 0.875rem;
+  }
+  .air-chain .cue-dot {
+    --to: 0 100%;
+    top: 100%;
+    left: 1.46875rem;
+    width: 0;
+    height: 1rem;
+  }
+  .air-cad .cue-dot {
+    --to: 0 100%;
+    top: 0.625rem;
+    width: 0;
+    height: calc(100% + 1rem);
   }
 }

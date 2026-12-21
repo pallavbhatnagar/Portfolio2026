@@ -4,6 +4,8 @@
    - the synthesis picture: ~220 notes regroup into 19 themes, then 5 insights.
      It plays once when it comes into view; the three steps also switch it.
      With motion reduced (or Calm) it shows the last step and moves instantly.
+   - motion cues: the figures play once as they come into view and again
+     while pointed at (js/nudges.js, css/cues.css).
    - the screen viewer: any screen opens at full length, with previous / next
      through its group (arrow keys too), Esc or the close button to leave.
    Everything here is a picture of text that's already on the page, so the
@@ -163,6 +165,187 @@
       io.observe(synth);
     }
   }
+
+  // ---------- Motion cues ----------
+  // Insight 3: a mark runs down each line into the one inbox.
+  root.querySelectorAll(".bn-merge path").forEach((line) => {
+    const mark = line.cloneNode();
+    mark.setAttribute("class", "bn-merge-run");
+    mark.setAttribute("pathLength", "1");
+    root.querySelector(".bn-merge rect").before(mark);
+  });
+  document.addEventListener("DOMContentLoaded", () => {
+    const N = window.Nudge;
+    if (!N) return;
+    N.cues(root, [
+      { fig: ".bn-brief", parts: [[".bn-bubble", "beat"]] },
+      // one request, handed along seven times
+      {
+        fig: ".bn-before",
+        t: 5.2,
+        hold: 2,
+        view: 0.8,
+        parts: [
+          [".bn-ch", "beat", 0, 0.62],
+          ["li:not(:last-child)", "run", 0.1, 0.62],
+        ],
+      },
+      // the finding's picture, then what it led to
+      {
+        fig: ".bn-ins",
+        t: 3.6,
+        hold: 1.1,
+        view: 0.8,
+        parts: [
+          [".bn-waffle .is-on", "pop", 0, 0.012],
+          [".bn-units .is-on", "lift", 0, 0.12],
+          [".bn-merge-run", "own"],
+          [".bn-merge-in", "swell", 0.75],
+          [".bn-neck-in i", "nod", 0, 0.18],
+          [".bn-neck-out b", "beat", 0.55, 0.3],
+          [".bn-impl-k svg", "nod", 1.6],
+        ],
+      },
+      // one obvious action on every page
+      { fig: ".bn-audit", parts: [[".bn-pages b", "beat", 0, 0.3]] },
+      // each traveller stage leans on one of the team's
+      {
+        fig: ".bn-journey",
+        t: 4.5,
+        hold: 1.5,
+        parts: [
+          [".is-trav li", "beat", 0, 0.45],
+          [".is-team li", "beat", 0.18, 0.45],
+        ],
+      },
+      {
+        fig: ".bn-reframe",
+        parts: [
+          [".bn-prod", "beat", 0, 0.35],
+          [".bn-db", "beat", 0.8],
+        ],
+      },
+      {
+        fig: ".bn-tb",
+        t: 3.6,
+        hold: 1.6,
+        parts: [
+          [".bn-trip", "beat"],
+          [".bn-tb-lines path", "own", 0.2, 0, "over"],
+          [".bn-batch", "beat", 0.5, 0.25],
+        ],
+      },
+      {
+        fig: ".bn-drops",
+        t: 4,
+        parts: [
+          ["li", "beat", 0, 0.8],
+          [".bn-drop-k", "run", 0.2, 0.8],
+        ],
+      },
+      // the question, then where the page answers it
+      {
+        fig: ".bn-qa > li",
+        t: 4,
+        view: 0.9,
+        parts: [
+          [".bn-dm", "beat"],
+          [".bn-ans strong", "beat", 0.5],
+          [".bn-status li", "beat", 0.5, 0.25],
+          [".bn-route li:not(:last-child)", "run", 0.5, 0.42],
+        ],
+      },
+      { fig: ".bn-tabs-viz", parts: [[".is-on", "nod", 0, 0.12]] },
+      // every part of the price, then the total that stays in view
+      {
+        fig: ".bn-price",
+        t: 4.2,
+        hold: 1.1,
+        parts: [
+          [".bn-eq span:not(.is-total)", "beat", 0, 0.35],
+          [".bn-eq .is-total", "beat", 1.5],
+          [".bn-fm-total", "swell", 1.95],
+          [".bn-room-d", "swell", 2.4, 0.2],
+        ],
+      },
+      { fig: ".bn-enq-leads", view: 1, hold: 1, parts: [["strong", "beat"]] },
+      // learn one section and the other five are the same
+      {
+        fig: ".bn-pgrid",
+        t: 3.8,
+        parts: [
+          [".bn-pg-list i:first-child", "beat", 0, 0.28],
+          [".bn-pg-form b", "beat", 0.16, 0.28],
+        ],
+      },
+      // finding, change, result
+      {
+        fig: ".bn-find",
+        hold: 1,
+        parts: [
+          [".bn-find-a .is-on", "pop", 0, 0.1],
+          [".bn-find-c", "own", 0.55],
+          [".bn-find-b .is-on", "lift", 1, 0.1],
+        ],
+      },
+      {
+        fig: ".bn-vl-item",
+        hold: 0.9,
+        parts: [
+          [".bn-swatches b", "beat"],
+          [".bn-voice s", "pop"],
+          [".bn-voice span", "swell", 0.35],
+          [".bn-kit-card, .bn-status em, .bn-kit-sum", "lift", 0, 0.2],
+        ],
+      },
+      // seven marks gather into one
+      {
+        fig: ".bn-stat",
+        t: 3.6,
+        hold: 1,
+        parts: [
+          [".bn-collapse i:not(:last-child)", "own", 0, 0.05],
+          [".bn-to svg", "nod", 0.1],
+          [".bn-collapse i:last-child", "beat", 0.65],
+          [".bn-big > .bn-to + span", "swell", 0.7],
+          [".bn-units:not(.is-was) .is-on", "pop", 0, 0.03],
+        ],
+      },
+    ]);
+
+    // The enquiry switch: tailor-made, and back.
+    root.querySelectorAll(".bn-enq").forEach((box) => {
+      const pick = (v) => () => (box.querySelector(`input[value="${v}"]`).checked = true);
+      N.demo(box, [pick("custom"), pick("pre")], 2000);
+    });
+
+    // The phone scrolls inside: its page gives a little, to show it.
+    const tall = root.querySelector(".bn-tall-scroll");
+    const shot = tall && tall.querySelector("img");
+    if (shot && shot.animate)
+      N.whenAtRest(tall, 0.7, 900, () => {
+        if (N.still() || tall.scrollTop > 2 || tall.matches(":hover, :focus")) return;
+        const move = shot.animate(
+          [
+            { translate: "0", easing: "cubic-bezier(0.33, 0, 0.2, 1)" },
+            { translate: "0 -3.5rem", offset: 0.42, easing: "cubic-bezier(0.32, 0.72, 0, 1)" },
+            { translate: "0" },
+          ],
+          { duration: 1500 },
+        );
+        // Taken hold of: it eases back from where it is.
+        const letGo = () => {
+          if (move.playState !== "running") return;
+          const from = getComputedStyle(shot).translate;
+          move.cancel();
+          shot.animate([{ translate: from }, { translate: "0" }], {
+            duration: 220,
+            easing: "cubic-bezier(0.23, 1, 0.32, 1)",
+          });
+        };
+        ["pointerdown", "wheel"].forEach((ev) => tall.addEventListener(ev, letGo, { once: true, passive: true }));
+      });
+  });
 
   // ---------- Screen viewer ----------
   const dlg = document.getElementById("bnViewer");

@@ -494,7 +494,8 @@ window.addEventListener("pageshow", (e) => {
         const target = shellOpen ? shellScrollbar : document.documentElement;
         if (!target) return;
         const rightEdge = shellOpen && shellScroll ? shellScroll.getBoundingClientRect().right : window.innerWidth;
-        const hovering = e.clientX >= rightEdge - EDGE;
+        // up to the page's own edge: the chat panel beside it doesn't count
+        const hovering = e.clientX >= rightEdge - EDGE && e.clientX <= rightEdge;
         if (hovering) {
           if (hoverEl && hoverEl !== target) hoverEl.classList.remove("edge-hover");
           target.classList.add("edge-hover");

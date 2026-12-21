@@ -359,7 +359,7 @@
   height: 0.875rem;
   border-radius: 1px;
   background: var(--dd-mark);
-  opacity: calc(0.35 + var(--t, 0) * 0.65);
+  opacity: calc(0.35 + var(--v, 0) * 0.65);
 }
 .dd-roster {
   display: grid;
@@ -2831,13 +2831,111 @@ html[data-theme="dark"] .dd-xl {
   }
 }
 
+/* ---------- Motion cues (js/dotadrafter.js, css/cues.css) ---------- */
+.dd {
+  --cue: #d23b2d;
+}
+.dd-arena,
+.dd-ask {
+  --cue: var(--dd-mark);
+  --cue-on: var(--dd-navy);
+}
+.dd-mu-t {
+  --cue: var(--dd-gold);
+}
+.dd-made-ic {
+  --cue: var(--dd-accent);
+}
+.dd-matchups .dd-slot,
+.dd-made-ic {
+  --swell: 1.12;
+}
+.dd-ask i {
+  --swell: 1.08;
+}
+.dd-matrix i,
+.dd-fn i {
+  --swell: 1.35;
+}
+.dd-roster i {
+  --swell: 1.14; /* the squares are 2px apart */
+}
+.dd-flow .cue-dot {
+  top: calc(50% + 0.5px);
+  left: calc(100% - 0.1875rem);
+  width: 1.125rem;
+}
+.dd-made .cue-dot {
+  top: calc(1.875rem + 1px);
+  left: 100%;
+  width: 0.75rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="calm"]) .dd-clock.is-over .dd-clock-hand {
+    animation: dd-clock-loop var(--t) linear infinite;
+  }
+  html:not([data-motion="calm"]) .dd-stat.is-over .dd-dial-arc {
+    animation: dd-dial-loop var(--t) cubic-bezier(0.45, 0, 0.35, 1) infinite;
+  }
+  /* The wires run from a foe to its counter while either is pointed at. */
+  html:not([data-motion="calm"]) .dd-eng-wires path.is-hot {
+    stroke-dasharray: 7 5;
+    animation: dd-wire 0.7s linear infinite;
+  }
+}
+@keyframes dd-clock-loop {
+  0% {
+    left: 60%;
+    opacity: 1;
+  }
+  24% {
+    left: 99%;
+    opacity: 1;
+  }
+  28% {
+    left: 99%;
+    opacity: 0;
+  }
+  29% {
+    left: 0;
+    opacity: 0;
+  }
+  34% {
+    left: 0;
+    opacity: 1;
+  }
+  88%,
+  100% {
+    left: 60%;
+    opacity: 1;
+  }
+}
+@keyframes dd-dial-loop {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  8% {
+    stroke-dashoffset: calc(var(--s) * 0.96);
+  }
+  55%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes dd-wire {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+
 /* ---------- Tablet ---------- */
 @media (max-width: 1024px) {
   .dd-flow ol {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     row-gap: 1rem;
   }
-  .dd-flow li:nth-child(4)::before {
+  .dd-flow li:nth-child(4)::before,
+  .dd-flow li:nth-child(3) .cue-dot {
     display: none;
   }
   .dd-principles {
@@ -2935,6 +3033,24 @@ html[data-theme="dark"] .dd-xl {
     left: 1.25rem;
     width: 1px;
     height: 0.5rem;
+  }
+  .dd-flow li:nth-child(n) .cue-dot {
+    --to: 0 100%;
+    display: block;
+    top: calc(100% - 0.125rem);
+    left: calc(1.25rem + 0.5px);
+    width: 0;
+    height: 0.75rem;
+  }
+  .dd-made .cue-dot {
+    --to: 0 100%;
+    top: 100%;
+    left: calc(1.9375rem + 1px);
+    width: 0;
+    height: 0.75rem;
+  }
+  .dd-changed svg {
+    --nod: 0 0.25rem;
   }
   .dd-tbars li {
     grid-template-columns: 7.5rem minmax(0, 1fr) 1.75rem;

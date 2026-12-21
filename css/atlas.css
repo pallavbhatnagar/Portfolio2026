@@ -2910,6 +2910,406 @@
   }
 }
 
+/* ---------- Motion cues (js/atlas.js) ----------
+   .is-seen plays a figure once; .is-over repeats it while the mouse is on
+   it, and each loop ends as it began. --at is a part's place in its
+   figure's --t. A dot (.at-run) carries a value along the page's own
+   tracks, and what it reaches answers with a soft ring. ---------- */
+.at-run {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.at-run::before {
+  content: "";
+  position: absolute;
+  top: -0.3125rem;
+  left: -0.3125rem;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--tone-accent);
+  box-shadow: 0 0 0 2px var(--at-panel);
+}
+.at-ba-arrow .at-run {
+  inset: 50% 0.25rem auto 0;
+}
+.at-tiers .at-run {
+  top: calc(1.375rem + 0.75px);
+  left: 100%;
+  width: calc(var(--gap) - 0.25rem);
+}
+.at-chain .at-run {
+  --to: 0 100%;
+  top: 100%;
+  left: calc(1.25rem + 0.75px);
+  height: calc(var(--gap) - 0.25rem);
+}
+/* Two of them, meeting in the middle. */
+.at-truth-mid .at-run {
+  top: calc(50% + 0.75px);
+  left: -0.625rem;
+  width: 1.625rem;
+}
+.at-truth-mid .at-run + .at-run {
+  --to: -100% 0;
+  left: calc(100% + 0.625rem);
+}
+/* A rule and where it sits on the card. */
+@media (hover: hover) and (pointer: fine) {
+  .an-gap,
+  .an-pad {
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+  }
+  .at-anat:has(.at-anat-key > div:nth-child(1):hover) .an-pad {
+    border-color: rgb(197 16 16 / 0.42);
+  }
+  .at-anat:has(.at-anat-key > div:nth-child(1):hover) .an-gap[style*="16"],
+  .at-anat:has(.at-anat-key > div:nth-child(2):hover) .an-gap[style*="8"] {
+    background: rgb(197 16 16 / 0.42);
+  }
+  .at-anat:has(.at-anat-key > div:nth-child(3):hover) .an-btns .b:first-child,
+  .at-anat:has(.at-anat-key > div:nth-child(4):hover) .an-card {
+    outline: 2px solid var(--r700);
+    outline-offset: 2px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="calm"]) .at .is-seen {
+    --wait: 0.7s;
+    --n: 1;
+  }
+  html:not([data-motion="calm"]) .at .is-over {
+    --wait: 0s;
+    --n: infinite;
+  }
+  html:not([data-motion="calm"])
+    .at
+    :is(.is-seen, .is-over)
+    :is(
+      .at-tiers > ol > li,
+      .at-chain li,
+      .at-truth-col,
+      .at-truth-mid p,
+      .at-flow li,
+      .at-dep li,
+      .at-bp-track span,
+      .at-bp-x span:last-child,
+      .at-combo-eq :is(span, b)
+    ) {
+    outline: 0.1875rem solid transparent;
+    animation: at-beat-loop var(--t) ease calc(var(--wait) + var(--at, 0s)) var(--n);
+  }
+  html:not([data-motion="calm"]) .at :is(.is-seen, .is-over) .at-run {
+    animation: at-run-loop var(--t) cubic-bezier(0.45, 0, 0.35, 1) calc(var(--wait) + var(--go, 0s)) var(--n);
+  }
+
+  /* The audit: the old ones are counted, one line, and one answer. */
+  .at-ba-row {
+    --t: 4s;
+    --go: 1.15s;
+  }
+  html:not([data-motion="calm"]) .at-ba-row:is(.is-seen, .is-over) .at-ba-side:first-child :is(i, .at-ba-says span) {
+    animation: at-count-loop var(--t) ease calc(var(--wait) + var(--at)) var(--n);
+  }
+  html:not([data-motion="calm"]) .at-ba-row:is(.is-seen, .is-over) .at-ba-side:last-child :is(.b, .at-ba-says span) {
+    animation: at-lift-loop var(--t) ease calc(var(--wait) + 1.5s + var(--at)) var(--n);
+  }
+
+  html:not([data-motion="calm"]) .at-ba-row:is(.is-seen, .is-over) .at-ba-fam i {
+    animation: at-day-loop var(--t) ease calc(var(--wait) + 1.5s + var(--at)) var(--n);
+  }
+
+  /* One value, three tiers. */
+  .at-tiers {
+    --t: 4s;
+  }
+  .at-tiers > ol > li:nth-child(1) {
+    --go: 0.35s;
+  }
+  .at-tiers > ol > li:nth-child(2) {
+    --at: 0.7s;
+    --go: 1.05s;
+  }
+  .at-tiers > ol > li:nth-child(3) {
+    --at: 1.4s;
+  }
+
+  /* The demo: each change of brand runs down the chain. */
+  .at-chain {
+    --t: 2.4s;
+  }
+  html:not([data-motion="calm"]) .at .at-chain.is-seen {
+    --wait: 0s;
+  }
+  .at-chain li:nth-child(1) {
+    --go: 0.1s;
+  }
+  .at-chain li:nth-child(2) {
+    --at: 0.28s;
+    --go: 0.38s;
+  }
+  .at-chain li:nth-child(3) {
+    --at: 0.56s;
+  }
+
+  /* Spacing on a real card: each rule in turn, with its key. */
+  html:not([data-motion="calm"]) .at-anat.is-seen .an-pad {
+    animation: at-pad 0.8s ease 0.7s;
+  }
+  html:not([data-motion="calm"]) .at-anat.is-seen .an-gap {
+    animation: at-gap 0.8s ease 1.4s;
+  }
+  html:not([data-motion="calm"]) .at-anat.is-seen .an-gap[style*="16"] {
+    animation-delay: 0.7s;
+  }
+  html:not([data-motion="calm"]) .at-anat.is-seen :is(.an-btns .b:first-child, .an-card, .at-anat-key > div) {
+    --glow: var(--at-bad);
+    outline: 0.1875rem solid transparent;
+    animation: at-ring 0.8s ease calc(0.7s + var(--k, 2) * 0.7s);
+  }
+  .at-anat .an-card {
+    --k: 3;
+  }
+  .at-anat .an-btns .b {
+    --k: 2;
+  }
+
+  /* 3 x 7 x 5 x 4 x 3 x 2, and what was built of it. */
+  .at-combo {
+    --t: 4s;
+    --swell: 1.3;
+  }
+  .at-combo-eq :is(span, b) {
+    --glow: transparent;
+  }
+  html:not([data-motion="calm"]) .at-combo:is(.is-seen, .is-over) .is-on .at-bar i {
+    transform-origin: 0 50%;
+    animation: at-fill-loop 4s cubic-bezier(0.45, 0, 0.35, 1) calc(var(--wait) + 1.7s) var(--n);
+  }
+
+  /* The AI panel: narrow to wide, then the six layouts. */
+  .at-bp {
+    --t: 4s;
+    --glow: var(--at-purple);
+  }
+  .at-bp-track span {
+    --at: calc(var(--k) * 0.35s);
+  }
+  .at-bp-x span:last-child {
+    --at: 1.35s;
+    --swell: 1.1;
+  }
+
+  /* Figma and Storybook meet: only then is it part of Atlas. */
+  .at-truth {
+    --t: 4s;
+    --go: 0.3s;
+  }
+  .at-truth-mid p {
+    --at: 0.75s;
+    --swell: 1.05;
+  }
+
+  /* Ten steps of a contribution, five of a retirement. */
+  .at-flow {
+    --t: 5.5s;
+  }
+  .at-dep {
+    --t: 4.5s;
+  }
+  .at-flow li {
+    --at: calc(var(--k) * 0.36s);
+  }
+  .at-dep li {
+    --at: calc(var(--k) * 0.45s);
+  }
+  html:not([data-motion="calm"]) .at .at-dep:is(.is-seen, .is-over) li:last-child {
+    animation-name: at-retire-loop;
+  }
+
+  /* Findings point at their answers. */
+  html:not([data-motion="calm"]) .at-ins :is(.is-seen, .is-over) .at-so svg {
+    animation: at-so-loop 1.4s cubic-bezier(0.45, 0, 0.35, 1) var(--wait) var(--n);
+  }
+
+  /* Gallery: the drawn components do what they do. */
+  .at-g {
+    --t: 3s;
+  }
+  html:not([data-motion="calm"]) .at-g:is(.is-seen, .is-over) .g-tg.is-on {
+    animation: at-tg-loop var(--t) ease var(--wait) var(--n);
+  }
+  html:not([data-motion="calm"]) .at-g:is(.is-seen, .is-over) .g-tg.is-on::after {
+    animation: at-knob-loop var(--t) cubic-bezier(0.45, 0, 0.35, 1) var(--wait) var(--n);
+  }
+  html:not([data-motion="calm"]) .at-g:is(.is-seen, .is-over) .g-prog .g-track i {
+    transform-origin: 0 50%;
+    animation: at-fill-loop var(--t) cubic-bezier(0.45, 0, 0.35, 1) var(--wait) var(--n);
+  }
+  html:not([data-motion="calm"]) .at-g:is(.is-seen, .is-over) .g-cal :is(.is-a, .is-in, .is-z) {
+    animation: at-day-loop var(--t) ease calc(var(--wait) + var(--at)) var(--n);
+  }
+  html:not([data-motion="calm"]) .at-g:is(.is-seen, .is-over) :is(.g-al, .g-chips > span, .g-step i, .g-tbl tbody tr) {
+    animation: at-lift-loop var(--t) ease calc(var(--wait) + var(--at)) var(--n);
+  }
+
+  /* Bars grow from nothing, and squares and dots land, as they scroll in. */
+  html.js:not([data-motion="calm"]) .ab-r:not(.is-in) :is(.at-sp-bar, .at-bar) i {
+    transform: scaleX(0.02);
+  }
+  html.js:not([data-motion="calm"]) .ab-r:not(.is-in) :is(.at-waffle i, .at-par i, .cp-dot) {
+    scale: 0.5;
+    opacity: 0;
+  }
+  html:not([data-motion="calm"]) .at :is(.at-sp-bar, .at-bar) i {
+    transform-origin: 0 50%;
+    transition: transform 0.8s var(--ease-out) calc(0.15s + var(--k, 0) * 50ms);
+  }
+  html:not([data-motion="calm"]) .at :is(.at-waffle i, .at-par i, .cp-dot) {
+    transition:
+      scale 0.45s var(--ease-out),
+      opacity 0.3s ease;
+    transition-delay: calc(0.2s + var(--k, 0) * var(--step, 8ms));
+  }
+  .cp-dot {
+    --step: 35ms;
+  }
+}
+@keyframes at-beat-loop {
+  0%,
+  13%,
+  100% {
+    scale: 1;
+    outline-color: transparent;
+  }
+  5% {
+    scale: var(--swell, 1);
+    outline-color: color-mix(in srgb, var(--glow, var(--tone-accent)) 45%, transparent);
+  }
+}
+@keyframes at-run-loop {
+  0% {
+    translate: 0 0;
+    opacity: 0;
+  }
+  2%,
+  10% {
+    opacity: 1;
+  }
+  12%,
+  100% {
+    translate: var(--to, 100% 0);
+    opacity: 0;
+  }
+}
+@keyframes at-count-loop {
+  0%,
+  9%,
+  100% {
+    scale: 1;
+    opacity: 1;
+  }
+  4% {
+    scale: 0.78;
+    opacity: 0.35;
+  }
+}
+@keyframes at-lift-loop {
+  0%,
+  14%,
+  100% {
+    translate: 0 0;
+  }
+  5% {
+    translate: 0 -0.25rem;
+  }
+}
+@keyframes at-fill-loop {
+  0% {
+    transform: scaleX(1);
+  }
+  8% {
+    transform: scaleX(0.04);
+  }
+  45%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+@keyframes at-retire-loop {
+  0%,
+  60%,
+  100% {
+    scale: 1;
+    opacity: 1;
+  }
+  12%,
+  38% {
+    scale: 0.94;
+    opacity: 0.3;
+  }
+}
+@keyframes at-so-loop {
+  0%,
+  55%,
+  100% {
+    translate: 0 0;
+  }
+  25% {
+    translate: 0.25rem 0;
+  }
+}
+@keyframes at-ring {
+  35% {
+    outline-color: color-mix(in srgb, var(--glow) 55%, transparent);
+  }
+}
+@keyframes at-pad {
+  35% {
+    border-color: rgb(197 16 16 / 0.42);
+  }
+}
+@keyframes at-gap {
+  35% {
+    background: rgb(197 16 16 / 0.42);
+  }
+}
+@keyframes at-tg-loop {
+  0%,
+  45%,
+  100% {
+    background-color: var(--b700);
+  }
+  10%,
+  35% {
+    background-color: #c9d0da;
+  }
+}
+@keyframes at-knob-loop {
+  0%,
+  45%,
+  100% {
+    translate: 0 0;
+  }
+  10%,
+  35% {
+    translate: -12px 0;
+  }
+}
+@keyframes at-day-loop {
+  0%,
+  16%,
+  100% {
+    opacity: 1;
+  }
+  6% {
+    opacity: 0.25;
+  }
+}
+
 /* ---------- Tablet ---------- */
 @media (max-width: 1024px) {
   .at-roles,
@@ -3046,6 +3446,7 @@
     flex-direction: column;
     align-items: flex-start;
     --gap: 1.25rem;
+    row-gap: var(--gap);
   }
   .at-dep li:not(:last-child)::after {
     top: calc(100% + (var(--gap) - 0.5rem) / 2);
@@ -3123,6 +3524,30 @@
   }
   .at-bp-track span {
     padding: 0.625rem 0.4375rem;
+  }
+  /* The dots go down the vertical tracks. */
+  .at-ba-arrow .at-run {
+    --to: 0 100%;
+    inset: 0 auto 0.1875rem 50%;
+  }
+  .at-tiers .at-run {
+    --to: 0 100%;
+    top: 100%;
+    left: calc(1.25rem + 0.75px);
+    width: 0;
+    height: calc(var(--gap) - 0.25rem);
+  }
+  .at-truth-mid .at-run {
+    --to: 0 100%;
+    top: -0.625rem;
+    left: calc(50% + 0.75px);
+    width: 0;
+    height: 1.375rem;
+  }
+  .at-truth-mid .at-run + .at-run {
+    --to: 0 -100%;
+    top: calc(100% + 0.625rem);
+    left: calc(50% + 0.75px);
   }
   /* The table becomes one card per row, each cell labelled. */
   .at-table thead {
