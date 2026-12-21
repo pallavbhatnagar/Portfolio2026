@@ -249,10 +249,8 @@
 }
 
 /* =========================================================
-   Headline: always two lines ("I turn messy products" / "into ones
-   people get."), heavy, with stickers that act out the words: a sky knot
-   on "messy", an app window and a lilac tick on the second line. Sticker
-   styles are shared site-wide (style.css, .hs).
+   Headline: two lines on wide screens, heavy, with two stickers that act
+   out the words (css/home-layout.css; shared styles in style.css, .hs).
    ========================================================= */
 .hc-title.hc-big {
   max-width: none;
@@ -263,52 +261,6 @@
   width: fit-content;
   white-space: nowrap;
 }
-.hs-knot {
-  right: -0.78em;
-  top: -0.32em;
-  width: 0.86em;
-  height: 0.86em;
-  --hr: 10deg;
-}
-.hs-knot .hs-burst {
-  fill: #c4d6fb;
-}
-.hs-tick {
-  right: -0.7em;
-  top: 0.1em;
-  width: 0.56em;
-  height: 0.56em;
-  border-radius: 50%;
-  background: #d4d0f2;
-  color: #1b1b39;
-  --hr: 8deg;
-}
-.hs-tick svg {
-  width: 62%;
-  height: 62%;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .hc.is-in .hs-knot {
-    transition-delay: 1.3s;
-  }
-  .hc.is-in .hs-tick {
-    transition-delay: 1.55s;
-  }
-}
-@media (max-width: 640px) {
-  .hs-knot {
-    right: -0.5em;
-    top: -0.5em;
-    width: 0.7em;
-    height: 0.7em;
-  }
-  .hs-tick {
-    right: -0.6em;
-    width: 0.48em;
-    height: 0.48em;
-  }
-}
-
 /* A quiet line above the title, "Hi, this is Pallav Bhatnagar". The name is
    in full ink with the dotted underline that says there's more: point at
    it for how to say it, click it to hear it. */
@@ -816,22 +768,10 @@ html[data-motion="calm"] .hc-down {
   );
 }
 
-/* Trial: the hero set flush left. Every line, the box, the resume link and
-   the down arrow start at the same left edge. The app sticker hangs in the
-   margin beside the second line on wide screens; on phones (no margin) it
-   sits at the start of that line instead. */
+/* The hero set flush left: every line, the box, the resume link and the
+   down arrow start at the same left edge. */
 .hc .hc-lede {
   margin-inline: 0;
-}
-@media (max-width: 640px) {
-  .hs-app {
-    position: relative;
-    left: auto;
-    top: 0.02em;
-    display: inline-block;
-    margin-right: 0.18em;
-    vertical-align: -0.02em;
-  }
 }
 
 /* Trial: the ask box holds still. No light travelling round the edge, no
@@ -943,10 +883,6 @@ html[data-contrast][data-theme="dark"] .hc-blue {
 .hc .hx-fig {
   display: none !important;
 }
-.hc .hs-tick svg {
-  width: 74%;
-  height: 74%;
-} /* the node sticker reads better a touch larger */
 /* Even rhythm: the greeting sits as far above the title as the
    description sits below it (the title's descenders make the lower gap
    look larger, so the greeting's gap is a touch bigger in numbers). */
@@ -957,28 +893,6 @@ html[data-contrast][data-theme="dark"] .hc-blue {
 @media (max-width: 640px) {
   .hc .hc-hi {
     margin-bottom: 0.5rem !important;
-  }
-}
-
-/* The two stickers on the second line, swapped: the lilac disc (nodes)
-   leads the line, the green card (code) ends it. */
-.hc .hs-swap-card {
-  background: none;
-  border-radius: 0;
-  width: 0.74em;
-  height: 0.6em;
-  top: 0.04em;
-  right: -0.92em;
-}
-.hc .hs-swap-card svg {
-  width: 100% !important;
-  height: 100% !important;
-}
-@media (max-width: 640px) {
-  .hc .hs-swap-card {
-    width: 0.6em;
-    height: 0.5em;
-    right: -0.78em;
   }
 }
 

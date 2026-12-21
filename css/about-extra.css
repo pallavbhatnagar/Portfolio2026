@@ -530,18 +530,6 @@ html[data-contrast][data-theme="dark"] .ab-sig .vn {
   background: none;
   border: 2px solid color-mix(in srgb, var(--vn-a) 16%, transparent);
 }
-.vn .vn-play::before {
-  content: "";
-  position: absolute;
-  left: 0.375rem;
-  right: 0.375rem;
-  bottom: 0.3125rem;
-  height: 2px;
-  border-radius: 1px;
-  background: color-mix(in srgb, var(--bg) 35%, transparent);
-  transform-origin: left;
-  transform: scaleX(var(--p, 0));
-}
 .ab-sig .ab-down {
   order: 3;
 }
@@ -579,7 +567,6 @@ html[data-contrast][data-theme="dark"] .ab-sig .vn {
   color: var(--bg);
   box-shadow: none;
 }
-.vn .vn-play::before,
 .vn .vn-play::after {
   display: none;
 }
@@ -739,24 +726,24 @@ html[data-contrast][data-theme="dark"] .ab-glance .ab-sig {
   cursor: pointer;
   transform: none !important;
 }
-.ab-glance .ab-sig .vn-play::before,
 .ab-glance .ab-sig .vn-play::after {
   display: none !important;
 }
+.ab-glance .ab-sig .vn-play::before,
 .ab-glance .ab-sig .vn-play svg {
   position: absolute;
-  box-sizing: border-box;
-  border-radius: 50%;
   transition: transform 0.2s var(--ease-out);
 }
 .ab-glance .ab-sig .vn-play .i-play {
   margin: 0 !important;
 }
 @media (hover: hover) and (pointer: fine) {
+  .ab-glance .ab-sig .vn-play:hover::before,
   .ab-glance .ab-sig .vn-play:hover svg {
     transform: scale(1.12);
   }
 }
+.ab-glance .ab-sig .vn-play:active::before,
 .ab-glance .ab-sig .vn-play:active svg {
   transform: scale(0.94);
 }
@@ -830,32 +817,51 @@ html[data-motion="calm"] .ab-sig .ab-sig-dp::before {
     background: CanvasText;
   }
 }
-/* Voice card: a black play badge, bigger, with a bigger icon (Phosphor). */
+/* Voice card: a black play badge, bigger, with a bigger icon (Phosphor).
+   The disc is drawn on the button and the icon sits on it: drawn on the
+   icon itself, older iPhones cut off the icon's corners. The ring is a
+   border, because Safari draws a shadow ring with rough, flat edges. */
+.ab-glance .ab-sig .vn-play {
+  --disc: 2.125rem;
+  --ic: 1.125rem;
+  --ring: 3px;
+  --in: calc((var(--disc) - var(--ic)) / 2 - 5px); /* the icon, in the middle of the disc */
+}
+.ab-glance .ab-sig .vn-play::before {
+  content: "";
+  box-sizing: content-box;
+  right: calc(-5px - var(--ring));
+  bottom: calc(-5px - var(--ring));
+  width: var(--disc);
+  height: var(--disc);
+  border: var(--ring) solid color-mix(in srgb, var(--vc-a) 5%, var(--bg));
+  border-radius: 50%;
+  background: #111 padding-box;
+  box-shadow: 0 0.375rem 0.875rem calc(-0.25rem - var(--ring)) rgba(0, 0, 0, 0.4);
+}
+:root[data-theme="dark"] .ab-glance .ab-sig .vn-play {
+  --ring: 2px;
+}
+:root[data-theme="dark"] .ab-glance .ab-sig .vn-play::before {
+  border-color: rgba(255, 255, 255, 0.85);
+  background-color: #000;
+  box-shadow: none;
+}
 .ab-glance .ab-sig .vn-play svg {
-  width: 2.125rem !important;
-  height: 2.125rem !important;
-  padding: 0.5rem;
-  right: -5px;
-  bottom: -5px;
-  background: #111;
+  right: var(--in);
+  bottom: var(--in);
+  width: var(--ic);
+  height: var(--ic);
+  overflow: visible;
   color: #fff;
-  box-shadow:
-    0 0 0 3px color-mix(in srgb, var(--vc-a) 5%, var(--bg)),
-    0 0.375rem 0.875rem -0.25rem rgba(0, 0, 0, 0.4);
 }
 .ab-glance .ab-sig .vn-play .i-play {
-  padding-left: 0.5625rem;
-  padding-right: 0.4375rem;
-}
-:root[data-theme="dark"] .ab-glance .ab-sig .vn-play svg {
-  background: #000;
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
+  right: calc(var(--in) - 0.0625rem); /* a triangle looks centred a little to the right */
 }
 @media (max-width: 640px) {
-  .ab-glance .ab-sig .vn-play svg {
-    width: 1.875rem !important;
-    height: 1.875rem !important;
-    padding: 0.4375rem;
+  .ab-glance .ab-sig .vn-play {
+    --disc: 1.875rem;
+    --ic: 0.9375rem;
   }
 }
 /* Voice card: the name in bold; the photo stays the same photo (no hover

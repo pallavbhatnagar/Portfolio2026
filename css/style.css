@@ -8322,26 +8322,6 @@ main.ab:has(.ab-table) {
   font-weight: 800;
   line-height: 1;
 }
-/* Home headline: an app window on "products". */
-.hs-app {
-  left: -0.9em;
-  top: 0.08em;
-  width: 0.74em;
-  height: 0.6em;
-  --hr: -9deg;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .hc.is-in .hs-app {
-    transition-delay: 1.42s;
-  }
-}
-@media (max-width: 640px) {
-  .hs-app {
-    left: -0.78em;
-    width: 0.6em;
-    height: 0.5em;
-  }
-}
 /* More heading stickers. */
 #value-title .hs-host,
 #testi-title .hs-host {

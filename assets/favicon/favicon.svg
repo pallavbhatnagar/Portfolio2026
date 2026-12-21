@@ -1,8 +1,0 @@
-<!-- Green on light tabs, sand on dark ones. The PNG and ICO files are drawn from this. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="44 44 424 424">
-  <style>
-    path { fill: #206b5d; }
-    @media (prefers-color-scheme: dark) { path { fill: #f1c98b; } }
-  </style>
-  <path d="M99.5 212A145.5 145.5 0 0 1 245 66.5H351.5A61 61 0 0 1 412.5 127.5V222.5A155 155 0 0 1 257.5 377.5H238.5A12 12 0 0 1 226.5 365.5V306A11.5 11.5 0 0 1 238 294.5H256.5A72 72 0 0 0 328.5 222.5V164.5A15 15 0 0 0 313.5 149.5H256A72.5 72.5 0 0 0 183.5 222V437A8.5 8.5 0 0 1 175 445.5H108A8.5 8.5 0 0 1 99.5 437Z"/>
-</svg>

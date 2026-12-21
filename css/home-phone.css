@@ -382,22 +382,6 @@
     grid-template-rows: 0 auto auto auto auto auto minmax(3rem, 1fr) auto !important;
   }
 }
-/* The green app sticker hangs beside "into", outside the line, so both
-   lines of the headline centre on their words alone. */
-@media (max-width: 640px) {
-  .hc-big .hc-line {
-    position: relative;
-  }
-  .hc-title .hs-app {
-    position: absolute !important;
-    left: -0.86em !important;
-    top: 0.14em !important;
-    margin: 0 !important;
-    display: block;
-    width: 0.7em !important; /* a size up (was 0.56em x 0.46em) */
-    height: 0.58em !important;
-  }
-}
 /* Phones: the ask box as wide as the headline above it (hero.js measures
    the headline's longest line as --hc-title-w), centred under it. */
 @media (max-width: 640px) {

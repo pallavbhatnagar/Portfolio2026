@@ -29,9 +29,150 @@
 .hc-big .hc-line {
   margin-inline: 0 !important;
 }
-/* The stickers rest for this layout (markup kept). */
-.hc-title .hs {
-  display: none !important;
+
+/* ---------- Behind the hero: three soft pools of colour ----------
+   Pale blue, rose and lilac in the light theme, navy into plum in the dark,
+   fading into the page at the foot. The softness is in the gradients (many
+   small steps), not a live blur, so it costs phones nothing to draw. It
+   drifts slowly on computers; touch screens, Calm and reduced motion hold
+   it still. */
+.hc {
+  --sky-a: 223, 230, 255;
+  --sky-b: 249, 220, 238;
+  --sky-c: 233, 224, 255;
+  --sky-o: 0.62;
+}
+:root[data-theme="dark"] .hc {
+  --sky-a: 23, 42, 82;
+  --sky-b: 67, 25, 47;
+  --sky-c: 38, 26, 71;
+  --sky-o: 0.5;
+}
+.hc-sky {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  overflow: hidden;
+  pointer-events: none;
+}
+.hc-sky::before {
+  content: "";
+  position: absolute;
+  inset: -15% -10%;
+  opacity: var(--sky-o);
+  background: radial-gradient(
+      42% 52% at 16% 72%,
+      rgb(var(--sky-a)),
+      rgba(var(--sky-a), 0.78) 22%,
+      rgba(var(--sky-a), 0.42) 46%,
+      rgba(var(--sky-a), 0.13) 72%,
+      rgba(var(--sky-a), 0)
+    ),
+    radial-gradient(
+      40% 50% at 84% 26%,
+      rgb(var(--sky-b)),
+      rgba(var(--sky-b), 0.78) 22%,
+      rgba(var(--sky-b), 0.42) 46%,
+      rgba(var(--sky-b), 0.13) 72%,
+      rgba(var(--sky-b), 0)
+    ),
+    radial-gradient(
+      34% 42% at 58% 88%,
+      rgb(var(--sky-c)),
+      rgba(var(--sky-c), 0.78) 22%,
+      rgba(var(--sky-c), 0.42) 46%,
+      rgba(var(--sky-c), 0.13) 72%,
+      rgba(var(--sky-c), 0)
+    );
+}
+.hc-sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 62%, var(--bg));
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  html:not([data-motion="calm"]) .hc-sky::before {
+    animation: sky-drift 28s ease-in-out infinite alternate;
+  }
+  .hc.is-away .hc-sky::before {
+    animation-play-state: paused !important;
+  }
+}
+@keyframes sky-drift {
+  from {
+    transform: translate3d(-3%, 2%, 0) scale(1.04);
+  }
+  to {
+    transform: translate3d(3%, -2.5%, 0) scale(1);
+  }
+}
+html[data-contrast] .hc-sky {
+  display: none;
+}
+@media (forced-colors: active) {
+  .hc-sky {
+    display: none;
+  }
+}
+
+/* ---------- The headline's two stickers ----------
+   A sky-blue burst with a pointer (designer) in the left margin, a green
+   card of code (engineer) after the last word. They pop on after the words,
+   then rise at their own speeds and turn as the page scrolls (script.js 26).
+   Shared sticker styles: style.css, .hs. */
+.hs-knot {
+  left: -0.92em;
+  top: -0.81em; /* level with the U, one line up */
+  width: 0.7em;
+  height: 0.7em;
+  --hr: -9deg;
+}
+.hs-knot .hs-burst {
+  fill: #c4d6fb;
+}
+.hs-tick {
+  right: -0.84em;
+  top: 0.25em;
+  width: 0.64em;
+  height: 0.52em;
+  --hr: 8deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hc.is-in .hs-knot {
+    transition-delay: 1.3s;
+  }
+  .hc.is-in .hs-tick {
+    transition-delay: 1.45s;
+  }
+}
+/* Small tablets: no room in the left margin, so the burst sits after the
+   first line instead. */
+@media (max-width: 960px) {
+  .hs-knot {
+    left: auto;
+    right: -0.8em;
+    top: -1.2em;
+  }
+}
+/* Phones: the headline takes four lines and there is no margin on the left,
+   so the stickers sit in the clear strip on the right, past the longest
+   line: they never cross the words as they rise. */
+@media (max-width: 640px) {
+  .hs-knot {
+    left: 5.6em;
+    right: auto;
+    top: -0.9em;
+  }
+  .hs-tick {
+    left: 5.35em;
+    right: auto;
+    top: 1.02em;
+  }
 }
 
 /* "Hi, I'm Pallav Bhatnagar": the name in bold. */
