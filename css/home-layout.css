@@ -471,3 +471,33 @@ html[data-contrast] .hc-sky {
     width: 88% !important;
   }
 }
+
+/* ---------- iPad and desktop: the hero centred ----------
+   The greeting, headline, description, chat box and the row under it on
+   one centre line. The facts row below keeps its own layout. */
+@media (min-width: 641px) {
+  .hc > .hc-hi,
+  .hc > .hc-title,
+  .hc > .hc-lede,
+  .hc > .hc-ask,
+  .hc > .hc-row {
+    justify-self: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+  }
+  .hc .hc-big .hc-line,
+  .hc .hc-lede {
+    margin-inline: auto !important;
+  }
+  .hc > .hc-ask {
+    text-align: left !important;
+    margin-top: 1.875rem !important; /* more room under the description (was 1.375rem) */
+  }
+  /* the chat box a little narrower, and the row under it with it, so the
+     resume link still ends where the box does (was 0.81 of the column) */
+  .hc > .hc-ask,
+  .hc > .hc-row {
+    width: calc((100% - 1.75rem) * 0.72) !important;
+  }
+}
