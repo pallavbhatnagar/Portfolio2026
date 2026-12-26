@@ -463,14 +463,31 @@
   #vx-p0 {
     background: color-mix(in srgb, var(--sky-panel) 50%, var(--surface));
   }
-  #vx-p1 {
+  #vx-p2 {
     background: color-mix(in srgb, var(--mint-panel) 50%, var(--surface));
   }
-  #vx-p2 {
+  #vx-p3 {
     background: color-mix(in srgb, var(--lilac-panel) 50%, var(--surface));
   }
-  #vx-p3 {
-    background: color-mix(in srgb, var(--rose-panel) 50%, var(--surface));
+  /* The AI card: the Bloom pools (css/home-tiles.css) on its own card;
+     the row itself has no colour here. */
+  .vx-card::before {
+    display: none;
+  }
+  #vx-p1 {
+    background: radial-gradient(90% 70% at 0% 0%, rgb(57 101 250 / 0.17), transparent 70%),
+      radial-gradient(70% 60% at 72% 18%, rgb(138 98 224 / 0.12), transparent 70%),
+      radial-gradient(45% 55% at 96% 96%, rgb(246 82 168 / 0.2), transparent 75%),
+      radial-gradient(100% 95% at 100% 100%, rgb(242 54 154 / 0.2), transparent 72%), var(--surface);
+  }
+  :root[data-theme="dark"] #vx-p1 {
+    background: radial-gradient(90% 70% at 0% 0%, rgb(125 156 255 / 0.22), transparent 70%),
+      radial-gradient(70% 60% at 72% 18%, rgb(168 140 240 / 0.15), transparent 70%),
+      radial-gradient(45% 55% at 96% 96%, rgb(255 120 186 / 0.24), transparent 75%),
+      radial-gradient(100% 95% at 100% 100%, rgb(255 111 178 / 0.24), transparent 72%), var(--surface);
+  }
+  html[data-plain] #vx-p1 {
+    background: var(--surface);
   }
   #vx-p4 {
     background: color-mix(in srgb, var(--sand-panel) 50%, var(--surface));

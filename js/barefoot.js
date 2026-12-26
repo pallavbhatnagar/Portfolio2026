@@ -6,8 +6,7 @@
      With motion reduced (or Calm) it shows the last step and moves instantly.
    - motion cues: the figures play once as they come into view and again
      while pointed at (js/nudges.js, css/cues.css).
-   - the screen viewer: any screen opens at full length, with previous / next
-     through its group (arrow keys too), Esc or the close button to leave.
+   (Screens open in the shared viewer, js/viewer.js.)
    Everything here is a picture of text that's already on the page, so the
    drawings are hidden from screen readers. */
 (() => {
@@ -345,70 +344,5 @@
         };
         ["pointerdown", "wheel"].forEach((ev) => tall.addEventListener(ev, letGo, { once: true, passive: true }));
       });
-  });
-
-  // ---------- Screen viewer ----------
-  const dlg = document.getElementById("bnViewer");
-  if (!dlg || typeof dlg.showModal !== "function") return;
-  const img = document.getElementById("bnViewerImg");
-  const cap = document.getElementById("bnViewerCap");
-  const count = document.getElementById("bnViewerCount");
-  const scroller = document.getElementById("bnViewerScroll");
-  const prev = dlg.querySelector('[data-lb="-1"]');
-  const next = dlg.querySelector('[data-lb="1"]');
-  let list = [];
-  let at = 0;
-  const show = (i) => {
-    at = i;
-    const b = list[i];
-    const w = Number(b.dataset.fw);
-    img.removeAttribute("src");
-    img.width = w;
-    img.height = Number(b.dataset.fh);
-    img.src = b.dataset.full;
-    img.alt = b.dataset.cap;
-    cap.textContent = b.dataset.cap;
-    count.textContent = list.length > 1 ? `${i + 1} of ${list.length}` : "";
-    dlg.classList.toggle("is-m", w <= 800);
-    prev.disabled = i === 0;
-    next.disabled = i === list.length - 1;
-    prev.hidden = next.hidden = list.length < 2;
-    scroller.scrollTop = 0;
-  };
-  root.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-full]");
-    if (!b || !root.contains(b)) return;
-    const g = b.dataset.group;
-    list = Array.from(root.querySelectorAll(`[data-full][data-group="${g}"]`)).filter(
-      (x, i, all) => all.findIndex((y) => y.dataset.full === x.dataset.full) === i,
-    );
-    const i = Math.max(
-      0,
-      list.findIndex((x) => x.dataset.full === b.dataset.full),
-    );
-    show(i);
-    dlg.showModal();
-    scroller.focus({ preventScroll: true });
-  });
-  dlg.addEventListener("click", (e) => {
-    const act = e.target.closest("[data-lb]");
-    if (act) {
-      if (act.dataset.lb === "close") dlg.close();
-      else {
-        const j = at + Number(act.dataset.lb);
-        if (j >= 0 && j < list.length) show(j);
-      }
-      return;
-    }
-    if (e.target === dlg) dlg.close(); // a click on the backdrop
-  });
-  dlg.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight" && at < list.length - 1) {
-      e.preventDefault();
-      show(at + 1);
-    } else if (e.key === "ArrowLeft" && at > 0) {
-      e.preventDefault();
-      show(at - 1);
-    }
   });
 })();

@@ -320,14 +320,17 @@ html:has(.hc) body {
   .vx-card:hover:has(#vx-p0.is-on) {
     background: var(--sky-panel) !important;
   }
-  .vx-card:hover:has(#vx-p1.is-on) {
+  .vx-card:hover:has(#vx-p2.is-on) {
     background: var(--mint-panel) !important;
   }
-  .vx-card:hover:has(#vx-p2.is-on) {
+  .vx-card:hover:has(#vx-p3.is-on) {
     background: var(--lilac-panel) !important;
   }
-  .vx-card:hover:has(#vx-p3.is-on) {
-    background: var(--rose-panel) !important;
+  .vx-card:hover:has(#vx-p1.is-on) {
+    background: var(--surface) !important;
+  }
+  :root[data-theme="dark"] .vx-card:hover:has(#vx-p1.is-on) {
+    background: var(--surface-2) !important;
   }
   .vx-card:hover:has(#vx-p4.is-on) {
     background: var(--sand-panel) !important;
@@ -525,14 +528,62 @@ html:has(.hc) body {
 .vx-card:has(#vx-p0.is-on) {
   background: color-mix(in srgb, var(--sky-panel) 50%, var(--surface)) !important;
 }
-.vx-card:has(#vx-p1.is-on) {
+.vx-card:has(#vx-p2.is-on) {
   background: color-mix(in srgb, var(--mint-panel) 50%, var(--surface)) !important;
 }
-.vx-card:has(#vx-p2.is-on) {
+.vx-card:has(#vx-p3.is-on) {
   background: color-mix(in srgb, var(--lilac-panel) 50%, var(--surface)) !important;
 }
-.vx-card:has(#vx-p3.is-on) {
-  background: color-mix(in srgb, var(--rose-panel) 50%, var(--surface)) !important;
+/* "Building with AI": the AI background, soft pools of the Bloom colours
+   (blue, violet, pink, as on the chat glow) on a plain card. A layer under
+   the panels fades in and out, so it crossfades like the tints. */
+.vx-card {
+  position: relative;
+  isolation: isolate;
+}
+.vx-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(90% 80% at 0% 0%, rgb(57 101 250 / 0.17), transparent 70%),
+    radial-gradient(70% 70% at 72% 18%, rgb(138 98 224 / 0.12), transparent 70%),
+    radial-gradient(45% 55% at 96% 96%, rgb(246 82 168 / 0.2), transparent 75%),
+    radial-gradient(100% 95% at 100% 100%, rgb(242 54 154 / 0.2), transparent 72%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+:root[data-theme="dark"] .vx-card::before {
+  background: radial-gradient(90% 80% at 0% 0%, rgb(125 156 255 / 0.22), transparent 70%),
+    radial-gradient(70% 70% at 72% 18%, rgb(168 140 240 / 0.15), transparent 70%),
+    radial-gradient(45% 55% at 96% 96%, rgb(255 120 186 / 0.24), transparent 75%),
+    radial-gradient(100% 95% at 100% 100%, rgb(255 111 178 / 0.24), transparent 72%);
+}
+.vx-card:has(#vx-p1.is-on) {
+  background: var(--surface) !important;
+}
+:root[data-theme="dark"] .vx-card:has(#vx-p1.is-on) {
+  background: var(--surface-2) !important;
+}
+.vx-card:has(#vx-p1.is-on)::before {
+  opacity: 1;
+}
+/* The caption sits over the pink glow: a touch deeper so it keeps 4.5:1. */
+#vx-p1 .value-cap {
+  color: #595959;
+}
+:root[data-theme="dark"] #vx-p1 .value-cap {
+  color: #bdbdbd;
+}
+html[data-plain] .vx-card::before {
+  display: none;
+}
+@media (forced-colors: active) {
+  .vx-card::before {
+    display: none;
+  }
 }
 .vx-card:has(#vx-p4.is-on) {
   background: color-mix(in srgb, var(--sand-panel) 50%, var(--surface)) !important;

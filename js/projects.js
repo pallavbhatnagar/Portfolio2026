@@ -166,7 +166,7 @@ window.CASE_STUDIES = [
     // Case study: works/askresilinc.html (page-only styles in css/ai-research.css)
     slug: "askresilinc",
     name: "Humanizing In-House AI",
-    kind: "Case study",
+    kind: "Exploration",
     category: "AI research",
     year: "2026",
     tint: "lilac",
@@ -182,7 +182,7 @@ window.CASE_STUDIES = [
     // Case study: works/dotadrafter.html (page-only styles in css/dotadrafter.css, js/dotadrafter.js)
     slug: "dotadrafter",
     name: "Dota Drafter",
-    kind: "Case study",
+    kind: "Exploration",
     category: "Gaming",
     year: "2026",
     tint: "rose",
@@ -211,20 +211,19 @@ window.CASE_STUDIES = [
     },
   },
   {
-    // Case study: works/zacksinsight.html
-    // PLACEHOLDER content from the project notes: check every line.
+    // Case study: works/zacksinsight.html (page-only styles in css/zacks.css, js/zacks.js)
     slug: "zacksinsight",
     name: "Zacks Insight",
-    kind: "Exploration",
+    kind: "Case study",
     category: "Fintech",
     year: "2025",
     tint: "mint",
     locked: false,
     thumbnail: "/assets/projects/zacksinsight/images/thumbnail.jpg",
-    thumbAlt: "Zacks Insight concept: a portfolio chart, sector split and an AI answer",
+    thumbAlt: "Zacks Insight: the NVIDIA stock panel with Zacks Rank, target price and analyst consensus",
     works: {
-      text: "A concept for an AI investment tool that explains a portfolio instead of just reporting it, with answers that show the data behind them.",
-      meta: ["Product designer", "Self-initiated concept, solo"],
+      text: "A contract that began as a landing page refresh and grew into the whole product: an AI investment research assistant, from demo mode to pricing.",
+      meta: ["Product Designer (contract)", "Fintech, AI investment research assistant"],
     },
   },
 ];

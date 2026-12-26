@@ -1152,6 +1152,15 @@ ol {
   cursor: pointer;
   transition: color 0.3s ease;
 }
+/* The AI sparkle (the site's AI icon, in the Bloom colours) after
+   "Building with AI". */
+.vx-ai-ic {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-left: 0.3em;
+  vertical-align: -0.05em;
+}
 .vx-item.is-active .vx-trigger {
   color: var(--ink);
 }
@@ -1217,13 +1226,13 @@ ol {
   --vx-base: var(--surface-2);
   background: color-mix(in srgb, var(--vx-tint) 8%, var(--vx-base));
 }
-.vx-card:has(#vx-p1.is-on) {
+.vx-card:has(#vx-p2.is-on) {
   --vx-tint: var(--mint-panel);
 }
-.vx-card:has(#vx-p2.is-on) {
+.vx-card:has(#vx-p3.is-on) {
   --vx-tint: var(--lilac-panel);
 }
-.vx-card:has(#vx-p3.is-on) {
+.vx-card:has(#vx-p1.is-on) {
   --vx-tint: var(--rose-panel);
 }
 .vx-card:has(#vx-p4.is-on) {
@@ -1294,6 +1303,7 @@ html[data-motion="calm"] .vx-card {
   font-weight: 800;
   letter-spacing: var(--track-heading);
   line-height: 1;
+  white-space: nowrap;
   color: var(--ink);
 }
 /* Result numbers in the palette's dark grey; dark mode uses the ink. */

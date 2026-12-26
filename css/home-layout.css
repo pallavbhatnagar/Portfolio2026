@@ -30,31 +30,40 @@
   margin-inline: 0 !important;
 }
 
-/* ---------- Behind the hero: three soft pools of colour ----------
-   Pale blue, rose and lilac in the light theme, navy into plum in the dark,
-   fading into the page at the foot. The softness is in the gradients (many
-   small steps), not a live blur, so it costs phones nothing to draw. It
-   drifts slowly on computers; touch screens, Calm and reduced motion hold
-   it still. */
+/* ---------- Behind the hero: a band of colour along the top edge ----------
+   Blue, pink, coral, peach and lilac glow down from the top of the page and
+   are gone before the headline, so the hero itself sits on the plain page.
+   Dark theme: deeper tones of the same. The softness is in the gradients
+   (many small steps), not a live blur, so it costs phones nothing to draw.
+   It drifts slowly sideways on computers; touch screens, Calm and reduced
+   motion hold it still. */
 .hc {
-  --sky-a: 223, 230, 255;
-  --sky-b: 249, 220, 238;
-  --sky-c: 233, 224, 255;
-  --sky-o: 0.62;
+  --glow-1: 176, 198, 255; /* blue */
+  --glow-2: 248, 162, 216; /* pink */
+  --glow-3: 255, 146, 122; /* coral */
+  --glow-4: 255, 200, 150; /* peach */
+  --glow-5: 210, 190, 255; /* lilac */
+  --glow-o: 0.8;
 }
 :root[data-theme="dark"] .hc {
-  --sky-a: 23, 42, 82;
-  --sky-b: 67, 25, 47;
-  --sky-c: 38, 26, 71;
-  --sky-o: 0.5;
+  --glow-1: 44, 70, 160;
+  --glow-2: 150, 40, 110;
+  --glow-3: 160, 58, 46;
+  --glow-4: 140, 84, 38;
+  --glow-5: 86, 60, 160;
+  --glow-o: 0.38;
+}
+/* Dark theme: the band sits a little higher. */
+:root[data-theme="dark"] .hc-sky::before {
+  inset: -15% -6% 15%;
 }
 .hc-sky {
   position: absolute;
   z-index: -1;
   top: 0;
-  bottom: 0;
   left: 50%;
   width: 100vw;
+  height: clamp(12rem, 30vh, 18rem);
   transform: translateX(-50%);
   overflow: hidden;
   pointer-events: none;
@@ -62,42 +71,54 @@
 .hc-sky::before {
   content: "";
   position: absolute;
-  inset: -15% -10%;
-  opacity: var(--sky-o);
+  inset: 0 -6%;
+  opacity: var(--glow-o);
   background: radial-gradient(
-      42% 52% at 16% 72%,
-      rgb(var(--sky-a)),
-      rgba(var(--sky-a), 0.78) 22%,
-      rgba(var(--sky-a), 0.42) 46%,
-      rgba(var(--sky-a), 0.13) 72%,
-      rgba(var(--sky-a), 0)
+      24% 80% at 20% 0%,
+      rgb(var(--glow-1)),
+      rgba(var(--glow-1), 0.78) 20%,
+      rgba(var(--glow-1), 0.44) 42%,
+      rgba(var(--glow-1), 0.15) 68%,
+      rgba(var(--glow-1), 0)
     ),
     radial-gradient(
-      40% 50% at 84% 26%,
-      rgb(var(--sky-b)),
-      rgba(var(--sky-b), 0.78) 22%,
-      rgba(var(--sky-b), 0.42) 46%,
-      rgba(var(--sky-b), 0.13) 72%,
-      rgba(var(--sky-b), 0)
+      22% 95% at 38% 0%,
+      rgb(var(--glow-2)),
+      rgba(var(--glow-2), 0.78) 20%,
+      rgba(var(--glow-2), 0.44) 42%,
+      rgba(var(--glow-2), 0.15) 68%,
+      rgba(var(--glow-2), 0)
     ),
     radial-gradient(
-      34% 42% at 58% 88%,
-      rgb(var(--sky-c)),
-      rgba(var(--sky-c), 0.78) 22%,
-      rgba(var(--sky-c), 0.42) 46%,
-      rgba(var(--sky-c), 0.13) 72%,
-      rgba(var(--sky-c), 0)
+      20% 100% at 52% 0%,
+      rgb(var(--glow-3)),
+      rgba(var(--glow-3), 0.78) 20%,
+      rgba(var(--glow-3), 0.44) 42%,
+      rgba(var(--glow-3), 0.15) 68%,
+      rgba(var(--glow-3), 0)
+    ),
+    radial-gradient(
+      18% 80% at 64% 0%,
+      rgb(var(--glow-4)),
+      rgba(var(--glow-4), 0.78) 20%,
+      rgba(var(--glow-4), 0.44) 42%,
+      rgba(var(--glow-4), 0.15) 68%,
+      rgba(var(--glow-4), 0)
+    ),
+    radial-gradient(
+      26% 85% at 80% 0%,
+      rgb(var(--glow-5)),
+      rgba(var(--glow-5), 0.78) 20%,
+      rgba(var(--glow-5), 0.44) 42%,
+      rgba(var(--glow-5), 0.15) 68%,
+      rgba(var(--glow-5), 0)
     );
-}
-.hc-sky::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, transparent 62%, var(--bg));
+  -webkit-mask-image: linear-gradient(to bottom, #000, rgba(0, 0, 0, 0.55) 45%, transparent);
+  mask-image: linear-gradient(to bottom, #000, rgba(0, 0, 0, 0.55) 45%, transparent);
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   html:not([data-motion="calm"]) .hc-sky::before {
-    animation: sky-drift 28s ease-in-out infinite alternate;
+    animation: sky-drift 24s ease-in-out infinite alternate;
   }
   .hc.is-away .hc-sky::before {
     animation-play-state: paused !important;
@@ -105,17 +126,94 @@
 }
 @keyframes sky-drift {
   from {
-    transform: translate3d(-3%, 2%, 0) scale(1.04);
+    transform: translate3d(-3%, 0, 0);
   }
   to {
-    transform: translate3d(3%, -2.5%, 0) scale(1);
+    transform: translate3d(3%, 0, 0);
   }
 }
-html[data-contrast] .hc-sky {
+
+/* ---------- The foot of the page: a pale bloom rising from the bottom ----------
+   Pale blue, rose and lilac (the colours that used to sit behind the hero)
+   pooled along the bottom of the page, under the closing "Currently"
+   section, fading out upward. Dark theme: navy, plum and violet. Held still. */
+.pg-bloom {
+  --bl-1: 223, 230, 255; /* pale blue */
+  --bl-2: 249, 220, 238; /* rose */
+  --bl-3: 233, 224, 255; /* lilac */
+  --bl-4: 223, 230, 255; /* pale blue */
+  --bl-o: 0.85;
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: min(48rem, 92vh);
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+:root[data-theme="dark"] .pg-bloom {
+  --bl-1: 23, 42, 82;
+  --bl-2: 67, 25, 47;
+  --bl-3: 38, 26, 71;
+  --bl-4: 23, 42, 82;
+  --bl-o: 0.55;
+}
+.pg-bloom::before {
+  content: "";
+  position: absolute;
+  inset: 0 -8% -6%;
+  opacity: var(--bl-o);
+  background: radial-gradient(
+      36% 42% at 4% 66%,
+      rgb(var(--bl-1)),
+      rgba(var(--bl-1), 0.78) 20%,
+      rgba(var(--bl-1), 0.44) 42%,
+      rgba(var(--bl-1), 0.15) 68%,
+      rgba(var(--bl-1), 0)
+    ),
+    radial-gradient(
+      40% 46% at 96% 62%,
+      rgb(var(--bl-2)),
+      rgba(var(--bl-2), 0.78) 20%,
+      rgba(var(--bl-2), 0.44) 42%,
+      rgba(var(--bl-2), 0.15) 68%,
+      rgba(var(--bl-2), 0)
+    ),
+    radial-gradient(
+      52% 42% at 50% 100%,
+      rgb(var(--bl-3)),
+      rgba(var(--bl-3), 0.78) 20%,
+      rgba(var(--bl-3), 0.44) 42%,
+      rgba(var(--bl-3), 0.15) 68%,
+      rgba(var(--bl-3), 0)
+    ),
+    radial-gradient(
+      34% 40% at 80% 90%,
+      rgb(var(--bl-4)),
+      rgba(var(--bl-4), 0.78) 20%,
+      rgba(var(--bl-4), 0.44) 42%,
+      rgba(var(--bl-4), 0.15) 68%,
+      rgba(var(--bl-4), 0)
+    ),
+    radial-gradient(
+      34% 40% at 16% 94%,
+      rgb(var(--bl-2)),
+      rgba(var(--bl-2), 0.78) 20%,
+      rgba(var(--bl-2), 0.44) 42%,
+      rgba(var(--bl-2), 0.15) 68%,
+      rgba(var(--bl-2), 0)
+    );
+  -webkit-mask-image: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.6) 35%, #000 70%);
+  mask-image: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.6) 35%, #000 70%);
+}
+html[data-contrast] :is(.hc-sky, .pg-bloom) {
   display: none;
 }
 @media (forced-colors: active) {
-  .hc-sky {
+  .hc-sky,
+  .pg-bloom {
     display: none;
   }
 }

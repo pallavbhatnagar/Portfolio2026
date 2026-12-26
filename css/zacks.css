@@ -1,0 +1,1973 @@
+/* =========================================================
+   Zacks Insight (works/zacksinsight.html) only.
+   The shared case-study chapters (.cs-*) carry the page; these are the
+   pieces that show its story:
+   - .zk-scope      how the scope grew: five stages along one line
+   - .zk-outline    the landing page's six parts, beside a page that lights
+                    up part by part
+   - .zk-ba         before and after: the old site and the redesign
+   - .zk-browser    screens in a browser frame, scrollable when tall
+   - .zk-flow       the demo flow, with a mark that travels it
+   - .zk-onb        the four onboarding questions, to try (zacks.js)
+   - .zk-screens    three product screens behind tabs, with numbered parts
+   - .zk-limits     the four places a plan limit is reached (zacks.js)
+   - .zk-glance     the impact numbers, each with a small drawing
+   - .zk-gallery  every screen (the viewer: css/viewer.css)
+   Marks and panels follow the chapter's colour (data-tone, see the
+   case-study rule in style.css); the product's own green appears only in
+   pieces of the product itself.
+   Motion: transform and opacity only; reduced motion or Calm holds it all
+   still (and zacks.js plays nothing by itself).
+   ========================================================= */
+/* Re-declared on each chapter, so they pick up the chapter's colour. */
+.zk,
+.zk [data-tone] {
+  --zk-mark: var(--tint-ink);
+  --zk-track: color-mix(in srgb, var(--tint-ink) 14%, var(--bg));
+  --zk-panel: var(--tint);
+  --cue: var(--zk-mark);
+}
+.zk {
+  --zk-green: #2f8f12;
+  --zk-green-deep: #13432f;
+  --zk-r: 0.625rem;
+}
+:root[data-theme="dark"] .zk,
+:root[data-theme="dark"] .zk [data-tone] {
+  --zk-track: color-mix(in srgb, var(--tint-ink) 16%, var(--bg));
+}
+/* Body text runs the full column, level with the cards and figures. */
+.zk .cs-ch > p {
+  max-width: none;
+}
+.zk h4 {
+  margin: 0;
+}
+.zk-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: 0.75rem;
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 0.2em;
+}
+.zk-live:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 0.1875rem;
+}
+@media (hover: hover) and (pointer: fine) {
+  .zk-live:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* ---------- Team and scope in the context block ---------- */
+.zk-team,
+.zk-when {
+  margin: 0.375rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.zk-team li {
+  padding: 0.3125rem 0;
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.zk-team strong {
+  margin-right: 0.3125rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.zk-when {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-top: 0.75rem;
+}
+.zk-when li {
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  color: var(--ink-soft);
+}
+.zk-when strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---------- Cards shared by a few chapters ---------- */
+.zk-roles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.zk-roles li {
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--ink);
+}
+.zk-roles h3,
+.zk-ref h3,
+.zk-why h4,
+.zk-card h4,
+.zk-method h4 {
+  font-size: max(var(--min-fs, 0px), 1.0625rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.zk-roles p,
+.zk-ref p,
+.zk-why p,
+.zk-card p,
+.zk-method p {
+  margin-top: 0.375rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
+}
+.zk-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+.zk-card {
+  padding: 1rem 1.125rem 1.125rem;
+  border-radius: var(--zk-r);
+  background: var(--zk-panel);
+}
+.zk-card .cs-bullets li {
+  margin-top: 0.375rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
+}
+.zk strong {
+  font-weight: 600;
+}
+
+/* ---------- The brief: one line, as it arrived ---------- */
+.zk-brief {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.875rem;
+  margin-top: 1.25rem;
+}
+.zk-brief-label {
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  color: var(--ink-soft);
+}
+.zk-bubble {
+  padding: 0.5rem 0.875rem;
+  border-radius: 1rem 1rem 1rem 0.25rem;
+  background: var(--zk-panel);
+  font-size: max(var(--min-fs, 0px), 1.125rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+/* ---------- How the scope grew: five stages on one line ---------- */
+.zk-scope {
+  position: relative;
+  margin: 1.25rem 0 0;
+  padding: 1.25rem 1.25rem 1.375rem;
+  border-radius: 0.75rem;
+  background: var(--zk-panel);
+}
+.zk-scope ol {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* The line: a faint track, and the same line drawn over it as it arrives. */
+.zk-scope ol::before,
+.zk-scope ol::after {
+  content: "";
+  position: absolute;
+  top: 0.9375rem;
+  left: 0.9375rem;
+  right: 0.9375rem;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--zk-track);
+}
+.zk-scope ol::after {
+  background: var(--zk-mark);
+  transform-origin: 0 50%;
+}
+.zk-scope li {
+  position: relative;
+}
+.zk-scope-n {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  border-radius: 50%;
+  background: var(--zk-mark);
+  box-shadow: 0 0 0 4px var(--zk-panel);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  font-weight: 600;
+  color: var(--bg);
+}
+.zk-scope li:first-child .zk-scope-n {
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow:
+    inset 0 0 0 2px var(--zk-mark),
+    0 0 0 4px var(--zk-panel);
+}
+.zk-scope h4 {
+  margin-top: 0.75rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  font-weight: 600;
+  line-height: 1.3;
+}
+.zk-scope p {
+  margin-top: 0.25rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--ink) 70%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.js:not([data-motion="calm"]) .zk-scope:not(.is-in) ol::after {
+    transform: scaleX(0);
+  }
+  html.js:not([data-motion="calm"]) .zk-scope:not(.is-in) li {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  html:not([data-motion="calm"]) .zk-scope ol::after {
+    transition: transform 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.25s;
+  }
+  html:not([data-motion="calm"]) .zk-scope li {
+    transition:
+      opacity 0.5s var(--ease-out),
+      transform 0.6s var(--ease-out);
+    transition-delay: calc(0.3s + var(--k) * 0.32s);
+  }
+}
+
+/* ---------- Research ---------- */
+.zk-methods {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.zk-method {
+  padding: 1rem 1.125rem 1.125rem;
+  border-radius: var(--zk-r);
+  background: var(--zk-panel);
+}
+.zk-method-ic {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 0.875rem;
+  border-radius: 0.625rem;
+  background: var(--bg);
+  color: var(--zk-mark);
+}
+.zk-method .zk-with {
+  margin-top: 0.25rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  font-weight: 500;
+  color: var(--ink);
+}
+.zk-rule {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding: 1.125rem 1.25rem;
+  border-radius: 0.75rem;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.zk-rule-ic {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--zk-panel);
+  color: var(--zk-mark);
+}
+.zk-rule p {
+  font-size: max(var(--min-fs, 0px), var(--fs-lead));
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--ink) 78%, transparent);
+}
+.zk-rule strong {
+  color: var(--ink);
+}
+.zk-insights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.zk-ins.cs-insight {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 0;
+  border: 1px solid var(--hairline);
+  border-radius: 0.75rem;
+  background: none;
+  overflow: hidden;
+}
+.zk-ins-text {
+  padding: 1.125rem 1.25rem 0;
+}
+.zk-ins-k {
+  display: block;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  font-weight: 600;
+  color: var(--zk-mark);
+}
+.zk-ins.cs-insight h3 {
+  margin-top: 0.375rem;
+  font-size: max(var(--min-fs, 0px), clamp(1.125rem, 2vw, 1.3125rem));
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.zk-impl {
+  margin: 0 !important;
+  padding: 0.875rem 1.25rem 1rem;
+  background: var(--zk-panel);
+  font-size: max(var(--min-fs, 0px), var(--fs-body)) !important;
+  line-height: 1.5 !important;
+  color: var(--ink) !important;
+}
+.zk-impl-k {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-bottom: 0.25rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  font-weight: 600;
+  color: var(--zk-mark);
+}
+.zk-impl-k svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+/* ---------- Landing page: six parts, and a page that lights up ---------- */
+.zk-outline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.42fr);
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 1rem;
+  padding: 1.25rem;
+  border-radius: 0.75rem;
+  background: var(--zk-panel);
+}
+.zk-outline-list {
+  display: grid;
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: zk-part;
+}
+.zk-outline-list li {
+  position: relative;
+  padding-left: 2.25rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--ink) 76%, transparent);
+  counter-increment: zk-part;
+}
+.zk-outline-list li::before {
+  content: counter(zk-part);
+  position: absolute;
+  top: -0.0625rem;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--bg);
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
+  font-weight: 600;
+  color: var(--ink);
+}
+.zk-outline-list strong {
+  color: var(--ink);
+}
+/* The page: six bands, the hero darkest, as in the design. */
+.zk-page {
+  display: grid;
+  gap: 0.3125rem;
+  padding: 0.5rem;
+  border-radius: 0.625rem;
+  background: var(--bg);
+  box-shadow: 0 0 0 1px var(--hairline);
+}
+.zk-page i {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.25rem;
+  height: 2.375rem;
+  padding: 0 0.5rem;
+  border-radius: 0.3125rem;
+  background: var(--zk-track);
+}
+.zk-page i.is-hero {
+  height: 3.75rem;
+  align-items: center;
+  background: var(--zk-green-deep);
+}
+.zk-page b,
+.zk-page u {
+  display: block;
+  height: 0.25rem;
+  border-radius: 1px;
+  background: color-mix(in srgb, var(--ink) 30%, transparent);
+}
+.zk-page b {
+  width: 55%;
+}
+.zk-page u {
+  width: 35%;
+  opacity: 0.6;
+}
+.zk-page .is-hero b,
+.zk-page .is-hero u {
+  background: rgba(255, 255, 255, 0.75);
+}
+.zk-page .is-hero u {
+  width: 22%;
+  height: 0.375rem;
+  background: #fff;
+  opacity: 1;
+}
+.zk-page i.is-three {
+  flex-direction: row;
+  align-items: center;
+}
+.zk-page .is-three b {
+  flex: 1;
+  height: 1.25rem;
+  border-radius: 0.1875rem;
+  background: var(--bg);
+}
+:root[data-theme="dark"] .zk-page .is-three b {
+  background: color-mix(in srgb, var(--ink) 18%, transparent);
+}
+/* Part by part, the band and its line light up together (zacks.js cues). */
+.zk-outline .zk-page i,
+.zk-outline-list li::before {
+  --move: zk-light-loop;
+  --pace: cubic-bezier(0.45, 0, 0.35, 1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="calm"]) .zk-outline.cue:is(.is-seen, .is-over) .zk-page i,
+  html:not([data-motion="calm"]) .zk-outline.cue:is(.is-seen, .is-over) .zk-outline-list li::before {
+    animation: zk-light-loop var(--t) var(--pace) calc(var(--wait) + var(--k) * 0.55s) var(--n);
+  }
+}
+@keyframes zk-light-loop {
+  0%,
+  16%,
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+  5%,
+  10% {
+    box-shadow: 0 0 0 2px var(--zk-mark);
+  }
+}
+
+/* ---------- Tables: decision / why / what I didn't do ---------- */
+.zk-table-wrap {
+  margin-top: 1.5rem;
+}
+.zk-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.55;
+}
+.zk-table thead th {
+  padding: 0 0.875rem 0.5rem 0;
+  border-bottom: 1px solid var(--ink);
+  font-weight: 600;
+  text-align: left;
+  color: var(--ink);
+}
+.zk-table tbody th,
+.zk-table td {
+  padding: 0.75rem 0.875rem 0.75rem 0;
+  border-bottom: 1px solid var(--hairline);
+  vertical-align: top;
+  text-align: left;
+}
+.zk-table tbody th {
+  width: 34%;
+  font-weight: 500;
+  color: var(--ink);
+}
+.zk-table td {
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
+}
+.zk-table .is-not {
+  color: var(--ink-soft);
+}
+.zk-not {
+  display: inline-grid;
+  place-items: center;
+  width: 1rem;
+  height: 1rem;
+  margin: 0 0.375rem 0 0;
+  border-radius: 50%;
+  background: var(--surface);
+  font-size: 0.5625rem;
+  color: var(--ink-soft);
+  vertical-align: 0.0625rem;
+}
+
+/* ---------- Before and after ---------- */
+.zk-ba {
+  margin: 1.75rem 0 0;
+}
+.zk-ba-frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--zk-r);
+  background: var(--zk-panel);
+  box-shadow: 0 0 0 1px var(--hairline);
+  touch-action: pan-y;
+  user-select: none;
+}
+.zk-ba-frame img,
+.zk-ba-before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.zk-ba-frame img {
+  display: block;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+.zk-ba-before {
+  clip-path: inset(0 calc(100% - var(--x)) 0 0);
+}
+.zk-ba-tag {
+  position: absolute;
+  top: 0.75rem;
+  padding: 0.1875rem 0.5625rem;
+  border-radius: 999px;
+  background: rgba(18, 18, 18, 0.72);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  font-weight: 600;
+  color: #fff;
+  pointer-events: none;
+}
+.zk-ba-tag.is-before {
+  left: 0.75rem;
+}
+.zk-ba-tag.is-after {
+  right: 0.75rem;
+}
+/* The divider and its handle. */
+.zk-ba-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--x);
+  width: 2px;
+  margin-left: -1px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+}
+.zk-ba-handle svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  box-sizing: content-box;
+  padding: 0.5rem;
+  border-radius: 50%;
+  background: #fff;
+  color: #121212;
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.25);
+  transform: translate(-50%, -50%);
+}
+/* The range covers the whole frame, so dragging anywhere works; it is
+   invisible, and its focus ring is drawn on the handle. */
+.zk-ba-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.zk-ba-range:focus-visible ~ .zk-ba-handle svg,
+.zk-ba-frame:has(.zk-ba-range:focus-visible) .zk-ba-handle svg {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.zk-ba figcaption,
+.zk-browser figcaption,
+.zk-fig figcaption,
+.zk-screens figcaption {
+  margin-top: 0.5rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+/* ---------- Screens in a browser frame ---------- */
+.zk-browser {
+  margin: 1.5rem 0 0;
+}
+.zk-browser > .zk-bar,
+.zk-screens .zk-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.3125rem;
+  height: 2rem;
+  padding: 0 0.75rem;
+  border-radius: var(--zk-r) var(--zk-r) 0 0;
+  background: var(--zk-panel);
+}
+.zk-bar i {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--zk-track);
+}
+.zk-bar span {
+  flex: 0 1 16rem;
+  margin: 0 auto;
+  padding: 0.125rem 0.75rem;
+  border-radius: 999px;
+  background: var(--bg);
+  font-size: max(var(--min-fs, 0px), 0.75rem);
+  line-height: 1.4;
+  text-align: center;
+  color: var(--ink-soft);
+  transform: translateX(-0.75rem);
+}
+.zk-scroll,
+.zk-browser > .zk-shot {
+  position: relative;
+  display: block;
+  border-radius: 0 0 var(--zk-r) var(--zk-r);
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--hairline);
+}
+.zk-scroll {
+  height: min(36rem, 70vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.zk-scroll:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.zk-scroll img,
+.zk-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.zk-open {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+.zk-open:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 0.1875rem;
+}
+/* A screen that opens in the viewer. */
+.zk-shot {
+  position: relative;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.zk-shot img {
+  transition: transform 0.4s var(--ease-out);
+}
+.zk-zoom {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: rgba(18, 18, 18, 0.72);
+  color: #fff;
+  opacity: 0;
+  transform: scale(0.92);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s var(--ease-out);
+}
+.zk-shot:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.zk-shot:focus-visible .zk-zoom {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .zk-shot:hover img {
+    transform: scale(1.012);
+  }
+  .zk-shot:hover .zk-zoom {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (hover: none) {
+  .zk-zoom {
+    width: 1.75rem;
+    height: 1.75rem;
+    opacity: 1;
+    transform: none;
+  }
+}
+.zk-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+.zk-fig {
+  margin: 0;
+}
+.zk-fig .zk-shot {
+  padding: 0.625rem;
+  border-radius: var(--zk-r);
+  background: var(--zk-panel);
+}
+.zk-fig .zk-shot img {
+  border-radius: 0.3125rem;
+  box-shadow: 0 0 0 1px var(--hairline);
+}
+.zk-fig .zk-zoom {
+  right: 1.25rem;
+  bottom: 1.25rem;
+}
+
+/* ---------- Demo flow: six steps, and a mark that travels them ---------- */
+.zk-flow {
+  margin: 1.25rem 0 0;
+  padding: 1.25rem;
+  border-radius: 0.75rem;
+  background: var(--zk-panel);
+}
+.zk-flow ol {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.zk-flow li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-height: 4.5rem;
+  padding: 0.75rem 0.75rem 0.8125rem;
+  border-radius: 0.5rem;
+  background: var(--bg);
+  box-shadow: 0 0 0 1px var(--hairline);
+}
+.zk-flow li.is-key {
+  background: var(--fill);
+  box-shadow: none;
+  color: var(--fill-ink);
+}
+.zk-flow li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -0.6875rem;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-top: 2px solid var(--zk-mark);
+  border-right: 2px solid var(--zk-mark);
+  transform: translateY(-50%) rotate(45deg) scale(0.6);
+}
+.zk-flow-name {
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  font-weight: 600;
+  line-height: 1.3;
+}
+.zk-flow-sub {
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+.zk-flow li.is-key .zk-flow-sub {
+  color: color-mix(in srgb, var(--fill-ink) 75%, transparent);
+}
+/* The travelling mark (Nudge.cues "run"): along the top edge of each step. */
+.zk-flow li .cue-dot {
+  --to: calc(100% + 0.75rem) 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+.zk-flow li.is-key .cue-dot {
+  --cue-on: var(--fill);
+}
+
+/* ---------- What makes it work ---------- */
+.zk-banner {
+  margin-top: 1rem;
+}
+.zk-banner-k {
+  display: table;
+  margin-bottom: 0.5rem;
+  padding: 0.1875rem 0.625rem;
+  border-radius: 999px;
+  background: var(--zk-green-deep);
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  font-weight: 600;
+  letter-spacing: 0;
+  color: #fff;
+}
+.zk-works,
+.zk-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.zk-works li,
+.zk-list li {
+  position: relative;
+  padding-left: 1.5rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-lead));
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--ink) 78%, transparent);
+}
+.zk-works li::before,
+.zk-list li::before {
+  content: "";
+  position: absolute;
+  top: 0.62em;
+  left: 0.25rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--zk-mark);
+}
+.zk-works strong,
+.zk-list strong {
+  color: var(--ink);
+}
+.zk-why {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.zk-why article {
+  padding: 1rem 1rem 1.125rem;
+  border-radius: var(--zk-r);
+  background: var(--zk-panel);
+}
+
+/* ---------- Onboarding: the four questions, to try ---------- */
+.zk-onb {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding: 1.75rem 1.25rem 1.25rem;
+  border-radius: 0.75rem;
+  background: var(--zk-panel);
+}
+/* The product's own card: light in both themes, like a screenshot. */
+.zk-onb-card {
+  width: min(100%, 30rem);
+  padding: 1.125rem 1.25rem 1.25rem;
+  border-radius: 0.875rem;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.06),
+    0 0.75rem 2rem -1rem rgba(0, 0, 0, 0.3);
+  color: #1b1b1b;
+}
+.zk-onb-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.zk-onb-count {
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  color: #5b5b5b;
+}
+.zk-onb-count b {
+  font-weight: 600;
+  color: #1b1b1b;
+}
+.zk-onb-dots {
+  display: flex;
+  gap: 0.25rem;
+}
+.zk-onb-dots i {
+  width: 1.25rem;
+  height: 0.25rem;
+  border-radius: 2px;
+  background: #e3e8e1;
+  transition: background-color 0.3s ease;
+}
+.zk-onb-dots i.is-on {
+  background: var(--zk-green);
+}
+.zk-onb-step {
+  margin: 1rem 0 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+html.js .zk-onb-step:not(.is-on) {
+  display: none;
+}
+.zk-onb-step legend {
+  padding: 0;
+  font-size: max(var(--min-fs, 0px), 1.25rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--zk-green-deep);
+}
+.zk-onb-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-top: 0.875rem;
+}
+.zk-onb-opts button {
+  min-height: 2.5rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid #d6dcd3;
+  border-radius: 0.5rem;
+  background: #fff;
+  font: inherit;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  font-weight: 500;
+  color: #1b1b1b;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.16s var(--ease-out);
+}
+.zk-onb-opts button[aria-pressed="true"] {
+  border-color: var(--zk-green);
+  background: #eef7e9;
+  box-shadow: inset 0 0 0 1px var(--zk-green);
+}
+.zk-onb-opts button:active {
+  transform: scale(0.97);
+}
+.zk-onb-opts button:focus-visible,
+.zk-onb-btn:focus-visible {
+  outline: 2px solid #1b1b1b;
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .zk-onb-opts button:hover {
+    border-color: #a9b5a3;
+  }
+}
+.zk-onb-opts.is-rows {
+  flex-direction: column;
+}
+.zk-onb-opts.is-rows button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.125rem;
+  text-align: left;
+}
+.zk-onb-opts.is-rows span {
+  font-weight: 400;
+  color: #5b5b5b;
+}
+.zk-onb-opts.is-scale {
+  flex-wrap: nowrap;
+  align-items: center;
+}
+.zk-onb-line {
+  flex: 1;
+  min-width: 1.5rem;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, #cfd6cb 0 0.375rem, transparent 0.375rem 0.625rem);
+}
+.zk-onb-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 1.125rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid #eceeea;
+}
+html:not(.js) .zk-onb-nav,
+html:not(.js) .zk-onb-top {
+  display: none;
+}
+.zk-onb-btn {
+  min-height: 2.375rem;
+  padding: 0.4375rem 1rem;
+  border: 1px solid #d6dcd3;
+  border-radius: 0.5rem;
+  background: #fff;
+  font: inherit;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  font-weight: 600;
+  color: #1b1b1b;
+  cursor: pointer;
+  transition: transform 0.16s var(--ease-out);
+}
+.zk-onb-btn.is-primary {
+  border-color: var(--zk-green);
+  background: var(--zk-green);
+  color: #fff;
+}
+.zk-onb-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.zk-onb-btn:not(:disabled):active {
+  transform: scale(0.97);
+}
+.zk-onb-note {
+  max-width: 30rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.45;
+  text-align: center;
+  color: var(--ink-soft);
+}
+/* A new question slides in from the side it comes from. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="calm"]) .zk-onb-step.is-on {
+    animation: zk-step-in 0.32s var(--ease-out);
+  }
+  html:not([data-motion="calm"]) .zk-onb[data-dir="-1"] .zk-onb-step.is-on {
+    animation-name: zk-step-back;
+  }
+}
+@keyframes zk-step-in {
+  from {
+    opacity: 0;
+    transform: translateX(0.75rem);
+  }
+}
+@keyframes zk-step-back {
+  from {
+    opacity: 0;
+    transform: translateX(-0.75rem);
+  }
+}
+
+/* ---------- Three screens behind tabs ---------- */
+.zk-screens {
+  margin: 1.75rem 0 0;
+}
+.zk-tabs,
+.zk-seg {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  max-width: 100%;
+  padding: 0.25rem;
+  border-radius: 0.75rem;
+  background: var(--zk-panel);
+}
+.zk-tabs {
+  margin-bottom: 0.5rem;
+}
+.zk-tabs button,
+.zk-seg button {
+  position: relative;
+  z-index: 1;
+  min-height: 2.25rem;
+  padding: 0.375rem 0.875rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: none;
+  font: inherit;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  font-weight: 500;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.zk-tabs button[aria-selected="true"],
+.zk-seg button[aria-selected="true"] {
+  color: var(--ink);
+}
+.zk-tabs button:focus-visible,
+.zk-seg button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+/* The ink under the chosen tab glides to it (zacks.js sets its place). */
+.zk-tabs-ink {
+  position: absolute;
+  top: 0.25rem;
+  left: 0;
+  height: calc(100% - 0.5rem);
+  width: var(--w, 0);
+  border-radius: 0.5rem;
+  background: var(--bg);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  transform: translateX(var(--l, 0));
+  transition:
+    transform 0.32s var(--ease-out),
+    width 0.32s var(--ease-out);
+}
+html:not(.js) .zk-tabs-ink {
+  display: none;
+}
+.zk-seg button[aria-selected="true"] {
+  background: var(--bg);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+@media (hover: hover) and (pointer: fine) {
+  .zk-tabs button:hover,
+  .zk-seg button:hover {
+    color: var(--ink);
+  }
+}
+.zk-scroll.is-screen {
+  height: min(40rem, 74vh);
+}
+.zk-pane {
+  position: relative;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="calm"]) .zk-pane.is-on,
+  html:not([data-motion="calm"]) .zk-lim-pane.is-on {
+    animation: zk-fade 0.35s var(--ease-out);
+  }
+}
+@keyframes zk-fade {
+  from {
+    opacity: 0;
+  }
+}
+/* Numbered parts on the answer screen. */
+.zk-spot {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #121212;
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0.25rem 0.75rem rgba(0, 0, 0, 0.3);
+  font: inherit;
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s var(--ease-out);
+}
+.zk-spot::before {
+  content: "";
+  position: absolute;
+  inset: -0.375rem;
+  border-radius: 50%;
+  border: 2px solid #121212;
+  opacity: 0;
+}
+.zk-spot.is-on,
+.zk-spot:focus-visible {
+  background: var(--zk-green);
+  transform: translate(-50%, -50%) scale(1.15);
+}
+.zk-spot:focus-visible {
+  outline: 2px solid #121212;
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="calm"]) .zk-screens.is-in .zk-spot::before {
+    animation: zk-ring 2.4s cubic-bezier(0.23, 1, 0.32, 1) calc(0.6s + var(--n, 0) * 0.18s) 2;
+  }
+}
+@keyframes zk-ring {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.7);
+  }
+  45%,
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+.zk-legend {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.25rem 1rem;
+  margin: 0.875rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.zk-legend button {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.375rem 0.25rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: none;
+  font: inherit;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  line-height: 1.4;
+  text-align: left;
+  color: color-mix(in srgb, var(--ink) 78%, transparent);
+  cursor: pointer;
+}
+.zk-legend b {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: var(--ink);
+  font-size: 0.75rem;
+  color: var(--bg);
+}
+.zk-legend button.is-on {
+  background: var(--zk-panel);
+  color: var(--ink);
+}
+.zk-legend button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .zk-legend button:hover {
+    color: var(--ink);
+  }
+}
+.zk-screens:not(.is-answer) .zk-legend {
+  opacity: 0.45;
+}
+
+/* ---------- Plan limits: four places, four answers ---------- */
+.zk-limits {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: var(--zk-panel);
+}
+.zk-seg {
+  display: flex;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+.zk-seg button {
+  flex: 1 1 auto;
+}
+.zk-lim-body {
+  margin-top: 0.875rem;
+}
+.zk-lim-pane {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1.25rem;
+}
+.zk-lim-pane[hidden] {
+  display: none;
+}
+.zk-lim-pane > p {
+  font-size: max(var(--min-fs, 0px), var(--fs-lead));
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--ink) 78%, transparent);
+}
+.zk-lim-pane > p strong {
+  display: block;
+  color: var(--ink);
+}
+/* A small window in the product's colours. */
+.zk-mock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 11rem;
+  padding: 1rem;
+  border-radius: 0.625rem;
+  background: #fbfcf9;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.07);
+  color: #1b1b1b;
+}
+.zk-m-q {
+  align-self: flex-end;
+  width: 55%;
+  height: 1.5rem;
+  border-radius: 0.75rem 0.75rem 0.25rem;
+  background: #e3ecde;
+}
+.zk-m-q.is-short {
+  width: 38%;
+}
+.zk-m-a {
+  display: grid;
+  gap: 0.3125rem;
+  width: 78%;
+}
+.zk-m-a u {
+  height: 0.375rem;
+  border-radius: 2px;
+  background: #e5e8e3;
+}
+.zk-m-a u:last-child {
+  width: 60%;
+}
+.zk-m-limit,
+.zk-m-toast {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.zk-m-limit {
+  background: #fff4e5;
+  color: #7a4300;
+  box-shadow: inset 0 0 0 1px #f1d3a6;
+}
+.zk-m-toast {
+  background: var(--zk-green-deep);
+  color: #fff;
+}
+.zk-mock.is-home {
+  align-items: center;
+}
+.zk-m-hi {
+  width: 45%;
+  height: 0.625rem;
+  border-radius: 2px;
+  background: var(--zk-green);
+  opacity: 0.8;
+}
+.zk-m-cards {
+  display: flex;
+  gap: 0.375rem;
+  width: 90%;
+}
+.zk-m-cards u {
+  flex: 1;
+  height: 2.25rem;
+  border-radius: 0.375rem;
+  background: #e6efe2;
+}
+.zk-m-card {
+  display: grid;
+  justify-items: center;
+  gap: 0.3125rem;
+  margin-top: auto;
+  padding: 0.625rem 1.25rem 0.75rem;
+  border-radius: 0.5rem;
+  background: #fff;
+  box-shadow: 0 0.5rem 1.25rem -0.5rem rgba(0, 0, 0, 0.3);
+}
+.zk-m-card b {
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.375rem;
+  background: var(--zk-green);
+  font-size: 0.75rem;
+  color: #fff;
+}
+.zk-m-card i {
+  width: 6rem;
+  height: 0.3125rem;
+  border-radius: 2px;
+  background: #e5e8e3;
+}
+.zk-m-card i.is-short {
+  width: 4rem;
+}
+.zk-mock.is-out {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.zk-m-step {
+  display: grid;
+  justify-items: center;
+  gap: 0.375rem;
+  padding: 0.75rem 0.875rem;
+  border-radius: 0.5rem;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
+  font-weight: 600;
+}
+.zk-m-step b {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: #e6efe2;
+  font-size: 0.75rem;
+}
+.zk-m-step.is-on b {
+  background: var(--zk-green);
+  color: #fff;
+}
+.zk-m-arrow {
+  width: 2rem;
+  height: 2px;
+  background: #c9d2c4;
+  position: relative;
+}
+.zk-m-arrow::after {
+  content: "";
+  position: absolute;
+  top: -0.25rem;
+  right: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-top: 2px solid #c9d2c4;
+  border-right: 2px solid #c9d2c4;
+  transform: rotate(45deg);
+}
+/* The moment each answer arrives: the banner, the card, the toast. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="calm"]) .zk-lim-pane.is-on :is(.zk-m-limit, .zk-m-card, .zk-m-toast) {
+    animation: zk-arrive 0.55s var(--ease-out) 0.15s backwards;
+  }
+  html:not([data-motion="calm"]) .zk-lim-pane.is-on .zk-m-step:last-child {
+    animation: zk-arrive 0.55s var(--ease-out) 0.35s backwards;
+  }
+}
+@keyframes zk-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.97);
+  }
+}
+
+/* ---------- Impact at a glance ---------- */
+.zk-glance {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.zk-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 1.125rem 1.125rem 1.25rem;
+  border-radius: var(--zk-r);
+  background: var(--zk-panel);
+}
+.zk-stat.is-hero {
+  grid-column: 1 / -1;
+  background: var(--fill);
+  color: var(--fill-ink);
+}
+.zk-stat.is-hero .cs-stat-num {
+  color: var(--fill-ink);
+}
+.zk-stat.is-hero .cs-out-label {
+  color: color-mix(in srgb, var(--fill-ink) 75%, transparent);
+}
+.zk-big {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.625rem;
+  font-size: max(var(--min-fs, 0px), clamp(1.75rem, 3.6vw, 2.375rem));
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.zk-to {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+/* One mark becomes thirteen: the scope, drawn. */
+.zk-grow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3125rem;
+  margin-top: 0.625rem;
+}
+.zk-grow i {
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 0.1875rem;
+  background: var(--fill-ink);
+}
+.zk-grow i:not(:first-child) {
+  opacity: 0.5;
+}
+.zk-units {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1875rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+.zk-units i {
+  width: 0.4375rem;
+  height: 0.5625rem;
+  border-radius: 1px;
+  background: var(--zk-mark);
+  opacity: 0.55;
+}
+.zk-units.is-big i {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 0.25rem;
+  opacity: 0.75;
+}
+.zk-zero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-small));
+  font-weight: 600;
+}
+.zk-zero s {
+  padding: 0.25rem 0.625rem;
+  border-radius: 0.375rem;
+  background: var(--bg);
+  color: var(--ink-soft);
+  text-decoration-thickness: 2px;
+}
+.zk-zero b {
+  padding: 0.25rem 0.625rem;
+  border-radius: 0.375rem;
+  background: var(--zk-green-deep);
+  color: #fff;
+}
+.zk-impact2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.75rem;
+}
+.zk-col h3 {
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--ink);
+  font-size: max(var(--min-fs, 0px), 1.0625rem);
+  font-weight: 600;
+}
+.zk-col .cs-bullets {
+  margin-top: 0.75rem;
+}
+.zk-col .cs-bullets li {
+  margin-top: 0.375rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  line-height: 1.55;
+}
+
+/* ---------- Reflection ---------- */
+.zk-reflect {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+.zk-ref {
+  padding: 1rem 1rem 1.125rem;
+  border-radius: var(--zk-r);
+  background: var(--zk-panel);
+}
+.zk-ref.is-lead {
+  grid-column: 1 / -1;
+  padding: 1.375rem 1.375rem 1.5rem;
+  background: var(--fill);
+  color: var(--fill-ink);
+}
+.zk-ref.is-lead h3 {
+  font-size: max(var(--min-fs, 0px), clamp(1.25rem, 2.4vw, 1.5rem));
+  letter-spacing: -0.02em;
+}
+.zk-ref.is-lead p {
+  max-width: 60ch;
+  color: color-mix(in srgb, var(--fill-ink) 80%, transparent);
+}
+.zk-ref.is-diff {
+  grid-column: 1 / -1;
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+
+/* ---------- Gallery ---------- */
+.zk-gallery {
+  margin-top: 1rem;
+  border-radius: 0.75rem;
+  background: var(--zk-panel);
+}
+.zk-gallery summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.zk-gallery summary::-webkit-details-marker {
+  display: none;
+}
+.zk-gallery summary:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.zk-g-ic {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--bg);
+  transition: transform 0.25s var(--ease-out);
+}
+.zk-gallery[open] .zk-g-ic {
+  transform: rotate(180deg);
+}
+.zk-g-group {
+  padding: 0 1.25rem 1.25rem;
+}
+.zk-h4 {
+  margin: 0.5rem 0 0.75rem;
+  font-size: max(var(--min-fs, 0px), var(--fs-body));
+  font-weight: 600;
+}
+.zk-g-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.zk-g-item {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: var(--ink);
+  cursor: zoom-in;
+}
+.zk-g-img {
+  display: block;
+  overflow: hidden;
+  border-radius: 0.375rem;
+  background: var(--bg);
+  box-shadow: 0 0 0 1px var(--hairline);
+}
+.zk-g-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: 50% 0;
+  transition: transform 0.4s var(--ease-out);
+}
+.zk-g-cap {
+  display: block;
+  margin-top: 0.3125rem;
+  font-size: max(var(--min-fs, 0px), 0.8125rem);
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+.zk-g-item:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 0.375rem;
+}
+@media (hover: hover) and (pointer: fine) {
+  .zk-g-item:hover .zk-g-img img {
+    transform: scale(1.03);
+  }
+  .zk-g-item:hover .zk-g-cap {
+    color: var(--ink);
+  }
+}
+
+/* ---------- Motion cues (js/zacks.js, css/cues.css) ---------- */
+.zk-method-ic,
+.zk-rule-ic,
+.zk-scope-n {
+  --swell: 1.12;
+}
+.zk-grow i {
+  --swell: 1.3;
+}
+.zk-zero b {
+  --swell: 1.08;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* The twelve new marks arrive one by one from the first. */
+  html:not([data-motion="calm"]) .cue:is(.is-seen, .is-over) .zk-grow i:not(:first-child) {
+    animation: zk-grow-loop var(--t) cubic-bezier(0.23, 1, 0.32, 1) calc(var(--wait) + var(--k) * 0.06s) var(--n);
+  }
+}
+@keyframes zk-grow-loop {
+  0% {
+    opacity: 0;
+    transform: translateX(-0.5rem) scale(0.6);
+  }
+  12%,
+  100% {
+    opacity: 0.5;
+    transform: none;
+  }
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1024px) {
+  .zk-roles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .zk-flow ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 1rem;
+  }
+  .zk-flow li:nth-child(3)::after {
+    display: none;
+  }
+  .zk-legend {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .zk-why,
+  .zk-reflect {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .zk-scope ol {
+    gap: 0.75rem;
+  }
+}
+@media (max-width: 760px) {
+  .zk-scope ol {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .zk-scope ol::before,
+  .zk-scope ol::after {
+    top: 0.9375rem;
+    bottom: 0.9375rem;
+    left: 0.875rem;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+  .zk-scope ol::after {
+    transform-origin: 50% 0;
+  }
+  .zk-scope li {
+    padding-left: 2.75rem;
+  }
+  .zk-scope-n {
+    position: absolute;
+    top: -0.125rem;
+    left: 0;
+  }
+  .zk-scope h4 {
+    margin-top: 0;
+  }
+  .zk-outline,
+  .zk-lim-pane,
+  .zk-two,
+  .zk-insights,
+  .zk-methods,
+  .zk-impact2,
+  .zk-pair {
+    grid-template-columns: 1fr;
+  }
+  .zk-page {
+    display: none;
+  }
+  .zk-glance {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  html.js:not([data-motion="calm"]) .zk-scope:not(.is-in) ol::after {
+    transform: scaleY(0);
+  }
+}
+@media (max-width: 640px) {
+  .zk-roles,
+  .zk-why,
+  .zk-reflect,
+  .zk-legend {
+    grid-template-columns: 1fr;
+  }
+  .zk-flow ol {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .zk-flow li {
+    min-height: 0;
+  }
+  .zk-flow li:not(:last-child)::after {
+    display: block;
+    top: auto;
+    right: auto;
+    bottom: -0.6875rem;
+    left: 1rem;
+    transform: rotate(135deg) scale(0.6);
+  }
+  .zk-flow li .cue-dot {
+    --to: 0 calc(100% + 0.75rem);
+    width: 0;
+    height: 100%;
+  }
+  .zk-glance {
+    grid-template-columns: 1fr;
+  }
+  .zk-g-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .zk-live {
+    display: flex;
+    margin: 0.375rem 0 0;
+  }
+  .zk-scroll {
+    height: min(30rem, 64vh);
+  }
+  .zk-scroll.is-screen {
+    height: min(32rem, 66vh);
+  }
+  .zk-spot {
+    width: 1.5rem;
+    height: 1.5rem;
+    font-size: 0.75rem;
+  }
+  .zk-table thead {
+    display: none;
+  }
+  .zk-table,
+  .zk-table tbody,
+  .zk-table tr,
+  .zk-table th,
+  .zk-table td {
+    display: block;
+    width: auto;
+  }
+  .zk-table tr {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .zk-table tbody th,
+  .zk-table td {
+    padding: 0.125rem 0;
+    border: 0;
+  }
+  .zk-table tbody th {
+    width: auto;
+    font-size: max(var(--min-fs, 0px), var(--fs-body));
+  }
+  .zk-tabs {
+    display: flex;
+  }
+  .zk-tabs button,
+  .zk-seg button {
+    flex: 1 1 auto;
+    padding-inline: 0.625rem;
+  }
+}
+@media (forced-colors: active) {
+  .zk-spot,
+  .zk-legend b,
+  .zk-scope-n {
+    forced-color-adjust: none;
+    border: 1px solid CanvasText;
+  }
+  .zk-ba-handle {
+    background: CanvasText;
+  }
+}

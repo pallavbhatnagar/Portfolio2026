@@ -16,7 +16,7 @@
    - .nn-len       field lengths in real files
    - .nn-loop      two consoles, one review loop
    - .nn-arch      under the hood: how one name moves through the system
-   - .nn-shot/.nn-anno/.nn-lb  screens, pinned notes, the full-size viewer
+   - .nn-shot/.nn-anno  screens and pinned notes (the viewer: css/viewer.css)
    - .nn-aside     a short side note
    - .nn-a11y      accessibility, each card with a small proof
    - .nn-gallery   full screen gallery, folded; thumbnails open the viewer
@@ -1835,104 +1835,6 @@
   line-height: 1.55;
   color: color-mix(in srgb, var(--ink) 70%, transparent);
 }
-/* ---------- Viewer ---------- */
-.nn-lb {
-  width: min(124rem, 100vw - 2rem);
-  max-width: none;
-  height: calc(100dvh - 2rem);
-  max-height: none;
-  margin: auto;
-  padding: 0;
-  border: 0;
-  border-radius: 0.875rem;
-  background: var(--bg);
-  color: var(--ink);
-  box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.35);
-  overflow: hidden;
-}
-.nn-lb[open] {
-  display: flex;
-  flex-direction: column;
-}
-.nn-lb::backdrop {
-  background: rgba(10, 10, 10, 0.72);
-}
-.nn-lb-bar {
-  display: flex;
-  align-items: center;
-  gap: 0.375rem;
-  padding: 0.625rem 0.625rem 0.625rem 1.125rem;
-  border-bottom: 1px solid var(--hairline);
-}
-.nn-lb-cap {
-  flex: 1;
-  min-width: 0;
-  font-size: max(var(--min-fs, 0px), var(--fs-small));
-  font-weight: 500;
-  line-height: 1.4;
-}
-.nn-lb-count {
-  margin-right: 0.375rem;
-  font-size: max(var(--min-fs, 0px), var(--fs-small));
-  font-variant-numeric: tabular-nums;
-  color: var(--ink-soft);
-}
-.nn-lb-btn {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 2.25rem;
-  height: 2.25rem;
-  padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--bg);
-  color: var(--ink);
-  cursor: pointer;
-}
-.nn-lb-btn:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-.nn-lb-btn:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
-}
-@media (hover: hover) and (pointer: fine) {
-  .nn-lb-btn:not(:disabled):hover {
-    background: var(--surface);
-  }
-}
-.nn-lb-scroll {
-  flex: 1;
-  overflow: auto;
-  overscroll-behavior: contain;
-  padding: 1.25rem;
-  background: var(--tint);
-  outline: none;
-}
-.nn-lb-img {
-  display: block;
-  width: 100%;
-  max-width: 120rem;
-  height: auto;
-  margin: 0 auto;
-  border-radius: 0.375rem;
-  box-shadow: 0 0 0 1px var(--hairline);
-}
-.nn-lb.is-narrow .nn-lb-img {
-  max-width: 84rem;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .nn-anno .nn-shot:hover img {
-    transform: none;
-  }
-  .nn-anno .nn-shot:hover .nn-anno-img {
-    transform: scale(1.012);
-  }
-}
-
 /* ---------- Motion: bars grow, squares land and steps arrive in order
    as each figure scrolls in. Still in Calm and with reduced motion. ---------- */
 @media (prefers-reduced-motion: no-preference) {
@@ -2689,14 +2591,6 @@
   }
   .nn-len li {
     grid-template-columns: minmax(0, 1fr) 4.5rem;
-  }
-  .nn-lb {
-    width: 100vw;
-    height: 100dvh;
-    border-radius: 0;
-  }
-  .nn-lb-scroll {
-    padding: 0.75rem;
   }
   /* The dots go down the vertical tracks. */
   .nn-loop-steps .nn-run {

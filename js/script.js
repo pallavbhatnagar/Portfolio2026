@@ -3492,7 +3492,7 @@ window.addEventListener("pageshow", (e) => {
     ],
     dotadrafter: ["dota", "dota 2", "game", "gaming", "counter", "items", "pwa", "side project"],
     barefootnomads: ["travel", "trip", "booking", "community"],
-    zacksinsight: ["ai", "investing", "portfolio insights", "zacks"],
+    zacksinsight: ["ai", "investing", "stocks", "stock research", "zacks", "landing page", "contract"],
   };
   // Work history, newest first. Keep it in step with "Where I've been" on
   // the About page.
@@ -3551,6 +3551,25 @@ window.addEventListener("pageshow", (e) => {
   const noSpell = () => touchy || reduce.matches;
   const topics = [
     {
+      // How he uses AI. First, so these phrases aren't taken by a project.
+      k: [
+        "use ai",
+        "using ai",
+        "ai tool",
+        "ai in your",
+        "with ai",
+        "ai user",
+        "ai workflow",
+        "claude",
+        "chatgpt",
+        "copilot",
+        "vibe cod",
+        "llm",
+      ],
+      text: "Yes, every day, and on purpose. He writes the spec and designs in Figma first, then directs Claude as his engineer to turn it into working code. He keeps the rules readable, turns every bug into a test and reviews every release himself. That's how he built Dota Drafter solo in about three weeks, and this site is built with AI too.",
+      next: ["How do you work?", "What have you shipped?", "Are you available to hire?"],
+    },
+    {
       k: ["shipped", "projects", "portfolio", "what have you built", "case stud", "worked on"],
       text: "Here are four recent projects. Tap one to open its case study.",
       render: renderProjectsGrid,
@@ -3575,7 +3594,7 @@ window.addEventListener("pageshow", (e) => {
     {
       k: ["how do you work", "process", "approach", "sketch", "method"],
       text: 'He sketches on paper before opening Figma, says "I don’t know yet" out loud rather than guessing, and keeps a running list of small interface details worth stealing from. Short version: research first, prototype fast, measure what shipped.',
-      next: ["What have you shipped?", "Where have you worked?", "Are you available to hire?"],
+      next: ["How do you use AI?", "What have you shipped?", "Where have you worked?"],
     },
     {
       k: ["worked", "experience", "companies", "career", "history", "resume", "cv"],
@@ -3647,6 +3666,7 @@ window.addEventListener("pageshow", (e) => {
   const MORE_NEXT = [
     "What have you shipped?",
     "How do you work?",
+    "How do you use AI?",
     "Where have you worked?",
     "Are you available to hire?",
     "How can I reach you?",

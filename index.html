@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<link rel="icon" href="/assets/favicon/favicon.ico?v=20262428" sizes="any" />
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png?v=20262428" />
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png?v=20262428" />
-<link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png?v=20262428" />
-<link rel="mask-icon" href="/assets/favicon/safari-pinned-tab.svg?v=20262428" color="#0d0d0d" />
-<link rel="manifest" href="/assets/favicon/site.webmanifest?v=20262428" />
+<link rel="icon" href="/assets/favicon/favicon.ico?v=20262440" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png?v=20262440" />
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png?v=20262440" />
+<link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png?v=20262440" />
+<link rel="mask-icon" href="/assets/favicon/safari-pinned-tab.svg?v=20262440" color="#0d0d0d" />
+<link rel="manifest" href="/assets/favicon/site.webmanifest?v=20262440" />
 <meta name="msapplication-config" content="/assets/favicon/browserconfig.xml" />
 <meta name="theme-color" content="#ffffff" />
 <title>Pallav Bhatnagar | UX Designer</title>
@@ -18,20 +18,20 @@
 <script>(function(){var d=document.documentElement;d.classList.add("js");try{if(!sessionStorage.getItem("preloaded"))d.classList.add("is-preloading");}catch(e){}try{var s=localStorage.getItem("theme");var dark=s?s==="dark":matchMedia("(prefers-color-scheme: dark)").matches;if(dark){d.setAttribute("data-theme","dark");var tc=document.querySelector("meta[name=theme-color]");if(tc)tc.setAttribute("content","#141414");}}catch(e){}})();</script>
 <style>/* First paint, before the stylesheets load: the page colour for the theme, and the hello screen colour while it shows, so nothing flashes white. */html{background:#fff}html[data-theme="dark"]{background:#141414}html.is-preloading{background:#0d0d0d}</style>
 <script>/* Music carrying on from the last page: started here, before the rest of the page loads, so the gap between pages is as short as possible (script.js takes it over). Skipped where a page can't set the volume (iPhone, iPad). */(function(){try{if(sessionStorage.getItem("ambient")!=="on")return;var au=new Audio("/assets/audio/ambient/ambient.mp3");au.volume=0.5;if(au.volume!==0.5)return;au.loop=true;au.preload="auto";au.volume=0;var at=parseFloat(sessionStorage.getItem("ambient-at"))||0,lf=parseFloat(sessionStorage.getItem("ambient-left"))||0;if(at>0)au.addEventListener("loadedmetadata",function(){var g=lf>0?(Date.now()-lf)/1000:0;au.currentTime=(at+g)%(au.duration||at+g+1);},{once:true});window.__ambient=au;var p=au.play();if(p&&p.then)p.then(function(){var t0=performance.now();(function s(t){var k=Math.min(1,(t-t0)/200);if(!window.__ambTaken)au.volume=0.35*k;if(k<1&&!window.__ambTaken)requestAnimationFrame(s);})(t0);},function(){});}catch(e){}})();</script>
-<link rel="stylesheet" href="/css/style.css?v=20262428" />
-<link rel="stylesheet" href="/css/nav-menu.css?v=20262428" />
-<link rel="stylesheet" href="/css/ask-voice.css?v=20262428" />
-<link rel="stylesheet" href="/css/book-island.css?v=20262428" />
-<link rel="stylesheet" href="/css/hero.css?v=20262428" />
-<link rel="stylesheet" href="/css/hero-facts.css?v=20262428" />
-<link rel="stylesheet" href="/css/hero-figure.css?v=20262428" />
-<link rel="stylesheet" href="/css/home-tiles.css?v=20262428" />
-<link rel="stylesheet" href="/css/testi-strip.css?v=20262428" />
-<link rel="stylesheet" href="/css/home-phone.css?v=20262428" />
-<link rel="stylesheet" href="/css/home-bg.css?v=20262428" />
-<link rel="stylesheet" href="/css/home-layout.css?v=20262428" />
-<link rel="stylesheet" href="/css/tags.css?v=20262428" />
-<script src="/js/motion-css.js?v=20262428"></script>
+<link rel="stylesheet" href="/css/style.css?v=20262440" />
+<link rel="stylesheet" href="/css/nav-menu.css?v=20262440" />
+<link rel="stylesheet" href="/css/ask-voice.css?v=20262440" />
+<link rel="stylesheet" href="/css/book-island.css?v=20262440" />
+<link rel="stylesheet" href="/css/hero.css?v=20262440" />
+<link rel="stylesheet" href="/css/hero-facts.css?v=20262440" />
+<link rel="stylesheet" href="/css/hero-figure.css?v=20262440" />
+<link rel="stylesheet" href="/css/home-tiles.css?v=20262440" />
+<link rel="stylesheet" href="/css/testi-strip.css?v=20262440" />
+<link rel="stylesheet" href="/css/home-phone.css?v=20262440" />
+<link rel="stylesheet" href="/css/home-bg.css?v=20262440" />
+<link rel="stylesheet" href="/css/home-layout.css?v=20262440" />
+<link rel="stylesheet" href="/css/tags.css?v=20262440" />
+<script src="/js/motion-css.js?v=20262440"></script>
 </head>
 <body>
 
@@ -146,7 +146,7 @@
 <section class="value" id="value" aria-labelledby="value-title">
   <header class="value-head">
     <h2 id="value-title"><span class="hs-host">How I <span class="hc-mark">work</span>.<span class="hs hs-plus" aria-hidden="true"><span>+</span></span></span></h2>
-    <p>Five things a team can count on from me, with what you get from each and how long it usually takes.</p>
+    <p>Five things a team can count on from me, with what you get from each and how long it usually takes. AI is part of my daily work, and I check everything it makes.</p>
   </header>
 
   <div class="vx">
@@ -156,15 +156,15 @@
         <span class="vx-bar" aria-hidden="true"><i></i></span>
       </div>
       <div class="vx-item">
-        <button class="vx-trigger" type="button" id="vx-t1" aria-pressed="false" aria-controls="vx-p1">Clarity in complex flows</button>
+        <button class="vx-trigger" type="button" id="vx-t1" aria-pressed="false" aria-controls="vx-p1">Building with AI<svg class="nav-ai-ic vx-ai-ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.6c.7 0 1.2.5 1.4 1.2 1.1 4.4 3.6 6.9 8 8 .7.2 1.2.7 1.2 1.2s-.5 1-1.2 1.2c-4.4 1.1-6.9 3.6-8 8-.2.7-.7 1.2-1.4 1.2s-1.2-.5-1.4-1.2c-1.1-4.4-3.6-6.9-8-8C1.9 13 1.4 12.5 1.4 12s.5-1 1.2-1.2c4.4-1.1 6.9-3.6 8-8 .2-.7.7-1.2 1.4-1.2z"/></svg></button>
         <span class="vx-bar" aria-hidden="true"><i></i></span>
       </div>
       <div class="vx-item">
-        <button class="vx-trigger" type="button" id="vx-t2" aria-pressed="false" aria-controls="vx-p2">Interfaces that ship</button>
+        <button class="vx-trigger" type="button" id="vx-t2" aria-pressed="false" aria-controls="vx-p2">Clarity in complex flows</button>
         <span class="vx-bar" aria-hidden="true"><i></i></span>
       </div>
       <div class="vx-item">
-        <button class="vx-trigger" type="button" id="vx-t3" aria-pressed="false" aria-controls="vx-p3">Iteration backed by data</button>
+        <button class="vx-trigger" type="button" id="vx-t3" aria-pressed="false" aria-controls="vx-p3">Interfaces that ship</button>
         <span class="vx-bar" aria-hidden="true"><i></i></span>
       </div>
       <div class="vx-item">
@@ -175,39 +175,39 @@
 
     <div class="vx-card">
       <div class="vx-panel is-on" role="region" id="vx-p0" aria-labelledby="vx-t0">
-        <p class="value-text">I run interviews and usability tests early, so the team debates evidence instead of opinions. Findings arrive as short, prioritised insights people actually read.</p>
+        <p class="value-text">I test with users early, so the team debates evidence. After launch, each release's numbers shape the next.</p>
         <dl class="value-meta">
-          <div><dt>You get</dt><dd>Interview guides, usability reports, journey maps</dd></div>
-          <div><dt>Timeline</dt><dd>1 to 2 weeks</dd></div>
+          <div><dt>You get</dt><dd>Usability reports, journey maps, success metrics, A/B test plans</dd></div>
+          <div><dt>Timeline</dt><dd>1 to 2 weeks to first findings, then sprint by sprint</dd></div>
         </dl>
         <p class="value-stat"><span class="value-num" data-to="-34" data-suffix="%">-34%</span><span class="value-cap">less rework after two rounds of testing</span></p>
       </div>
       <div class="vx-panel" role="region" id="vx-p1" aria-labelledby="vx-t1" aria-hidden="true">
-        <p class="value-text">I map the whole journey before drawing a single screen. Information architecture, flows and wireframes remove confusion at the root instead of patching it with copy.</p>
+        <p class="value-text">I use AI every day, on purpose. I spec and design first, direct Claude to build it, and review every release myself.</p>
+        <dl class="value-meta">
+          <div><dt>You get</dt><dd>Working builds, readable specs, a test for every bug</dd></div>
+          <div><dt>Timeline</dt><dd>Every day, alongside the design work</dd></div>
+        </dl>
+        <p class="value-stat"><span class="value-num" data-to="3" data-suffix=" weeks">3 weeks</span><span class="value-cap">from concept to a live product, built solo with AI</span></p>
+      </div>
+      <div class="vx-panel" role="region" id="vx-p2" aria-labelledby="vx-t2" aria-hidden="true">
+        <p class="value-text">I map the whole journey before drawing a single screen, so confusion is fixed at the root, not patched with copy.</p>
         <dl class="value-meta">
           <div><dt>You get</dt><dd>Flow diagrams, site maps, wireframes</dd></div>
           <div><dt>Timeline</dt><dd>2 to 3 weeks</dd></div>
         </dl>
         <p class="value-stat"><span class="value-num" data-to="-41" data-suffix="%">-41%</span><span class="value-cap">fewer drop-offs in a redesigned checkout</span></p>
       </div>
-      <div class="vx-panel" role="region" id="vx-p2" aria-labelledby="vx-t2" aria-hidden="true">
-        <p class="value-text">Polished UI backed by a lean component system, with specs and handoff notes that engineers can build from without booking another meeting.</p>
+      <div class="vx-panel" role="region" id="vx-p3" aria-labelledby="vx-t3" aria-hidden="true">
+        <p class="value-text">Polished UI on a lean component system, with specs engineers can build from without booking another meeting.</p>
         <dl class="value-meta">
           <div><dt>You get</dt><dd>UI kits, design tokens, handoff specs</dd></div>
           <div><dt>Timeline</dt><dd>3 to 5 weeks</dd></div>
         </dl>
         <p class="value-stat"><span class="value-num" data-to="2" data-suffix="x">2x</span><span class="value-cap">faster builds with a shared component library</span></p>
       </div>
-      <div class="vx-panel" role="region" id="vx-p3" aria-labelledby="vx-t3" aria-hidden="true">
-        <p class="value-text">I agree on success metrics up front, instrument the flows and read the numbers with you. Every release teaches the next one what to fix.</p>
-        <dl class="value-meta">
-          <div><dt>You get</dt><dd>Success metrics, A/B test plans, dashboards</dd></div>
-          <div><dt>Timeline</dt><dd>Ongoing, sprint by sprint</dd></div>
-        </dl>
-        <p class="value-stat"><span class="value-num" data-to="+23" data-suffix="%">+23%</span><span class="value-cap">task completion across three release cycles</span></p>
-      </div>
       <div class="vx-panel" role="region" id="vx-p4" aria-labelledby="vx-t4" aria-hidden="true">
-        <p class="value-text">Workshops, design critiques and clear storytelling keep product, engineering and leadership pulling in the same direction.</p>
+        <p class="value-text">Workshops, critiques and clear storytelling keep product, engineering and leadership pulling the same way.</p>
         <dl class="value-meta">
           <div><dt>You get</dt><dd>Kickoff workshops, design reviews, decision logs</dd></div>
           <div><dt>Timeline</dt><dd>1 week to a shared direction</dd></div>
@@ -328,6 +328,7 @@
     <a class="btn btn-secondary" href="https://cal.com/pallavbhatnagar" target="_blank" rel="noopener">Book a call</a>
   </div>
 </section>
+<div class="pg-bloom" aria-hidden="true"></div>
 <span class="page-end" aria-hidden="true"></span>
 </div>
 
@@ -408,20 +409,20 @@
 </dialog>
 
 <!-- Content: your details (js/content.js) and projects (js/projects.js). -->
-<script src="/js/content.js?v=20262428" defer fetchpriority="high"></script>
-<script src="/js/projects.js?v=20262428" defer fetchpriority="high"></script>
-<script src="/js/render.js?v=20262428" defer fetchpriority="high"></script>
-<script src="/js/nav-menu.js?v=20262428" defer></script>
-<script src="/js/script.js?v=20262428" defer fetchpriority="high"></script>
-<script src="/js/ask-voice.js?v=20262428" defer></script>
-<script src="/js/lumos.js?v=20262428" defer></script>
-<script src="/js/hero.js?v=20262428" defer fetchpriority="high"></script>
-<script src="/js/fold.js?v=20262428" defer></script>
-<script src="/js/hero-facts.js?v=20262428" defer></script>
-<script src="/js/hero-figure.js?v=20262428" defer></script>
-<script src="/js/testi-strip.js?v=20262428" defer></script>
-<script src="/js/book-island.js?v=20262428" defer></script>
-<script src="/js/drift.js?v=20262428" defer></script>
-<script src="/js/nudges.js?v=20262428" defer></script>
+<script src="/js/content.js?v=20262440" defer fetchpriority="high"></script>
+<script src="/js/projects.js?v=20262440" defer fetchpriority="high"></script>
+<script src="/js/render.js?v=20262440" defer fetchpriority="high"></script>
+<script src="/js/nav-menu.js?v=20262440" defer></script>
+<script src="/js/script.js?v=20262440" defer fetchpriority="high"></script>
+<script src="/js/ask-voice.js?v=20262440" defer></script>
+<script src="/js/lumos.js?v=20262440" defer></script>
+<script src="/js/hero.js?v=20262440" defer fetchpriority="high"></script>
+<script src="/js/fold.js?v=20262440" defer></script>
+<script src="/js/hero-facts.js?v=20262440" defer></script>
+<script src="/js/hero-figure.js?v=20262440" defer></script>
+<script src="/js/testi-strip.js?v=20262440" defer></script>
+<script src="/js/book-island.js?v=20262440" defer></script>
+<script src="/js/drift.js?v=20262440" defer></script>
+<script src="/js/nudges.js?v=20262440" defer></script>
 </body>
 </html>
