@@ -5876,11 +5876,13 @@ window.addEventListener("pageshow", (e) => {
     nbDraw();
   }
 
-  // 26) Scroll line and About's snapshots (Home, Works, About and the case studies).
+  // 26) Scroll line and hero depth (Home, Works, About and the case studies).
   //     A thin line along the top of the window fills as you read down the
-  //     page. Leaving the top of About (1024px and up), the snapshots float
-  //     up, each at its own speed, so they lead and the words follow. Reduced
-  //     motion (or Calm): no line, and the snapshots hold still.
+  //     page. Leaving the top of Home, the hero stickers float up at their
+  //     own speeds and turn; on About (1024px and up) the snapshots do the
+  //     same, each at its own speed, so they lead and the words follow. The
+  //     hero words stay put. Reduced motion (or Calm): no line, and the hero
+  //     holds still.
   if (document.querySelector(".hero.hc, .wk-hero, .ab-table, main.cs")) {
     const line = document.createElement("div");
     line.className = "scroll-line";
@@ -5935,6 +5937,7 @@ window.addEventListener("pageshow", (e) => {
     spill.className = "sb-spill";
     spill.setAttribute("aria-hidden", "true");
     document.body.appendChild(spill);
+    const heroStickers = Array.from(document.querySelectorAll(".hero.hc .hs"));
     const pile = document.querySelector(".ab-pile");
     const wideDepth = window.matchMedia("(min-width: 1024px)");
     const clampN = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -5942,7 +5945,7 @@ window.addEventListener("pageshow", (e) => {
     // Where the page is scrolled to, wherever it scrolls: in its own frame
     // while the chat sits beside it, at the pinned offset while the chat
     // covers it, otherwise the window. Reading the window alone, opening
-    // the chat sent the line back to nothing and jolted the snapshots.
+    // the chat sent the line back to nothing and jolted the stickers.
     const readScroll = () => {
       const vh = window.innerHeight;
       if (inShellScroll())
@@ -5974,7 +5977,13 @@ window.addEventListener("pageshow", (e) => {
         spill.style.setProperty("--sb-p", (0.25 + fill * 0.75).toFixed(3));
       }
       line.classList.toggle("is-lit", fill > 0.002);
-      if (y > vh * 1.4 && !still) return; // the snapshots are long gone
+      if (y > vh * 1.4 && !still) return; // the hero is long gone
+      heroStickers.forEach((el, i) => {
+        const depth = 0.5 + (i % 3) * 0.25,
+          turn = (i % 2 ? 1 : -1) * (0.06 + (i % 3) * 0.03);
+        el.style.translate = still ? "" : `0 ${(-y * depth).toFixed(1)}px`;
+        el.style.rotate = still ? "" : `calc(var(--hr, 0deg) + ${(y * turn).toFixed(2)}deg)`; // on top of its own tilt
+      });
       if (pile) {
         const on = !still && wideDepth.matches;
         pile.querySelectorAll(".ab-snap:not(.is-spare):not(.is-copy)").forEach((el, i) => {

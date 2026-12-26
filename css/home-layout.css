@@ -120,6 +120,63 @@ html[data-contrast] .hc-sky {
   }
 }
 
+/* ---------- The headline's two stickers ----------
+   A sky-blue burst with a pointer (designer) in the left margin, a green
+   card of code (engineer) after the last word. They pop on after the words,
+   then rise at their own speeds and turn as the page scrolls (script.js 26).
+   Shared sticker styles: style.css, .hs. */
+.hs-knot {
+  left: -0.92em;
+  top: -0.81em; /* level with the U, one line up */
+  width: 0.7em;
+  height: 0.7em;
+  --hr: -9deg;
+}
+.hs-knot .hs-burst {
+  fill: #c4d6fb;
+}
+.hs-tick {
+  right: -0.84em;
+  top: 0.25em;
+  width: 0.64em;
+  height: 0.52em;
+  --hr: 8deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hc.is-in .hs-knot {
+    transition-delay: 1.3s;
+  }
+  .hc.is-in .hs-tick {
+    transition-delay: 1.45s;
+  }
+}
+/* Small tablets: no room in the left margin, so the burst sits after the
+   first line instead. */
+@media (max-width: 960px) {
+  .hs-knot {
+    left: auto;
+    right: -0.8em;
+    top: -1.2em;
+  }
+}
+/* Phones: the headline takes four lines ("UX designer / with an /
+   engineer's / mindset."), the same breaks at every phone width, so each
+   sticker sits just after its word: the pointer after "designer", the code
+   card after "engineer's". Measured in em from the start of the second
+   line, so they follow the type size. */
+@media (max-width: 640px) {
+  .hs-knot {
+    left: 5.52em; /* "designer" ends at 5.39em */
+    right: auto;
+    top: -1.86em; /* two rows up, centred on "designer" */
+  }
+  .hs-tick {
+    left: 4.78em; /* "engineer's" ends at 4.65em */
+    right: auto;
+    top: 0.2em;
+  }
+}
+
 /* "Hi, I'm Pallav Bhatnagar": the name in bold. */
 .hc .hc-hi .say {
   font-weight: 700;

@@ -249,7 +249,8 @@
 }
 
 /* =========================================================
-   Headline: two lines on wide screens, heavy.
+   Headline: two lines on wide screens, heavy, with two stickers that act
+   out the words (css/home-layout.css; shared styles in style.css, .hs).
    ========================================================= */
 .hc-title.hc-big {
   max-width: none;
@@ -861,8 +862,9 @@ html:not([data-motion="calm"]) .hc .hc-ask {
   }
 }
 
-/* The title's key words in one solid colour: a deep teal that reads as a
-   highlight. */
+/* The title's key words in one solid colour: the deep teal of the
+   code-card sticker beside them (#215452), lifted a touch so it reads as
+   a highlight; a soft mint on the dark page. */
 .hc-blue {
   color: #1f6b5e;
 }
