@@ -5034,6 +5034,14 @@ body.ask-open .shell-scrollbar {
     overflow-x: clip;
   }
 }
+/* Tablets (iPad portrait): the story uses the full width of the screen,
+   like the desktop reading column scaled up, instead of a capped column
+   with wide empty margins. */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .cs {
+    max-width: none;
+  }
+}
 /* Phones: more room above the footer. */
 @media (max-width: 640px) {
   .cs {
@@ -5197,7 +5205,7 @@ body.ask-open .shell-scrollbar {
   border-radius: inherit;
   object-fit: contain;
 }
-@media (max-width: 1024px) {
+@media (max-width: 640px) {
   .cs-context {
     grid-template-columns: 1fr;
   }
@@ -5420,7 +5428,7 @@ body.ask-open .shell-scrollbar {
 .cs-hero-text {
   min-width: 0;
 }
-@media (max-width: 1024px) {
+@media (max-width: 640px) {
   .cs-hero-row {
     flex-direction: column;
     align-items: flex-start;
@@ -5754,7 +5762,7 @@ body.ask-open .cs-side {
   color: var(--ink-soft);
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 640px) {
   .cs-insights.cs-cards,
   .cs-personas,
   .cs-personas.is-two {
@@ -5772,7 +5780,7 @@ body.ask-open .cs-side {
 .cs-personas.is-two {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-@media (max-width: 1024px) {
+@media (max-width: 640px) {
   .cs-personas.is-two {
     grid-template-columns: 1fr;
   }
@@ -6501,6 +6509,31 @@ body.ask-open .cs-side {
   .cs-hero {
     padding-top: calc(var(--pad) + 3rem);
   }
+  .cs-body {
+    margin-top: 2.375rem;
+  }
+  .cs-ch + .cs-ch {
+    margin-top: 2.75rem;
+  }
+  .cs-next {
+    margin-top: 3.75rem;
+    padding: 1.375rem 1.125rem;
+  }
+  .cs-next-arrow {
+    width: 2rem;
+    height: 2rem;
+  }
+  .gate-stage {
+    min-height: 22rem;
+    padding: 1.5rem 0.875rem;
+  }
+  .gate-card {
+    padding: 1.25rem;
+  }
+}
+/* Phones only: tablets keep the desktop columns (outcomes, insights,
+   steps, decisions and the gate grids side by side). */
+@media (max-width: 640px) {
   .cs-cover {
     aspect-ratio: 4 / 3;
     margin-top: 1.625rem;
@@ -6510,12 +6543,6 @@ body.ask-open .cs-side {
   }
   .cs-outcomes {
     gap: 1.25rem;
-  }
-  .cs-body {
-    margin-top: 2.375rem;
-  }
-  .cs-ch + .cs-ch {
-    margin-top: 2.75rem;
   }
   .cs-insights {
     grid-template-columns: 1fr;
@@ -6534,23 +6561,8 @@ body.ask-open .cs-side {
   .cs-decision:nth-child(even) .cs-crop {
     order: 0;
   }
-  .cs-next {
-    margin-top: 3.75rem;
-    padding: 1.375rem 1.125rem;
-  }
-  .cs-next-arrow {
-    width: 2rem;
-    height: 2rem;
-  }
   .gate-facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .gate-stage {
-    min-height: 22rem;
-    padding: 1.5rem 0.875rem;
-  }
-  .gate-card {
-    padding: 1.25rem;
   }
   .gate-actions {
     flex-direction: column;
@@ -11586,7 +11598,7 @@ html.theme-fading .edge-blur {
   font-weight: 600;
   color: var(--ink);
 }
-@media (max-width: 900px) {
+@media (max-width: 640px) {
   .cs-tldr-grid {
     grid-template-columns: minmax(0, 1fr);
   }

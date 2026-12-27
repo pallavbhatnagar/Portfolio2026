@@ -126,6 +126,9 @@
   position: relative;
   flex: 1;
   height: 2px;
+  /* The marker's box slides past the line's end; clip it sideways so it
+     never widens the page (it did on iPad landscape). */
+  overflow-x: clip;
 }
 .wb-axis i::before {
   content: "";
@@ -139,7 +142,7 @@
    line, so moving the box by a share of itself moves the marker along. */
 .wb-dot {
   position: absolute;
-  inset: 0;
+  inset: 0 0.625rem;
   transform: translateX(50%);
 }
 .wb-dot::before {
@@ -301,7 +304,7 @@
 }
 
 /* ---------- Narrow screens ---------- */
-@media (max-width: 760px) {
+@media (max-width: 640px) {
   .wb-basket {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.125rem;

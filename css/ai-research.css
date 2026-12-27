@@ -1074,7 +1074,7 @@ details.air-sec[open]::details-content {
 }
 
 /* ---------- Narrow screens ---------- */
-@media (max-width: 1024px) {
+@media (max-width: 640px) {
   .air-explorer {
     grid-template-columns: 1fr;
   }
@@ -1200,7 +1200,7 @@ details.air-sec[open]::details-content {
     transform: scaleX(1);
   }
 }
-@media (max-width: 1024px) {
+@media (max-width: 640px) {
   .air-tab-bar {
     bottom: 0.1875rem;
   }
@@ -1999,7 +1999,7 @@ details.air-sec[open]::details-content {
   }
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 640px) {
   .air-kpi {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

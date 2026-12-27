@@ -2812,7 +2812,7 @@ html[data-theme="dark"] .dd-xl {
 }
 
 /* ---------- Tablet ---------- */
-@media (max-width: 1024px) {
+@media (max-width: 640px) {
   .dd-flow ol {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     row-gap: 1rem;
