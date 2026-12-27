@@ -35,8 +35,8 @@
    are gone before the headline, so the hero itself sits on the plain page.
    Dark theme: deeper tones of the same. The softness is in the gradients
    (many small steps), not a live blur, so it costs phones nothing to draw.
-   It drifts slowly sideways on computers; touch screens, Calm and reduced
-   motion hold it still. */
+   It seeps in after a beat, then a slow wave rolls through it (and on
+   computers it drifts sideways too); Calm and reduced motion hold it still. */
 .hc {
   --glow-1: 176, 198, 255; /* blue */
   --glow-2: 248, 162, 216; /* pink */
@@ -65,69 +65,123 @@
   pointer-events: none;
 }
 /* The band sits a little above the top edge (both themes), so the
-   brightest part is tucked under the browser bar. */
-.hc-sky::before {
-  content: "";
+   brightest part is tucked under the browser bar. Each colour is its own
+   layer (index.html: five <i> in .hc-sky-in) so the wave can lift them in
+   turn; the first colour is the last layer, on top, as before. */
+.hc-sky-in {
   position: absolute;
   inset: -15% -6% 15%;
   opacity: var(--glow-o);
-  background: radial-gradient(
-      24% 80% at 20% 0%,
-      rgb(var(--glow-1)),
-      rgba(var(--glow-1), 0.78) 20%,
-      rgba(var(--glow-1), 0.44) 42%,
-      rgba(var(--glow-1), 0.15) 68%,
-      rgba(var(--glow-1), 0)
-    ),
-    radial-gradient(
-      22% 95% at 38% 0%,
-      rgb(var(--glow-2)),
-      rgba(var(--glow-2), 0.78) 20%,
-      rgba(var(--glow-2), 0.44) 42%,
-      rgba(var(--glow-2), 0.15) 68%,
-      rgba(var(--glow-2), 0)
-    ),
-    radial-gradient(
-      20% 100% at 52% 0%,
-      rgb(var(--glow-3)),
-      rgba(var(--glow-3), 0.78) 20%,
-      rgba(var(--glow-3), 0.44) 42%,
-      rgba(var(--glow-3), 0.15) 68%,
-      rgba(var(--glow-3), 0)
-    ),
-    radial-gradient(
-      18% 80% at 64% 0%,
-      rgb(var(--glow-4)),
-      rgba(var(--glow-4), 0.78) 20%,
-      rgba(var(--glow-4), 0.44) 42%,
-      rgba(var(--glow-4), 0.15) 68%,
-      rgba(var(--glow-4), 0)
-    ),
-    radial-gradient(
-      26% 85% at 80% 0%,
-      rgb(var(--glow-5)),
-      rgba(var(--glow-5), 0.78) 20%,
-      rgba(var(--glow-5), 0.44) 42%,
-      rgba(var(--glow-5), 0.15) 68%,
-      rgba(var(--glow-5), 0)
-    );
   -webkit-mask-image: linear-gradient(to bottom, #000, rgba(0, 0, 0, 0.55) 45%, transparent);
   mask-image: linear-gradient(to bottom, #000, rgba(0, 0, 0, 0.55) 45%, transparent);
 }
-@media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  html:not([data-motion="calm"]) .hc-sky::before {
-    animation: sky-drift 24s ease-in-out infinite alternate;
+.hc-sky-in i {
+  position: absolute;
+  inset: 0;
+  transform-origin: var(--x) 0;
+  background: radial-gradient(
+    var(--r) at var(--x) 0%,
+    rgb(var(--c)),
+    rgba(var(--c), 0.78) 20%,
+    rgba(var(--c), 0.44) 42%,
+    rgba(var(--c), 0.15) 68%,
+    rgba(var(--c), 0)
+  );
+}
+.hc-sky-in i:nth-child(5) {
+  --c: var(--glow-1);
+  --r: 24% 80%;
+  --x: 20%;
+  --n: 0;
+}
+.hc-sky-in i:nth-child(4) {
+  --c: var(--glow-2);
+  --r: 22% 95%;
+  --x: 38%;
+  --n: 1;
+}
+.hc-sky-in i:nth-child(3) {
+  --c: var(--glow-3);
+  --r: 20% 100%;
+  --x: 52%;
+  --n: 2;
+}
+.hc-sky-in i:nth-child(2) {
+  --c: var(--glow-4);
+  --r: 18% 80%;
+  --x: 64%;
+  --n: 3;
+}
+.hc-sky-in i:nth-child(1) {
+  --c: var(--glow-5);
+  --r: 26% 85%;
+  --x: 80%;
+  --n: 4;
+}
+/* Load-in: the page first sits plain (white, or #141414) for a beat, then
+   the glow seeps down from the top edge, slowly, its brightness and its
+   spread on slightly different clocks so it reads as colour spreading
+   rather than a fade. Once settled, a slow wave rolls through it from left
+   to right: each colour swells down and leans on in turn, then settles,
+   while the next one rises. On desktops the band also drifts from side to
+   side. Same on arriving from another page (the page is live inside the
+   transition). Transforms and opacity only, each motion on its own layer
+   or property, so they hand over without a jump and cost phones little.
+   On a visit's first page everything waits for the preloader to lift.
+   Calm and reduced motion: the glow is simply there, still. */
+.hc-sky {
+  --sky-wait: 1.2s; /* plain page before the glow */
+  --sky-sine: cubic-bezier(0.37, 0, 0.63, 1); /* easeInOutSine */
+  --sky-wave: 8s; /* one swell and settle of a colour */
+  --sky-step: 0.8s; /* how far behind its left neighbour each colour moves */
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="calm"]) .hc-sky-in {
+    transform-origin: 50% 0;
+    animation:
+      sky-seep 3.6s var(--sky-sine) var(--sky-wait) both,
+      sky-spread 4.4s var(--sky-sine) var(--sky-wait) both;
   }
-  .hc.is-away .hc-sky::before {
-    animation-play-state: paused !important;
+  html:not([data-motion="calm"]) .hc-sky-in i {
+    animation: sky-wave var(--sky-wave) var(--sky-sine) calc(var(--sky-wait) + 3.6s + var(--n) * var(--sky-step))
+      infinite;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  html:not([data-motion="calm"]) .hc-sky-in {
+    animation:
+      sky-seep 3.6s var(--sky-sine) var(--sky-wait) both,
+      sky-spread 4.4s var(--sky-sine) var(--sky-wait) both,
+      sky-drift 48s var(--sky-sine) calc(var(--sky-wait) + 4.4s) infinite;
+  }
+}
+/* Held while the hero is out of view, and at the start while the preloader
+   covers the page. */
+.hc.is-away .hc-sky :is(.hc-sky-in, i),
+html.is-preloading .hc-sky :is(.hc-sky-in, i) {
+  animation-play-state: paused !important;
+}
+@keyframes sky-seep {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sky-spread {
+  from {
+    transform: translateY(-22%) scaleY(0.45);
+  }
+}
+@keyframes sky-wave {
+  50% {
+    transform: translateX(1.5%) scale(1.06, 1.32);
   }
 }
 @keyframes sky-drift {
-  from {
-    transform: translate3d(-3%, 0, 0);
+  25% {
+    translate: -3% 0;
   }
-  to {
-    transform: translate3d(3%, 0, 0);
+  75% {
+    translate: 3% 0;
   }
 }
 

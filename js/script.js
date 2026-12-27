@@ -3760,9 +3760,23 @@ window.addEventListener("pageshow", (e) => {
       ],
     ];
     let thinkN = 0;
+    // The AI diamond drawn as a 7 x 7 dot matrix: a faint grid, and the
+    // four-point star lit in the AI colours, a pulse rippling from the centre
+    // dot out to the tips (CSS .ag-dot, ring by ring: --r 0 to 3).
+    const STAR = ["...#...", "...#...", "..###..", "#######", "..###..", "...#...", "...#..."];
     const thinkSpark = () => {
       const id = `ag-think-grad-${thinkN++}`;
-      return `<svg class="ag-think-spark" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient class="ai-spark" id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3965fa"/><stop offset="0.4" stop-color="#8a62e0"/><stop offset="0.7" stop-color="#c454c4"/><stop offset="1" stop-color="#f2369a"/></linearGradient></defs><path fill="url(#${id})" d="M12 1.6c.7 0 1.2.5 1.4 1.2 1.1 4.4 3.6 6.9 8 8 .7.2 1.2.7 1.2 1.2s-.5 1-1.2 1.2c-4.4 1.1-6.9 3.6-8 8-.2.7-.7 1.2-1.4 1.2s-1.2-.5-1.4-1.2c-1.1-4.4-3.6-6.9-8-8C1.9 13 1.4 12.5 1.4 12s.5-1 1.2-1.2c4.4-1.1 6.9-3.6 8-8 .2-.7.7-1.2 1.4-1.2z"/></svg>`;
+      let grid = "",
+        star = "";
+      for (let y = 0; y < 7; y++)
+        for (let x = 0; x < 7; x++) {
+          const cx = 1 + x * 2,
+            cy = 1 + y * 2;
+          if (STAR[y][x] === "#")
+            star += `<circle class="ag-dot" style="--r:${Math.abs(x - 3) + Math.abs(y - 3)}" cx="${cx}" cy="${cy}" r="0.72"/>`;
+          else grid += `<circle cx="${cx}" cy="${cy}" r="0.5"/>`;
+        }
+      return `<svg class="ag-think-spark" viewBox="0 0 14 14" aria-hidden="true"><defs><linearGradient class="ai-spark" id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="14" y2="14"><stop offset="0" stop-color="#3965fa"/><stop offset="0.4" stop-color="#8a62e0"/><stop offset="0.7" stop-color="#c454c4"/><stop offset="1" stop-color="#f2369a"/></linearGradient></defs><g class="ag-grid">${grid}</g><g fill="url(#${id})">${star}</g></svg>`;
     };
     // Answering: the reply's words arrive one after another (about 0.6s in
     // all, never slower than 28ms a word), then any cards follow. Only text

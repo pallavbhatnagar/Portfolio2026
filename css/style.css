@@ -63,6 +63,9 @@
   --font: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: var(--font);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1); /* iOS-like sheet curve */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); /* on-screen movement: page transitions */
+  --pt-dur: 0.9s; /* page transition length */
   --pad: clamp(0.75rem, 4vw, 2.125rem);
   /* Colour: one blue, quiet tints.
      Primary: Purposium blue (#3965FA) is the only strong colour. It marks
@@ -4160,8 +4163,23 @@ html.js .wk-list[data-render]:not(:has(.wk-item)) {
 }
 .ag-think-spark {
   flex: none;
-  width: 0.9375rem;
-  height: 0.9375rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  overflow: visible;
+  /* A soft LED glow around whatever is lit. */
+  filter: drop-shadow(0 0 1.5px rgba(160, 90, 230, 0.55));
+}
+:root[data-theme="dark"] .ag-think-spark {
+  filter: drop-shadow(0 0 2px rgba(190, 130, 255, 0.7));
+}
+/* The unlit matrix behind the star. */
+.ag-think-spark .ag-grid {
+  fill: currentColor;
+  color: var(--ink);
+  opacity: 0.1;
+}
+.ag-dot {
+  opacity: 0.9;
 }
 .ag-think-label {
   font-size: max(var(--min-fs, 0px), var(--fs-small));
@@ -4171,7 +4189,8 @@ html.js .wk-list[data-render]:not(:has(.wk-item)) {
   white-space: nowrap;
 }
 @media (forced-colors: active) {
-  .ag-think-spark path {
+  .ag-think-spark path,
+  .ag-think-spark circle {
     fill: CanvasText;
   }
 }
@@ -4347,8 +4366,10 @@ html.js .wk-list[data-render]:not(:has(.wk-item)) {
   .ag-turn {
     animation: ag-in 0.4s var(--ease-out) both;
   }
-  .ag-think-spark {
-    animation: ag-breathe-spark 1.4s ease-in-out infinite;
+  /* The pulse: each ring of the star lights in turn, centre to tips. */
+  .ag-dot {
+    opacity: 0.28;
+    animation: ag-dot 1.5s ease-in-out calc(var(--r) * 0.15s) infinite;
   }
   /* The sheen: the line's own grey, with a band of full ink passing across. */
   .ag-think-label {
@@ -4394,15 +4415,16 @@ html.js .wk-list[data-render]:not(:has(.wk-item)) {
     transform: translateY(0.375rem);
   }
 }
-@keyframes ag-breathe-spark {
+@keyframes ag-dot {
   0%,
   100% {
-    transform: scale(0.82);
-    opacity: 0.65;
+    opacity: 0.28;
+  }
+  18% {
+    opacity: 1;
   }
   50% {
-    transform: scale(1);
-    opacity: 1;
+    opacity: 0.38;
   }
 }
 @keyframes ag-sheen {
@@ -11624,5 +11646,117 @@ html.theme-fading .edge-blur {
 @media (max-width: 640px) {
   .ask-panel {
     box-shadow: 0 50vh 0 var(--chat-bg);
+  }
+}
+
+/* =========================================================
+   Page transitions (js/page-transitions.js). The browser animates the move
+   from one page of the site to the next. Everything here is scoped to that
+   ("page" type), so the theme circle and the Work view switch keep their own
+   view transitions.
+   Forward: the new page rises in under a gentle curved edge, a dome that
+   flattens as it arrives, while the old page settles back and fades.
+   Back: the reverse, the page sinks away under the same edge and the page
+   before comes forward. A project card grows into its case study's cover.
+   The nav stays still. Calm and reduced motion skip it (the script).
+   ========================================================= */
+@view-transition {
+  navigation: auto;
+  types: page;
+}
+html:active-view-transition-type(page) .site-header {
+  view-transition-name: site-header;
+}
+html:active-view-transition-type(page)::view-transition-group(site-header),
+html:active-view-transition-type(page)::view-transition-new(site-header) {
+  animation: none;
+}
+/* The old bar fades out under the new one, so its backdrop doesn't vanish
+   while the old page is still showing under it. */
+html:active-view-transition-type(page)::view-transition-old(site-header) {
+  animation: pt-fade var(--pt-dur) ease both;
+}
+html:active-view-transition-type(page)::view-transition-old(root) {
+  animation: pt-settle var(--pt-dur) var(--ease-in-out) both !important;
+}
+html:active-view-transition-type(page)::view-transition-new(root) {
+  animation: pt-rise var(--pt-dur) var(--ease-in-out) both !important;
+}
+/* Back: the page on top leaves the way it came; the one before returns. */
+html:active-view-transition-type(back)::view-transition-old(root) {
+  z-index: 1;
+  animation: pt-rise var(--pt-dur) var(--ease-in-out) reverse both !important;
+}
+html:active-view-transition-type(back)::view-transition-new(root) {
+  animation: pt-settle var(--pt-dur) var(--ease-in-out) reverse both !important;
+}
+@keyframes pt-rise {
+  from {
+    transform: translateY(24%);
+    clip-path: ellipse(100% 150% at 50% 250%);
+  }
+  to {
+    transform: none;
+    clip-path: ellipse(200% 150% at 50% 100%);
+  }
+}
+@keyframes pt-fade {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes pt-settle {
+  to {
+    transform: translateY(-8%) scale(0.92);
+    opacity: 0.25;
+  }
+}
+/* The card's picture grows into the cover: same curve and length, its
+   corners kept, the picture filling the frame as it changes shape. */
+/* Arrived by a transition: the case study's own load-in is skipped, so the
+   cover is in place when the page is photographed. */
+html.pt-in :is(.cs-in, .cs-cover, .cs-cover-media) {
+  animation: none;
+}
+::view-transition-group(pt-cover) {
+  overflow: hidden;
+  border-radius: 0.5rem;
+  animation-duration: var(--pt-dur);
+  animation-timing-function: var(--ease-in-out);
+}
+/* The card picture holds while it travels and hands over to the cover late,
+   one clean swap instead of a long grey double exposure. */
+::view-transition-old(pt-cover),
+::view-transition-new(pt-cover) {
+  height: 100%;
+  object-fit: cover;
+  animation-duration: var(--pt-dur);
+  animation-timing-function: linear;
+  mix-blend-mode: plus-lighter; /* the two add up to one solid picture */
+}
+::view-transition-old(pt-cover) {
+  animation-name: pt-cover-out;
+}
+::view-transition-new(pt-cover) {
+  animation-name: pt-cover-in;
+}
+@keyframes pt-cover-out {
+  0%,
+  40% {
+    opacity: 1;
+  }
+  80%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes pt-cover-in {
+  0%,
+  40% {
+    opacity: 0;
+  }
+  80%,
+  100% {
+    opacity: 1;
   }
 }
