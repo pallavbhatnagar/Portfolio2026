@@ -173,3 +173,29 @@
   addEventListener("resize", queue);
   build();
 })();
+
+/* Warm-up: start fetching the testimonial clip (the strip's on wide screens,
+   the carousel's on phones) when the section is about a screen away, so it
+   is ready to play the moment it is on screen. Calm, reduced motion and
+   Data Saver skip it: the clip never plays there, so it isn't fetched. */
+(() => {
+  const section = document.getElementById("testimonials");
+  if (!section || !("IntersectionObserver" in window)) return;
+  const quiet = () =>
+    matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    document.documentElement.dataset.motion === "calm" ||
+    (navigator.connection && navigator.connection.saveData);
+  const near = new IntersectionObserver(
+    ([en]) => {
+      if (!en.isIntersecting || quiet()) return;
+      section.querySelectorAll("video").forEach((v) => {
+        if (v.preload !== "none" || !v.getClientRects().length) return;
+        v.preload = "auto";
+        v.load();
+      });
+      near.disconnect();
+    },
+    { rootMargin: "100% 0px" },
+  );
+  near.observe(section);
+})();
