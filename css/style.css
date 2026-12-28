@@ -1120,6 +1120,12 @@ ol {
 /* Skills list on the left (big type, hairlines, a timer line that fills
    under the active skill), one white card on the right showing that
    skill's details. */
+/* Touch screens: the section listens for presses (to pause its timer), so
+   phones would flash their tap highlight over the whole card row on every
+   swipe. The chips keep their own pressed look. */
+.vx {
+  -webkit-tap-highlight-color: transparent;
+}
 .vx {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -5056,12 +5062,13 @@ body.ask-open .shell-scrollbar {
     overflow-x: clip;
   }
 }
-/* Tablets (iPad portrait): the story uses the full width of the screen,
-   like the desktop reading column scaled up, instead of a capped column
-   with wide empty margins. */
-@media (min-width: 641px) and (max-width: 1024px) {
+/* iPads (portrait sizes, and touch screens in landscape): the story keeps
+   to the nav bar's width, its edges in line with the logo and the last nav
+   button (same max width and side padding as .nav). */
+@media (min-width: 641px) and (max-width: 1024px), (min-width: 1025px) and (hover: none) and (pointer: coarse) {
   .cs {
-    max-width: none;
+    max-width: 60.125rem;
+    padding-inline: calc(var(--pad) + 0.875rem);
   }
 }
 /* Phones: more room above the footer. */
@@ -6551,6 +6558,19 @@ body.ask-open .cs-side {
   }
   .gate-card {
     padding: 1.25rem;
+  }
+}
+/* iPad portrait: the same room under the nav as on desktop. */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .cs-hero {
+    padding-top: calc(var(--pad) + 5.125rem);
+  }
+}
+/* Phones: clear room under the nav too (about 40px), a little less than
+   on iPad so the title still sits high on a short screen. */
+@media (max-width: 640px) {
+  .cs-hero {
+    padding-top: calc(var(--pad) + 5.75rem);
   }
 }
 /* Phones only: tablets keep the desktop columns (outcomes, insights,

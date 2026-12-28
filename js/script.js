@@ -6189,3 +6189,30 @@ window.addEventListener("pageshow", (e) => {
   if (document.readyState === "complete") setTimeout(start, 200);
   else addEventListener("load", () => setTimeout(start, 200), { once: true });
 })();
+
+// Home: the bloom at the foot of the page (css/home-layout.css .pg-bloom)
+// waits until the visitor reaches the footer, then seeps in and starts its
+// wave; it pauses while out of view. The footer is pinned under the page
+// (sticky), so it always counts as on screen; the bloom ends where the page
+// ends, so the footer starts to show once the whole bloom is in view.
+// Without IntersectionObserver it is simply shown.
+(() => {
+  const bloom = document.querySelector(".pg-bloom");
+  if (!bloom) return;
+  if (!("IntersectionObserver" in window)) {
+    bloom.classList.add("is-on");
+    return;
+  }
+  const reach = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((e) => e.intersectionRatio >= 0.97)) return;
+      bloom.classList.add("is-on");
+      reach.disconnect();
+    },
+    { threshold: [0.97, 1] },
+  );
+  reach.observe(bloom);
+  new IntersectionObserver((entries) => {
+    entries.forEach((e) => bloom.classList.toggle("is-away", !e.isIntersecting));
+  }).observe(bloom);
+})();

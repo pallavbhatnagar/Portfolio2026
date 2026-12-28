@@ -188,13 +188,23 @@ html.is-preloading .hc-sky :is(.hc-sky-in, i) {
 /* ---------- The foot of the page: a pale bloom rising from the bottom ----------
    Pale blue, rose and lilac (the colours that used to sit behind the hero)
    pooled along the bottom of the page, under the closing "Currently"
-   section, fading out upward. Dark theme: navy, plum and violet. Held still. */
+   section, fading out upward. Dark theme: navy, plum and violet.
+   It waits until the visitor reaches the footer (script.js adds .is-on),
+   then seeps up from the bottom edge, slowly, and a wave rolls through it
+   like the one in the top glow: each pool swells up and leans on in turn,
+   left to right. Paused while out of view (.is-away). Each pool is its own
+   layer (index.html: five <i> in .pg-bloom-in); the first pool is the last
+   layer, on top, as before. Calm and reduced motion: simply there, still. */
 .pg-bloom {
   --bl-1: 223, 230, 255; /* pale blue */
   --bl-2: 249, 220, 238; /* rose */
   --bl-3: 233, 224, 255; /* lilac */
   --bl-4: 223, 230, 255; /* pale blue */
   --bl-o: 0.85;
+  --sky-sine: cubic-bezier(0.37, 0, 0.63, 1); /* easeInOutSine, as the top glow */
+  --bl-wait: 0.3s; /* after the footer comes into view */
+  --bl-wave: 8s;
+  --bl-step: 0.8s;
   position: absolute;
   z-index: -1;
   left: 0;
@@ -212,53 +222,84 @@ html.is-preloading .hc-sky :is(.hc-sky-in, i) {
   --bl-4: 23, 42, 82;
   --bl-o: 0.55;
 }
-.pg-bloom::before {
-  content: "";
+.pg-bloom-in {
   position: absolute;
   inset: 0 -8% -6%;
   opacity: var(--bl-o);
-  background: radial-gradient(
-      36% 42% at 4% 66%,
-      rgb(var(--bl-1)),
-      rgba(var(--bl-1), 0.78) 20%,
-      rgba(var(--bl-1), 0.44) 42%,
-      rgba(var(--bl-1), 0.15) 68%,
-      rgba(var(--bl-1), 0)
-    ),
-    radial-gradient(
-      40% 46% at 96% 62%,
-      rgb(var(--bl-2)),
-      rgba(var(--bl-2), 0.78) 20%,
-      rgba(var(--bl-2), 0.44) 42%,
-      rgba(var(--bl-2), 0.15) 68%,
-      rgba(var(--bl-2), 0)
-    ),
-    radial-gradient(
-      52% 42% at 50% 100%,
-      rgb(var(--bl-3)),
-      rgba(var(--bl-3), 0.78) 20%,
-      rgba(var(--bl-3), 0.44) 42%,
-      rgba(var(--bl-3), 0.15) 68%,
-      rgba(var(--bl-3), 0)
-    ),
-    radial-gradient(
-      34% 40% at 80% 90%,
-      rgb(var(--bl-4)),
-      rgba(var(--bl-4), 0.78) 20%,
-      rgba(var(--bl-4), 0.44) 42%,
-      rgba(var(--bl-4), 0.15) 68%,
-      rgba(var(--bl-4), 0)
-    ),
-    radial-gradient(
-      34% 40% at 16% 94%,
-      rgb(var(--bl-2)),
-      rgba(var(--bl-2), 0.78) 20%,
-      rgba(var(--bl-2), 0.44) 42%,
-      rgba(var(--bl-2), 0.15) 68%,
-      rgba(var(--bl-2), 0)
-    );
+  transform-origin: 50% 100%;
   -webkit-mask-image: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.6) 35%, #000 70%);
   mask-image: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.6) 35%, #000 70%);
+}
+.pg-bloom-in i {
+  position: absolute;
+  inset: 0;
+  transform-origin: var(--at);
+  background: radial-gradient(
+    var(--r) at var(--at),
+    rgb(var(--c)),
+    rgba(var(--c), 0.78) 20%,
+    rgba(var(--c), 0.44) 42%,
+    rgba(var(--c), 0.15) 68%,
+    rgba(var(--c), 0)
+  );
+}
+.pg-bloom-in i:nth-child(5) {
+  --c: var(--bl-1);
+  --r: 36% 42%;
+  --at: 4% 66%;
+  --n: 0;
+}
+.pg-bloom-in i:nth-child(4) {
+  --c: var(--bl-2);
+  --r: 40% 46%;
+  --at: 96% 62%;
+  --n: 4;
+}
+.pg-bloom-in i:nth-child(3) {
+  --c: var(--bl-3);
+  --r: 52% 42%;
+  --at: 50% 100%;
+  --n: 2;
+}
+.pg-bloom-in i:nth-child(2) {
+  --c: var(--bl-4);
+  --r: 34% 40%;
+  --at: 80% 90%;
+  --n: 3;
+}
+.pg-bloom-in i:nth-child(1) {
+  --c: var(--bl-2);
+  --r: 34% 40%;
+  --at: 16% 94%;
+  --n: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Hidden until the footer is reached (only when scripts run). */
+  html.js:not([data-motion="calm"]) .pg-bloom:not(.is-on) .pg-bloom-in {
+    opacity: 0;
+  }
+  html:not([data-motion="calm"]) .pg-bloom.is-on .pg-bloom-in {
+    animation:
+      sky-seep 3.6s var(--sky-sine) var(--bl-wait) both,
+      bloom-spread 4.4s var(--sky-sine) var(--bl-wait) both;
+  }
+  html:not([data-motion="calm"]) .pg-bloom.is-on .pg-bloom-in i {
+    animation: bloom-wave var(--bl-wave) var(--sky-sine) calc(var(--bl-wait) + 3.6s + var(--n) * var(--bl-step))
+      infinite;
+  }
+}
+.pg-bloom.is-away :is(.pg-bloom-in, i) {
+  animation-play-state: paused !important;
+}
+@keyframes bloom-spread {
+  from {
+    transform: translateY(22%) scaleY(0.45);
+  }
+}
+@keyframes bloom-wave {
+  50% {
+    transform: translateX(1.5%) scale(1.06, 1.25);
+  }
 }
 html[data-contrast] :is(.hc-sky, .pg-bloom) {
   display: none;
