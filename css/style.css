@@ -11684,6 +11684,12 @@ html.theme-fading .edge-blur {
   navigation: auto;
   types: page;
 }
+/* Phones: no page transition, the next page simply loads. */
+@media (max-width: 640px) {
+  @view-transition {
+    navigation: none;
+  }
+}
 html:active-view-transition-type(page) .site-header {
   view-transition-name: site-header;
 }

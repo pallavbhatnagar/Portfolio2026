@@ -13,7 +13,8 @@
    frame of the new page. */
 (() => {
   if (!("onpagereveal" in window)) return;
-  const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Calm, reduced motion, or a phone (no page transition there; CSS too).
+  const still = () => matchMedia("(prefers-reduced-motion: reduce), (max-width: 640px)").matches;
   const KEY = "pt-cover";
   const clean = (u) => {
     try {
