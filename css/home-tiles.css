@@ -535,31 +535,51 @@ html:has(.hc) body {
   background: color-mix(in srgb, var(--lilac-panel) 50%, var(--surface)) !important;
 }
 /* "Building with AI": the AI background, soft pools of the Bloom colours
-   (blue, violet, pink, as on the chat glow) on a plain card. A layer under
-   the panels fades in and out, so it crossfades like the tints. */
+   (blue, violet, pink, as on the chat glow) on a plain card, in two layers
+   (blue and violet top left, the pinks bottom right) that fade in and out
+   with the panel, so they crossfade like the tints. While the AI card shows
+   each layer wanders a slow loop of four points, swelling as it goes, the
+   two in opposite directions on different clocks, so the colours roam and
+   mix like liquid. Each layer is much bigger than the card (the pools placed
+   to sit where they always did at rest), so a drift never shows an edge; the
+   card clips them to its corners. Transform only. Calm, reduced motion, or
+   the section off screen: still. Phones: the same, on the AI card itself
+   (css/home-phone.css). */
 .vx-card {
   position: relative;
   isolation: isolate;
 }
-.vx-card::before {
+/* (Phones: the card row scrolls sideways, so only bigger screens clip.) */
+@media (min-width: 641px) {
+  .vx-card {
+    overflow: clip;
+  }
+}
+.vx-card::before,
+.vx-card::after {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: -30%;
   z-index: -1;
-  border-radius: inherit;
-  background: radial-gradient(90% 80% at 0% 0%, rgb(57 101 250 / 0.17), transparent 70%),
-    radial-gradient(70% 70% at 72% 18%, rgb(138 98 224 / 0.12), transparent 70%),
-    radial-gradient(45% 55% at 96% 96%, rgb(246 82 168 / 0.2), transparent 75%),
-    radial-gradient(100% 95% at 100% 100%, rgb(242 54 154 / 0.2), transparent 72%);
   opacity: 0;
   transition: opacity 0.5s ease;
   pointer-events: none;
 }
+.vx-card::before {
+  background: radial-gradient(56.3% 50% at 18.7% 18.7%, rgb(57 101 250 / 0.17), transparent 70%),
+    radial-gradient(43.7% 43.7% at 63.7% 30%, rgb(138 98 224 / 0.12), transparent 70%);
+}
+.vx-card::after {
+  background: radial-gradient(28.1% 34.4% at 78.8% 78.8%, rgb(246 82 168 / 0.2), transparent 75%),
+    radial-gradient(62.5% 59.4% at 81.3% 81.3%, rgb(242 54 154 / 0.2), transparent 72%);
+}
 :root[data-theme="dark"] .vx-card::before {
-  background: radial-gradient(90% 80% at 0% 0%, rgb(125 156 255 / 0.22), transparent 70%),
-    radial-gradient(70% 70% at 72% 18%, rgb(168 140 240 / 0.15), transparent 70%),
-    radial-gradient(45% 55% at 96% 96%, rgb(255 120 186 / 0.24), transparent 75%),
-    radial-gradient(100% 95% at 100% 100%, rgb(255 111 178 / 0.24), transparent 72%);
+  background: radial-gradient(56.3% 50% at 18.7% 18.7%, rgb(125 156 255 / 0.22), transparent 70%),
+    radial-gradient(43.7% 43.7% at 63.7% 30%, rgb(168 140 240 / 0.15), transparent 70%);
+}
+:root[data-theme="dark"] .vx-card::after {
+  background: radial-gradient(28.1% 34.4% at 78.8% 78.8%, rgb(255 120 186 / 0.24), transparent 75%),
+    radial-gradient(62.5% 59.4% at 81.3% 81.3%, rgb(255 111 178 / 0.24), transparent 72%);
 }
 .vx-card:has(#vx-p1.is-on) {
   background: var(--surface) !important;
@@ -567,8 +587,43 @@ html:has(.hc) body {
 :root[data-theme="dark"] .vx-card:has(#vx-p1.is-on) {
   background: var(--surface-2) !important;
 }
-.vx-card:has(#vx-p1.is-on)::before {
+.vx-card:has(#vx-p1.is-on)::before,
+.vx-card:has(#vx-p1.is-on)::after {
   opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="calm"]) .vx-card:has(#vx-p1.is-on)::before {
+    animation: vx-bloom-a 9s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  }
+  html:not([data-motion="calm"]) .vx-card:has(#vx-p1.is-on)::after {
+    animation: vx-bloom-b 11s cubic-bezier(0.37, 0, 0.63, 1) -4s infinite;
+  }
+  .vx.is-away .vx-card::before,
+  .vx.is-away .vx-card::after {
+    animation-play-state: paused !important;
+  }
+}
+@keyframes vx-bloom-a {
+  25% {
+    transform: translate(12%, 6%) scale(1.15);
+  }
+  50% {
+    transform: translate(8%, 16%) scale(1.28);
+  }
+  75% {
+    transform: translate(-4%, 8%) scale(1.1);
+  }
+}
+@keyframes vx-bloom-b {
+  25% {
+    transform: translate(-10%, -5%) scale(1.2);
+  }
+  50% {
+    transform: translate(-15%, -14%) scale(1.3);
+  }
+  75% {
+    transform: translate(-4%, -11%) scale(1.12);
+  }
 }
 /* The caption sits over the pink glow: a touch deeper so it keeps 4.5:1. */
 #vx-p1 .value-cap {
@@ -577,11 +632,13 @@ html:has(.hc) body {
 :root[data-theme="dark"] #vx-p1 .value-cap {
   color: #bdbdbd;
 }
-html[data-plain] .vx-card::before {
+html[data-plain] :is(.vx-card, #vx-p1)::before,
+html[data-plain] :is(.vx-card, #vx-p1)::after {
   display: none;
 }
 @media (forced-colors: active) {
-  .vx-card::before {
+  :is(.vx-card, #vx-p1)::before,
+  :is(.vx-card, #vx-p1)::after {
     display: none;
   }
 }

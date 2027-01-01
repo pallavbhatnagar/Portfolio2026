@@ -1606,6 +1606,8 @@ window.addEventListener("pageshow", (e) => {
 
     const syncPause = () => {
       vx.classList.toggle("is-paused", !inView || focused);
+      // The AI card's colour pools stop only off screen, not while a chip has focus.
+      vx.classList.toggle("is-away", !inView);
     };
 
     // Each option is a plain button in the Tab order. Reaching one shows its

@@ -471,23 +471,53 @@
   }
   /* The AI card: the Bloom pools (css/home-tiles.css) on its own card;
      the row itself has no colour here. */
-  .vx-card::before {
+  .vx-card::before,
+  .vx-card::after {
     display: none;
   }
+  /* The AI card: its Bloom pools in two wandering layers, as on bigger
+     screens (css/home-tiles.css), clipped to the card's corners. */
   #vx-p1 {
-    background: radial-gradient(90% 70% at 0% 0%, rgb(57 101 250 / 0.17), transparent 70%),
-      radial-gradient(70% 60% at 72% 18%, rgb(138 98 224 / 0.12), transparent 70%),
-      radial-gradient(45% 55% at 96% 96%, rgb(246 82 168 / 0.2), transparent 75%),
-      radial-gradient(100% 95% at 100% 100%, rgb(242 54 154 / 0.2), transparent 72%), var(--surface);
-  }
-  :root[data-theme="dark"] #vx-p1 {
-    background: radial-gradient(90% 70% at 0% 0%, rgb(125 156 255 / 0.22), transparent 70%),
-      radial-gradient(70% 60% at 72% 18%, rgb(168 140 240 / 0.15), transparent 70%),
-      radial-gradient(45% 55% at 96% 96%, rgb(255 120 186 / 0.24), transparent 75%),
-      radial-gradient(100% 95% at 100% 100%, rgb(255 111 178 / 0.24), transparent 72%), var(--surface);
-  }
-  html[data-plain] #vx-p1 {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
     background: var(--surface);
+  }
+  #vx-p1::before,
+  #vx-p1::after {
+    content: "";
+    position: absolute;
+    inset: -30%;
+    z-index: -1;
+    pointer-events: none;
+  }
+  #vx-p1::before {
+    background: radial-gradient(56.3% 43.7% at 18.7% 18.7%, rgb(57 101 250 / 0.17), transparent 70%),
+      radial-gradient(43.7% 37.5% at 63.7% 30%, rgb(138 98 224 / 0.12), transparent 70%);
+  }
+  #vx-p1::after {
+    background: radial-gradient(28.1% 34.4% at 78.8% 78.8%, rgb(246 82 168 / 0.2), transparent 75%),
+      radial-gradient(62.5% 59.4% at 81.3% 81.3%, rgb(242 54 154 / 0.2), transparent 72%);
+  }
+  :root[data-theme="dark"] #vx-p1::before {
+    background: radial-gradient(56.3% 43.7% at 18.7% 18.7%, rgb(125 156 255 / 0.22), transparent 70%),
+      radial-gradient(43.7% 37.5% at 63.7% 30%, rgb(168 140 240 / 0.15), transparent 70%);
+  }
+  :root[data-theme="dark"] #vx-p1::after {
+    background: radial-gradient(28.1% 34.4% at 78.8% 78.8%, rgb(255 120 186 / 0.24), transparent 75%),
+      radial-gradient(62.5% 59.4% at 81.3% 81.3%, rgb(255 111 178 / 0.24), transparent 72%);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion="calm"]) #vx-p1::before {
+      animation: vx-bloom-a 9s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+    }
+    html:not([data-motion="calm"]) #vx-p1::after {
+      animation: vx-bloom-b 11s cubic-bezier(0.37, 0, 0.63, 1) -4s infinite;
+    }
+    .vx.is-away #vx-p1::before,
+    .vx.is-away #vx-p1::after {
+      animation-play-state: paused !important;
+    }
   }
   #vx-p4 {
     background: color-mix(in srgb, var(--sand-panel) 50%, var(--surface));
